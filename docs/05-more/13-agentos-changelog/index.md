@@ -15,6 +15,7 @@ draft: true
 
 | 版本 | 日期 | 概要 |
 |------|------|------|
+| [v10.0.217](./v10.0.217) | 2026-11-30 | 记录并上报快照分段耗时 / Report checkpoint snapshot timings (#6529)、桌面账号与空间设置 / Refine d... |
 | [v10.0.211](./v10.0.211) | 2026-11-23 | 修复：OEM 发布说明的 Git 历史读取 / Restore OEM release note history reads (#6349) |
 | [v10.0.210](./v10.0.210) | 2026-11-23 | 文件工作台支持可编辑演示文稿与 PowerPoint 导出 / Editable presentations and native PowerPoint ... |
 | [v10.0.208](./v10.0.208) | 2026-11-18 | 支持准备式配对凭据与持久化失败恢复 (#6264)、自我认知列出已接入的 MCP 服务端，ToolCatalog 可按服务端 ID 检索 / List c... |
