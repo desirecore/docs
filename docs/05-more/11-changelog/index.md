@@ -14,6 +14,7 @@ keywords: [更新日志, 版本历史, changelog]
 
 | 版本 | 日期 | 概要 |
 |------|------|------|
+| [v10.0.217](./v10.0.217) | 2026-11-30 | 记录并上报快照分段耗时 / Report checkpoint snapshot timings (#6529)、桌面账号与空间设置 / Refine d... |
 | [v10.0.214](./v10.0.214) | 2026-11-28 | 区分浏览器动作与验证并支持聊天打开交付页 (#6459)，修复 2 项问题 |
 | [v10.0.211](./v10.0.211) | 2026-11-23 | 修复：OEM 发布说明的 Git 历史读取 / Restore OEM release note history reads (#6349) |
 | [v10.0.210](./v10.0.210) | 2026-11-23 | 文件工作台支持可编辑演示文稿与 PowerPoint 导出 / Editable presentations and native PowerPoint ... |
