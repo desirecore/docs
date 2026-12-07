@@ -14,6 +14,7 @@ This page records important changes in each version of DesireCore.
 
 | Version | Date | Summary |
 |---------|------|---------|
+| [v10.0.220](./v10.0.220) | 2026-12-07 | 外部浏览器 Playwright 运行时可由发行版省略 (#7826)、publish from Git with Railpack / 从 Git 仓库... |
 | [v10.0.219](./v10.0.219) | 2026-12-04 | 交付有界长历史分支与稳定版候选 (#7282)、支持编辑智能体开场白，留空沿用默认问候 (#6416)、从单条业务规则创建决策树 / Author a d... |
 | [v10.0.218](./v10.0.218) | 2026-12-03 | 汇总实际随包许可并核对交付内容 / Inventory and verify bundled licenses (#6997)、准备双平台市场发布包 (#... |
 | [v10.0.217](./v10.0.217) | 2026-11-30 | 记录并上报快照分段耗时 / Report checkpoint snapshot timings (#6529)、桌面账号与空间设置 / Refine d... |
