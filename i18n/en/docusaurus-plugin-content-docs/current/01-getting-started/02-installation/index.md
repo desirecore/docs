@@ -26,6 +26,8 @@ The website will automatically detect your operating system and CPU architecture
 | Windows (ARM64) | `.exe` | `DesireCore_arm64_x.y.z.exe` | [Windows Installation](./01-windows.md) |
 | Linux (x64) | `.AppImage` | `DesireCore_x86_64_x.y.z.AppImage` | [Linux Installation](./03-linux.md) |
 | Linux (ARM64) | `.AppImage` | `DesireCore_arm64_x.y.z.AppImage` | [Linux Installation](./03-linux.md) |
+| Linux (amd64) | `.deb` | `DesireCore_amd64_x.y.z.deb` | [Linux Installation](./03-linux.md) |
+| Linux (arm64) | `.deb` | `DesireCore_arm64_x.y.z.deb` | [Linux Installation](./03-linux.md) |
 
 :::tip Not sure which one to pick?
 In most cases, simply click the download button on the homepage — the website will automatically detect your system. If the auto-detection is inaccurate:

@@ -42,24 +42,7 @@ macOS 通过 **HostAgent** 操作本机应用界面。使用前请确认 HostAge
 
 首次打开时，macOS 可能会提示"无法打开 DesireCore，因为无法验证开发者"。这是因为 macOS 的安全机制 Gatekeeper 对新下载的应用会进行检查。
 
-:::info DesireCore 已经过 Apple 公证
-DesireCore 的安装包已经过 Apple 公证（Notarization），是安全的。首次打开时系统需要额外验证。
-:::
-
-处理方法：
-
-**方法一**（推荐）：右键点击打开
-
-1. 在应用程序文件夹中找到 DesireCore
-2. 按住 **Control** 键点击（或右键点击）DesireCore
-3. 选择"打开"
-4. 在弹出的对话框中再次点击"打开"
-
-**方法二**：通过系统设置
-
-1. 打开 **系统设置** > **隐私与安全性**
-2. 向下滚动，找到关于 DesireCore 被阻止的提示
-3. 点击"仍要打开"
+先确认安装包来自[官方下载站](https://www.desirecore.cn)，并核对应用的发布者签名。无法核实来源或签名时，不要打开；请重新下载或联系支持。已核验的官方副本若仍被阻止，请按 [Apple 的 Gatekeeper 指引](https://support.apple.com/zh-cn/102445)处理。不要清除隔离属性或关闭 Gatekeeper。
 
 ## 卸载
 

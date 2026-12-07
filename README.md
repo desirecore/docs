@@ -26,13 +26,14 @@ DesireCore is a **Agent OS** — a cross-platform desktop app that gives you an 
 ## Prerequisites
 
 - [Node.js](https://nodejs.org/) >= 20
-- [pnpm](https://pnpm.io/)
+- [pnpm 10.34.9](https://pnpm.io/), pinned in `package.json`. Use Corepack (if available) to select it, or install that exact pnpm version. pnpm 11 uses a different dependency build-script policy.
 
 ## Getting Started
 
 ```bash
-# Install dependencies
-pnpm install
+# If using Corepack, enable pnpm first (once): corepack enable pnpm
+pnpm --version # 10.34.9
+pnpm install --frozen-lockfile
 
 # Start local dev server
 pnpm start

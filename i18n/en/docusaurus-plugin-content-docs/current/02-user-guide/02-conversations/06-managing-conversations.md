@@ -62,6 +62,19 @@ A Project can contain several working directories. Set one as the preferred dire
 
 A Project can also have no directory. If the current conversation reports a missing or unavailable project directory, or a removed project, add a usable directory, move the conversation to another project, or remove its project binding before using directory capabilities or creating a terminal.
 
+### Create a Git Worktree
+
+For a manual conversation with a Git working directory, open the mode menu next to the composer and choose **New Worktree**. Select the source directory and starting point, then confirm. The new worktree is a separate checkout for this conversation: its edits do not modify the source working directory.
+
+:::info Effective version
+`v10.0.220+` (initialization options when creating a worktree).
+:::
+
+Both options are off by default:
+
+- **Carry uncommitted local changes** is available only when starting from **Current HEAD**. It copies staged and unstaged changes and ordinary untracked files without removing them from the source.
+- **Copy ignored local files** only copies regular files matched by the source checkout’s `.worktreeinclude` and ignored in both checkouts. Check the list before enabling the option; ignored files may contain credentials. Reusing an existing worktree does not copy these files again.
+
 ### Manage Projects and Delete Conversations
 
 Open the Project row menu to edit or pin a project, show its preferred directory in the system file manager, archive its chats, or remove the project.

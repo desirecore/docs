@@ -1,12 +1,12 @@
 ---
 title: Linux 安装（含国产操作系统）
-description: 在 Linux 上使用 AppImage 安装和运行 DesireCore，支持 x64 和 ARM64 架构，兼容 Ubuntu、Fedora 及统信 UOS、银河麒麟、深度 Deepin、openKylin 等国产操作系统。
+description: 在 Linux 上使用 DEB 或 AppImage 安装和运行 DesireCore，支持 x64 和 ARM64 架构，兼容 Ubuntu、Fedora 及统信 UOS、银河麒麟、深度 Deepin、openKylin 等国产操作系统。
 keywords: [Linux, 安装, AppImage, Ubuntu, Fedora, ARM64, 统信UOS, 银河麒麟, 深度Deepin, openKylin, 国产操作系统]
 ---
 
 # Linux 安装（含国产操作系统）
 
-本指南介绍如何在 Linux 上安装 DesireCore。DesireCore 以 AppImage 格式分发，支持 x64 和 ARM64 架构，兼容大多数主流 Linux 发行版，同时也支持统信 UOS、银河麒麟、深度 Deepin、openKylin 等国产操作系统。
+DesireCore 提供 x64 和 ARM64 两种架构。在 Debian、Ubuntu 或兼容发行版上，若希望由 APT 管理安装，可使用 `.deb`；需要便携运行或使用非 APT 发行版时，选择 AppImage。两个格式均可从[官方发布页](https://github.com/desirecore/agent-os/releases)下载。
 
 :::tip 老手速览
 ```bash
@@ -21,7 +21,22 @@ chmod +x DesireCore_x86_64_*.AppImage
 DesireCore 已在统信 UOS、银河麒麟（Kylin）、深度 Deepin、openKylin 等国产操作系统上完成适配测试。如需了解国产系统专属的安装说明和兼容性信息，请访问 [DesireCore 中国官网](https://www.desirecore.cn)。
 :::
 
+## 安装 DEB 包
+
+1. 运行 `dpkg --print-architecture` 查看系统架构：x64 选 `amd64` 包，ARM64 选 `arm64` 包。
+2. 从[官方发布页](https://github.com/desirecore/agent-os/releases)下载对应架构的一份 `.deb`。在下载目录用 APT 安装（文件名换成实际下载的名称）：
+
+   ```bash
+   sudo apt install ./DesireCore_amd64_10.0.220.deb
+   ```
+
+3. 从桌面应用菜单打开 **DesireCore**。
+
+卸载时，在软件包管理器中移除 DesireCore；也可对下载的文件运行 `dpkg-deb -f ./DesireCore_amd64_10.0.220.deb Package`，查到准确包名后使用 `apt remove`。卸载包本身不会删除个人数据。
+
 ## 安装步骤
+
+本节适用于 AppImage。
 
 1. **下载 AppImage**
 
@@ -142,18 +157,11 @@ sysctl kernel.apparmor_restrict_unprivileged_userns
 
 #### 方案一：启用 unprivileged user namespaces
 
-```bash
-# 临时生效（重启后失效）
-sudo sysctl -w kernel.unprivileged_userns_clone=1
-
-# 永久生效
-echo kernel.unprivileged_userns_clone = 1 | sudo tee /etc/sysctl.d/00-local-userns.conf
-sudo sysctl --system
-```
+若系统策略禁用了非特权用户命名空间，请向管理员确认受支持的安装方式，不要自行覆盖发行版或组织的全局限制。
 
 #### 方案二：为 DesireCore 添加 AppArmor 配置（推荐）
 
-此方案适用于 Ubuntu 24.04 及以上版本，仅对 DesireCore 放行 user namespaces，不影响系统整体安全策略。
+在 Ubuntu 24.04 及以上版本中，管理员可为已核验的 DesireCore AppImage 使用单应用 AppArmor 配置。保留系统全局策略，不要把配置应用到未经核验的程序。
 
 1. 将 AppImage 放到固定路径（避免每次更新版本后 profile 失效）：
 
@@ -190,24 +198,7 @@ sudo sysctl --system
 
 </details>
 
-#### 快速验证：临时测试应用能否运行
-
-如果你只想先确认应用本身是否正常，可以临时禁用沙箱运行（**仅用于测试，不建议日常使用**）：
-
-```bash
-./DesireCore_x86_64_版本号.AppImage --no-sandbox
-```
-
-或临时关闭系统级 AppArmor 限制：
-
-```bash
-# 仅当前启动周期有效，重启后恢复
-echo 0 | sudo tee /proc/sys/kernel/apparmor_restrict_unprivileged_userns
-```
-
-:::warning
-`--no-sandbox` 会关闭 Chromium 的进程沙箱隔离，降低安全性。请仅用于排查问题，不要作为日常启动方式。建议按照 [上方的完整排查步骤](#sandbox-diagnostics) 进行正式配置。
-:::
+若沙箱错误仍未解决，请保留系统防护，并携带发行版、架构、安装包版本和报错联系管理员或 DesireCore 支持。
 
 ## 卸载
 

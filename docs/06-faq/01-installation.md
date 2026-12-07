@@ -18,12 +18,7 @@ DesireCore 的安装包托管在多个下载源上（CDN、构建服务器、Git
 
 ## macOS 上提示"无法打开，因为无法验证开发者"？
 
-这是 macOS 的 Gatekeeper 安全机制导致的。解决方法：
-
-1. 打开「系统设置 > 隐私与安全性」
-2. 滚动到底部，找到关于 DesireCore 的提示
-3. 点击「仍然打开」
-4. 或者在终端中执行：`xattr -cr /Applications/DesireCore.app`
+先确认安装包来自[官方下载站](https://www.desirecore.cn)。如果发布者或签名缺失、异常，或者来源不明，不要打开；请重新下载官方安装包或联系支持。详见 [macOS 安装指南](../01-getting-started/02-installation/02-macos.md)。
 
 ## Windows 上提示"Windows 已保护你的电脑"？
 
@@ -101,7 +96,7 @@ Windows 升级进度窗仍在运行时，不要重复启动 DesireCore 或手动
 chmod +x DesireCore-*.AppImage
 ```
 
-如果仍然无法启动，尝试添加 `--no-sandbox` 参数运行。
+如果仍无法启动，请在终端运行已核验来源的 AppImage，查看报错。FUSE 或 Chromium 沙箱错误分别按 [Linux 安装指南](../01-getting-started/02-installation/03-linux.md#常见问题排查)排查；不要关闭沙箱或降低系统防护。
 
 ## 安装后找不到应用图标？
 

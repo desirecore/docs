@@ -29,10 +29,10 @@
   <!-- Arrow 3→4 -->
   <path d="M620,136 L660,136" stroke="#333" stroke-width="2" fill="none" marker-end="url(#arrowhead)"/>
   
-  <!-- Step 4: 配置 API Key -->
+  <!-- Step 4: 连接算力 -->
   <rect x="670" y="100" width="160" height="72" rx="12" fill="#f8cecc" stroke="#b85450" stroke-width="1.5"/>
-  <text x="750" y="130" text-anchor="middle" font-size="13" font-weight="bold" fill="#2c3e50">④ 配置 API Key</text>
-  <text x="750" y="152" text-anchor="middle" font-size="12" fill="#5a6c7d">2 分钟</text>
+  <text x="750" y="130" text-anchor="middle" font-size="13" font-weight="bold" fill="#2c3e50">④ 连接算力</text>
+  <text x="750" y="152" text-anchor="middle" font-size="12" fill="#5a6c7d">按所选方式</text>
   
   <!-- Arrow 4→5 -->
   <path d="M830,136 L870,136" stroke="#333" stroke-width="2" fill="none" marker-end="url(#arrowhead)"/>

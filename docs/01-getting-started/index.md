@@ -17,18 +17,18 @@ DesireCore 是一个"委派式交互的 Agent 操作系统"——你可以像带
 
 按照以下步骤，你很快就能和你的 AI 同伴开始第一次对话：
 
-![快速上手流程：检查系统要求 → 安装 → 首次启动 → 配置 API Key → 第一次对话](/img/getting-started/quickstart-flow.svg)
+![快速上手流程：检查系统要求 → 安装 → 首次启动 → 连接算力 → 第一次对话](/img/getting-started/quickstart-flow.svg)
 
 | 步骤 | 内容 | 预计时间 |
 |------|------|----------|
 | **1** | [检查系统要求](./01-system-requirements.md) | 10 秒 |
 | **2** | [安装 DesireCore](./02-installation/index.md) | 1-2 分钟 |
 | **3** | [首次启动](./03-first-run.md) | 10 秒 |
-| **4** | [配置 API Key](./04-configure-api-key.md) | 2 分钟 |
+| **4** | [连接算力](./04-configure-api-key.md)：登录使用官方云端算力，或配置自备 API Key | 取决于所选方式 |
 | **5** | [第一次对话](./05-first-conversation.md) | 10 秒 |
 | **6** | [下一步去哪里](./06-whats-next.md) | 5 分钟 |
 
-完成这些步骤后，你就可以开始探索 DesireCore 的更多功能了。如果你是老手，可以直接跳到 [配置 API Key](./04-configure-api-key.md) 这一步。
+完成这些步骤后，你就可以开始探索 DesireCore 的更多功能了。已能使用一个模型？直接前往[第一次对话](./05-first-conversation.md)。
 
 ## 如果你卡住了
 

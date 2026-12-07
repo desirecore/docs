@@ -92,7 +92,7 @@ API Key 就像是你访问 AI 服务的"钥匙"。每个 AI 供应商（如 Open
 <!-- 截图占位: 配置 API Key (configure-api-key.png) -->
 
 :::note 密钥安全
-你的 API Key 仅保存在本机的 `~/.desirecore/secrets.json` 中（文件权限为 `600`，仅当前用户可读），不会上传到 DesireCore 服务器或任何第三方。
+自备 API Key 默认保存在本机的 `~/.desirecore/config/secrets.json`，供应商配置只保存引用。验证连接或调用模型时，Key 会作为鉴权凭据发送到你为该供应商配置的服务端点。只使用你信任的服务地址，不要分享密钥文件。详见[算力配置与密钥安全](../02-user-guide/10-settings/04-compute-service.md#管理-api-key)。
 :::
 
 ## 各供应商 API Key 获取指南

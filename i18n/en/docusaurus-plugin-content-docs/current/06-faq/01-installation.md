@@ -18,12 +18,7 @@ If you still experience download issues, you can try:
 
 ## macOS shows "Cannot open because the developer cannot be verified"?
 
-This is caused by macOS's Gatekeeper security mechanism. Solutions:
-
-1. Open "System Settings > Privacy & Security"
-2. Scroll to the bottom and find the prompt about DesireCore
-3. Click "Open Anyway"
-4. Or execute in terminal: `xattr -cr /Applications/DesireCore.app`
+First verify that the installer came from the [official download site](https://www.desirecore.com). If the publisher or signature is missing or unexpected, do not open the app. Download a fresh copy from the official site or contact support. For details, see [macOS installation](../01-getting-started/02-installation/02-macos.md).
 
 ## Windows shows "Windows protected your PC"?
 
@@ -101,7 +96,7 @@ Make sure you have added execute permissions to the AppImage file:
 chmod +x DesireCore-*.AppImage
 ```
 
-If it still won't start, try running with the `--no-sandbox` parameter.
+If it still will not start, run the verified AppImage from a terminal and read the error. Follow [Linux troubleshooting](../01-getting-started/02-installation/03-linux.md#troubleshooting) for FUSE or Chromium sandbox errors. Do not disable the sandbox or weaken system protections.
 
 ## Can't find the application icon after installation?
 

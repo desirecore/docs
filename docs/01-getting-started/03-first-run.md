@@ -82,4 +82,4 @@ DesireCore 采用最小权限设计——只在实际需要时才请求权限。
 
 ## 下一步
 
-现在你已经看到了 DesireCore 的界面，接下来最重要的一步是 [配置 API Key](./04-configure-api-key.md)——告诉 DesireCore 你想使用哪个 AI 供应商来驱动你的智能体。
+接下来[连接算力](./04-configure-api-key.md)。你可以在「设置 → 账号」登录并使用官方云端算力，不需要自备 API Key；也可以在「设置 → 算力服务」配置自己的供应商 Key。已有可用模型时，直接前往[第一次对话](./05-first-conversation.md)。

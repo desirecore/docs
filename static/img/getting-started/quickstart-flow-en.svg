@@ -31,8 +31,8 @@
   
   <!-- Step 4 -->
   <rect x="670" y="100" width="160" height="72" rx="12" fill="#f8cecc" stroke="#b85450" stroke-width="1.5"/>
-  <text x="750" y="130" text-anchor="middle" font-size="13" font-weight="bold" fill="#2c3e50">④ Configure API Key</text>
-  <text x="750" y="152" text-anchor="middle" font-size="12" fill="#5a6c7d">2 minutes</text>
+  <text x="750" y="130" text-anchor="middle" font-size="13" font-weight="bold" fill="#2c3e50">④ Connect a model</text>
+  <text x="750" y="152" text-anchor="middle" font-size="12" fill="#5a6c7d">Time variesutes</text>
   
   <!-- Arrow 4→5 -->
   <path d="M830,136 L870,136" stroke="#333" stroke-width="2" fill="none" marker-end="url(#arrowhead-en)"/>
