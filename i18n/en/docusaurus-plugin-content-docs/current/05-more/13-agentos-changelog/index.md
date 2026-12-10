@@ -15,6 +15,7 @@ This page records important changes in each version of unbranded AgentOS.
 
 | Version | Date | Summary |
 |---------|------|---------|
+| [v10.0.221](./v10.0.221) | 2026-12-10 | BrowserAct 少用动作的参数结构按需读取 (#8189)、省略 Excel 编辑器时从 Renderer 剔除 GridPath / Strip ... |
 | [v10.0.218](./v10.0.218) | 2026-12-04 | 汇总实际随包许可并核对交付内容 / Inventory and verify bundled licenses (#6997)、准备双平台市场发布包 (#... |
 | [v10.0.217](./v10.0.217) | 2026-11-30 | 记录并上报快照分段耗时 / Report checkpoint snapshot timings (#6529)、桌面账号与空间设置 / Refine d... |
 | [v10.0.211](./v10.0.211) | 2026-11-23 | 修复：OEM 发布说明的 Git 历史读取 / Restore OEM release note history reads (#6349) |
