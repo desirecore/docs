@@ -6,7 +6,7 @@ keywords: [conversation, chat, message, agent, getting started]
 
 # First Conversation
 
-Now that your API Key is configured, let's have your first conversation with your AI companion!
+Send your first message once you have access to official cloud compute after signing in, or have configured and verified your own API key. If you do not have a working model yet, [connect one first](./04-configure-api-key.md).
 
 ## Select an Agent
 

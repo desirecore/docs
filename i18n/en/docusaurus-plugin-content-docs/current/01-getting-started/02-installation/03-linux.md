@@ -1,12 +1,12 @@
 ---
 title: Linux Installation (Including Chinese OS)
-description: Install and run DesireCore on Linux using AppImage, with support for x64 and ARM64 architectures. Compatible with Ubuntu, Fedora, UnionTech UOS, Kylin OS, Deepin, openKylin, and more.
+description: Install and run DesireCore on Linux using DEB or AppImage, with support for x64 and ARM64 architectures. Compatible with Ubuntu, Fedora, UnionTech UOS, Kylin OS, Deepin, openKylin, and more.
 keywords: [Linux, installation, AppImage, Ubuntu, Fedora, ARM64, UnionTech UOS, Kylin OS, Deepin, openKylin]
 ---
 
 # Linux Installation (Including Chinese OS)
 
-This guide covers how to install DesireCore on Linux. DesireCore is distributed as an AppImage, supporting both x64 and ARM64 architectures, and is compatible with most mainstream Linux distributions, including Chinese domestic operating systems such as UnionTech UOS, Kylin OS, Deepin, and openKylin.
+DesireCore is available for x64 and ARM64. Use the `.deb` on Debian, Ubuntu, or a compatible derivative if you want installation managed by APT. Use AppImage for portable use or a distribution without APT. Both formats are available from the [official releases](https://github.com/desirecore/agent-os/releases).
 
 :::tip Experienced users — quick start
 ```bash
@@ -21,7 +21,22 @@ If you hit a sandbox error, jump to [Troubleshooting](#sandbox-diagnostics).
 DesireCore has been tested and verified on UnionTech UOS, Kylin OS, Deepin, openKylin, and other Chinese domestic operating systems. For platform-specific installation instructions and compatibility details, please visit the [DesireCore China website](https://www.desirecore.cn).
 :::
 
+## Install a DEB package
+
+1. Run `dpkg --print-architecture`: choose the `amd64` package for x64 or the `arm64` package for ARM64.
+2. From the [official releases](https://github.com/desirecore/agent-os/releases), download one `.deb` for your architecture. In the download directory, install it with APT (replace the filename with your actual download):
+
+   ```bash
+   sudo apt install ./DesireCore_amd64_10.0.220.deb
+   ```
+
+3. Open **DesireCore** from the desktop application menu.
+
+To uninstall, remove DesireCore in your package manager. To identify its exact package name for `apt remove`, run `dpkg-deb -f ./DesireCore_amd64_10.0.220.deb Package` on the downloaded file. Removing the package does not by itself remove your user data.
+
 ## Installation Steps
+
+These steps are for AppImage.
 
 1. **Download the AppImage**
 
@@ -142,18 +157,11 @@ sysctl kernel.apparmor_restrict_unprivileged_userns
 
 #### Option 1: Enable unprivileged user namespaces
 
-```bash
-# Temporary (resets on reboot)
-sudo sysctl -w kernel.unprivileged_userns_clone=1
-
-# Permanent
-echo kernel.unprivileged_userns_clone = 1 | sudo tee /etc/sysctl.d/00-local-userns.conf
-sudo sysctl --system
-```
+If unprivileged user namespaces are disabled by policy, ask your administrator for a supported installation path. Do not override the distribution or organization’s system-wide restrictions.
 
 #### Option 2: Add an AppArmor profile for DesireCore (Recommended)
 
-This option is for Ubuntu 24.04 and later. It grants user namespace access only to DesireCore without affecting system-wide security policies.
+On Ubuntu 24.04 or later, an administrator can use an AppArmor profile scoped to the verified DesireCore AppImage. Keep the system-wide policy in place. Do not attach the profile to an unverified binary.
 
 1. Move the AppImage to a fixed path (so the profile doesn't break on version updates):
 
@@ -190,24 +198,7 @@ This option is for Ubuntu 24.04 and later. It grants user namespace access only 
 
 </details>
 
-#### Quick Test: Verify the App Can Run
-
-If you just want to confirm the application itself works, you can temporarily disable sandboxing (**for testing only, not recommended for daily use**):
-
-```bash
-./DesireCore_x86_64_version.AppImage --no-sandbox
-```
-
-Or temporarily disable the system-level AppArmor restriction:
-
-```bash
-# Effective only for current boot session, resets on reboot
-echo 0 | sudo tee /proc/sys/kernel/apparmor_restrict_unprivileged_userns
-```
-
-:::warning
-`--no-sandbox` disables Chromium's process sandbox isolation, reducing security. Use it only for troubleshooting. For regular use, follow the [full diagnosis and fix steps above](#sandbox-diagnostics).
-:::
+If sandbox errors persist, contact your system administrator or DesireCore support with the distribution, architecture, installer version, and error message. Keep the sandbox and system protections enabled.
 
 ## Uninstall
 

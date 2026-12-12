@@ -62,7 +62,7 @@ Calls made with your own API key are billed by the corresponding provider. Offic
 <!-- Screenshot placeholder: Configure API Key (configure-api-key.png) -->
 
 :::note Key Security
-Your API Key is stored only in the local file `~/.desirecore/secrets.json` (file permission `600`, readable only by the current user). It is never uploaded to DesireCore servers or any third party.
+Your own API key is stored locally in `~/.desirecore/config/secrets.json` by default. The provider configuration stores only a reference. When you verify the connection or call a model, the key is sent to the endpoint you configured for that provider as an authentication credential. Use only endpoints you trust, and do not share the secrets file. See [compute configuration and API key security](../02-user-guide/10-settings/04-compute-service.md#api-key-security).
 :::
 
 ## Provider API Key Guides

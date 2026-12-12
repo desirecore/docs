@@ -30,6 +30,8 @@ DesireCore 桌面客户端支持 macOS、Windows 和 Linux 三大平台。
 | Windows (ARM64) | `.exe` | `DesireCore_arm64_x.y.z.exe` | [Windows 安装指南](./01-windows.md) |
 | Linux (x64) | `.AppImage` | `DesireCore_x86_64_x.y.z.AppImage` | [Linux 安装指南](./03-linux.md) |
 | Linux (ARM64) | `.AppImage` | `DesireCore_arm64_x.y.z.AppImage` | [Linux 安装指南](./03-linux.md) |
+| Linux (amd64) | `.deb` | `DesireCore_amd64_x.y.z.deb` | [Linux 安装指南](./03-linux.md) |
+| Linux (arm64) | `.deb` | `DesireCore_arm64_x.y.z.deb` | [Linux 安装指南](./03-linux.md) |
 
 :::tip 不确定选哪个？
 大多数情况下，直接点击官网主页的下载按钮即可——网站会自动识别你的系统。如果自动检测不准确：

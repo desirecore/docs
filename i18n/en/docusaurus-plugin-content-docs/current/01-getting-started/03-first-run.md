@@ -82,4 +82,4 @@ Hover over navigation bar icons to see feature names. For detailed descriptions 
 
 ## Next Step
 
-Now that you've seen DesireCore's interface, the most important next step is to [Configure API Key](./04-configure-api-key.md) — telling DesireCore which AI provider you'd like to use to power your agents.
+[Connect a model](./04-configure-api-key.md) next. Sign in under **Settings → Account** to use official cloud compute without your own API key, or configure a provider key under **Settings → Compute Services**. If you already have a working model, go straight to [First Conversation](./05-first-conversation.md).

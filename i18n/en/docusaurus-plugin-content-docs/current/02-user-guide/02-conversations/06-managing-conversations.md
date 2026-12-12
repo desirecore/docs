@@ -62,6 +62,19 @@ A Project can contain several working directories. Set one as the preferred dire
 
 A Project can also have no directory. If the current conversation reports a missing or unavailable project directory, or a removed project, add a usable directory, move the conversation to another project, or remove its project binding before using directory capabilities or creating a terminal.
 
+### Create a Git Worktree
+
+For a manual conversation with a Git working directory, open the mode menu next to the composer and choose **New Worktree**. Select the source directory and starting point, then confirm. The new worktree is a separate checkout for this conversation: its edits do not modify the source working directory.
+
+:::info Effective version
+`v10.0.220+` (the two worktree initialization options).
+:::
+
+In `v10.0.220`, both options are off by default. As of `v10.0.221`, only the desktop app connected to its local service preselects **Copy ignored local files**. You can clear it. Web and remote connections do not preselect it, and **Carry uncommitted local changes** remains off by default.
+
+- **Carry uncommitted local changes** is available only when starting from **Current HEAD**. It copies staged and unstaged changes and ordinary untracked files without removing them from the source.
+- **Copy ignored local files** copies regular files matched by the source checkout’s `.worktreeinclude` and ignored in both checkouts. Starting with v10.0.221, root-level `AGENTS.md` and `AGENTS.override.md` can also be copied without a manifest entry, provided they are untracked, ignored in both checkouts, and do not already exist in the destination. Ignored files may contain credentials. Check the manifest and local instruction files before confirming, and clear the option if you do not want to copy them. Reusing an existing worktree does not copy these files again.
+
 ### Manage Projects and Delete Conversations
 
 Open the Project row menu to edit or pin a project, show its preferred directory in the system file manager, archive its chats, or remove the project.

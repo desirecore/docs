@@ -46,24 +46,7 @@ The first time you use interface inspection, clicking, typing, screenshots, or s
 
 On the first launch, macOS may display a prompt saying "DesireCore can't be opened because the developer cannot be verified." This is macOS's security mechanism (Gatekeeper) checking newly downloaded applications.
 
-:::info DesireCore is Apple Notarized
-The DesireCore installer has been notarized by Apple and is safe. The system needs additional verification on the first launch.
-:::
-
-To proceed:
-
-**Method 1** (recommended): Right-click to open
-
-1. Find DesireCore in the Applications folder
-2. Hold **Control** and click (or right-click) DesireCore
-3. Select "Open"
-4. Click "Open" again in the dialog that appears
-
-**Method 2**: Via System Settings
-
-1. Open **System Settings** > **Privacy & Security**
-2. Scroll down to find the prompt about DesireCore being blocked
-3. Click "Open Anyway"
+First check that the installer came from the [official download site](https://www.desirecore.com) and that the app has the expected publisher signature. If the source or signature cannot be verified, do not open the app; download a fresh copy or contact support. If macOS still blocks a verified copy, follow [Apple’s Gatekeeper guidance](https://support.apple.com/en-us/102445). Do not remove quarantine attributes or disable Gatekeeper.
 
 ## Uninstall
 
