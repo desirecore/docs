@@ -66,10 +66,11 @@ A Project can also have no directory. If the current conversation reports a miss
 
 For a manual conversation with a Git working directory, open the mode menu next to the composer and choose **New Worktree**. Select the source directory and starting point, then confirm. The new worktree is a separate checkout for this conversation: its edits do not modify the source working directory.
 
-:::info Defaults by version
-- **v10.0.220**: Both options are off by default.
-- **v10.0.221 and later**: Only the desktop app connected to its local service preselects **Copy ignored local files**. You can clear it. Web and remote connections do not preselect it, and **Carry uncommitted local changes** remains off by default.
+:::info Effective version
+`v10.0.220+` (the two worktree initialization options).
 :::
+
+In `v10.0.220`, both options are off by default. As of `v10.0.221`, only the desktop app connected to its local service preselects **Copy ignored local files**. You can clear it. Web and remote connections do not preselect it, and **Carry uncommitted local changes** remains off by default.
 
 - **Carry uncommitted local changes** is available only when starting from **Current HEAD**. It copies staged and unstaged changes and ordinary untracked files without removing them from the source.
 - **Copy ignored local files** copies regular files matched by the source checkout’s `.worktreeinclude` and ignored in both checkouts. Starting with v10.0.221, root-level `AGENTS.md` and `AGENTS.override.md` can also be copied without a manifest entry, provided they are untracked, ignored in both checkouts, and do not already exist in the destination. Ignored files may contain credentials. Check the manifest and local instruction files before confirming, and clear the option if you do not want to copy them. Reusing an existing worktree does not copy these files again.
