@@ -66,7 +66,7 @@ To also remove application data, delete the following directories:
 ## Troubleshooting
 
 - **DMG won't open**: Verify the download completed successfully, then try downloading again.
-- **"is damaged and can't be opened" message**: This is usually Gatekeeper blocking the app — follow the "Handling Gatekeeper Prompts" section above.
+- **“Is damaged and can’t be opened”**: Do not force it open. Download the package for your chip again from the [official releases](https://github.com/desirecore/agent-os/releases) and follow [Apple’s guidance](https://support.apple.com/en-us/102445). If the warning persists or you cannot verify the signature, stop using that copy and contact support.
 - **Slow performance on Apple Silicon**: Confirm you downloaded the arm64 version, not x64 (Rosetta translation incurs a performance penalty).
 - **Other issues**: Visit the [FAQ](../../06-faq/index.md) or contact our support team.
 

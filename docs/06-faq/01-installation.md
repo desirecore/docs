@@ -26,7 +26,7 @@ DesireCore 的安装包托管在多个下载源上（CDN、构建服务器、Git
 
 ## 需要另外安装 Git、Python 或 Node.js 吗？
 
-通常不需要。桌面安装包提供可移植 Git，以及推荐的 Python 和 Node.js 离线归档。首次启动后，DesireCore 会在后台将推荐运行时导入 Hatch/Volta 管理的用户目录，不会替换系统全局版本。
+通常不需要。桌面版提供可移植 Git；在支持的平台会在后台准备推荐运行时，不会替换系统全局版本。Windows ARM64 的 v10.0.220 和 v10.0.221 不提供 Hatch 托管 Python。详见[详细系统要求](../05-more/08-system-requirements-detail.md)。
 
 你仍可安装或使用系统版本：Git 默认比较系统和内置来源并选择可用且较新的版本；Python 和 Node.js 可在 **资源管理器** → **算力** → **运行环境** 中管理其他版本。任务明确要求 Docker、Podman、特殊运行时或系统级依赖时，仍需单独准备。
 

@@ -43,7 +43,7 @@ The entire installation typically takes just **1–2 minutes** (depending on dow
 
 ## Local Components Included in the Installer
 
-The Windows package includes the following independent third-party components; you do not need to preinstall system Git, Python, Node.js, or HostAgent.
+The Windows installer provides portable Git and local GUI automation components. Managed runtime availability depends on the release and architecture.
 
 ### Portable Git
 
@@ -51,7 +51,7 @@ The installer bundles a portable version of Git. After first startup, DesireCore
 
 ### Python / Node.js Runtimes
 
-After first startup, DesireCore imports the recommended Python and Node.js versions into its managed directories in the background. This does not replace system-wide installations.
+DesireCore prepares managed runtimes in the background on supported platforms without replacing system-wide versions. Managed Python through Hatch is not available on Windows ARM64 in v10.0.220 or v10.0.221. See [Detailed System Requirements](../../05-more/08-system-requirements-detail.md).
 
 ### CUA Driver (GUI Automation)
 
@@ -100,7 +100,7 @@ During uninstallation, you'll be asked whether to also delete application data. 
 ## Troubleshooting
 
 - **Installer won't open**: Verify the download completed successfully (file size ~100–200 MB), then try downloading again.
-- **Antivirus blocks installation**: Add the DesireCore install directory to your antivirus allowlist, or temporarily disable real-time protection and retry.
+- **Security software blocks installation**: Keep real-time protection on. Check **Windows Security → Virus & threat protection → Protection history**. Download the right installer for your architecture from the [official releases](https://github.com/desirecore/agent-os/releases) and verify its digital signature in file properties. If the signature is invalid or the block persists, do not run the installer; contact support.
 - **Other issues**: Visit the [FAQ](../../06-faq/index.md) or contact our support team.
 
 After installation, head to [First Run](../03-first-run.md) to learn about the post-launch onboarding flow.

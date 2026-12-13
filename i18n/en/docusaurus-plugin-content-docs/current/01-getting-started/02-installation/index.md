@@ -8,6 +8,8 @@ keywords: [installation, download, macOS, Windows, Linux]
 
 The DesireCore desktop client is available for macOS, Windows, and Linux.
 
+Check the [system requirements](../01-system-requirements.md) and allow space for the download, installation, and temporary update files.
+
 ## Download
 
 Head to the DesireCore website and click the download button to get the latest version:
@@ -32,7 +34,7 @@ The website will automatically detect your operating system and CPU architecture
 :::tip Not sure which one to pick?
 In most cases, simply click the download button on the homepage — the website will automatically detect your system. If the auto-detection is inaccurate:
 - **macOS users**: Click  > **About This Mac** in the top-left corner and check the "Chip" field to determine whether it's Apple Silicon or Intel.
-- **Windows users**: In most cases, the `x64` version is the right choice.
+- **Windows users**: Check System type in **Settings → System → About**, then choose the matching x64 or ARM64 installer.
 :::
 
 :::info More Versions

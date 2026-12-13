@@ -49,7 +49,7 @@ DesireCore 的内置工具会随客户端版本更新。本文按能力域列出
 | `SitePattern*` | 读取或写入站点经验 | 低 - 中 | 写入时可能需要 |
 | `LocalBookmarks` | 查询本机浏览器书签和历史线索 | 低 | 否 |
 
-浏览器交互与开发者工具、`SitePattern*` 和 `LocalBookmarks` 属于 Web Access v2 的技能能力；`BrowserResume` 是恢复用户暂停会话的基础入口。详见 [Web Access](../user-guide/capabilities/web-access)。
+简单打开网址、静态读取和指定外部浏览器是不同操作。网页访问技能按需提供进阶浏览器操作、站点经验和本地书签；开发者工具另受平台和权限限制。详见 [Web Access](../user-guide/capabilities/web-access)。
 
 ## 协作与任务
 

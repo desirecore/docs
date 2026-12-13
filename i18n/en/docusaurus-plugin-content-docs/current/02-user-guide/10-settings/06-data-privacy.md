@@ -6,7 +6,7 @@ keywords: [data, privacy, backup, export, import, clear, local storage]
 
 # Data and Privacy
 
-DesireCore is local-first. Agents, skills, conversations, configuration, audit records, and caches are stored on your device by default. AI inference requests are sent only to the model providers you configure.
+DesireCore is local-first. Agents, skills, conversations, configuration, audit records, and caches are stored on your device by default. Cloud inference and other connected features send the data needed to the relevant service.
 
 ## Data Location
 
@@ -135,7 +135,7 @@ Clearing data is irreversible. For troubleshooting, clear cache and logs first i
 
 ## Privacy Guarantees
 
-- **Local storage**: core data stays on your device by default
+- **Local-first**: Core data is stored on your device by default. See the [Privacy Policy](../../privacy.md) for the data sent by online features and optional reporting.
 - **Key protection**: in-app export always excludes the original local secrets store; eligible compute API keys enter a migration package only as a separate encrypted payload after explicit opt-in
 - **Transparent calls**: AI requests, tool calls, and external service interactions can be audited
 - **Minimal telemetry**: installation and product-usage statistics contain only device/random identifiers, version, platform, and numeric counts; they exclude conversations, prompts, outputs, Agent names, task titles, and file paths, and can be disabled with one switch

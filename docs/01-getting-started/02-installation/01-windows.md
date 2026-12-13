@@ -43,7 +43,7 @@ keywords: [Windows, 安装, NSIS, SmartScreen]
 
 ## 随安装包提供的本地组件
 
-Windows 版会随包提供以下独立第三方组件，不需要你提前安装系统 Git、Python、Node.js 或 HostAgent。
+Windows 安装包提供便携版 Git 和本机 GUI 自动化组件。托管运行时的可用性随版本和架构变化。
 
 ### 可移植 Git
 
@@ -51,7 +51,7 @@ Windows 版会随包提供以下独立第三方组件，不需要你提前安装
 
 ### Python / Node.js 运行时
 
-DesireCore 会在首次启动后，将推荐的 Python 和 Node.js 版本导入其管理目录（后台完成）。这不会替换你系统全局安装的版本。
+在支持的平台上，DesireCore 会在后台准备托管运行时，不会替换系统全局版本。Windows ARM64 的 v10.0.220 和 v10.0.221 不提供 Hatch 托管 Python，详见[详细系统要求](../../05-more/08-system-requirements-detail.md)。
 
 ### CUA Driver（GUI 自动化）
 
@@ -102,7 +102,7 @@ CUA Driver 默认启用，用于操作当前 Windows 电脑上的应用界面。
 ## 遇到问题？
 
 - **安装程序无法打开**：确认文件下载完整（大小约 100-200 MB），尝试重新下载。
-- **杀毒软件拦截**：将 DesireCore 安装目录加入白名单，或暂时关闭实时防护后重试。
+- **安全软件拦截**：保持实时防护开启。在 **Windows 安全中心 → 病毒和威胁防护 → 保护历史记录** 查看原因；从[官方发布页](https://github.com/desirecore/agent-os/releases)重新下载与架构匹配的安装包，并在文件属性中核对数字签名。签名无效或仍被拦截时，不要运行，联系支持。
 - **其他问题**：前往 [常见问题](../../06-faq/index.md) 或联系支持团队。
 
 安装完成后，前往 [首次启动](../03-first-run.md) 了解启动后的引导流程。
