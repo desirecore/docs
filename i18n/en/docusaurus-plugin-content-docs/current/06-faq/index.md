@@ -13,7 +13,7 @@ Here you can find answers to the most common questions when using DesireCore. If
 
 ### Does DesireCore require an internet connection?
 
-DesireCore uses a local-first architecture — core data and Companion (Agent) repositories are stored locally. However, AI inference requires calling cloud model APIs, so **an internet connection is required during use**. You can use it offline if only viewing history or browsing saved Companion information.
+Online models, sign-in, and updates need access to the relevant services. You can read saved conversations, browse local Agent data, or run inference with an already configured local model without a cloud model.
 
 ### Which operating systems are supported?
 
