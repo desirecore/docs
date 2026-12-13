@@ -30,10 +30,12 @@ Local protection does not make the data root safe to share. Copying all of `~/.d
 
 ## Where is conversation content sent?
 
-When you use DesireCore Cloud or an online model with your own key, the messages and context needed to generate a reply are sent to the selected compute service. Depending on the task, that context may include attachments, file excerpts, or tool results. Other online features, such as remote connections and third-party integrations, may also send the data needed for the operation to the relevant service. How that data is handled depends on the service. See the [Privacy Policy](../privacy.md).
+When you use DesireCore Cloud or an online model with your own key, the service receives the messages and context needed to answer. If you ask it to summarize a document, the relevant passages can go with the request, just as attachments or tool results can. Choosing an online model does not move your entire chat history to the cloud.
+
+Remote connections and third-party integrations can also send data to the services they use. To find out how a service handles or retains data, check its policy, such as OpenAI’s data-use guidance or Anthropic’s privacy policy. For DesireCore itself, see the [Privacy Policy](../privacy.md).
 
 :::tip
-A local model such as Ollama keeps model inference on your device. It does not turn off sign-in, update checks, usage statistics, or other online features, which have their own data flows.
+If the material should not go to an online model, consider running a local model such as Ollama. Inference stays on the device. Switching models does not turn off sign-in, update checks, or usage statistics; check those settings as well if you need to work offline.
 :::
 
 ## How to back up data?
@@ -80,7 +82,11 @@ To thoroughly clear all local data from DesireCore:
 
 ## How can I protect data when using third-party APIs?
 
-Use trusted HTTPS endpoints. Before sending, check the message, attachments, and context that tools may supply. Keep passwords and other unnecessary sensitive data out of the task. Third-party services handle the data they receive under their own privacy policies and terms.
+Use an HTTPS endpoint you trust. Before sending the task, check three things:
+
+- **What did I put in the prompt?** Remove passwords, card numbers, and other details the task does not need.
+- **What did I attach?** Include only the files needed and consider what the tools might pass to the model.
+- **What will the service do with it?** Check the provider’s retention and data-use policies. Consider a local model if the material cannot be sent to that service.
 
 ## What data does DesireCore itself collect?
 

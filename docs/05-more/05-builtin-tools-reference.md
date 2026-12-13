@@ -49,7 +49,7 @@ DesireCore 的内置工具会随客户端版本更新。本文按能力域列出
 | `SitePattern*` | 读取或写入站点经验 | 低 - 中 | 写入时可能需要 |
 | `LocalBookmarks` | 查询本机浏览器书签和历史线索 | 低 | 否 |
 
-简单打开网址、静态读取和指定外部浏览器是不同操作。网页访问技能按需提供进阶浏览器操作、站点经验和本地书签；开发者工具另受平台和权限限制。详见 [Web Access](../user-guide/capabilities/web-access)。
+网页访问技能按需提供更多页面操作、站点经验和书签查询；开发者工具还受平台和权限限制。手动接管页面后，说「继续操作这个页面」就能请求恢复。恢复入口 `BrowserResume` 不要求先加载网页访问技能。选用内置还是外部浏览器，见 [Web Access](../user-guide/capabilities/web-access)。
 
 ## 协作与任务
 

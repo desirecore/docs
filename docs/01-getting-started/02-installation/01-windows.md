@@ -43,7 +43,7 @@ keywords: [Windows, 安装, NSIS, SmartScreen]
 
 ## 随安装包提供的本地组件
 
-Windows 安装包提供便携版 Git 和本机 GUI 自动化组件。托管运行时的可用性随版本和架构变化。
+如果只是安装 DesireCore、开始对话，不用先装一套开发工具。下面是安装包随附的组件，以及哪些情况需要另装。
 
 ### 可移植 Git
 
