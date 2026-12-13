@@ -49,7 +49,7 @@ Under the default approval mode, command execution asks you to review the full c
 | `SitePattern*` | Read or write site usage patterns | Low-Medium | May be needed |
 | `LocalBookmarks` | Search local browser bookmarks/history hints | Low | No |
 
-Browser interaction and developer tools, SitePattern, and LocalBookmarks are Web Access skill-scoped capabilities. `BrowserResume` is a base entry for resuming a user-paused session. See [Web Access](../user-guide/capabilities/web-access).
+Opening a URL, reading it without opening a browser, and using a named external browser are different operations. The Web Access skill can provide richer browser controls, site patterns, and bookmarks. Developer tools also depend on platform and permissions. See [Web Access](../user-guide/capabilities/web-access).
 
 ## Collaboration and Tasks
 

@@ -9,20 +9,20 @@ keywords: [系统要求, 硬件, 操作系统, 兼容性]
 DesireCore 桌面客户端支持 macOS、Windows、Linux 三大平台。下面列出了各平台的环境要求。
 
 :::tip 快速判断
-如果你的电脑是近 3 年内购买的，基本都能流畅运行 DesireCore。最低只需要 8 GB 内存和 2 GB 磁盘空间。
+建议从 8 GB 内存起步。安装前请同时给下载、安装和升级临时文件留足空间；应用数据和本地模型还会额外占用磁盘。
 :::
 
 ## 桌面版
 
 ### macOS
 
-| 项目 | 最低要求 | 推荐配置 |
+| 项目 | 参考配置 | 推荐配置 |
 |------|---------|---------|
 | 系统版本 | macOS 14 (Sonoma) | macOS 26 (Tahoe) 及以上 |
 | 处理器 | Intel Core i5 第 10 代 | Apple M1 及以上 |
 | 架构 | x86_64 / arm64 | arm64 |
 | 内存 | 8 GB | 16 GB 及以上 |
-| 磁盘空间 | 2GB | 20 GB 及以上 |
+| 磁盘空间 | 见[空间规划](../05-more/08-system-requirements-detail.md#存储空间分析) | 20 GB 可用空间作为规划参考 |
 
 :::info Apple Silicon 原生支持
 DesireCore 为 Apple Silicon（M1/M2/M3/M4/M5）提供原生 arm64 版本，运行更快、更省电。安装时会自动识别你的芯片架构。
@@ -32,13 +32,13 @@ macOS 的 GUI 自动化当前由 HostAgent 承载。首次使用相关能力时�
 
 ### Windows
 
-| 项目 | 最低要求 | 推荐配置 |
+| 项目 | 参考配置 | 推荐配置 |
 |------|---------|---------|
 | 系统版本 | Windows 10 (64 位) | Windows 11 |
 | 处理器 | Intel Core i5 第 10 代 / AMD Ryzen 5 第三代 | Intel Core i7 第 13 代及以上 / AMD Ryzen 7 第五代及以上 |
 | 架构 | x86_64 / arm64 | x86_64 / arm64 |
 | 内存 | 8 GB | 16 GB 及以上 |
-| 磁盘空间 | 2GB | 20 GB 及以上 |
+| 磁盘空间 | 见[空间规划](../05-more/08-system-requirements-detail.md#存储空间分析) | 20 GB 可用空间作为规划参考 |
 
 :::info Windows 本机 GUI 自动化
 Windows 安装包已内置并默认启用 CUA Driver，本机 GUI 自动化不需要另装 HostAgent。macOS 的 GUI 自动化使用 HostAgent，需要授予相应系统权限。详见 [GUI 桌面自动化](../02-user-guide/09-capabilities/05-computer-use.md)。
@@ -46,13 +46,13 @@ Windows 安装包已内置并默认启用 CUA Driver，本机 GUI 自动化不�
 
 ### Linux
 
-| 项目 | 最低要求 | 推荐配置 |
+| 项目 | 参考配置 | 推荐配置 |
 |------|---------|---------|
 | 系统版本 | Ubuntu 20.04 / Fedora 36 / 统信 UOS / 银河麒麟 / 深度 Deepin / openKylin 等 | Ubuntu 22.04+ / Fedora 38+ |
 | 处理器 | Intel Core i5 第 10 代 / AMD Ryzen 5 第三代 | Intel Core i7 第 13 代及以上 / AMD Ryzen 7 第五代及以上 |
 | 架构 | x86_64 / arm64 | x86_64 / arm64 |
 | 内存 | 8 GB | 16 GB 及以上 |
-| 磁盘空间 | 2GB | 20 GB 及以上 |
+| 磁盘空间 | 见[空间规划](../05-more/08-system-requirements-detail.md#存储空间分析) | 20 GB 可用空间作为规划参考 |
 
 :::info 更多版本
 Web、Android、iOS、鸿蒙版本正在开发中，敬请期待。详见 [更多版本](./02-installation/04-more-versions.md)。

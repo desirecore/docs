@@ -8,17 +8,19 @@ keywords: [system requirements, hardware, operating system, compatibility]
 
 The DesireCore desktop client supports macOS, Windows, and Linux. Below are the environment requirements for each platform.
 
+Start with 8 GB of RAM. Allow room for the download, installation, and temporary update files; app data and local models need additional space.
+
 ## Desktop
 
 ### macOS
 
-| Item | Minimum | Recommended |
+| Item | Planning baseline | Recommended |
 |------|---------|-------------|
 | OS Version | macOS 14 (Sonoma) | macOS 26 (Tahoe) or later |
 | Processor | Intel Core i5 10th Gen | Apple M1 or later |
 | Architecture | x86_64 / arm64 | arm64 |
 | Memory | 8 GB | 16 GB or more |
-| Disk Space | 2 GB | 20 GB or more |
+| Disk Space | See [storage planning](../05-more/08-system-requirements-detail.md#storage-space-analysis) | 20 GB free as a planning guide |
 
 :::info Native Apple Silicon Support
 DesireCore provides a native arm64 build for Apple Silicon (M1/M2/M3/M4/M5), offering faster performance and better power efficiency. The installer will automatically detect your chip architecture.
@@ -28,13 +30,13 @@ macOS GUI automation currently runs through HostAgent. The first time you use th
 
 ### Windows
 
-| Item | Minimum | Recommended |
+| Item | Planning baseline | Recommended |
 |------|---------|-------------|
 | OS Version | Windows 10 (64-bit) | Windows 11 |
 | Processor | Intel Core i5 10th Gen / AMD Ryzen 5 3rd Gen | Intel Core i7 13th Gen+ / AMD Ryzen 7 5th Gen+ |
 | Architecture | x86_64 / arm64 | x86_64 / arm64 |
 | Memory | 8 GB | 16 GB or more |
-| Disk Space | 2 GB | 20 GB or more |
+| Disk Space | See [storage planning](../05-more/08-system-requirements-detail.md#storage-space-analysis) | 20 GB free as a planning guide |
 
 :::info Local Windows GUI automation
 The Windows installer bundles and enables CUA Driver by default, so local GUI automation does not require a separate HostAgent installation. macOS GUI automation uses HostAgent and requires applicable system permissions. See [GUI Desktop Automation](../02-user-guide/09-capabilities/05-computer-use.md).
@@ -42,13 +44,13 @@ The Windows installer bundles and enables CUA Driver by default, so local GUI au
 
 ### Linux
 
-| Item | Minimum | Recommended |
+| Item | Planning baseline | Recommended |
 |------|---------|-------------|
 | OS Version | Ubuntu 20.04 / Fedora 36 or equivalent | Ubuntu 22.04+ / Fedora 38+ |
 | Processor | Intel Core i5 10th Gen / AMD Ryzen 5 3rd Gen | Intel Core i7 13th Gen+ / AMD Ryzen 7 5th Gen+ |
 | Architecture | x86_64 / arm64 | x86_64 / arm64 |
 | Memory | 8 GB | 16 GB or more |
-| Disk Space | 2 GB | 20 GB or more |
+| Disk Space | See [storage planning](../05-more/08-system-requirements-detail.md#storage-space-analysis) | 20 GB free as a planning guide |
 
 :::info More Versions
 Web, Android, iOS, and HarmonyOS versions are under development. See [More Versions](./02-installation/04-more-versions.md) for details.

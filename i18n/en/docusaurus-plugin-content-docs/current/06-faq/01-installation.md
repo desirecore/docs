@@ -26,7 +26,7 @@ This is a Windows SmartScreen source or reputation prompt. First confirm that th
 
 ## Do I need to install Git, Python, or Node.js separately?
 
-Usually not. The desktop package includes portable Git and recommended offline Python and Node.js archives. After first startup, DesireCore imports the recommended runtimes into Hatch/Volta-managed user directories in the background. It does not replace system-wide installations.
+Usually not. The desktop app includes portable Git and prepares recommended managed runtimes in the background on supported platforms without replacing system-wide versions. Windows ARM64 in v10.0.220 and v10.0.221 does not offer managed Python through Hatch. See [Detailed System Requirements](../05-more/08-system-requirements-detail.md).
 
 You can still install or use system versions. Git compares system and bundled sources by default and chooses an available, newer version. Manage additional Python and Node.js versions under **Explorer** → **Compute** → **Runtime Environment**. Tasks that explicitly require Docker, Podman, a specific runtime, or a system-level dependency still require separate setup.
 

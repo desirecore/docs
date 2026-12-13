@@ -9,7 +9,7 @@ keywords: [安装, 下载, macOS, Windows, Linux]
 DesireCore 桌面客户端支持 macOS、Windows 和 Linux 三大平台。
 
 :::info 安装前确认
-请先确保你的设备满足 [系统要求](../01-system-requirements.md)（8 GB 内存、2 GB 磁盘空间、可访问互联网）。
+请先查看 [系统要求](../01-system-requirements.md)，并按安装包大小、安装占用和更新临时文件预留空间。
 :::
 
 ## 下载
@@ -37,7 +37,7 @@ DesireCore 桌面客户端支持 macOS、Windows 和 Linux 三大平台。
 大多数情况下，直接点击官网主页的下载按钮即可——网站会自动识别你的系统。如果自动检测不准确：
 
 - **macOS 用户**：点击左上角  > **关于本机**，查看"芯片"一栏确认是 Apple Silicon 还是 Intel。
-- **Windows 用户**：绝大多数情况下选 `x64` 版本即可。
+- **Windows 用户**：在「设置 → 系统 → 关于」查看系统类型，选与设备匹配的 x64 或 ARM64 安装包。
 :::
 
 :::info 更多版本

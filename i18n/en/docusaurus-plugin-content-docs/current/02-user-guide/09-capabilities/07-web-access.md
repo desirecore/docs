@@ -1,16 +1,22 @@
 ---
 title: Web Access
-description: Use Web Access v2 for dynamic pages, signed-in sites, local bookmarks, and site patterns.
+description: Use Web Access for dynamic pages, signed-in sites, local bookmarks, and site patterns.
 keywords: [Web Access, Browser, CDP, SitePattern, LocalBookmarks]
 ---
 
 # Web Access
 
-Web Access v2 lets agents use a controlled browser when static fetching is not enough. It is useful for dynamic pages, signed-in dashboards, complex forms, single-page applications, internal systems, and pages that require screenshots.
+Web tasks can use static reading, the built-in browser, or an external browser you specify. Tell the agent whether you want to see the page or only need its contents.
 
-## Enabling
+## Choose how to access a page
 
-Enable the relevant skill and permissions before using page actions, developer tools, site patterns, or local bookmarks. After taking control of a page yourself, you can ask the agent to continue in the same conversation. The recovery tool, `BrowserResume`, does not depend on these skills.
+| What you can ask | What it uses |
+|---|---|
+| “Summarize this public article” | Search or static reading is often enough. A browser does not have to open. |
+| “Open this URL” | Opens it in DesireCore’s built-in browser by default. Dynamic pages, sign-in, and interactions may need web access tools. |
+| “Open this URL in my Chrome or Edge” | Uses the external-browser path you requested. It requires an available browser and permission. If the connection is unavailable, the agent should explain why rather than present the built-in browser as the external browser you chose. |
+
+The built-in browser, external browser, and dedicated external browser profiles may have different sign-in state. Do not assume your everyday profile’s accounts are signed in; check the actual window when a site requires sign-in. The Web Access skill provides richer browser controls, site patterns, and bookmark discovery as needed. Developer tools and external browser access still depend on platform and permissions. After taking over manually, ask the agent to continue in the same conversation.
 
 ## Capabilities
 

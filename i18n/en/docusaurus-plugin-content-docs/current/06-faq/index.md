@@ -21,7 +21,7 @@ DesireCore uses a local-first architecture — core data and Companion (Agent) r
 
 ### Is my data secure?
 
-All Companion data (memory, configuration, skills) is stored in your local file system under `~/.desirecore/` and is not automatically uploaded to third-party servers. AI conversation content is sent to the model provider you select. API keys managed by DesireCore are kept in a protected local secrets store, whose original file is excluded from in-app regular backups. See [Data and Privacy Issues](./05-data-privacy.md) for details.
+Core data such as Agent configurations, memory, and conversation history is kept on your device by default. If you use cloud inference or other online features, the relevant service receives the data needed for the operation. DesireCore-managed API keys are kept in a protected local secrets store. See [Data and Privacy Issues](./05-data-privacy.md).
 
 ### How do I add new tools to a Companion?
 

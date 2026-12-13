@@ -10,15 +10,7 @@ Data security was a core consideration from the beginning of DesireCore's design
 
 ## Local-First Architecture
 
-DesireCore adopts a **Local-first** architecture, which means:
-
-- **Data stored on your device**: All agent configurations, conversation records, skill definitions, and user settings are saved in the local file system (`~/.desirecore/` directory)
-- **No internet needed for core functions**: If you use locally deployed AI models (like Ollama), DesireCore can run completely offline
-- **You have full control over your data**: You can view, export, back up, or delete your data at any time
-
-:::info Why Local-First?
-Cloud architecture means your conversations, instructions, and file content all have to be uploaded to remote servers, bringing data leakage risks. Local-first architecture fundamentally eliminates this problem—data is always in your hands.
-:::
+Agent configurations, conversation history, skills, and settings are kept on your device by default. You can view, export, or delete them as needed. A local model can keep inference on the device. Online features such as cloud inference, remote connections, and third-party integrations still send the data needed for the operation to the relevant service. See the [Privacy Policy](../../privacy.md).
 
 ## API Key Secure Storage
 
@@ -31,27 +23,11 @@ When you configure AI providers, you need to enter an API Key. DesireCore's prot
 
 OAuth, CLI, or subscription sign-in may be managed by the corresponding external tool or operating-system mechanism. These credentials are different from API keys managed by DesireCore and are excluded from optional API-key migration.
 
-## Third-Party API Data Flow
+## Online Models and Other Connected Features
 
-When agents call AI models, data is sent to the AI providers you configure. Here's what you need to know:
+When you use DesireCore Cloud or an online model with your own key, the request goes to the selected compute service. It may include messages, system instructions, attachments, file excerpts, and tool results. Your own key authenticates the request to the configured endpoint. Other connected features may send the data needed for the operation to the relevant service; third parties handle what they receive under their own policies.
 
-```
-Your Input → DesireCore (Local) → AI Provider API → Response Returns → DesireCore (Local)
-```
-
-**Data Sent to AI Providers**:
-- Your conversation messages (for generating responses)
-- Relevant context (such as file content fragments, for task execution)
-- System prompts (agent's role settings)
-
-**Data Not Sent**:
-- Your API Key is not shared with anyone except the target provider
-- Your local files are not uploaded in bulk
-- Other providers' configuration information is not sent
-
-:::tip
-Every AI call's request and response is recorded in the "API Audit" of activity records, where you can view what data was sent where at any time.
-:::
+You can inspect call records under API Audit in Activity. Whether request or response bodies are visible depends on your local capture settings.
 
 ## Data Encryption
 
@@ -64,19 +40,14 @@ Every AI call's request and response is recorded in the "API Audit" of activity 
 DesireCore does not save the migration passphrase. Store it separately from the migration package and never import an untrusted package. Imported keys are reset to an unverified state; verify their permissions, billing ownership, and connectivity on the new device. A raw copy of the whole data directory may contain the local secrets file and has a different risk profile from an in-app regular backup.
 :::
 
-## Minimal Anonymous Statistics
+## Usage Statistics and Optional Diagnostics
 
-DesireCore only sends anonymous installation statistics to the update server on each launch, including:
+Send Usage Statistics is on by default. You can turn it off under **Settings → Data & Privacy**. It controls two kinds of pseudonymous statistics:
 
-- A SHA-256 hashed device identifier based on hardware information (irreversible, cannot be associated with personal identity)
-- Client version number, operating system platform, and CPU architecture
+- **Installation statistics**: A hashed device identifier, client version, operating-system platform, and CPU architecture. After a successful report, the same installation does not report again on the same UTC day.
+- **Product usage statistics**: Aggregate counts such as task outcomes, tagged with a separate random statistics identifier. Counts are aggregated locally by UTC day and sent the next day or after connectivity returns. Neither kind of statistics sends conversations, prompts, model output, or file contents.
 
-We do not:
-
-- Track your usage behavior
-- Collect crash reports (unless you actively submit)
-- Analyze your conversation content
-- Upload any user content such as conversations, configurations, or files
+If your client offers Send performance and error diagnostics, it is off by default and available only while Send Usage Statistics is on. If enabled, it sends performance timings and aggregate counts to Tencent Cloud. Error reports can also include sanitized stack traces, related logs, and up to 10 recent user or assistant messages. File attachments are not included. Turning either switch off stops new diagnostics reports. This is separate from local API audit body capture and diagnostic bundles you export locally. See [Data & Privacy settings](../10-settings/06-data-privacy.md) and the [Privacy Policy](../../privacy.md).
 
 ## Update Security
 
@@ -95,7 +66,3 @@ To maximize protection of your data security, we recommend:
 3. **Review API Calls**: Regularly check API audits in activity records to confirm data flow meets expectations
 4. **Use Local Models**: For highly sensitive tasks, consider using locally deployed models like Ollama
 5. **Manage API Key Permissions**: Set minimum necessary permissions for API Keys in AI provider backends
-
-:::info
-DesireCore's security design philosophy is "You don't need to trust us, because we don't hold your data." Local-first architecture means even the DesireCore team cannot access any of your data. Your data, only on your device.
-:::

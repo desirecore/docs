@@ -8,7 +8,7 @@ keywords: [data security, privacy protection, data storage, backup, delete data,
 
 ## Where is data stored?
 
-DesireCore adopts a local-first architecture; all data is stored in your local file system:
+DesireCore uses a local-first architecture. Core data, such as Agent configurations, conversation history, and generated files, is stored on your device by default. Common local locations include:
 
 | Data Type | Storage Location | Description |
 |---------|---------|------|
@@ -30,16 +30,10 @@ Local protection does not make the data root safe to share. Copying all of `~/.d
 
 ## Where is conversation content sent?
 
-Conversation content is only sent to the AI model provider API you configure. DesireCore will not forward your conversation content to any other servers.
-
-Specific data processing policies depend on the model provider you choose:
-
-- **OpenAI**: Please refer to OpenAI's data usage policy
-- **Anthropic (Claude)**: Please refer to Anthropic's privacy policy
-- **Other providers**: Please refer to the corresponding provider's privacy terms
+When you use DesireCore Cloud or an online model with your own key, the messages and context needed to generate a reply are sent to the selected compute service. Depending on the task, that context may include attachments, file excerpts, or tool results. Other online features, such as remote connections and third-party integrations, may also send the data needed for the operation to the relevant service. How that data is handled depends on the service. See the [Privacy Policy](../privacy.md).
 
 :::tip
-If you have strict data privacy requirements, consider using locally deployed models (such as Ollama), where all inference is completed locally without sending any data externally.
+A local model such as Ollama keeps model inference on your device. It does not turn off sign-in, update checks, usage statistics, or other online features, which have their own data flows.
 :::
 
 ## How to back up data?
@@ -84,20 +78,9 @@ To thoroughly clear all local data from DesireCore:
 4. Uninstall the application
 5. Clear application cache directory (optional)
 
-## How is third-party API data security ensured?
+## How can I protect data when using third-party APIs?
 
-When DesireCore sends data to third-party APIs:
-
-- Uses HTTPS encrypted transmission
-- Only sends content necessary for the current conversation context
-- Does not send Companion's local file content (unless you explicitly request it)
-- Does not send your personal configuration information
-
-However, please note that once data is sent to a third-party API, its processing is determined by that provider's policy. Recommendations:
-
-- Do not include sensitive personal information (such as passwords, bank card numbers) in conversations
-- Understand the data retention policy of the provider you use
-- Use locally deployed models for highly sensitive scenarios
+Use trusted HTTPS endpoints. Before sending, check the message, attachments, and context that tools may supply. Keep passwords and other unnecessary sensitive data out of the task. Third-party services handle the data they receive under their own privacy policies and terms.
 
 ## What data does DesireCore itself collect?
 

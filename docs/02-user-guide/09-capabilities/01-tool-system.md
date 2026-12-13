@@ -41,13 +41,13 @@ DesireCore 自带的基础能力，开箱即用，无需额外配置。包括文
 
 有些工具只在对应技能启用后才会暴露给智能体。这类工具称为 Skill-scoped tools。
 
-例如 Web Access v2 启用后，智能体才会看到浏览器控制、CDP 代理、站点经验和本地书签相关工具。这样可以避免普通任务误用重型或高权限工具，也能让能力说明和实际可用工具保持一致。
+例如，网页访问技能按需提供更多浏览器操作、站点经验和本地书签。简单打开网址、静态读取和指定外部浏览器有不同入口，详见 [Web Access](./web-access)。
 
 常见模式：
 
 | 技能 | 激活后可用的能力 |
 |------|------------------|
-| Web Access | Browser 工具族、CDP、SitePattern、LocalBookmarks |
+| Web Access | 进阶浏览器操作、SitePattern、LocalBookmarks |
 | Media Generation | GenerateImage、GenerateVideo、BeautifyImage |
 | Office / Documents | 文档渲染、表格/演示文稿处理、PDF 导出 |
 

@@ -62,7 +62,7 @@ macOS 通过 **HostAgent** 操作本机应用界面。使用前请确认 HostAge
 ## 遇到问题？
 
 - **DMG 无法打开**：确认文件下载完整，尝试重新下载。
-- **"已损坏，无法打开"提示**：这通常是 Gatekeeper 拦截，按上方"处理 Gatekeeper 提示"操作即可。
+- **提示「已损坏，无法打开」**：不要强行打开。从[官方发布页](https://github.com/desirecore/agent-os/releases)重新下载与芯片匹配的安装包，按 [Apple 的安全提示说明](https://support.apple.com/zh-cn/102445)核对。如果仍提示损坏或无法确认签名有效，停止使用该副本并联系支持。
 - **Apple Silicon 用户运行缓慢**：确认下载的是 arm64 版本而非 x64 版本（Rosetta 转译会有性能损耗）。
 - **其他问题**：前往 [常见问题](../../06-faq/index.md) 或联系支持团队。
 

@@ -12,23 +12,7 @@ For supported OS versions and architectures on each platform, please refer to [S
 
 ## Hardware Requirements
 
-### Minimum Configuration
-
-| Resource | Requirement | Notes |
-|------|------|------|
-| **CPU** | Dual-core | Supports SSE4.2 |
-| **Memory** | 4 GB | Basic requirement to run the app |
-| **Storage** | 500 MB | App itself + basic data |
-| **Display** | 1280x720 | Minimum resolution |
-
-### Recommended Configuration
-
-| Resource | Requirement | Notes |
-|------|------|------|
-| **CPU** | Quad-core+ | Smoother multitasking |
-| **Memory** | 8 GB+ | Multiple conversation windows + Super Documents |
-| **Storage** | 2 GB+ | App + Agent data + cache |
-| **Display** | 1920x1080+ | Best interface experience |
+See [System Requirements](../01-getting-started/01-system-requirements.md) for desktop memory and platform planning guidance. Local models, large files, and parallel tasks may need more resources.
 
 ### Additional Requirements for Local Models (Ollama)
 
@@ -49,14 +33,14 @@ The DesireCore desktop package includes the baseline components needed for core 
 | Dependency | Built-in | Notes |
 |------|---------|------|
 | Git | Yes | Portable Git is bundled; system Git can also be selected |
-| Python | Yes | A recommended offline archive is bundled and silently imported into a Hatch-managed directory after first startup |
+| Python | Depends on release and architecture | Where managed Python is supported, DesireCore can import the bundled archive into a user directory |
 | Node.js | Yes | A recommended official archive is bundled and silently imported into a Volta-managed directory after first startup |
 | macOS HostAgent | Used on macOS | Current carrier for macOS GUI operations; applicable system permissions are required |
 | CUA Driver | Windows only | Local Windows GUI automation; enabled by default |
 
 The current bundled manifest identifies Git 2.53.0, Python 3.13.9, Node.js 24.18.0, and CUA Driver 0.7.1. Exact patch versions can change with a DesireCore release. Check **Explorer** → **Compute** → **Runtime Environment** and the notices supplied with your installer.
 
-Python and Node.js imports run asynchronously after the service starts and do not block the main interface. If an offline import fails, DesireCore attempts an online installation. You can still select a version manually on the Runtime Environment page if both attempts fail. These runtimes are installed in DesireCore/Hatch/Volta-managed user directories; they do not replace the system-wide Python or Node.js installation.
+On platforms that support the respective managed runtime, imports run in the background. Runtime Environment shows available installation options. They do not replace system-wide versions. **Managed Python through Hatch is not available on Windows ARM64 in v10.0.220 or v10.0.221.** Do not wait for an automatic import or online fallback. If a task needs Python, check whether your system Python is detected in Runtime Environment.
 
 ## Runtime Environment Detection
 
@@ -120,9 +104,11 @@ The following features do not require network (when using Ollama local models):
 
 ## Storage Space Analysis
 
+Allow room separately for the **download, installed app and runtimes, and temporary update files**. For example, the [v10.0.221 Linux AppImages](https://github.com/desirecore/agent-os/releases/tag/v10.0.221) are about 825–887 MiB each. That is the file size, not an upper bound for installation or upgrade space. Conversations, caches, and local models take additional space.
+
 | Data Type | Estimated Size | Notes |
 |---------|---------|------|
-| App Installation | 500-900 MB | Varies by platform |
+| App installation | Varies by platform, architecture, and package format | Download size is not the installed size |
 | Core Agents | 5-10 MB | DesireCore built-in Agents |
 | Each Custom Agent | 1-50 MB | Depends on skills and memory |
 | Conversation History | 10-100 MB/month | Depends on usage frequency |
