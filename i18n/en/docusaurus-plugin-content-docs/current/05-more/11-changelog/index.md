@@ -14,6 +14,7 @@ This page records important changes in each version of DesireCore.
 
 | Version | Date | Summary |
 |---------|------|---------|
+| [v10.0.222](./v10.0.222) | 2026-12-15 | 打包时核对安装包内的发行版投影 / Verify the packaged edition projection (#9102)、聊天 Markdown ... |
 | [v10.0.221](./v10.0.221) | 2026-12-10 | BrowserAct 少用动作的参数结构按需读取 (#8189)、省略 Excel 编辑器时从 Renderer 剔除 GridPath / Strip ... |
 | [v10.0.220](./v10.0.220) | 2026-12-07 | 外部浏览器 Playwright 运行时可由发行版省略 (#7826)、publish from Git with Railpack / 从 Git 仓库... |
 | [v10.0.219](./v10.0.219) | 2026-12-04 | 交付有界长历史分支与稳定版候选 (#7282)、支持编辑智能体开场白，留空沿用默认问候 (#6416)、从单条业务规则创建决策树 / Author a d... |
