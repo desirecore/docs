@@ -144,18 +144,36 @@ Use up/down arrow keys to navigate, Tab or Enter to confirm selection, Esc to cl
 
 ### Images and Files
 
-You can attach images in the following ways:
+Use the image button when you want the agent to **look at an image**. Use `+` when you want it to **read a file on disk**. Before you send, check the composer: a thumbnail is an image, while a filename is a file reference.
 
-- Click the image button to select files
-- Directly **paste** images into the input box (Ctrl/Cmd + V)
-- **Drag and drop** images into the input area
-- Drag files or folders onto the full chat area and release when it highlights to add attachments or working-directory references
+![Add file, upload image, and screenshot buttons in the chat composer](/img/user-guide/chat-attachments/01-toolbar.png)
 
-Attached images are displayed as thumbnails above the input box. Hover to delete, click to preview larger image.
+**Send an image**
 
-:::warning File Reference vs Image Upload
-The "+" button adds files as **path references** — only telling the Agent where the file is; the image button is **actual upload** — the Agent can see the image content.
-:::
+1. Choose **Upload image** and pick a JPG, PNG, GIF, or WebP. You can also paste a copied image into the composer or drag the image into the chat.
+2. Wait for the thumbnail to finish uploading. Click it for a closer look. To remove the wrong image, hover over it and use the remove button.
+3. Say what to look for, then send. For example: “Look only at the table in this image. List the product names and unit prices.”
+
+![Uploaded image thumbnail above the message draft](/img/user-guide/chat-attachments/02-image-draft.png)
+
+![Image enlarged from the thumbnail before sending](/img/user-guide/chat-attachments/03-image-preview.png)
+
+To show part of your screen, use **Screenshot**. Once it appears in the composer, check the preview for account details, notifications, or anything else you did not mean to share.
+
+**Reference a file or folder**
+
+1. Click `+` (**Add file or folder**) and pick the file or folder. Depending on your system, you may first see **Select Files** or **Select Folder**. You can also drag items in from your file manager.
+2. Check the filename in the composer and say what you want done. For example: “Read the procurement requirements file. List only the deliverables and deadlines; do not edit the original.”
+
+![A file reference appears by name, separate from the image thumbnail](/img/user-guide/chat-attachments/04-file-draft.png)
+
+A reference points to the file's original location; it does not upload a copy. The computer or service running the agent needs to be able to access that location. If the file moved, was deleted, or lives on your computer while the agent runs remotely, put it somewhere the agent can access and select it again.
+
+**If something goes wrong**
+
+- **The image and screenshot buttons are unavailable:** check the tooltip. If the current model cannot see images, switch to one that supports vision. A scanned PDF may also need a vision-capable model.
+- **An image fails to upload or is too large:** remove the failed thumbnail and try a smaller image, or add one image at a time.
+- **The filename appears, but the agent cannot read it:** check whether the current instance is local or remote, whether the file is still there, and whether the instance can read it.
 
 ## Message Action Bar
 
