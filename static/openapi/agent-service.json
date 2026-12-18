@@ -3,7 +3,7 @@
   "jsonSchemaDialect": "http://json-schema.org/draft-07/schema#",
   "info": {
     "title": "DesireCore Agent Service — public HTTP subset",
-    "version": "1.4.0",
+    "version": "1.4.1",
     "description": "Selected externally callable endpoints for an administrator-provided standalone instance. This document is a subset of the service, and is not an application release declaration. Consult the linked guides for deployment, authorization and asynchronous results."
   },
   "servers": [
@@ -1204,6 +1204,10 @@
     "/api/query/start": {
       "post": {
         "operationId": "startAgentQuery",
+        "x-source": {
+          "repository": "desirecore/desirecore",
+          "revision": "e538d3d53ccc04f7be98280b34392c411a6ca145"
+        },
         "tags": [
           "Conversations"
         ],
@@ -1350,6 +1354,10 @@
     "/api/query/follow-up": {
       "post": {
         "operationId": "followUpAgentQuery",
+        "x-source": {
+          "repository": "desirecore/desirecore",
+          "revision": "e538d3d53ccc04f7be98280b34392c411a6ca145"
+        },
         "tags": [
           "Conversations"
         ],
@@ -1497,6 +1505,10 @@
     "/api/query/client-requests/lookup": {
       "post": {
         "operationId": "lookupQueryAdmissions",
+        "x-source": {
+          "repository": "desirecore/desirecore",
+          "revision": "e538d3d53ccc04f7be98280b34392c411a6ca145"
+        },
         "tags": [
           "Conversations"
         ],
@@ -1532,7 +1544,7 @@
         },
         "responses": {
           "200": {
-            "description": "Read-only admission and execution-witness observations.",
+            "description": "Read-only admission observations, optional execution state and exact-turn references. Older instances may omit these fields. The response does not contain the assistant reply.",
             "content": {
               "application/json": {
                 "schema": {
@@ -1543,7 +1555,7 @@
                   "serverInstanceId": "example-process-generation",
                   "observedAt": "2026-10-14T08:00:00.000Z",
                   "autoReplayRetentionMs": 86400000,
-                  "tombstoneRetentionMs": 604800000,
+                  "tombstoneRetentionMs": 172800000,
                   "results": [
                     {
                       "clientRequestId": "demo-start-1",
@@ -1551,7 +1563,14 @@
                       "committedAt": "2026-10-14T07:59:59.000Z",
                       "sessionId": "example-session-id",
                       "committedServerInstance": "current",
-                      "executionWitness": "user-message"
+                      "executionWitness": "user-message",
+                      "userMessageId": "demo-message-1",
+                      "execution": "completed",
+                      "executionRef": {
+                        "runId": "demo-run",
+                        "turnId": "demo-turn",
+                        "receiptId": "receipt_00000000-0000-4000-8000-000000000001"
+                      }
                     }
                   ]
                 }
@@ -10571,7 +10590,7 @@
           },
           "busy": {
             "type": "boolean",
-            "description": "准入被竞争挡下而非失败，仅两种来源：会话清除窗口（query:start、HTTP start、follow-up；清除结束后可用同一 clientRequestId 重试）与同一 session 已有 continue 在执行（仅 query:continue）。start 准入只有清除窗口会置位，客户端据此区分清除与其它 retryable 拒绝；缺省或 false 不代表清除。"
+            "description": "会话清除期间的准入冲突。结束后可用原 ID 重试。"
           },
           "error": {
             "type": "string",
@@ -10608,10 +10627,44 @@
           "sessionId": {
             "type": "string",
             "description": "已建立或已存在的 session ID。"
+          },
+          "userMessageId": {
+            "type": "string",
+            "description": "原提交保留的用户消息 ID。"
+          },
+          "executionRef": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "runId",
+              "turnId",
+              "receiptId"
+            ],
+            "description": "原轮次的执行引用。引用本身不能证明完成，也不授予读取权限。",
+            "properties": {
+              "runId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 512,
+                "description": "原请求的 Run ID。"
+              },
+              "turnId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 512,
+                "description": "原请求的轮次 ID。"
+              },
+              "receiptId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 512,
+                "description": "同一轮次的执行回执 ID。"
+              }
+            }
           }
         },
         "additionalProperties": false,
-        "description": "Socket.IO query:start 与 HTTP start 的准入响应。"
+        "description": "HTTP 首轮与续问的接纳响应。"
       },
       "QueryFollowUpRequest": {
         "type": "object",
@@ -10853,13 +10906,15 @@
             "type": "string",
             "minLength": 1,
             "maxLength": 256,
-            "pattern": "\\S"
+            "pattern": "\\S",
+            "description": "目标实例的 Agent ID。"
           },
           "conversationId": {
             "type": "string",
             "minLength": 1,
             "maxLength": 256,
-            "pattern": "\\S"
+            "pattern": "\\S",
+            "description": "限定用户消息见证的查询范围。"
           },
           "requests": {
             "type": "array",
@@ -10884,7 +10939,8 @@
                   "type": "string",
                   "minLength": 1,
                   "maxLength": 256,
-                  "pattern": "\\S"
+                  "pattern": "\\S",
+                  "description": "首次提交时保存的用户消息 ID，供服务核对消息是否已落盘。"
                 }
               }
             }
@@ -10951,7 +11007,7 @@
                     "absent",
                     "unknown"
                   ],
-                  "description": "committed=已持久提交（至多一次，原 ID 不会再执行）；reserved=当前服务进程内占位中（排队或正在做提交前复检）；absent=截至此刻既无提交也无占位（原请求可能仍在路上，必须同 ID 重发由服务端裁决）；unknown=无法判定（旧版无作用域记录、存储不可读或注册表 fail closed）。"
+                  "description": "持久提交、占位、观察时缺失或无法判定。仅凭缺失不能安全重发。"
                 },
                 "committedAt": {
                   "type": "string",
@@ -10959,7 +11015,58 @@
                   "description": "status=committed 时的持久提交时刻。"
                 },
                 "sessionId": {
-                  "type": "string"
+                  "type": "string",
+                  "description": "status=committed 且已回填时，首次处理建立的 sessionId。"
+                },
+                "userMessageId": {
+                  "type": "string",
+                  "description": "原提交保留的用户消息 ID。"
+                },
+                "executionRef": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "runId",
+                    "turnId",
+                    "receiptId"
+                  ],
+                  "description": "原轮次的执行引用。引用本身不能证明完成，也不授予读取权限。",
+                  "properties": {
+                    "runId": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 512,
+                      "description": "原请求的 Run ID。"
+                    },
+                    "turnId": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 512,
+                      "description": "原请求的轮次 ID。"
+                    },
+                    "receiptId": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 512,
+                      "description": "同一轮次的执行回执 ID。"
+                    }
+                  }
+                },
+                "execution": {
+                  "type": "string",
+                  "enum": [
+                    "queued",
+                    "running",
+                    "completed",
+                    "failed",
+                    "interrupted",
+                    "unknown"
+                  ],
+                  "description": "本次请求的执行状态。缺少可核验的本轮证据时为 unknown。"
+                },
+                "executionReason": {
+                  "type": "string",
+                  "description": "无法核实原轮次的稳定原因；不包含正文或本机路径。"
                 },
                 "committedServerInstance": {
                   "type": "string",
@@ -10967,7 +11074,8 @@
                     "current",
                     "previous",
                     "unknown"
-                  ]
+                  ],
+                  "description": "提交发生在当前进程代际、之前的代际，还是无法判定（旧记录未写代际）。"
                 },
                 "executionWitness": {
                   "type": "string",
@@ -10976,7 +11084,7 @@
                     "none",
                     "unknown"
                   ],
-                  "description": "user-message=磁盘已有该提交的用户消息（执行过）；none=没有；unknown=无法查证（缺 userMessageId 或存储不可读）。"
+                  "description": "用户消息是否已落盘。不能据此推断业务完成。"
                 }
               }
             }

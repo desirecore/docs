@@ -191,9 +191,29 @@ export async function runClient(options, env = process.env, output = {}) {
       requests: [{ clientRequestId: turn.body.clientRequestId, userMessageId: turn.userMessageId }],
     });
     if (result.status !== 200) throw new Error(`Admission lookup: HTTP ${result.status} ${result.data.error || result.data.code || ''}`);
-    const verdict = result.data.results?.find(item => item.clientRequestId === turn.body.clientRequestId);
-    if (result.data.protocolVersion !== 1 || !['committed', 'reserved', 'absent', 'unknown'].includes(verdict?.status)) {
+    const { results, protocolVersion, observedAt, serverInstanceId, autoReplayRetentionMs, tombstoneRetentionMs } = result.data;
+    const verdict = Array.isArray(results) && results.length === 1 ? results[0] : undefined;
+    if (protocolVersion !== 1 || !serverInstanceId || typeof serverInstanceId !== 'string'
+      || typeof observedAt !== 'string' || !Number.isFinite(Date.parse(observedAt))
+      || ![autoReplayRetentionMs, tombstoneRetentionMs].every(value => Number.isSafeInteger(value) && value >= 0)
+      || verdict?.clientRequestId !== turn.body.clientRequestId
+      || !['committed', 'reserved', 'absent', 'unknown'].includes(verdict.status)) {
       throw new Error('Unsupported admission lookup response');
+    }
+    if (verdict.userMessageId !== undefined && verdict.userMessageId !== turn.userMessageId) {
+      throw new Error('Lookup returned a different user message');
+    }
+    const ref = verdict.executionRef;
+    if (ref !== undefined) {
+      const fields = ['runId', 'turnId', 'receiptId'];
+      if (verdict.status !== 'committed' || fields.some(key => typeof ref?.[key] !== 'string' || !ref[key].trim())
+        || (turn.runId && turn.runId !== ref.runId)
+        || (turn.executionRef && fields.some(key => turn.executionRef[key] !== ref[key]))) {
+        throw new Error('Invalid or conflicting execution reference');
+      }
+      // This exact Run can be outside the most recent page. A reference is not a terminal event.
+      turn.executionRef = ref;
+      turn.runId = ref.runId;
     }
     turn.admission = { ...verdict, serverInstanceId: result.data.serverInstanceId, observedAt: result.data.observedAt };
     if (verdict.sessionId) turn.sessionId = verdict.sessionId;

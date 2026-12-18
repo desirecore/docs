@@ -363,7 +363,7 @@ node agent-client.mjs \
 }
 ```
 
-重复接纳的响应还可能包含已有 `sessionId`。`202` 表示本次准入已接纳；它不证明用户消息已经持久提交、模型已经执行或该轮已经完成。`query:started` 等事件可能先于 HTTP 响应到达，应在提交前注册监听，按请求 ID 关联两条通道。
+首轮和续问重复接纳时，响应可能带回原 `sessionId`、`userMessageId` 或 `executionRef`。`202` 只表示本次准入已接纳，无法证明用户消息已经持久提交、模型已经执行或该轮已经完成。`query:started` 等事件可能先于 HTTP 响应到达，应在提交前注册监听，按请求 ID 关联两条通道。
 
 `POST /api/query/follow-up` 续接已知运行会话，使用与 start 不同的请求形状：
 
@@ -442,6 +442,17 @@ node agent-client.mjs \
 | `unknown` | 无法可靠判断；停止自动重发，保留未知并核实执行情况 |
 
 `committedServerInstance` 可为 `current`、`previous`、`unknown`，描述提交与服务进程代际的关系；`executionWitness` 可为 `user-message`、`none`、`unknown`，描述已观察的执行证据。不要把 `committed`、代际或证据字段当成业务完成结论。
+
+已提交的结果项还可能包含以下字段。旧服务可能省略它们，客户端应保留未知状态。
+
+| 字段 | 如何使用 |
+| --- | --- |
+| `userMessageId` | 核对首次提交时保存的用户消息 ID。若不一致，停止自动处理并检查请求记录。 |
+| `execution` | 原请求的执行观察值，可为 `queued`、`running`、`completed`、`failed`、`interrupted`、`unknown`。遇到未知值不推断成功，也不重发已提交的请求。 |
+| `executionRef` | 同一轮的 `runId`、`turnId` 和 `receiptId`。用这组标识核对原执行，引用本身不证明完成。 |
+| `executionReason` | 无法判定执行状态的原因。例如，回执读取达到上限时，连续重试可能仍拿不到目标回执。 |
+
+查询不包含助手回复正文。即使 `execution` 为 `completed`，也要将本轮实际收到的内容与执行状态分开保存。示例中的只读恢复优先使用已核对的 `executionRef.runId` 定位 Run，不把最近一条消息或回执当作丢失的答复。
 
 示例按响应中的保护窗和服务端 `observedAt` 计算请求年龄，不硬编码一个永久重试期限。超过保护窗时即使查到 `absent` 也不自动再发。收到 `CLIENT_REQUEST_BODY_MISMATCH` 表示同一请求 ID 的内容摘要不一致，应停止重发并核对保存的原请求；新任务与原请求的恢复分别处理。
 

@@ -40,6 +40,11 @@ async function instance(scenario = 'normal') {
         autoReplayRetentionMs: scenario === 'expired' ? 0 : 86400000, tombstoneRetentionMs: 604800000,
         results: body.requests.map(item => {
           const record = records.get(item.clientRequestId);
+          if (record && scenario === 'execution-ref') return {
+            clientRequestId: item.clientRequestId, status: 'committed', userMessageId: item.userMessageId,
+            execution: 'future-state', executionReason: 'future-reason', committedServerInstance: 'current',
+            executionRef: { runId: record.run.run_id, turnId: 'turn-test', receiptId: 'receipt-test' },
+          };
           return scenario === 'unknown' ? { clientRequestId: item.clientRequestId, status: 'unknown' }
             : record ? { clientRequestId: item.clientRequestId, status: 'committed', sessionId: record.run.session_id,
               committedServerInstance: 'current', executionWitness: 'user-message' }
@@ -240,6 +245,25 @@ test('interrupted terminal is not success', async t => {
   const result = await execute(t, 'interrupted');
   assert.equal(result.code, 1);
   assert.equal(result.state.turns[0].outcome.status, 'interrupted');
+});
+
+test('recover uses an exact execution reference without guessing completion and rejects mismatched IDs', async t => {
+  const { filename, env, state, service } = await execute(t, 'execution-ref');
+  const turn = state.turns[0];
+  for (const field of ['runId', 'sessionId', 'outcome', 'executionRef', 'runState']) delete turn[field];
+  writeFileSync(filename, JSON.stringify(state));
+  const recover = () => runClient({ recover: filename }, env, { log() {}, text() {} });
+  assert.equal(await recover(), 2);
+  const recovered = JSON.parse(readFileSync(filename, 'utf8')).turns[0];
+  assert.equal(recovered.runId, 'run-test');
+  assert.equal(recovered.executionRef.turnId, 'turn-test');
+  assert.equal(recovered.admission.execution, 'future-state');
+  assert.equal(recovered.outcome, undefined);
+  assert.deepEqual(service.observations.slice(-3), ['lookup', 'runtime-state', 'receipt']);
+  turn.runId = 'another-run';
+  writeFileSync(filename, JSON.stringify(state));
+  await assert.rejects(recover(), /conflicting execution reference/);
+  assert.equal(service.requests.length, 1);
 });
 
 test('recover is read-only and retains request identity', async t => {
