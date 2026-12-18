@@ -3,6 +3,7 @@
 // Offline checks for selected public API pages and OpenAPI downloads. Source provenance is maintenance
 // data: this checker does not execute private source or certify runtime behavior.
 import { readFile, access } from 'node:fs/promises'
+import { createHash } from 'node:crypto'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
@@ -142,6 +143,27 @@ function checkReferences(spec, value, context) {
   for (const child of Object.values(value)) checkReferences(spec, child, context)
 }
 
+// The source repository emits this reviewed projection separately from the application SDK.
+// The public checkout can verify both the component bytes and their use without private dependencies.
+function checkQuerySchemas(spec, catalog) {
+  const schemas = spec.components?.schemas ?? {}
+  const { QueryAdmission, ClientRequestLookupRequest, ClientRequestLookupResponse } = schemas
+  const projected = JSON.stringify({ QueryAdmission, ClientRequestLookupRequest, ClientRequestLookupResponse })
+  const expected = catalog.endpoints.find(entry => entry.operationId === 'lookupQueryAdmissions')?.verification?.previewSchemasSha256
+  if (createHash('sha256').update(projected).digest('hex') !== expected)
+    fail('Preview query schemas differ from the reviewed source snapshot')
+  const schemaRef = (body, name) => {
+    const schema = body?.content?.['application/json']?.schema
+    if (schema?.$ref !== '#/components/schemas/' + name || Object.keys(schema).length !== 1)
+      fail('Missing or overridden preview query component ' + name)
+  }
+  const lookup = spec.paths['/api/query/client-requests/lookup']?.post
+  schemaRef(lookup?.requestBody, 'ClientRequestLookupRequest')
+  schemaRef(lookup?.responses?.[200], 'ClientRequestLookupResponse')
+  for (const path of ['/api/query/start', '/api/query/follow-up'])
+    schemaRef(spec.paths[path]?.post?.responses?.[202], 'QueryAdmission')
+}
+
 async function checkSpecs(catalog, pages) {
   const specFiles = [...new Set(catalog.endpoints.map(endpoint => endpoint.spec).filter(Boolean))]
   let operationCount = 0
@@ -153,6 +175,7 @@ async function checkSpecs(catalog, pages) {
     try { spec = JSON.parse(raw) } catch (error) { fail(`${file}: invalid JSON (${error.message})`); continue }
     if (!isRecord(spec) || !/^3\.1\.\d+$/.test(spec.openapi) || !isRecord(spec.info) || !isText(spec.info.title) || !isText(spec.info.version) || !isRecord(spec.paths)) { fail(`${file}: expected an OpenAPI 3.1 document with info and paths`); continue }
     checkReferences(spec, spec, file)
+    if (file === 'static/openapi/agent-service.json') checkQuerySchemas(spec, catalog)
     const selected = catalog.endpoints.filter(endpoint => endpoint.spec === file)
     const operations = new Map()
     for (const [route, item] of Object.entries(spec.paths)) {
@@ -167,7 +190,8 @@ async function checkSpecs(catalog, pages) {
         if (!endpoint) { fail(`${file}: operation ${operation.operationId} is outside the catalog's selected spec scope`); continue }
         if (endpoint.method.toLowerCase() !== method || openapiPath(endpoint.path) !== route) fail(`${file}: ${operation.operationId} method/path differs from catalog`)
         if (spec['x-service'] !== endpoint.service) fail(`${file}: x-service differs from ${endpoint.service}`)
-        if (spec['x-source']?.revision !== endpoint.source?.revision || spec['x-source']?.repository !== endpoint.source?.repository) fail(`${file}: ${operation.operationId} source provenance differs from catalog`)
+        const source = operation['x-source'] ?? spec['x-source']
+        if (source?.revision !== endpoint.source?.revision || source?.repository !== endpoint.source?.repository) fail(`${file}: ${operation.operationId} source provenance differs from catalog`)
         const parameters = [...(item.parameters ?? []), ...(operation.parameters ?? [])].map(parameter => parameter.$ref ? resolveLocalReference(spec, parameter.$ref, file) : parameter).filter(Boolean)
         for (const match of route.matchAll(/\{([^}]+)\}/g)) {
           if (!parameters.some(parameter => parameter.in === 'path' && parameter.name === match[1] && parameter.required === true)) fail(`${file}: ${operation.operationId} is missing required path parameter ${match[1]}`)

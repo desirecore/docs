@@ -395,14 +395,15 @@
       "resultDelivery": "HTTP admission or lookup JSON; query completion and incremental messages arrive through correlated Socket.IO events.",
       "source": {
         "repository": "desirecore/desirecore",
-        "revision": "724d8fe87c2e01a7495c3e22f1910e1b4486caa9",
+        "revision": "e538d3d53ccc04f7be98280b34392c411a6ca145",
         "files": [
           "packages/agent-service/src/routes/query-routes.ts",
           "packages/agent-service/src/query/client-request-registry.ts"
         ]
       },
       "schemaRefs": [
-        "packages/schemas/src/agent-service/query.ts"
+        "packages/schemas/src/agent-service/query.ts",
+        "packages/schemas/src/agent-service/query-execution-ref.ts"
       ],
       "effectiveVersion": null,
       "versionEvidence": null,
@@ -412,9 +413,9 @@
         "baselineNote": "Source contract reviewed at a101a40c on 2026-10-22. Historical test results retain their own recorded baseline; current validation is recorded in api/stability-verification-2026-10-22.md.",
         "currentReview": "Static contract recheck at a0186f6feeaf66eb88787e8b80b8fea5559b8761 on 2026-10-25; historical executed tests retain their recorded baseline. Current observation checks are in api/observation-verification-2026-10-25.md.",
         "sourceReview": {
-          "reviewedAt": "2026-10-29",
-          "revision": "724d8fe87c2e01a7495c3e22f1910e1b4486caa9",
-          "note": "Static contract review at this revision; previous executed evidence retains its original scope/date."
+          "reviewedAt": "2026-12-18",
+          "revision": "e538d3d53ccc04f7be98280b34392c411a6ca145",
+          "note": "Preview HTTP projection of admission and exact execution fields. Historical runtime evidence retains its original scope and date."
         }
       },
       "spec": "static/openapi/agent-service.json",
@@ -436,14 +437,15 @@
       "resultDelivery": "HTTP admission or lookup JSON; query completion and incremental messages arrive through correlated Socket.IO events.",
       "source": {
         "repository": "desirecore/desirecore",
-        "revision": "724d8fe87c2e01a7495c3e22f1910e1b4486caa9",
+        "revision": "e538d3d53ccc04f7be98280b34392c411a6ca145",
         "files": [
           "packages/agent-service/src/routes/query-routes.ts",
           "packages/agent-service/src/query/client-request-registry.ts"
         ]
       },
       "schemaRefs": [
-        "packages/schemas/src/agent-service/query.ts"
+        "packages/schemas/src/agent-service/query.ts",
+        "packages/schemas/src/agent-service/query-execution-ref.ts"
       ],
       "effectiveVersion": null,
       "versionEvidence": null,
@@ -453,9 +455,9 @@
         "baselineNote": "Source contract reviewed at a101a40c on 2026-10-22. Historical test results retain their own recorded baseline; current validation is recorded in api/stability-verification-2026-10-22.md.",
         "currentReview": "Static contract recheck at a0186f6feeaf66eb88787e8b80b8fea5559b8761 on 2026-10-25; historical executed tests retain their recorded baseline. Current observation checks are in api/observation-verification-2026-10-25.md.",
         "sourceReview": {
-          "reviewedAt": "2026-10-29",
-          "revision": "724d8fe87c2e01a7495c3e22f1910e1b4486caa9",
-          "note": "Static contract review at this revision; previous executed evidence retains its original scope/date."
+          "reviewedAt": "2026-12-18",
+          "revision": "e538d3d53ccc04f7be98280b34392c411a6ca145",
+          "note": "Preview HTTP projection of admission and exact execution fields. Historical runtime evidence retains its original scope and date."
         }
       },
       "spec": "static/openapi/agent-service.json",
@@ -474,17 +476,19 @@
       ],
       "authentication": "X-Agent-Service-Token from the deployment administrator",
       "permissions": "Owner identity from instance authentication; durable request identifiers and digest preserve admission identity. Socket.IO uses the same instance credential and current originSocketId.",
-      "resultDelivery": "HTTP admission or lookup JSON; query completion and incremental messages arrive through correlated Socket.IO events.",
+      "resultDelivery": "HTTP read-only admission and optional per-request execution observation. No response text or replay of missed events.",
       "source": {
         "repository": "desirecore/desirecore",
-        "revision": "724d8fe87c2e01a7495c3e22f1910e1b4486caa9",
+        "revision": "e538d3d53ccc04f7be98280b34392c411a6ca145",
         "files": [
-          "packages/agent-service/src/routes/query-routes.ts",
-          "packages/agent-service/src/query/client-request-registry.ts"
+          "packages/agent-service/src/routes/client-request-lookup-routes.ts",
+          "packages/agent-service/src/query/client-request-registry.ts",
+          "packages/agent-service/src/query/client-request-execution.ts"
         ]
       },
       "schemaRefs": [
-        "packages/schemas/src/agent-service/client-request-admission.ts"
+        "packages/schemas/src/agent-service/client-request-admission.ts",
+        "packages/schemas/src/agent-service/query-execution-ref.ts"
       ],
       "effectiveVersion": null,
       "versionEvidence": null,
@@ -494,10 +498,11 @@
         "baselineNote": "Source contract reviewed at a101a40c on 2026-10-22. Historical test results retain their own recorded baseline; current validation is recorded in api/stability-verification-2026-10-22.md.",
         "currentReview": "Static contract recheck at a0186f6feeaf66eb88787e8b80b8fea5559b8761 on 2026-10-25; historical executed tests retain their recorded baseline. Current observation checks are in api/observation-verification-2026-10-25.md.",
         "sourceReview": {
-          "reviewedAt": "2026-10-29",
-          "revision": "724d8fe87c2e01a7495c3e22f1910e1b4486caa9",
-          "note": "Static contract review at this revision; previous executed evidence retains its original scope/date."
-        }
+          "reviewedAt": "2026-12-18",
+          "revision": "e538d3d53ccc04f7be98280b34392c411a6ca145",
+          "note": "Preview HTTP projection of admission and exact execution fields. Historical runtime evidence retains its original scope and date."
+        },
+        "previewSchemasSha256": "90b8f82e974b1e7bb099c296d71517aedd2c4d4a5ecebdb521822bbd18179a19"
       },
       "spec": "static/openapi/agent-service.json",
       "securitySchemes": [

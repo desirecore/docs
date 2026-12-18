@@ -12,6 +12,12 @@ Webhook 所有者管理依赖握手 `capabilities.webhookManagement: true`，由
 
 独立示例包在 [examples/agent-client](./examples/agent-client/README.md)。8个维护脚本（client/history/attachments/observe/taskboards/s3/workers/admin）分别对应 `static/api-examples/` 中的下载；仅 client 的下载名为 `agent-client.mjs`，其它保持原名。每一对必须逐字一致，`api:check` 核验全部镜像。依赖和锁文件在示例目录维护，不改变站点依赖。
 
+## 受信预览的查询契约
+
+Agent Service OpenAPI 1.4.1 只重新校准首轮、续问和准入查询三个操作的 HTTP 接纳与查询组件。对应代码版本见各操作的 `x-source` 和端点目录，其他操作保留各自原有来源。规范版本不代表服务发行版本。旧服务可以省略查询结果的 `userMessageId`、`execution`、`executionRef`、`executionReason`。
+
+在 DesireCore 主仓运行 `npx tsx scripts/build/query-lookup-contract.ts --check --site <公开站根目录>`，将服务 Schema、已评审的公开快照和下载文件逐项对拍。更新时改用 `--write`，审阅组件差异后，将输出的 SHA-256 记入端点目录查询操作的 `verification.previewSchemasSha256`。本站 `pnpm api:check` 离线检查对应摘要、操作引用和示例镜像。主仓的 `public-query-lookup.resource.test.ts` 使用实际 HTTP 路由、隔离登记表与回执，单独验证新旧响应和错误形状。
+
 ## 修改步骤
 
 1. 固定核对的代码 SHA，核查实际 listener、路由、中间件、请求 Schema、响应和异步行为。

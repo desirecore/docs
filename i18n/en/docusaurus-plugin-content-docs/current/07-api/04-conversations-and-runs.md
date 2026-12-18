@@ -363,7 +363,7 @@ An admitted new request returns `202`:
 }
 ```
 
-A duplicate admission response can also contain an existing `sessionId`. `202` acknowledges admission; it does not prove that the user message was durably committed, a model executed, or the turn completed. Events such as `query:started` can arrive before the HTTP response. Register listeners before submitting, and correlate both channels by request ID.
+A duplicate admission for a start or follow-up can include the original `sessionId`, `userMessageId`, or `executionRef`. `202` acknowledges admission. It does not establish that the service durably committed the user message, ran a model, or completed the turn. Events such as `query:started` can arrive before the HTTP response. Register listeners before submitting, and correlate both channels by request ID.
 
 `POST /api/query/follow-up` continues a known execution session with a different request shape:
 
@@ -442,6 +442,17 @@ This authenticated, read-only operation does not invoke a model. Its JSON top le
 | `unknown` | Cannot be determined reliably; stop automatic replay and keep the outcome unknown while investigating |
 
 `committedServerInstance` is `current`, `previous`, or `unknown`, describing the relationship to the service process generation. `executionWitness` is `user-message`, `none`, or `unknown`, describing observed execution evidence. Neither committed admission nor generation and evidence fields establish business completion.
+
+A committed item can also include these fields. Older services may omit them. Leave missing execution information unknown.
+
+| Field | How to use it |
+| --- | --- |
+| `userMessageId` | Compare this with the user message ID saved before the first submission. If they differ, stop automatic processing and check the saved request. |
+| `execution` | The observed state of the original request, one of `queued`, `running`, `completed`, `failed`, `interrupted`, or `unknown`. Never interpret an unfamiliar value as success or resend a committed request. |
+| `executionRef` | The `runId`, `turnId`, and `receiptId` of the same turn. Use these identifiers to check the original execution. The reference alone cannot establish completion. |
+| `executionReason` | Why the service could not determine execution state. For example, repeated lookups may still miss a receipt beyond the scan limit. |
+
+The lookup does not return the assistant's reply. Even when `execution` is `completed`, save any content received for this turn separately from execution state. The read-only recovery example prefers a verified `executionRef.runId` to locate the Run. It never substitutes the latest message or receipt for a missed reply.
 
 The example calculates request age using the response protection windows and server `observedAt`, without hardcoding a permanent retry period. Even `absent` does not permit automatic replay outside the window. `CLIENT_REQUEST_BODY_MISMATCH` indicates a content digest mismatch for the same request ID; stop replay and inspect the saved original request. Treat a new task separately from recovery of the original request.
 
