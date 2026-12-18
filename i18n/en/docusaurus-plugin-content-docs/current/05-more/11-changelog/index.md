@@ -14,7 +14,7 @@ This page records important changes in each version of DesireCore.
 
 | Version | Date | Summary |
 |---------|------|---------|
-| [v10.0.223](./v10.0.223) | 2026-12-17 | 支持外部 A2A 自动接入和已有智能体登记 (#9308)、纳入达摩院九智能体种子的交接与复核优化 (#9314)、支持内测与补传选用发布专用 runne... |
+| [v10.0.223](./v10.0.223) | 2026-12-17 | External A2A onboarding, existing agent registration, optional native real-time voice and SIP, Beta media generation profiles |
 | [v10.0.222](./v10.0.222) | 2026-12-15 | 打包时核对安装包内的发行版投影 / Verify the packaged edition projection (#9102)、聊天 Markdown ... |
 | [v10.0.221](./v10.0.221) | 2026-12-10 | BrowserAct 少用动作的参数结构按需读取 (#8189)、省略 Excel 编辑器时从 Renderer 剔除 GridPath / Strip ... |
 | [v10.0.220](./v10.0.220) | 2026-12-07 | 外部浏览器 Playwright 运行时可由发行版省略 (#7826)、publish from Git with Railpack / 从 Git 仓库... |
@@ -22,7 +22,7 @@ This page records important changes in each version of DesireCore.
 | [v10.0.218](./v10.0.218) | 2026-12-03 | 汇总实际随包许可并核对交付内容 / Inventory and verify bundled licenses (#6997)、准备双平台市场发布包 (#... |
 | [v10.0.217](./v10.0.217) | 2026-11-30 | 记录并上报快照分段耗时 / Report checkpoint snapshot timings (#6529)、桌面账号与空间设置 / Refine d... |
 | [v10.0.214](./v10.0.214) | 2026-11-28 | 区分浏览器动作与验证并支持聊天打开交付页 (#6459)，修复 2 项问题 |
-| [v10.0.211](./v10.0.211) | 2026-11-23 | 修复：OEM 发布说明的 Git 历史读取 / Restore OEM release note history reads (#6349) |
+| [v10.0.211](./v10.0.211) | 2026-11-23 | Improved release notes generation and publishing |
 | [v10.0.210](./v10.0.210) | 2026-11-23 | 文件工作台支持可编辑演示文稿与 PowerPoint 导出 / Editable presentations and native PowerPoint ... |
 | [v10.0.209](./v10.0.209) | 2026-11-20 | 按现有审批记录本机 MCP 启动信任 (#6323)、支持 Codex 会话速度选择与继承 / Add per-conversation Codex sp... |
 | [v10.0.208](./v10.0.208) | 2026-11-18 | 支持准备式配对凭据与持久化失败恢复 (#6264)，修复 1 项问题 |
@@ -44,22 +44,22 @@ This page records important changes in each version of DesireCore.
 | [v10.0.187](./v10.0.187) | 2026-10-25 | Cross-device email access and reliable sending、Workspace incremental upgrade、... |
 | [v10.0.183](./v10.0.183) | 2026-10-15 | Built-in General Assistant、Browser automation and controlled launch、Webhook m... |
 | [v10.0.181](./v10.0.181) | 2026-10-13 | Agent development workbench and My Apps publishing、Intranet repository distri... |
-| [v10.0.180](./v10.0.180) | 2026-10-12 | 启动页并跟随应用亮暗主题 (#4713)、构建期品牌与无品牌 AgentOS / Build-only branding and unbranded Ag... |
+| [v10.0.180](./v10.0.180) | 2026-10-12 | Theme-aware launch page, file access choices, mobile chat handoff, versioned history attachments |
 | [v10.0.177](./v10.0.177) | 2026-09-27 | Workspace-level instance tabs; Team leads in a single team default to team sco... |
 | [v10.0.176](./v10.0.176) | 2026-09-25 | User self-service invoicing; 5 fixes; 1 improvement |
 | [v10.0.175](./v10.0.175) | 2026-09-23 | Agent Autonomous Application Installation and Maintenance; Team Task Board Cre... |
 | [v10.0.174](./v10.0.174) | 2026-09-23 | Fixed an issue where macOS installation packages failed validation or coul... |
 | [v10.0.173](./v10.0.173) | 2026-09-22 | Unified Marketplace card detail experience; Improved built-in app presentation... |
-| [v10.0.172](./v10.0.172) | 2026-09-21 | Quick new session from project; 7 fixes; 1 improvement |
+| [v10.0.172](./v10.0.172) | 2026-09-21 | Quick new session from a project, 6 fixes, 1 improvement |
 | [v10.0.171](./v10.0.171) | 2026-09-20 | Session persistence recovery; 6 fixes; 3 improvements |
 | [v10.0.170](./v10.0.170) | 2026-09-19 | Skill-first application installation and verification-based state tracking; Ma... |
 | [v10.0.169](./v10.0.169) | 2026-09-19 | Account lifecycle management; DesireCore Control; 7 fixes; 3 improvements |
 | [v10.0.168](./v10.0.168) | 2026-09-17 | Fixed an issue where several features, including decision workspaces, deci... |
 | [v10.0.167](./v10.0.167) | 2026-09-17 | Fixed an issue where, after migrating data from Windows or an external dri... |
-| [v10.0.166](./v10.0.166) | 2026-09-16 | Local HTML Preview; Precise Resource Viewer; Task Approval Link Management; Work... |
+| [v10.0.166](./v10.0.166) | 2026-09-16 | Local HTML preview, exact resource viewer, task approval links, read-only workflow definitions, decision-tree reference panel, 14 fixes, 5 improvements |
 | [v10.0.165](./v10.0.165) | 2026-09-16 | Fixed an issue where IMAP folders named “Junk Mail” in Simplified or Tradi... |
 | [v10.0.164](./v10.0.164) | 2026-09-16 | Multi-distribution instance management、Data directory ownership protection、Pr... |
-| [v10.0.163](./v10.0.163) | 2026-09-15 | Built-in browser explicit takeover and conversation recovery、1Password creden... |
+| [v10.0.163](./v10.0.163) | 2026-09-15 | Browser takeover and conversation recovery, 1Password credentials, instance registry v2, Claude subscription UI context |
 | [v10.0.162](./v10.0.162) | 2026-09-14 | 1Password credential source，修复 3 项问题，改进 1 项 |
 | [v10.0.161](./v10.0.161) | 2026-09-14 | Added “Creation Time” sorting to manual sessions、Added support for the DeepSe... |
 | [v10.0.160](./v10.0.160) | 2026-09-13 | Account System and Credential Authorization、Agent-Driven Application Associat... |
@@ -80,9 +80,9 @@ This page records important changes in each version of DesireCore.
 | [v10.0.144](./v10.0.144) | 2026-09-04 | Automatic installation of Agent dependent skills、Solver multi-engine evidence... |
 | [v10.0.143](./v10.0.143) | 2026-09-03 | 修复：Skill symlink warning、Subtask approval and Q&A display、False interruption ... |
 | [v10.0.142](./v10.0.142) | 2026-09-03 | Multi-account credential management、Startup failure fallback and diagnostics、... |
-| [v10.0.141](./v10.0.141) | 2026-09-02 | Draggable resizing and collapsing for the Working Directory sidebar，修复 2 项问题 |
+| [v10.0.141](./v10.0.141) | 2026-09-02 | Resizable and collapsible working directory sidebar, fixed incorrect update blocking |
 | [v10.0.140](./v10.0.140) | 2026-09-02 | Persistent output event stream，修复 4 项问题，改进 2 项 |
-| [v10.0.139](./v10.0.139) | 2026-09-02 | Human-AI Shared Data Workbench、Decision Workspace Closed Loop and Shared Grap... |
+| [v10.0.139](./v10.0.139) | 2026-09-02 | Shared data workbench, decision workspaces, Ollama onboarding, Doubao search, skill dependency checks |
 | [v10.0.138](./v10.0.138) | 2026-09-01 | Marketplace team asset distribution、Post-installation to-do list、File digest ... |
 | [v10.0.137](./v10.0.137) | 2026-09-01 | Unified catalog metadata and acquisition receipts，修复 6 项问题，改进 2 项 |
 | [v10.0.136](./v10.0.136) | 2026-08-31 | 修复：Skill safety、Delivery pairing and reminders、Delegation recovery、Marketplac... |
