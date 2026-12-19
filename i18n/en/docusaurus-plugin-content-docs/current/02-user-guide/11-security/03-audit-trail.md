@@ -1,95 +1,76 @@
 ---
 title: Audit Trail
-description: Learn how DesireCore records agent operations and how to view and export audit and error logs.
-keywords: [audit, log, receipt, operation record, error log, transparency, traceability]
+description: Use Operations to inspect activity, API audit, and error logs, with the correct filters and execution scope.
+keywords: [audit, logs, receipts, operation records, error logs, transparency, traceability]
 ---
 
 # Audit Trail
 
-DesireCore records key operations during agent execution and turns them into audit records, also called action receipts. They let you review what the agent did, why it did it, which tools were called, where data went, and what failed.
+Audit records help you review supported operations and their results. The connected instance, record type, filters, and retention affect what is visible. An empty list alone does not prove that an operation never happened.
 
-## What Is Recorded
+## Find the Right View
 
-Any run that involves tool calls, external requests, data writes, background execution, or approval decisions can generate activity records. Common records include:
+Select **Operations** in the left navigation, then choose a view:
 
-- tool calls and parameter summaries
-- file reads, writes, edits, and work directory changes
-- Shell and PowerShell command execution
-- MCP, mail, repository, and other external service interactions
-- AI model requests, response status, token usage, and latency
-- approval requests and decisions
-- scheduled task, heartbeat, and workflow results
-- background service errors and tool failures
+| Entry | Main purpose |
+| --- | --- |
+| **Activity** | Important actions, token usage, and tool-call records |
+| **Diagnostics → Proxy Audit → Model requests** | Targets, status, duration, and usage for model and related managed requests |
+| **Diagnostics → Proxy Audit → Session messages** | Conversation events such as opening messages, separately from model requests |
+| **Diagnostics → Error Log** | Error level, category, source, Agent, and summary |
 
-Plain chat without tool calls or external requests usually does not generate a full execution receipt.
+API Audit is not a complete network capture of every program or external service. A message appearing in a conversation does not necessarily mean a model was called.
 
-## Activity Panel
+## Inspect Activity and Tool Calls
 
-Open **Activity** to view audit records:
+1. Open **Operations → Activity**.
+2. Under **Activity log**, choose **All channels**, or filter by Human direct, Agent, GUI automation, or System.
+3. Under **Tool Call Records**, choose All, Success, Warning, or Error.
+4. Where a record can be opened, inspect its target, tool, parameter summary, result, and error. Available fields depend on that record.
 
-| Area | Description |
-|------|-------------|
-| **Execution Records** | Agent tasks, tool calls, receipts, and artifacts |
-| **API Audit** | Model and external API requests, status, latency, and usage |
-| **Error Logs** | Background service, tool, model, and connector errors |
+![Operations Activity showing channel filters, token statistics, and an empty tool-call list](/img/user-guide/security/audit-trail/audit-activity-en.png)
 
-List items usually show operation time, summary, tool-call count, file-change count, risk level, and status. Click an item to inspect details such as time, provider, status, latency, token usage, or error reason.
+**Approved** does not mean **succeeded**. Check the status, actual output, and error before repeating actions such as sending, paying, or publishing, to avoid duplicates.
 
-## Receipts
+## Inspect API Audit
 
-Each receipt is a snapshot of an execution process. It can include:
+1. Open **Operations → Diagnostics → Proxy Audit** and select **Model requests**.
+2. Choose the **7 days** or **30 days** viewing window. Filter by model, Provider, audit source, transport, or call purpose.
+3. Click the refresh icon and wait for the list to update. When records exist, inspect status, duration, tokens, and available details.
+4. If the list is empty, restore filters to All, widen the viewing window, and refresh.
 
-| Field | Description |
-|-------|-------------|
-| **Task Goal** | Human-readable task description |
-| **Execution Plan** | Steps planned by the agent |
-| **Tool-Call Chain** | Tools called, parameter summary, result, and duration |
-| **Outputs and Changes** | Generated files, diffs, messages, or workflow results |
-| **Risks and Approvals** | Whether confirmation was required, approval result, and follow-up items |
-| **Errors** | Failure location, error type, and readable reason |
+![Model requests in API Audit, with time and source filters and no model-request records](/img/user-guide/security/audit-trail/audit-requests-en.png)
 
-For file writes and edits, receipts try to link change summaries or diffs. For commands, they record command text, working directory, exit status, and important output. For external sends, they record the target and operation summary so you can confirm data flow.
+**Session messages** holds a different record type. An opening message can have a message event without a model request. Request bodies, prompt manifests, and other details depend on the record, body-recording settings, and retained data. A missing body does not prove that a request was never sent.
 
-## API Audit
+The 7 days and 30 days buttons change the viewing window, not the log retention period. Recheck the data source after switching instances.
 
-API audit tracks model and third-party service requests so you can understand where data was sent, whether requests succeeded, and how much resource was used.
+## Investigate Error Logs
 
-API audit usually includes:
+1. Open **Operations → Diagnostics → Error Log**.
+2. Choose a viewing window and filter with **Level**. Restore **Level: All** when finished.
+3. Find the relevant time, then note the source, message, and what you were doing. Compare with Activity and API Audit to investigate the cause.
 
-- request time, provider, and model
-- status code, latency, and failure reason
-- token or usage metrics
-- success rate and average latency summaries
-- target service for external APIs or connectors
+| Level | Label in the interface |
+| --- | --- |
+| L1 | Transient |
+| L2 | Capability |
+| L3 | Config |
+| L4 | System |
 
-Use it to investigate model errors, network timeouts, provider rate limits, insufficient key permissions, and unexpected usage.
+![Error Log showing two actual system shutdown timeout records, with level and time filters](/img/user-guide/security/audit-trail/audit-errors-en.png)
 
-## Error Logs
+Log severity and low, medium, or high tool-risk badges are different classifications. If a filter returns nothing, restore all levels first. Clearing logs is not a refresh action.
 
-Error logs centralize system failures. You can filter by level, page through history, and use the message to jump back to related context. Common sources include model provider errors, failed tools, MCP connection failures, mail or repository integration errors, media proxy issues, and background service startup or port problems.
+## Preserve Troubleshooting Context
 
-## Exporting Audit Records
+Note the app version, time, current instance, filters, and necessary error summary. Before sharing screenshots or copying details, check for conversations, file paths, service addresses, personal information, or credentials. Keep only what is needed to investigate.
 
-Audit logs can be exported as an independent category or included in a full backup.
+For backups, follow [Data and Privacy](../10-settings/06-data-privacy.md) and check the categories returned by the scan. A conversation backup does not replace a complete model-audit archive. Do not assume every backup scan offers a separate audit category.
 
-Common flow:
+## Related Pages
 
-1. Open Activity or **Settings** -> **Data and Privacy**
-2. Choose audit-log export, or include the audit category in a full backup
-3. Select a save location
-4. Wait for export to complete
-
-Exports are useful for compliance, incident review, sharing troubleshooting material, and preserving execution history during device migration.
-
-:::info Local Visibility
-Audit records are stored locally and are not uploaded automatically. They leave your device only when you export or share them.
-:::
-
-## Why Audit Matters
-
-Audit records help you:
-
-- **Review after the fact**: inspect the full execution path even if you skipped details during approval
-- **Trace problems**: identify whether an issue came from the model, a tool, a connector, or the input
-- **Improve collaboration**: refine prompts, skills, and approval strategy based on history
-- **Preserve evidence**: keep an operation chain for sensitive or compliance-heavy tasks
+- [Three-Layer Controllability](./01-controllability.md): Approval and recovery boundaries
+- [Tool and Command Approval Modes](./05-ai-approval.md): Check the current mode
+- [Data Security](./04-data-security.md): Data protection and transfer
+- [Notifications](../08-automation/02-notifications.md): Notifications versus historical logs
