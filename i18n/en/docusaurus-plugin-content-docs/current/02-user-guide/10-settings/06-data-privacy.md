@@ -31,7 +31,15 @@ DesireCore is local-first. Agents, skills, conversations, configuration, audit r
 
 **Settings → Data & Privacy → Send Usage Statistics** is the single switch for installation and product-usage statistics. It is enabled by default in the current version. You may turn it off at any time without affecting core functionality.
 
-When enabled, DesireCore sends two categories of pseudonymous statistics:
+To turn it off:
+
+1. Open **Settings → Data & Privacy** and find **Send Usage Statistics**.
+2. Turn the switch off. Reopen the settings page to check that it stays off.
+3. **Send performance and error diagnostics** is also unavailable while usage statistics are off.
+
+![Data & Privacy with usage statistics off and the diagnostics switch unavailable](/img/user-guide/settings/data-privacy/privacy-controls-en.png)
+
+When usage statistics are enabled, DesireCore sends two categories of pseudonymous statistics:
 
 | Category | Sent | Never sent |
 |----------|------|------------|
@@ -44,13 +52,28 @@ Turning the switch off immediately stops both reports and local product-usage co
 
 When connected to a remote instance, the settings page reads both this machine and the connected instance. A disagreement is shown as a mixed state; if the remote value cannot be read, the UI explicitly reports that its state is unknown. Turning the switch off attempts to apply the choice to both sides. A remote write failure does not roll back the setting on this machine.
 
+### Find the Diagnostics Switch
+
+The same page also has **Send performance and error diagnostics**. It is unavailable while usage statistics are off on this machine. Before deciding whether to enable it, read the full description beside the switch and the [Privacy Policy](../../privacy.md) for its data and consent conditions.
+
+Reopen the page to check that this machine kept your switch setting. This does not confirm settings on another instance or server-side data handling.
+
 ## Agreement Versions and Re-consent
 
 The Privacy Policy and Terms of Service have independent version numbers. DesireCore records the version and acceptance time for each agreement locally. On first use, when a record is missing, or whenever either agreement publishes a new version, the app presents the current versions and requires explicit agreement again before opening the main interface. The app and website show only the currently effective versions and provide no historical-version viewer.
 
 ## Exporting Data
 
-Open **Settings** -> **Data and Privacy** to export data. Exports can be selected by category.
+### Export a Regular Backup
+
+1. Open **Settings → Data & Privacy → Export Data**. Wait for the categories and estimated sizes to load.
+2. Keep the categories you need. To back up conversations only, click **Deselect All**, then select **Conversations**. The button becomes **Export (1)**; the number is the selected category count.
+3. Click **Export (1)**. Choose a location and filename in the system save window, then save.
+4. Wait for the export to finish and check that the ZIP file exists at the chosen location. Canceling the save window does not complete the export.
+
+![Regular backup export with only Conversations selected and Export (1) available](/img/user-guide/settings/data-privacy/privacy-export-selection-en.png)
+
+The close button at the top right keeps your unfinished category selection. **Cancel and discard selection** discards it. Backups contain private content, so store them in a location you trust.
 
 ### Backup vs. Device Migration
 
@@ -66,12 +89,15 @@ Open **Settings** -> **Data and Privacy** to export data. Exports can be selecte
 
 Use a regular backup as a same-device restore point. For another device, use the migration wizard so the package contains source identity and version metadata. That metadata lets the target correctly handle identity-scoped profiles, preferences, private memory, and related data.
 
+Available categories depend on the data on this device. Use the scan results as your guide. Common categories include:
+
 | Category | Includes |
 |----------|----------|
-| Agents and Teams | AgentFS repositories, persona, principles, memory, skills, workflows, team definitions, and relationship memory |
+| Agent Configs | AgentFS repositories, persona, principles, memory, skills, workflows, team definitions, and relationship memory |
 | Skills | Global and custom skills |
 | Conversations | Session messages, receipts, history |
-| System Configuration | User settings, non-plaintext compute configuration, UI preferences |
+| System Config | Compute, storage, and code repository settings |
+| Tasks and Workflows | Task boards, workflows, and portable system state |
 | Media | Media resources created or referenced in conversations and tools |
 | Mail | Local mail data and rules |
 | Workspace Files | Selected work directory files |
@@ -106,12 +132,23 @@ Encryption reduces exposure if the package leaks; it does not replace careful ha
 
 DesireCore reads the package marker and distinguishes a regular backup from a migration package. A backup lets you choose categories to restore. A migration package enters the identity-migration flow. It checks structure, duplicate Agents, skill or Team conflicts, large workspace files, and path accessibility.
 
+### Restore a Regular Backup
+
+1. Back up your current data and finish any running tasks first.
+2. Open **Settings → Data & Privacy → Import Data**. Select the backup ZIP in the system file window and click Open.
+3. Review the categories and estimated size, keeping only what you want to restore. To restore conversations only, check **Conversations**, then click **Import (1)**.
+4. Wait for the service to recover and the page to refresh automatically. Return to the conversation list and check the history. Keep the app open during processing.
+
+Before confirming, **Cancel and discard selection** exits without restoring data. If no preview appears after selecting a file, check that you clicked Open in the system file window. If it still fails, check that the file is a complete backup exported by DesireCore.
+
+### Device Migration
+
 For a migration package from a different identity, choose one of two modes:
 
 - **Use as this device's new identity**: use the package identity and data; data under the current identity is no longer accessed as the active identity
 - **Merge into current identity**: retain the local identity, remap imported user data to it, and resolve conflicts item by item
 
-When the target already has user-created Agents, the flow requires a regular backup as a rollback point unless you explicitly accept the risk and skip it. Import stops the Agent service and interrupts running tasks. Restart the app after migration completes.
+When the target already has user-created Agents, the flow requires a regular backup as a rollback point unless you explicitly accept the risk and skip it. Import stops the Agent service and interrupts running tasks. A regular backup refreshes the page automatically after restoration. For device migration, follow the wizard’s restart instructions.
 
 ## Clearing Local Data
 
