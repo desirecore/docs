@@ -12,7 +12,7 @@ For supported OS versions and architectures on each platform, please refer to [S
 
 ## Hardware Requirements
 
-See [System Requirements](../01-getting-started/01-system-requirements.md) for desktop memory and platform planning guidance. Local models, large files, and parallel tasks may need more resources.
+Start with the [system requirements](../01-getting-started/01-system-requirements.md) for your platform. Allow more memory and disk space if you work with large documents, run several tasks at once, or use local models. A 1920 × 1080 display or larger is useful if you often keep chats and documents open side by side.
 
 ### Additional Requirements for Local Models (Ollama)
 
@@ -40,7 +40,7 @@ The DesireCore desktop package includes the baseline components needed for core 
 
 The current bundled manifest identifies Git 2.53.0, Python 3.13.9, Node.js 24.18.0, and CUA Driver 0.7.1. Exact patch versions can change with a DesireCore release. Check **Explorer** → **Compute** → **Runtime Environment** and the notices supplied with your installer.
 
-On platforms that support the respective managed runtime, imports run in the background. Runtime Environment shows available installation options. They do not replace system-wide versions. **Managed Python through Hatch is not available on Windows ARM64 in v10.0.220 or v10.0.221.** Do not wait for an automatic import or online fallback. If a task needs Python, check whether your system Python is detected in Runtime Environment.
+On supported platforms, DesireCore prepares managed runtimes in the background. You can open the app and get started while it works, without replacing your system Python or Node.js. Open Runtime Environment to see the available versions. **Windows ARM64 in v10.0.220 and v10.0.221 does not offer managed Python through Hatch.** If a task needs Python, you can install the ARM64 version yourself and check whether DesireCore detects it in Runtime Environment.
 
 ## Runtime Environment Detection
 

@@ -8,7 +8,7 @@ keywords: [system requirements, hardware, operating system, compatibility]
 
 The DesireCore desktop client supports macOS, Windows, and Linux. Below are the environment requirements for each platform.
 
-Start with 8 GB of RAM. Allow room for the download, installation, and temporary update files; app data and local models need additional space.
+If you mainly use online models for chats or document work, use 8 GB of RAM as a starting point. Allow more memory for local models, parallel tasks, or large files. Leave disk space for more than the download: installation and updates need temporary room as well.
 
 ## Desktop
 

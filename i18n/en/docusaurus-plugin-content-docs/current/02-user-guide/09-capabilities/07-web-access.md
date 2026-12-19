@@ -6,7 +6,7 @@ keywords: [Web Access, Browser, CDP, SitePattern, LocalBookmarks]
 
 # Web Access
 
-Web tasks can use static reading, the built-in browser, or an external browser you specify. Tell the agent whether you want to see the page or only need its contents.
+Reading a public article often doesn’t require a browser. Ask the agent to open the page when you need to use a signed-in dashboard, interact with a form, or capture what’s on screen.
 
 ## Choose how to access a page
 
@@ -16,7 +16,9 @@ Web tasks can use static reading, the built-in browser, or an external browser y
 | “Open this URL” | Opens it in DesireCore’s built-in browser by default. Dynamic pages, sign-in, and interactions may need web access tools. |
 | “Open this URL in my Chrome or Edge” | Uses the external-browser path you requested. It requires an available browser and permission. If the connection is unavailable, the agent should explain why rather than present the built-in browser as the external browser you chose. |
 
-The built-in browser, external browser, and dedicated external browser profiles may have different sign-in state. Do not assume your everyday profile’s accounts are signed in; check the actual window when a site requires sign-in. The Web Access skill provides richer browser controls, site patterns, and bookmark discovery as needed. Developer tools and external browser access still depend on platform and permissions. After taking over manually, ask the agent to continue in the same conversation.
+If a site asks you to sign in, check which window the agent opened. Being signed in to your everyday Chrome profile doesn’t mean you’re signed in to the built-in browser or a dedicated Chrome profile.
+
+Richer browser controls, site patterns, and bookmark lookup are loaded as needed, subject to platform and permissions. If you need to sign in yourself or handle a step manually, take over the page. When you’re done, return to the same chat and say, “Continue on this page.”
 
 ## Capabilities
 

@@ -13,7 +13,7 @@ Here you can find answers to the most common questions when using DesireCore. If
 
 ### Does DesireCore require an internet connection?
 
-Online models, sign-in, and updates need access to the relevant services. You can read saved conversations, browse local Agent data, or run inference with an already configured local model without a cloud model.
+DesireCore is **local-first**. You can look through saved chats and Agent files offline, and run inference on your device if you already have a local model set up. You need a connection when you use an online model, sign in, or check for updates.
 
 ### Which operating systems are supported?
 
@@ -21,7 +21,7 @@ Online models, sign-in, and updates need access to the relevant services. You ca
 
 ### Is my data secure?
 
-Core data such as Agent configurations, memory, and conversation history is kept on your device by default. If you use cloud inference or other online features, the relevant service receives the data needed for the operation. DesireCore-managed API keys are kept in a protected local secrets store. See [Data and Privacy Issues](./05-data-privacy.md).
+Agent memory, configurations, skills, and chats are saved on your device by default. If you use an online model or another connected feature, the relevant service receives the data needed for that operation. DesireCore-managed API keys are kept in a local secrets store. A regular backup made with Export Data does not include the original secrets file. See [Data and Privacy Issues](./05-data-privacy.md).
 
 ### How do I add new tools to a Companion?
 

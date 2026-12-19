@@ -49,7 +49,7 @@ Under the default approval mode, command execution asks you to review the full c
 | `SitePattern*` | Read or write site usage patterns | Low-Medium | May be needed |
 | `LocalBookmarks` | Search local browser bookmarks/history hints | Low | No |
 
-Opening a URL, reading it without opening a browser, and using a named external browser are different operations. The Web Access skill can provide richer browser controls, site patterns, and bookmarks. Developer tools also depend on platform and permissions. See [Web Access](../user-guide/capabilities/web-access).
+The Web Access skill provides richer browser controls, site patterns, and bookmarks as needed. Developer tools also depend on platform and permissions. After taking over, ask the agent to continue on the page; the resume entry point `BrowserResume` does not require loading the Web Access skill first. See [Web Access](../user-guide/capabilities/web-access) for choosing a browser.
 
 ## Collaboration and Tasks
 

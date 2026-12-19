@@ -43,7 +43,7 @@ The entire installation typically takes just **1–2 minutes** (depending on dow
 
 ## Local Components Included in the Installer
 
-The Windows installer provides portable Git and local GUI automation components. Managed runtime availability depends on the release and architecture.
+You don’t need to set up a development environment just to install DesireCore and start chatting. Here’s what comes in the installer and when you might need to install something separately.
 
 ### Portable Git
 
