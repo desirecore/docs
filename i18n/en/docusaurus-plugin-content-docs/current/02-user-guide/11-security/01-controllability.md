@@ -8,67 +8,50 @@ keywords: [controllability, security, visible, controllable, reversible, transpa
 
 Execution records, approval rules, and checkpoint restoration provide visibility, control, and reversibility. The sections below describe how to use them and their limits.
 
-## Layer 1: Visible
+## Visible: Inspect What Is Happening
 
-> You can see what the agent is doing.
+Use tool cards, execution receipts, and Activity to inspect operations and results. When approval is required, read the operation, parameters, affected resources, risk, and available context before deciding. Required approval depends on the current mode and applicable rules.
 
-Tool cards, execution receipts, and activity records show operations and results.
+Expand details where offered to inspect commands or file changes. Check the recorded result rather than assuming an approved request succeeded. Available receipt fields depend on the operation; a missing field is not evidence that it was recorded elsewhere.
 
-**Specific manifestations:**
+## Controllable: Decide Whether to Continue
 
-- **Pre-operation Confirmation**: Operations requiring approval show a confirmation card with their type, parameters, and risk. The current approval mode and permission rules determine whether approval is required
-- **Source Tracing**: Every operation request explains "why this operation is being executed," tracing back to which of your instructions triggered it
-- **Detail Expansion**: You can expand to view complete operation parameters, such as file content diff, full command text
-- **Execution Receipt**: A detailed receipt is generated after each task completion, recording the tool call chain, decision basis, and outputs
+Use the actions offered on the approval card to allow, reject, or adjust a supported request. Where a remembered rule is offered, check its scope before saving it. A broad remembered rule affects future matching requests.
 
-:::tip
-Visibility doesn't mean information overload. DesireCore decides the level of detail based on risk level—brief prompts for low-risk operations, detailed displays for high-risk operations.
-:::
+Command approval, file access, and operating-system permissions are separate controls. Microphone and camera permissions are managed through the relevant OS permission flow, not the conversation’s approval menu.
 
-## Layer 2: Controllable
+### Change Approval from a Conversation
 
-> You can intervene and modify at any time.
+1. Open the intended Agent’s conversation and find the shield button below the input. Its text shows the current approval mode.
+2. Click it and read the scope and mode descriptions. The menu scrolls; **Approval Mode** and **File access** are separate tabs.
+3. To confirm commands individually during an interactive conversation, choose **Always Ask**. Wait for the menu to close and check that the button now says **Always Ask**.
+4. Reopen the menu or app to verify the saved choice. The menu names the affected Agent and says that it applies from the next turn.
 
-Seeing isn't enough—you also need to be able to influence the agent's behavior.
+![English conversation approval menu with Always Ask selected and the Agent scope and separate file-access setting shown](/img/user-guide/security/controllability/control-mode-en.png)
 
-**Specific manifestations:**
+The **Always Ask** description explicitly says that unattended runs, such as scheduled tasks and background sub-tasks, have no human to click, so AI decides on the spot. This choice does not mean every background task pauses for you. Changing approval mode also does not undo completed actions or replace OS permissions, file-access scope, or deny rules.
 
-- **Three-Choice Decision**: Faced with agent operation requests, you can choose "Allow," "Reject," or "Modify"
-  - **Allow**: Let the agent execute the operation
-  - **Reject**: Cancel the operation, agent needs to adjust the plan
-  - **Modify**: Open the editing panel, manually adjust operation parameters before executing
-- **Rule Memory**: For operations that support remembered rules, select "Allow and Remember"; later operations matching that rule follow its approval policy
-- **Permission Rule Management**: View and manage all remembered permission rules centrally in settings, supporting editing, disabling, and deletion
-- **Interrupt Capability**: During task execution, you can click the stop button to interrupt at any time
+If the button still shows loading, saving, or a warning, read the reason in the menu and wait for a successful save before continuing. Clicking an option alone does not confirm that the setting took effect.
 
-## Layer 3: Reversible
+## Reversible: Check Recovery Scope First
 
-> Inspect and restore local changes through checkpoints.
-
-Open [Rewind and Checkpoint](../02-conversations/10-rewind-checkpoints.md), inspect the differences and recovery scope, then decide whether to restore.
+Open [Rewind & Checkpoints](../02-conversations/10-rewind-checkpoints.md) to inspect differences and the available recovery scope before restoring.
 
 | Content | Recovery boundary |
-|---|---|
-| Conversation records and local files | Limited to records and recoverable files covered by the actual checkpoint |
-| Sent email, payments, publications, and other external actions | Must be handled through the relevant service; local rollback cannot undo them |
+| --- | --- |
+| Conversations and local files | Limited to the records and recoverable files covered by the checkpoint |
+| Sent email, payments, publishing, and other external actions | Must be handled through the corresponding service; a local rewind cannot undo them |
 | Interrupted tasks | Check outputs, execution records, and commands still running before continuing or retrying |
 
-Restoring a conversation does not restart every step. Before continuing a task with external effects, check whether the action already happened to avoid duplicates.
+Restoring a conversation does not automatically restart every step. Confirm whether an external action already happened before repeating it.
 
-## Three Layers Working Together
+## Use the Three Layers Together
 
-During execution, check the following in order:
+First inspect the request and context. Then decide whether to proceed. If recovery is needed, inspect the checkpoint’s actual scope. The [approval modes](./05-ai-approval.md) determine when you intervene; the [risk level](./02-risk-levels.md) helps you assess an operation’s impact.
 
-```
-Visible → You know what happened
-  ↓
-Controllable → You decide whether to continue
-  ↓
-Reversible → Check checkpoint scope, then restore local changes
-```
+## Related Pages
 
-Before changing approval settings, check which operations the current mode permits.
-
-:::info
-DesireCore's security design draws on the human-machine collaboration principles of the NIST AI Security Framework, while making localized adaptations for desktop applications. We believe good security mechanisms should make you feel assured, not constrained.
-:::
+- [Risk Levels](./02-risk-levels.md)
+- [Tool and Command Approval Modes](./05-ai-approval.md)
+- [Audit Trail](./03-audit-trail.md)
+- [Data Security](./04-data-security.md)
