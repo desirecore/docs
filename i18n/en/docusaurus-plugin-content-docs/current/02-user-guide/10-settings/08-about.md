@@ -10,9 +10,13 @@ On the "About" page you can view the current version, check for updates, and con
 
 ## Viewing Current Version
 
-1. Open the **Settings** panel
-2. Scroll to the bottom **About** section
-3. The **Version** line shows the currently installed version number
+1. Open **Settings** and select **About** near the bottom of the sidebar.
+2. Read the number in the **Version** row, such as `v10.0.223` in the screenshot below.
+3. When reporting an issue, include this number, your operating system, and what happened.
+
+![English About page showing the version number and entries for terms, privacy, and third-party notices](/img/user-guide/settings/about/about-version-en.png)
+
+The number identifies the version currently running. Seeing it does not mean an update check has completed; see the update instructions below.
 
 ## Checking for Updates
 
@@ -75,14 +79,35 @@ After switching channels, the new channel will be used on the next automatic che
 Switching to the Beta channel may result in receiving versions that are not yet fully stable. If you encounter issues, you can switch back to Stable at any time. Switching back does not automatically downgrade — you'll receive an update once a newer version is released on the Stable channel.
 :::
 
-## Legal Documents
+## Legal Documents and Third-Party Notices
 
-In the About section, you can also consult:
+Open **Settings → About** to find these read-only documents:
 
-- **Terms of Use**: DesireCore's usage agreement
-- **Privacy Policy**: Data collection and processing statement
+| Entry | What it contains |
+| --- | --- |
+| **Terms of Service** | The agreement governing use of DesireCore |
+| **Privacy Policy** | Data collection, processing, and related choices |
+| **Open source licenses and third-party notices** | Components distributed with or adapted into DesireCore, and their licenses |
 
-Click the corresponding item to view the full document.
+### Read the Terms or Privacy Policy
+
+1. Click **Terms of Service** or **Privacy Policy** to open its reading window.
+2. Scroll inside the document to read longer content. The version below its title belongs to the document, separately from the app version.
+3. Click **Close** at the bottom to return to About.
+
+![The in-app Terms of Service reading window with its document version, text, and Close button](/img/user-guide/settings/about/about-terms-en.png)
+
+### Read Component Licenses
+
+1. Click **Open source licenses and third-party notices**.
+2. Find a component and click its entry to expand the notice.
+3. If **Full license text** is offered, expand it to read the original text. Click **Close** when finished.
+
+![Third-party notices window listing component names and licenses with expandable entries](/img/user-guide/settings/about/about-notices-en.png)
+
+:::tip
+Third-party notices and licenses may remain in their original language after you change the interface language. To find a full license, expand both the component and its “Full license text” entry. Wait for loading to finish, or use the displayed retry action if loading fails.
+:::
 
 ## Feedback and Issue Reporting
 
