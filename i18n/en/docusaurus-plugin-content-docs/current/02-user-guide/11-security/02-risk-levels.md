@@ -1,95 +1,60 @@
 ---
 title: Risk Levels
-description: Learn about DesireCore's four-level risk classification system and confirmation methods for different levels.
-keywords: [risk level, security, permissions, confirmation, operation]
+description: Inspect tool risk badges in Skills Management and assess requests alongside approval modes and scope.
+keywords: [risk levels, security, permissions, confirmation, operations]
 ---
 
 # Risk Levels
 
-DesireCore classifies all agent operations into four risk levels based on potential impact. Different levels have different confirmation methods, ensuring high-risk operations receive sufficient review while low-risk operations don't overly disturb you.
+Risk badges help you assess an operation’s possible impact. A badge is not permission to execute and does not determine approval by itself. Also check the current approval mode, rules, target resources, and actual parameters.
 
-## Four-Level Risk Classification
+## Where to Look
 
-### Low Risk
+1. Select **Resource Manager** in the left navigation, then open the **Skills** card to enter **Skills Management**.
+2. Search for a tool name, such as `Read`, `Write`, or `Bash`, using the field at the top.
+3. Read the risk badge below its name. Open the entry to inspect **Risk Level**, its description, and parameters.
+4. In a narrow view that shows only the details, use **Back** inside the details area to return to the list before searching for another tool. You do not need to execute a tool or edit its configuration to inspect risk.
 
-**Meaning**: Read-only operations or pure information queries with no substantial impact on the system.
+If search returns nothing, clear the query and check scope, status, and type filters. Wait for resources to load before searching again. Different Agents may have different tools.
 
-**Example Operations**:
-- Read file content
-- Search for information
-- View configuration
+## Three Levels in Tool and Skill Lists
 
-**Confirmation Method**: Usually executes automatically without popping up confirmation dialogs. You can view them afterward in execution receipts.
+These examples use the actual labels on built-in tools. Do not infer every tool’s risk from a verb such as “read” or “write.”
 
-### Medium Risk
+| Badge | Example | What to inspect |
+| --- | --- | --- |
+| **Low Risk** | `Read` | The content being read, its sensitivity, and where it may go next |
+| **Medium Risk** | `Write` | The target file, overwrite scope, and whether existing content needs a backup |
+| **High Risk** | `Bash` | The full command, working directory, permissions, external effects, and recovery options |
 
-**Meaning**: Operations that modify data but have limited impact scope.
+![Built-in Read entry showing the Low Risk badge](/img/user-guide/security/risk-levels/risk-low-en.png)
 
-**Example Operations**:
-- Modify document content
-- Create new files
-- Modify configuration items
+![Built-in Write entry showing Medium Risk and its original-language overwrite description](/img/user-guide/security/risk-levels/risk-medium-en.png)
 
-**Confirmation Method**: Popup confirmation dialog showing operation type and impact scope. You can choose to allow, reject, or modify.
+![Built-in Bash entry showing the High Risk badge](/img/user-guide/security/risk-levels/risk-high-en.png)
 
-### High Risk
+Interface labels are translated, while bundled tool descriptions may remain in their original language. **Enabled** means a tool is available to be discovered or used; it does not confirm that a particular operation was approved or succeeded.
 
-**Meaning**: Operations that may have significant impact, involving important data or system resources.
+### Critical Risk in Approval Requests
 
-**Example Operations**:
-- Execute Shell commands
-- Batch modify multiple files
-- Operate Git repositories
+Some execution approvals can also use **Critical** for requests with a larger impact. This is a different display scope from the fixed low, medium, and high metadata in tool lists. Review the actual parameters and affected resources in the request; a list badge’s color cannot replace that review.
 
-**Confirmation Method**: Popup detailed confirmation dialog, showing complete operation parameters and source tracing in addition to operation type and impact scope. Strongly recommend expanding to view details before confirming.
+## How Risk and Approval Work Together
 
-### Critical Risk
+- **Risk level** describes impact; **approval mode** determines when you or AI intervene.
+- After choosing **Always Ask** in a conversation, verify the saved mode for the intended Agent. Read its description separately for unattended runs.
+- When approval is required, inspect the command, target, changes, or external recipient before using the card’s available allow, reject, or adjustment actions. Available actions depend on the request.
+- Deny rules and separate authorizations may still block a request. A risk badge does not mean “always approved,” and lowering a label should not be used to bypass approval.
 
-**Meaning**: Irreversible or extremely high-impact operations requiring extra caution.
+## Check Scope Before Remembering a Rule
 
-**Example Operations**:
-- Delete important files
-- Execute dangerous commands involving `rm -rf`
-- Modify environment variable files
+Use remembered rules only where the request offers that option. Check the matched commands, targets, and scope first. A one-time approval and a lasting rule grant different permissions.
 
-**Confirmation Method**: Popup prominent warning dialog requiring your explicit confirmation. Some critical operations are directly blocked by system preset rules (e.g., modifying `.env` files, executing dangerous deletion commands).
+**Settings → Permissions** manages OS access such as microphone and camera permissions; it is not a command-rule list. Use the shield button below a conversation’s input to inspect command approval. A filename or command fragment alone does not prove that a request will prompt or be blocked; check the actual request and rule result.
 
-## Confirmation Dialog
+## Related Pages
 
-When an agent requests to execute medium/high/critical risk operations, the confirmation dialog contains the following information:
-
-| Information Item | Description |
-|------------------|-------------|
-| **Operation Type** | The specific operation to execute, such as "write file," "execute command" |
-| **Impact Scope** | Resources involved in the operation, such as target file path |
-| **Risk Level** | The risk level of the current operation |
-| **Source Tracing** | Why the agent wants to execute this operation (traces back to which of your instructions) |
-| **Detail Expansion** | Complete parameters, such as file diff preview, full command text |
-
-You have three choices:
-
-- **Allow**: Execute the operation
-- **Reject**: Cancel the operation, agent needs to replan
-- **Modify**: Manually adjust parameters before executing
-
-## "Allow and Remember"
-
-If you trust a certain type of operation, you can check **Allow and Remember** when confirming. The system will save this decision as a permission rule, automatically approving similar operations next time.
-
-For example, after checking "Allow writing Markdown files in `docs/` directory," the agent no longer needs confirmation each time it modifies documents.
-
-Saved rules can be viewed, edited, and deleted in **Settings → Permission Management**.
-
-:::tip
-Reasonable use of "Allow and Remember" can greatly reduce confirmation popup interference while maintaining review of high-risk operations. We recommend only enabling this for operation patterns you explicitly trust.
-:::
-
-## System Preset Rules
-
-DesireCore has some unmodifiable built-in security rules to block clearly dangerous operations:
-
-- Prohibit modifying environment variable files (`.env*`)
-- Prohibit executing destructive commands like `rm -rf *`
-- More rules continuously improving
-
-These rules are marked as "System Preset Rules" in the permission management page and cannot be edited or deleted.
+- [Three-Layer Controllability](./01-controllability.md): Approval entry and recovery boundaries
+- [Tool and Command Approval Modes](./05-ai-approval.md): Mode scope
+- [Permission Settings](../10-settings/05-permissions.md): Operating-system permissions
+- [Audit Trail](./03-audit-trail.md): Check execution results
