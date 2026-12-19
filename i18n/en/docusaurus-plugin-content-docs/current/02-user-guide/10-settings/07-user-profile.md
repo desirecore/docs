@@ -1,45 +1,28 @@
 ---
 title: User Profile
-description: Edit your profile, bind an email, manage accounts, and request invoices.
+description: Find account settings and distinguish Guest Mode, account names, and the local profile.
 keywords: [user, profile, avatar, name, personal information, settings, email binding, account merge, invoices]
 ---
 
 # User Profile
 
-User Profile is your identity information in DesireCore. Agents will address you based on your profile, and you can also customize your avatar to make the interface more personal.
+In DesireCore, account details manage your name and online account, while the local profile records preferences. Check your sign-in state first, then choose the information you want to manage.
 
-## Editing Personal Information
+## Find Account and Profile Settings
 
-1. Click the **Avatar** or **Name** area in the top-left corner of the app
-2. Enter the personal profile editing panel
+1. Open **Settings → Account**. The avatar at the top left also opens account settings.
+2. Check the sign-in state first. **Guest Mode / You’re not logged in** shows only **Log in / Register**, without a name or avatar editor.
+3. Click **Log in / Register** when you need account settings. To continue without signing in, press `Esc` to close the login window and return to local features.
 
-Here you can modify the following information:
+![English Account settings in Guest Mode, with a login entry and no name editor](/img/user-guide/settings/user-profile/profile-guest-en.png)
 
-- **Name**: The name agents use when addressing you
-- **Avatar**: The avatar displayed for you in the conversation interface
+Guest Mode does not mean your local data is missing. You do not need to register to view local conversations. Account details, subscriptions, credit, and your local profile serve different purposes.
 
-## Setting Avatar
+## Name and Avatar After Signing In
 
-DesireCore supports custom avatars:
+In **Settings → Account**, find **Name** in the profile area and click **Edit name**. Enter a new name and click **Save**, or **Cancel** to discard the edit. A name must not be empty and can contain up to 20 characters. Saving an online account name requires a connection. If an error appears, keep the page open, check connectivity, and retry; text in the input is not proof that it was saved.
 
-1. In the personal profile panel, click the avatar area
-2. Select a local image to upload
-3. Supported image formats: JPEG, PNG, WebP
-
-Avatars are saved in the local `~/.desirecore/config/avatar/` directory.
-
-:::tip
-We recommend using square images as avatars, the system will automatically crop them to circular display.
-:::
-
-## Display Name
-
-Your display name appears in:
-
-- Next to your messages in the conversation interface
-- How agents address you in their replies
-
-Click **Save** after modifying the name to take effect.
+The current account settings page has no avatar upload entry. The account name, displayed avatar, and local profile are separate; seeing an avatar does not confirm that cloud account details have synced.
 
 ## Guest Mode and Login
 
@@ -52,7 +35,7 @@ You can use local conversations, agents, and files without signing in. Signing i
 
 ## Sign Up and Sign In
 
-Sign up or sign in with email. Registration requires email verification and password confirmation. Recover a forgotten password using an email verification code.
+Click **Log in / Register**, then use the verification-code, password, or email entry offered in the window. Phone verification explains that an unregistered number creates an account after verification. To remain a guest, close the window without sending a code. Use the displayed entries for email registration, password recovery, and other available methods.
 
 After signing in, DesireCore can sync account resources such as:
 
@@ -65,7 +48,7 @@ After signing in, DesireCore can sync account resources such as:
 
 After signing in, bind or change your email:
 
-1. Open the profile panel and find the account information.
+1. Open **Settings → Account** and find the email row. Choose the binding or change action offered for its current state.
 2. Enter the new email and complete the verification shown in the interface.
 3. After binding, you can sign in with that email and your password.
 
@@ -81,7 +64,7 @@ Check these details before merging:
 
 ## Request an Invoice
 
-After signing in, open **Invoices** in the profile panel:
+After signing in, open **Invoices** in the billing and invoices area of **Settings → Account**:
 
 1. Select eligible paid orders for the current account. Submit a single or batch request; each invoice corresponds to one order.
 2. Select or create a personal or company invoice title.
@@ -96,6 +79,12 @@ After signing in, open **Invoices** in the profile panel:
 | Receive the invoice again | Submit a **Resend** request; delivery is not immediate |
 
 Requests are usually processed within 1–2 business days. Once issued, the tax bureau emails the PDF, OFD, or XML file to the delivery address. Check your spam folder if it has not arrived.
+
+## Common Problems
+
+- **No name editor**: check whether you are still in Guest Mode. The guest page does not show that form.
+- **Online login content will not load**: check connectivity or the server connection settings in the login window. You can close it and return to local features.
+- **Agents use a different name**: the account name, local profile, and an Agent’s private memory are separate. Changing a name does not rewrite existing conversations.
 
 ## Sign Out
 
