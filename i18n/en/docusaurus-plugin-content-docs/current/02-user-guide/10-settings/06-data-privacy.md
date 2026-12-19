@@ -52,11 +52,11 @@ Turning the switch off immediately stops both reports and local product-usage co
 
 When connected to a remote instance, the settings page reads both this machine and the connected instance. A disagreement is shown as a mixed state; if the remote value cannot be read, the UI explicitly reports that its state is unknown. Turning the switch off attempts to apply the choice to both sides. A remote write failure does not roll back the setting on this machine.
 
-### Performance and Error Diagnostics
+### Find the Diagnostics Switch
 
-**Send performance and error diagnostics** is a separate switch. It is off by default and requires **Send Usage Statistics**. It sends performance timings and aggregate counts to Tencent Cloud. Error reports may also contain sanitized stack traces, related logs, and up to the 10 most recent user or assistant messages, which may include conversation content. Long content may be truncated. Thinking and file attachments are excluded. Tencent also processes the connection IP and inferred region.
+The same page also has **Send performance and error diagnostics**. It is unavailable while usage statistics are off on this machine. Before deciding whether to enable it, read the full description beside the switch and the [Privacy Policy](../../privacy.md) for its data and consent conditions.
 
-Read the description beside the switch before enabling it. Turning either switch off stops new diagnostic reports. These reports differ from installation and product-usage statistics, which exclude conversation content.
+Reopen the page to check that this machine kept your switch setting. This does not confirm settings on another instance or server-side data handling.
 
 ## Agreement Versions and Re-consent
 
