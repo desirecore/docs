@@ -27,11 +27,20 @@ DesireCore offers three theme modes:
 
 ## How to Switch Themes
 
-In appearance settings, click the dropdown menu to the right of **Theme** and select your desired mode. The switch takes effect immediately without restarting the app.
+1. Open **Settings → Appearance**, then click the dropdown beside **Theme**.
+2. Select **Light** or **Dark**. The interface changes immediately, without restarting the app. To use your system appearance, select **System**.
 
-:::tip
-If your usage environment differs significantly between day and night, we recommend using "Follow System" mode. This way, you only need to set automatic switching times at the system level, and DesireCore will automatically adapt.
-:::
+The dropdown offers System, Light, and Dark:
+
+![Theme dropdown in the English interface, showing System, Light, and Dark](/img/user-guide/settings/theme-menu-en-us.png)
+
+After selecting Light:
+
+![Appearance settings after selecting the Light theme](/img/user-guide/settings/theme-light-en-us.png)
+
+After selecting Dark:
+
+![Appearance settings after selecting the Dark theme](/img/user-guide/settings/theme-dark-en-us.png)
 
 ## Design Style
 
