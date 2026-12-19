@@ -1,54 +1,58 @@
 ---
 title: Permission Settings
-description: Manage system permissions required by DesireCore to ensure all functions work properly.
-keywords: [permissions, system permissions, microphone, screen recording, accessibility, settings]
+description: Check system permission states, understand Linux N/A labels, and distinguish system access from tool approvals.
+keywords: [permissions, system permissions, microphone, camera, notifications, Linux, settings]
 ---
 
 # Permission Settings
 
-Some DesireCore features require the operating system to grant corresponding permissions to work properly. The permission settings page centrally displays all required system permissions and their purposes, making it convenient for you to authorize as needed.
+Open **Settings → Permissions** to review system permissions and what uses them. This page concerns capabilities such as the microphone and camera. For confirmation of Agent tools and commands, see [Tool and Command Approval Modes](../11-security/05-ai-approval.md).
 
-## Opening Permission Settings
+## Open and Refresh the Status
 
-1. Open the **Settings** panel
-2. Click **System Permissions** in the **Permission Management** section
+1. Click **Settings** at the bottom left, then select **Permissions**.
+2. The **System Permissions** page opens directly. Read the status beside each entry.
+3. After changing a system permission, return here and click **Refresh** at the bottom right to read the status again.
 
-![Permission Settings](./img/settings-permissions.svg)
+![Linux System Permissions page showing Microphone, Camera, and Notifications as N/A, with a Refresh button below](/img/user-guide/settings/permissions/permissions-linux-en.png)
 
-## Permission List
+The entries depend on the operating system. Each description identifies the features that need that permission; you do not need to enable every permission just to inspect the page.
 
-| Permission | Purpose | When Needed |
-|------------|---------|-------------|
-| **Screen Recording** | Screenshot, screen sharing, and other functions | When using screenshot or screen sharing features |
-| **Microphone** | Voice input, voice calls | When using voice conversation features |
-| **Camera** | Video calls, taking photos | When using video-related features |
-| **Accessibility** | Automated operations, global shortcuts | When using automation tools or global hotkeys |
-| **Notifications** | Desktop notification push | When needing to receive background task completion reminders |
+## What Does N/A Mean on Linux?
 
-:::info
-The permissions listed above are for macOS. Windows and Linux have different permission mechanisms, so the actual displayed permission items may vary by operating system.
-:::
+On Linux, this page shows **N/A** for Microphone, Camera, and Notifications. The app has no corresponding system-permission query and request flow here. **N/A does not mean access has been granted or that a device is ready to use.**
 
-## How to Authorize
+Clicking **Request** may leave these entries at N/A without completing an operating-system authorization. Check the relevant sound, camera, or notification settings in your desktop environment, then try the feature in the app.
 
-1. In the permission list, find the permission item you need to authorize
-2. Click that permission item
-3. The system will pop up a guide dialog explaining why this permission is needed
-4. Click **Go to Authorize**, system settings will automatically open to the corresponding page
-5. Check the permission for DesireCore in system settings
+For a silent microphone, also check the input device and mute state. For missing notifications, check desktop notification settings and Do Not Disturb. A permission label does not replace testing the feature itself.
 
-:::tip
-You don't need to enable all permissions at once. DesireCore follows the principle of least privilege—only requesting permissions when you use the relevant feature. If you don't need a feature temporarily, you can choose "Authorize Later."
-:::
+## Other States and Actions
 
-## Permission Status
+On platforms that support the corresponding permission management, the page can show:
 
-Each permission item displays its current status:
+| State | Meaning |
+| --- | --- |
+| **Granted** | The system reports access granted; the device, service, and feature must still work. |
+| **Denied** | The system reports access denied; address it in system settings. |
+| **Not Requested** | A definite authorization result has not yet been obtained. |
+| **Restricted** | The system limits this permission, and an in-app request may not change it. |
+| **N/A** | This platform has no corresponding unified permission query or request flow. |
 
-- **Authorized**: This permission is enabled, related functions can be used normally
-- **Not Authorized**: This permission is not yet enabled, related functions are unavailable
-- **Restricted**: System has partially granted the permission (e.g., microphone only allowed when app is in foreground)
+Use **Request** or **Open Settings** on the relevant row and follow the system prompt that appears. Click **Refresh** afterward. Some system permissions require restarting the app before taking effect.
 
-## Web Mode Note
+## Troubleshooting
 
-When running DesireCore in Web mode, permissions are managed by the browser. Browsers usually automatically popup to ask when you first use hardware like microphone or camera. You can view and manage granted permissions in the browser's site settings.
+- **No “Go to Authorize” guide from older instructions**: Selecting Permissions in the sidebar opens the list directly. Use the button shown on the relevant row.
+- **Refresh still shows N/A**: Refresh cannot turn an unsupported platform state into Granted. On Linux, continue with desktop and device settings.
+- **Access is granted but a feature fails**: Also check the input device, mute state, notification settings, and any service that feature requires.
+- **Looking for “Allow and remember” tool rules**: Those belong to tool approvals, separately from these system permissions.
+
+## Web Mode
+
+When using DesireCore in a browser, microphone and camera access also depend on that site's browser permissions. Review the current site's permission settings when needed. Browser authorization and the desktop app's system-permission states are separate.
+
+## Related Pages
+
+- [Language Settings](./02-language.md): Configure interface and dictation languages separately
+- [Keyboard Shortcuts](./03-keyboard-shortcuts.md): Find, customize, and reset key combinations
+- [Tool and Command Approval Modes](../11-security/05-ai-approval.md): Understand confirmation for Agent actions
