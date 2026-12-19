@@ -1,45 +1,46 @@
 ---
 title: Language Settings
-description: Switch DesireCore's interface language and understand the scope and impact of multilingual support.
-keywords: [language, internationalization, i18n, Chinese, English, settings]
+description: Change DesireCore's interface language and choose a separate dictation language for chat inputs.
+keywords: [language, internationalization, i18n, Chinese, English, dictation, settings]
 ---
 
 # Language Settings
 
-DesireCore supports multilingual interfaces, which you can switch at any time.
+Open **Settings → Language** to choose the interface language and dictation language separately. The interface language controls menus, buttons, and setting labels. The dictation language is used for speech recognition in chat inputs. Each choice is saved independently; changing one does not change the other.
 
-## Supported Languages
+## Switch the interface language
 
-| Language | Language Code |
-|----------|---------------|
-| Simplified Chinese | `zh-CN` |
-| English | `en-US` |
+1. Click **Settings** at the bottom left, then select **Language**.
+2. Open the dropdown beside **语言 / Language**.
+3. Choose **English** for English, or **Simplified Chinese** for Chinese. In the Chinese interface, the Chinese option is labeled **简体中文**.
 
-More languages will be added in future versions based on community feedback.
+![Interface language menu in the English settings page, showing Simplified Chinese and English](/img/user-guide/settings/language/language-menu-en.png)
 
-## How to Switch Language
+The settings title, sidebar, and buttons update immediately, without restarting. Closing and reopening Settings keeps the selected language. Here the interface is English while dictation remains Chinese:
 
-1. Open the **Settings** panel
-2. Find the **Language** section
-3. Click the dropdown menu to the right of **Language**
-4. Select your target language
+![English interface with Dictation language still set to Chinese](/img/user-guide/settings/language/language-settings-en.png)
 
-![Language Settings](./img/settings-language.svg)
+## Set the dictation language separately
 
-After switching, all interface text will immediately update to the selected language.
+On the same page, open **Dictation language** and choose **Chinese**, **English**, or **Auto-detect**. This choice applies when you next start dictation in a chat input; changing it does not turn on the microphone.
 
-## Scope of Language Switching
+![Dictation language menu offering Chinese, English, and Auto-detect independently of the interface language](/img/user-guide/settings/language/language-dictation-en.png)
 
-Switching the interface language only changes DesireCore's own UI text, including:
-
-- Menus, buttons, prompt text
-- Setting item names and descriptions
-- System notifications and status prompts
+For example, you can keep a Chinese interface and select English dictation, or keep an English interface and select Chinese dictation.
 
 :::info
-Language switching **does not** affect the agent's conversation language. The language an agent uses to reply depends on its role setting (Persona) and the language you use in your prompts. Even if the interface is switched to English, the agent can still converse with you in Chinese.
+Changing the interface language does not automatically translate text you have entered, files, or previous messages. State your preferred reply language in the conversation when needed.
 :::
 
-## Contributing Translations
+## Common sticking points
 
-DesireCore's interface text is stored in the `app/data/i18n/` directory. If you'd like to help improve translations or contribute new languages, welcome to submit a Pull Request via GitHub.
+- **Cannot find “简体中文” to switch back?** Choose **Simplified Chinese** in the English menu. The **语言 / Language** label remains bilingual.
+- **The interface is English but dictation still expects Chinese?** Check **Dictation language** separately. It does not follow the interface selection.
+- **Recording still does not start after changing the language?** Check microphone permission and speech-service availability. Selecting a language neither grants microphone access nor tests the speech-service connection.
+- **Some original text remains in English mode?** User content, proper names, and bilingual labels can keep their original text. Switching languages does not translate that content. Report the specific location and a screenshot if an action label is translated incorrectly.
+
+## Related pages
+
+- [Appearance settings](./01-appearance.md): change the theme
+- [Permission settings](./05-permissions.md): check microphone and other device permissions
+- [Tool and command approval modes](../11-security/05-ai-approval.md): understand actions on approval cards
