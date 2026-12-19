@@ -53,23 +53,31 @@ Click **Add connection** to expand the **Add Provider** editor in the current pa
 1. Install and start Ollama on your computer, with the models you want to use.
 2. Select **One-click Ollama**. **Display Name** is optional; use it to give the connection a recognizable name.
 3. Check **API BASE URL**. The default is `http://localhost:11434/v1`. Change it if Ollama runs at a different address or port.
-4. Click **Detect and Configure**. This entry needs no API key and checks the service and models first. After a success message, return to the provider list to review the result.
+4. Click **Detect and Configure** to try connecting to the local service. This entry needs no API key.
 
 ![One-click Ollama editor with the default local address, keyless setup explanation, and Detect and Configure button](/img/user-guide/settings/compute/compute-ollama-en.png)
 
-If detection fails, check that Ollama is running, models are installed, and the address and port are correct. A failed connection does not mean the models are ready to use.
+If you see “Ollama is not running. Please start Ollama first,” start the local service and check its address and port. A failure message does not mean a connection was saved or a model is ready to use.
+
+![Detect and Configure reports that Ollama is not running when no local daemon is available](/img/user-guide/settings/compute/compute-ollama-error-en.png)
 
 ### Custom API
 
 1. Select **Custom API**, then choose **Pay-as-you-go API** or **Token (Coding) Plan** to match the credentials your provider issued.
 2. Enter **Display Name** and **API BASE URL**. The name distinguishes this connection. Use the provider's API address rather than its website home page.
-3. Enter **API KEY** to enable the connection immediately, or leave it blank and add it in the detail view later. Saving a connection without a key does not make the service ready to use.
+3. You can leave **API KEY** blank and add it later in **Connection settings**. A connection saved without a key is disabled and is not ready to call a service.
 4. Scroll down to choose the **Supported Service Types** and **API Protocol** you need, then click **Save**.
-5. Select the connection in the list and check its models and credentials. Saving a connection and successfully verifying a model are separate steps.
+5. Select the saved connection and open **Connection settings** to check its endpoint and API key state. Saving a connection and successfully verifying a model are separate steps.
 
 ![Custom API editor showing access mode, display name, API address, optional key, and service types](/img/user-guide/settings/compute/compute-custom-en.png)
 
 If **Save** is disabled, fill in the name and address and select at least one service type. Click **Close editor** to collapse the form when you are not ready to submit.
+
+The example below was saved without a key. It is **Disabled**, and Connection settings shows **Not Configured** for API Key. The loopback endpoint is an example; replace it with the address of the service you actually run.
+
+![A saved example connection is Disabled, with API Key Not Configured and a local example endpoint in Connection settings](/img/user-guide/settings/compute/compute-saved-disabled-en.png)
+
+To remove a connection, select it, open **Connection settings → Delete Provider**, check the name, and click **Confirm Delete**. Remove only a connection you no longer need.
 
 :::tip Credentials and billing
 Keep API keys out of chats, screenshots, and public issue reports. Model verification and actual calls may incur provider charges; check your balance and billing plan first.
