@@ -14,6 +14,7 @@ Connect your scripts or services to DesireCore using the address and credentials
 
 | Goal | Requirements | Guide |
 |---|---|---|
+| Run a team exported from the UI on your backend | Node.js 22+, dedicated standalone instance and team application token | [Node.js SDK and team deployment](./15-node-sdk.md) |
 | Connect an instance | Administrator-provided HTTPS address and instance token | [Connection and authentication](./01-connection-and-auth.md) |
 | Submit conversations and follow results | Instance owner access, Agent ID, Node.js 22+ for the example | [Conversations and Runs](./04-conversations-and-runs.md) |
 | Read history, page through messages, and search | Instance owner access and a known Agent or Run | [Session history and messages](./08-session-history-and-messages.md) |
@@ -31,7 +32,7 @@ Connect your scripts or services to DesireCore using the address and credentials
 
 ## Credentials and results
 
-Agent Service uses `X-Agent-Service-Token`; external Webhooks use `Authorization: Bearer <Webhook secret>`. Model proxy credentials and Workflow Service tokens have their own scope. A provider API Key does not substitute for an instance credential.
+SDK applications use `X-DesireCore-App-Token`. Agent Service owner APIs use `X-Agent-Service-Token`. External Webhooks use `Authorization: Bearer <Webhook secret>`. Model proxy credentials and Workflow Service tokens have their own scope. A provider API Key does not substitute for an instance credential.
 
 A handshake `200` confirms the authenticated request. Query submission `202` and Webhook `200 accepted` acknowledge admission or receipt; follow the corresponding guide to observe completion and delivery. Conversation events use Socket.IO, while Workflow progress uses SSE.
 

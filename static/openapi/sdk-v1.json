@@ -1,0 +1,949 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "DesireCore standalone SDK",
+    "version": "1.0.0-preview.3",
+    "description": "应用授权下的独立单轮执行、原生对话与团队加载。超时仅停止本地等待，恢复先按原请求、团队和会话引用查询。"
+  },
+  "paths": {
+    "/api/sdk/v1/capabilities": {
+      "get": {
+        "operationId": "capabilities",
+        "security": [
+          {
+            "application": []
+          }
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "本实例针对当前凭据实际授予的能力和期限。凭据轮换不改变授权引用。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SdkV1Capabilities"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "公开错误只返回稳定代码和可用的恢复提示。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SdkV1Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/sdk/v1/agents": {
+      "get": {
+        "operationId": "agents",
+        "security": [
+          {
+            "application": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-DesireCore-Instance-Id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^inst_[A-Za-z0-9_-]{32}$",
+              "description": "稳定实例标识，独立于进程代际。"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-DesireCore-Subject-Ref",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^sdk_[A-Za-z0-9_-]{32}$",
+              "description": "稳定授权引用，只用于目标核对，不是凭据。"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "当前授权的最小公开 Agent 目录。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SdkV1Agents"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "公开错误只返回稳定代码和可用的恢复提示。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SdkV1Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/sdk/v1/teams/load": {
+      "post": {
+        "operationId": "loadTeam",
+        "security": [
+          {
+            "application": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-DesireCore-Instance-Id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^inst_[A-Za-z0-9_-]{32}$",
+              "description": "稳定实例标识，独立于进程代际。"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-DesireCore-Subject-Ref",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^sdk_[A-Za-z0-9_-]{32}$",
+              "description": "稳定授权引用，只用于目标核对，不是凭据。"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "description": "UI 导出的原始团队 ZIP。大小不得超过 64 MiB，摘要必须与授权一致。",
+          "content": {
+            "application/zip": {
+              "schema": {
+                "type": "string",
+                "format": "binary",
+                "x-maxBytes": 67108864
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "已核对原包身份且可以按团队作用域提交的加载回执。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SdkV1LoadedTeam"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "公开错误只返回稳定代码和可用的恢复提示。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SdkV1Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/sdk/v1/agents/{agentId}/requests": {
+      "post": {
+        "operationId": "submit",
+        "security": [
+          {
+            "application": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "agentId",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{1,128}$",
+              "description": "受本次授权约束的目标 Agent 标识。"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-DesireCore-Instance-Id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^inst_[A-Za-z0-9_-]{32}$",
+              "description": "稳定实例标识，独立于进程代际。"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-DesireCore-Subject-Ref",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^sdk_[A-Za-z0-9_-]{32}$",
+              "description": "稳定授权引用，只用于目标核对，不是凭据。"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-DesireCore-Prepared-At",
+            "required": false,
+            "description": "原请求准备时的服务端 Unix 毫秒时间。原生对话提交、查询与取消均须携带同一准备时间。用于拒绝读写后续复用同一 ID 的另一提交，不授予访问权限。",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-DesireCore-Conversation-Ref",
+            "required": false,
+            "description": "原生对话提交、查询、取消均须携带同一会话引用，提交时必须与正文 conversationRef 一致。独立单轮请求不携带。",
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{1,96}$",
+              "description": "调用方为同一对话保存的不透明标识。原生对话需显式授权，每轮使用新请求 ID，不填入业务正文或内部会话 ID。"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-DesireCore-Team-Id",
+            "required": false,
+            "description": "团队授权下提交、查询、取消均须携带同一团队标识，提交时必须与正文 teamId 一致。其他授权不得携带。",
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-z0-9]([a-z0-9-]*[a-z0-9])?$",
+              "description": "UI 导出的原始团队标识。必须与当前授权和运行话题所属团队一致。"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SdkV1Submit"
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "description": "原请求的接纳、执行和结果投影。仅 committed、completed 和 available 同时成立时可交付完整正文。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SdkV1Observation"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "公开错误只返回稳定代码和可用的恢复提示。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SdkV1Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/sdk/v1/agents/{agentId}/requests/{requestId}": {
+      "get": {
+        "operationId": "get",
+        "security": [
+          {
+            "application": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "agentId",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{1,128}$",
+              "description": "受本次授权约束的目标 Agent 标识。"
+            }
+          },
+          {
+            "in": "path",
+            "name": "requestId",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-][A-Za-z0-9_.:-]{0,127}$",
+              "description": "调用方在首次派发前保存的请求 ID。原请求重发沿用同一值，不含业务正文。"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-DesireCore-Instance-Id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^inst_[A-Za-z0-9_-]{32}$",
+              "description": "稳定实例标识，独立于进程代际。"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-DesireCore-Subject-Ref",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^sdk_[A-Za-z0-9_-]{32}$",
+              "description": "稳定授权引用，只用于目标核对，不是凭据。"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-DesireCore-Prepared-At",
+            "required": false,
+            "description": "原请求准备时的服务端 Unix 毫秒时间。原生对话提交、查询与取消均须携带同一准备时间。用于拒绝读写后续复用同一 ID 的另一提交，不授予访问权限。",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-DesireCore-Conversation-Ref",
+            "required": false,
+            "description": "原生对话提交、查询、取消均须携带同一会话引用，提交时必须与正文 conversationRef 一致。独立单轮请求不携带。",
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{1,96}$",
+              "description": "调用方为同一对话保存的不透明标识。原生对话需显式授权，每轮使用新请求 ID，不填入业务正文或内部会话 ID。"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-DesireCore-Team-Id",
+            "required": false,
+            "description": "团队授权下提交、查询、取消均须携带同一团队标识，提交时必须与正文 teamId 一致。其他授权不得携带。",
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-z0-9]([a-z0-9-]*[a-z0-9])?$",
+              "description": "UI 导出的原始团队标识。必须与当前授权和运行话题所属团队一致。"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "原请求的接纳、执行和结果投影。仅 committed、completed 和 available 同时成立时可交付完整正文。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SdkV1Observation"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "公开错误只返回稳定代码和可用的恢复提示。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SdkV1Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/sdk/v1/agents/{agentId}/requests/{requestId}/cancel": {
+      "post": {
+        "operationId": "cancel",
+        "security": [
+          {
+            "application": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "agentId",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{1,128}$",
+              "description": "受本次授权约束的目标 Agent 标识。"
+            }
+          },
+          {
+            "in": "path",
+            "name": "requestId",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-][A-Za-z0-9_.:-]{0,127}$",
+              "description": "调用方在首次派发前保存的请求 ID。原请求重发沿用同一值，不含业务正文。"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-DesireCore-Instance-Id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^inst_[A-Za-z0-9_-]{32}$",
+              "description": "稳定实例标识，独立于进程代际。"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-DesireCore-Subject-Ref",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^sdk_[A-Za-z0-9_-]{32}$",
+              "description": "稳定授权引用，只用于目标核对，不是凭据。"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-DesireCore-Prepared-At",
+            "required": false,
+            "description": "原请求准备时的服务端 Unix 毫秒时间。原生对话提交、查询与取消均须携带同一准备时间。用于拒绝读写后续复用同一 ID 的另一提交，不授予访问权限。",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-DesireCore-Conversation-Ref",
+            "required": false,
+            "description": "原生对话提交、查询、取消均须携带同一会话引用，提交时必须与正文 conversationRef 一致。独立单轮请求不携带。",
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{1,96}$",
+              "description": "调用方为同一对话保存的不透明标识。原生对话需显式授权，每轮使用新请求 ID，不填入业务正文或内部会话 ID。"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-DesireCore-Team-Id",
+            "required": false,
+            "description": "团队授权下提交、查询、取消均须携带同一团队标识，提交时必须与正文 teamId 一致。其他授权不得携带。",
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-z0-9]([a-z0-9-]*[a-z0-9])?$",
+              "description": "UI 导出的原始团队标识。必须与当前授权和运行话题所属团队一致。"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "仅针对本次请求的取消命令回执。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SdkV1Cancellation"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "公开错误只返回稳定代码和可用的恢复提示。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SdkV1Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "application": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-DesireCore-App-Token"
+      }
+    },
+    "schemas": {
+      "SdkV1Capabilities": {
+        "type": "object",
+        "description": "本实例针对当前凭据实际授予的能力和期限。凭据轮换不改变授权引用。",
+        "required": [
+          "instanceId",
+          "subjectRef",
+          "protocolVersion",
+          "serverTime",
+          "capabilities",
+          "maxInputBytes",
+          "maxOutputBytes",
+          "autoReplayRetentionMs",
+          "dedupRetentionMs",
+          "executionRetentionMs",
+          "resultRetentionMs"
+        ],
+        "properties": {
+          "instanceId": {
+            "type": "string",
+            "pattern": "^inst_[A-Za-z0-9_-]{32}$",
+            "description": "稳定实例标识，独立于进程代际。"
+          },
+          "subjectRef": {
+            "type": "string",
+            "pattern": "^sdk_[A-Za-z0-9_-]{32}$",
+            "description": "稳定授权引用，只用于目标核对，不是凭据。"
+          },
+          "protocolVersion": {
+            "type": "integer",
+            "const": 1,
+            "description": "SDK 传输协议主版本。"
+          },
+          "serverTime": {
+            "type": "string",
+            "format": "date-time",
+            "description": "当前服务器时刻。"
+          },
+          "requestTimeBinding": {
+            "type": "boolean",
+            "description": "支持按首次准备时的服务端时间排除 ID 重用后的后续提交。"
+          },
+          "nativeConversation": {
+            "type": "boolean",
+            "const": true,
+            "description": "当前应用获准使用原生对话。文件、工具和委派沿用实例及 Agent 的权限和审批。"
+          },
+          "team": {
+            "type": "object",
+            "required": [
+              "teamId",
+              "agentId",
+              "sha256"
+            ],
+            "description": "实例所有者为本应用核准的唯一团队、组长和 UI 导出包摘要。",
+            "properties": {
+              "teamId": {
+                "type": "string",
+                "pattern": "^[a-z0-9]([a-z0-9-]*[a-z0-9])?$",
+                "description": "UI 导出的原始团队标识。必须与当前授权和运行话题所属团队一致。"
+              },
+              "agentId": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_-]{1,128}$",
+                "description": "获准接收应用请求的团队组长。"
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$",
+                "description": "原始 ZIP 文件的 SHA-256，小写十六进制。"
+              }
+            }
+          },
+          "capabilities": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "description": "可执行操作，当前识别 submit、read、cancel。未列出的能力不得推定可用。"
+          },
+          "maxInputBytes": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991,
+            "description": "请求文本最大 UTF-8 字节数。"
+          },
+          "maxOutputBytes": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991,
+            "description": "可交付正文最大 UTF-8 字节数。"
+          },
+          "autoReplayRetentionMs": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991,
+            "description": "首次派发后的自动重放上限。0 禁止自动重放。"
+          },
+          "dedupRetentionMs": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991,
+            "description": "去重保护窗口，毫秒。在途请求持续保护。"
+          },
+          "executionRetentionMs": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991,
+            "description": "执行记录保留期，毫秒。"
+          },
+          "resultRetentionMs": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991,
+            "description": "正文保留期，毫秒。正文过期不改变执行事实。"
+          }
+        },
+        "if": {
+          "required": [
+            "team"
+          ]
+        },
+        "then": {
+          "required": [
+            "nativeConversation"
+          ]
+        }
+      },
+      "SdkV1Agents": {
+        "type": "object",
+        "required": [
+          "agents"
+        ],
+        "description": "当前授权的最小公开 Agent 目录。",
+        "properties": {
+          "agents": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "agentId"
+              ],
+              "properties": {
+                "agentId": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9_-]{1,128}$",
+                  "description": "受本次授权约束的目标 Agent 标识。"
+                },
+                "name": {
+                  "type": "string",
+                  "description": "Agent 公开显示名。"
+                }
+              }
+            }
+          }
+        }
+      },
+      "SdkV1LoadedTeam": {
+        "type": "object",
+        "required": [
+          "teamId",
+          "agentId",
+          "sha256",
+          "memberIds"
+        ],
+        "description": "已核对原包身份且可以按团队作用域提交的加载回执。",
+        "properties": {
+          "teamId": {
+            "type": "string",
+            "pattern": "^[a-z0-9]([a-z0-9-]*[a-z0-9])?$",
+            "description": "UI 导出的原始团队标识。必须与当前授权和运行话题所属团队一致。"
+          },
+          "agentId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{1,128}$",
+            "description": "获准接收应用请求的团队组长。"
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$",
+            "description": "原始 ZIP 文件的 SHA-256，小写十六进制。"
+          },
+          "memberIds": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{1,128}$",
+              "description": "受本次授权约束的目标 Agent 标识。"
+            },
+            "description": "团队成员 ID 列表，不含组长。组长负责委派，成员列表不授予额外的直接调用权限。"
+          }
+        }
+      },
+      "SdkV1Submit": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "requestId",
+          "input"
+        ],
+        "description": "提交一轮输入。仅在发现 nativeConversation 后可用 conversationRef 发起或继续原生对话。",
+        "properties": {
+          "requestId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-][A-Za-z0-9_.:-]{0,127}$",
+            "description": "调用方在首次派发前保存的请求 ID。原请求重发沿用同一值，不含业务正文。"
+          },
+          "conversationRef": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{1,96}$",
+            "description": "调用方为同一对话保存的不透明标识。原生对话需显式授权，每轮使用新请求 ID，不填入业务正文或内部会话 ID。"
+          },
+          "teamId": {
+            "type": "string",
+            "pattern": "^[a-z0-9]([a-z0-9-]*[a-z0-9])?$",
+            "description": "UI 导出的原始团队标识。必须与当前授权和运行话题所属团队一致。"
+          },
+          "input": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S",
+            "description": "冻结的非空原始文本。UTF-8 字节上限由能力接口公布。"
+          }
+        },
+        "if": {
+          "required": [
+            "teamId"
+          ]
+        },
+        "then": {
+          "required": [
+            "conversationRef"
+          ]
+        }
+      },
+      "SdkV1Observation": {
+        "type": "object",
+        "required": [
+          "requestId",
+          "admission",
+          "execution",
+          "result"
+        ],
+        "description": "原请求的接纳、执行和结果投影。仅 committed、completed 和 available 同时成立时可交付完整正文。",
+        "properties": {
+          "requestId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-][A-Za-z0-9_.:-]{0,127}$",
+            "description": "调用方在首次派发前保存的请求 ID。原请求重发沿用同一值，不含业务正文。"
+          },
+          "admission": {
+            "type": "string",
+            "enum": [
+              "reserved",
+              "committed",
+              "absent",
+              "unknown"
+            ],
+            "description": "占位、持久提交、观察时未发现记录或证据不足。absent 本身不允许重放。"
+          },
+          "execution": {
+            "type": "string",
+            "enum": [
+              "queued",
+              "running",
+              "awaiting_approval",
+              "completed",
+              "failed",
+              "cancelled",
+              "interrupted",
+              "unknown"
+            ],
+            "description": "原轮次的执行事实，缺少精确证据时为 unknown。"
+          },
+          "result": {
+            "description": "只交付本轮的最终文本。部分、过期、不可用或未知时不含正文。",
+            "oneOf": [
+              {
+                "type": "object",
+                "required": [
+                  "status",
+                  "type",
+                  "text"
+                ],
+                "properties": {
+                  "status": {
+                    "const": "available"
+                  },
+                  "type": {
+                    "const": "text"
+                  },
+                  "text": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "required": [
+                  "status"
+                ],
+                "properties": {
+                  "status": {
+                    "type": "string",
+                    "enum": [
+                      "pending",
+                      "partial",
+                      "expired",
+                      "unavailable",
+                      "unknown"
+                    ]
+                  }
+                }
+              }
+            ]
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[A-Za-z0-9_.:-]+$",
+            "description": "不含路径与原文的稳定原因代码。"
+          },
+          "cancelStatus": {
+            "type": "string",
+            "enum": [
+              "requested",
+              "already_terminal",
+              "unconfirmed"
+            ],
+            "description": "取消命令的回执。持久登记、已有终态或未确认，均不能据此推断已中止。"
+          },
+          "retryAfterMs": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991,
+            "description": "再次查询前最短等待时间，毫秒。"
+          },
+          "replayAllowed": {
+            "type": "boolean",
+            "description": "仅允许在有效窗口内原样重发，缺省禁止。"
+          },
+          "replayUntil": {
+            "type": "string",
+            "format": "date-time",
+            "description": "服务端允许自动重放的截止时刻。"
+          },
+          "dedupUntil": {
+            "type": "string",
+            "format": "date-time",
+            "description": "去重保护截止时刻。"
+          },
+          "executionExpiresAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "执行记录保留截止时刻。"
+          },
+          "resultExpiresAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "正文保留截止时刻。"
+          }
+        },
+        "if": {
+          "properties": {
+            "result": {
+              "properties": {
+                "status": {
+                  "const": "available"
+                }
+              }
+            }
+          }
+        },
+        "then": {
+          "properties": {
+            "admission": {
+              "const": "committed"
+            },
+            "execution": {
+              "const": "completed"
+            }
+          }
+        }
+      },
+      "SdkV1Cancellation": {
+        "type": "object",
+        "required": [
+          "requestId",
+          "status"
+        ],
+        "description": "仅针对本次请求的取消命令回执。",
+        "properties": {
+          "requestId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-][A-Za-z0-9_.:-]{0,127}$",
+            "description": "调用方在首次派发前保存的请求 ID。原请求重发沿用同一值，不含业务正文。"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "requested",
+              "already_terminal",
+              "unconfirmed"
+            ],
+            "description": "取消命令的回执。持久登记、已有终态或未确认，均不能据此推断已中止。"
+          }
+        }
+      },
+      "SdkV1Error": {
+        "type": "object",
+        "required": [
+          "code"
+        ],
+        "description": "公开错误只返回稳定代码和可用的恢复提示。",
+        "properties": {
+          "code": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[A-Za-z0-9_.:-]+$",
+            "description": "同 ID 不同内容为 REQUEST_BODY_MISMATCH。团队包无效、已有内容冲突、团队尚未就绪、目标不符分别为 SDK_TEAM_INVALID、SDK_TEAM_CONFLICT、SDK_TEAM_NOT_READY、SDK_TEAM_MISMATCH。"
+          },
+          "requestId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-][A-Za-z0-9_.:-]{0,127}$",
+            "description": "调用方在首次派发前保存的请求 ID。原请求重发沿用同一值，不含业务正文。"
+          },
+          "retryAfterMs": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991,
+            "description": "再次查询前最短等待时间，毫秒。"
+          },
+          "action": {
+            "type": "string",
+            "enum": [
+              "query",
+              "retry_later",
+              "stop"
+            ],
+            "description": "只读查询、稍后重试或停止。不直接授权重发。"
+          }
+        }
+      }
+    }
+  },
+  "x-service": "agent-service",
+  "x-source": {
+    "repository": "desirecore/desirecore",
+    "revision": "bca61fdbad6fd071eabf817f763c92d381426733"
+  }
+}

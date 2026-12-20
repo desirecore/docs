@@ -7,11 +7,24 @@ sidebar_position: 7
 
 # OpenAPI download
 
-Import the JSON file below into an API tool that supports [OpenAPI 3.1](https://spec.openapis.org/oas/v3.1.0.html) to inspect parameters, responses, and authentication requirements. Request and response schemas declare the JSON Schema Draft 7 dialect. The file describes only the published HTTP endpoints listed in the table.
+Import the JSON file below into an API tool that supports [OpenAPI 3.1](https://spec.openapis.org/oas/v3.1.0.html) to inspect parameters, responses, and authentication requirements. Each file covers only the HTTP endpoints listed in the table. Use the JSON Schema dialect specified in the corresponding file.
 
 **[Download Agent Service OpenAPI JSON](pathname:///openapi/agent-service.json)**
 
 Also available: **[model protocol proxy OpenAPI JSON](pathname:///openapi/compat-proxy.json)** and **[Workflow Service OpenAPI JSON](pathname:///openapi/workflow-service.json)**. Each file uses its own service address and credential.
+
+## Node.js SDK application endpoints
+
+**[Download SDK v1 OpenAPI JSON](pathname:///openapi/sdk-v1.json)**. Use the primary standalone HTTPS origin and an application token with the required operations. Team loading and request operations bind the target through `X-DesireCore-Instance-Id` and `X-DesireCore-Subject-Ref`. Team submission, lookup and cancellation also require the original `X-DesireCore-Team-Id`, `X-DesireCore-Conversation-Ref` and `X-DesireCore-Prepared-At`. See [Node.js SDK and team deployment](./15-node-sdk.md).
+
+| Method and path | Purpose |
+|---|---|
+| `GET /api/sdk/v1/capabilities` | Check the instance, application subject, capabilities, team binding and retention windows |
+| `GET /api/sdk/v1/agents` | List installed Agents available as direct entry points |
+| `POST /api/sdk/v1/teams/load` | Upload the original owner-approved ZIP (`application/zip`) |
+| `POST /api/sdk/v1/agents/{agentId}/requests` | Submit a request and inspect admission |
+| `GET /api/sdk/v1/agents/{agentId}/requests/{requestId}` | Look up execution and results using the original reference |
+| `POST /api/sdk/v1/agents/{agentId}/requests/{requestId}/cancel` | Request cancellation and check the final outcome separately |
 
 ## Agent Service coverage
 
@@ -102,11 +115,12 @@ Replace the example server `https://your-instance.example` with the instance HTT
 
 | Authentication scheme in the file | Credential | How to send it |
 |---|---|---|
+| `application` | Application token for a trusted backend | `X-DesireCore-App-Token: <app-token>` |
 | `InstanceToken` | Existing instance access token | `X-Agent-Service-Token: <instance token>` |
 | `WebhookSecret` | Dedicated secret for the target Agent Webhook | `Authorization: Bearer <Webhook secret>` |
 | `SignedMediaSignature` | Short-lived signature returned by the media access endpoint | URL query parameter `signature`, together with `expires` |
 
-The table applies to the Agent Service file. Select the scheme required by the operation. Provider API keys let DesireCore connect to model providers; the proxy and Workflow files use their own addresses and authentication schemes.
+The table applies to the Agent Service and SDK v1 files. Select the scheme required by the operation. Provider API keys let DesireCore connect to model providers; the proxy and Workflow files use their own addresses and authentication schemes.
 
 ## Interpret responses correctly
 

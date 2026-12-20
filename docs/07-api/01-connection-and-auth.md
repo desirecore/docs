@@ -30,6 +30,7 @@ keywords: [API, standalone, Agent Service, 实例令牌, 认证, client-handshak
 | 你要做什么 | 使用的凭据 | 发送方式 |
 |---|---|---|
 | 以部署所有者身份调用实例 API | 实例访问令牌 | `X-Agent-Service-Token: <实例令牌>` |
+| 通过 [Node.js SDK](./15-node-sdk.md) 运行已授权的智能体或团队 | 应用令牌 | `X-DesireCore-App-Token: <应用令牌>` |
 | 从外部服务触发管理员已配置并验证的 Agent Webhook | 管理员提供的目标 Agent Webhook secret | `Authorization: Bearer <Webhook secret>` |
 | 让 DesireCore 连接模型供应商 | 供应商 API Key | 在[配置 API Key](../01-getting-started/04-configure-api-key.md)中设置 |
 

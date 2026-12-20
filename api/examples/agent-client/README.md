@@ -1,5 +1,9 @@
 # DesireCore Node client examples
 
+The standalone [team SDK example](./sdk-team.mjs) uses a dedicated application grant in `DESIRECORE_APP_TOKEN`. Follow the [SDK guide](../../../i18n/en/docusaurus-plugin-content-docs/current/07-api/15-node-sdk.md) to install the closed-source npm client beside that script and load a reviewed team bundle. Keep the owner token out of the application.
+
+## Instance owner examples
+
 These examples call an administrator's existing standalone Agent Service. Obtain its HTTPS origin and existing owner token from the administrator. The conversation client also needs a target Agent ID, a working model configuration and permissions appropriate for the prompt; it uses the same owner credential for HTTP and Socket.IO. Read examples use HTTP and do not require a model call. The explicit management commands below can modify instance state.
 
 Use Node.js 22 or newer. Install dependencies **in this directory**, independently of the documentation website:

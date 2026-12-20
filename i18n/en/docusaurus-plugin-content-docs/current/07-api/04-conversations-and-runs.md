@@ -8,6 +8,8 @@ keywords: [API, Agent, Run, Receipt, conversation, runtime state, pagination]
 
 # Conversations and Runs
 
+For backend team integration, request lookup and cancellation with an application token, use the [Node.js SDK](./15-node-sdk.md).
+
 Deployment owners can query Agents and execution records in their own standalone instance to select a target Agent, observe a known Run, and read execution receipts. See [Connect to an Instance and Authenticate](./01-connection-and-auth.md) for the address and instance token. All read requests below use `X-Agent-Service-Token`.
 
 ## Read Scope
