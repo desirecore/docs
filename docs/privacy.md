@@ -4,6 +4,8 @@ sidebar_position: 4
 
 # 隐私政策
 
+Android 客户端请阅读 [DesireCore Android 隐私政策](./android-privacy.md)。
+
 当前版本：v4
 
 最后更新：2026年10月6日

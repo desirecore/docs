@@ -4,6 +4,8 @@ sidebar_position: 4
 
 # Privacy Policy
 
+For the Android client, see the [DesireCore Android Privacy Policy](./android-privacy.md).
+
 Current Version: v4
 
 Last updated: October 6, 2026
