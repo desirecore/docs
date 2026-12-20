@@ -8,6 +8,8 @@ keywords: [API, 智能体, Run, Receipt, 对话, 运行状态, 分页]
 
 # 对话与运行记录
 
+需要在业务后台接入团队、按原请求查询结果或取消执行时，请使用[面向应用的 Node.js SDK](./15-node-sdk.md) 和应用令牌。
+
 部署所有者可以查询自己的 standalone 实例中的智能体和运行记录，用于选择目标智能体、观察已知 Run 和读取执行回执。地址与实例令牌的取得方式见[连接实例与认证](./01-connection-and-auth.md)。以下只读请求均使用 `X-Agent-Service-Token`。
 
 ## 读取范围

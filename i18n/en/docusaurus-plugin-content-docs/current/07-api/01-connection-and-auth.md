@@ -30,6 +30,7 @@ For example, use `https://agent.example.com` as `BASE_URL` if that is the public
 | What you want to do | Credential | How to send it |
 |---|---|---|
 | Call instance APIs as the deployment owner | Instance access token | `X-Agent-Service-Token: <instance-token>` |
+| Use the [Node.js SDK](./15-node-sdk.md) to run an authorized Agent or team | Application token | `X-DesireCore-App-Token: <app-token>` |
 | Trigger an Agent Webhook configured and verified by an administrator | The target Agent's Webhook secret supplied by the administrator | `Authorization: Bearer <webhook-secret>` |
 | Connect DesireCore to a model provider | Provider API key | Configure it in [Configure API Key](../01-getting-started/04-configure-api-key.md) |
 

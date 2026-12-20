@@ -14,6 +14,7 @@ keywords: [API, 集成, Webhook, Agent Service, 接入, 认证]
 
 | 你想做什么 | 所需条件 | 阅读指南 |
 |---|---|---|
+| 在业务后台运行 UI 导出的智能体团队 | Node.js 22+、客户专用 standalone 实例、团队应用令牌 | [Node.js SDK 与团队部署](./15-node-sdk.md) |
 | 用自己的程序连接实例 | 管理员提供 HTTPS 地址和实例访问令牌 | [连接与认证](./01-connection-and-auth.md) |
 | 提交对话并观察结果 | 实例所有者访问权限、Agent ID；运行示例需要 Node.js 22+ | [对话与 Run](./04-conversations-and-runs.md) |
 | 读取历史、分页消息与搜索 | 实例所有者访问权限、已知 Agent 或 Run | [会话历史与消息](./08-session-history-and-messages.md) |
@@ -31,7 +32,7 @@ keywords: [API, 集成, Webhook, Agent Service, 接入, 认证]
 
 ## 凭据与结果
 
-Agent Service 使用 `X-Agent-Service-Token`，外部 Webhook 使用 `Authorization: Bearer <Webhook secret>`。模型代理和 Workflow Service 各有独立凭据与权限范围；模型供应商 API Key 不能代替实例访问令牌。
+SDK 应用使用 `X-DesireCore-App-Token`。Agent Service 所有者接口使用 `X-Agent-Service-Token`，外部 Webhook 使用 `Authorization: Bearer <Webhook secret>`。模型代理和 Workflow Service 各有独立凭据与权限范围；模型供应商 API Key 不能代替实例访问令牌。
 
 握手的 `200` 证明该次请求已通过认证。对话提交的 `202` 和 Webhook 的 `200 accepted` 表示接纳或接收，应按对应指南观察完成与交付。对话事件使用 Socket.IO，工作流进度使用 SSE。
 

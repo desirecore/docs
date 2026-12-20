@@ -82,6 +82,11 @@
       "id": "api/instance-management",
       "file": "docs/07-api/14-instance-management.md",
       "slug": "/api/instance-management"
+    },
+    {
+      "id": "api/node-sdk",
+      "file": "docs/07-api/15-node-sdk.md",
+      "slug": "/api/node-sdk"
     }
   ],
   "endpoints": [
@@ -2522,6 +2527,258 @@
       "spec": "static/openapi/agent-service.json",
       "securitySchemes": [
         "InstanceToken"
+      ]
+    },
+    {
+      "operationId": "capabilities",
+      "service": "agent-service",
+      "method": "GET",
+      "path": "/api/sdk/v1/capabilities",
+      "doc": "api/node-sdk",
+      "deploymentModes": [
+        "standalone-https"
+      ],
+      "authentication": "X-DesireCore-App-Token issued to the backend application by the instance owner.",
+      "permissions": "An active application grant. This is the discovery step before binding the client to its instance and subject.",
+      "resultDelivery": "HTTP 200 with granted operations, limits, server time and optional native conversation and team identity.",
+      "source": {
+        "repository": "desirecore/desirecore",
+        "revision": "bca61fdbad6fd071eabf817f763c92d381426733",
+        "files": [
+          "packages/agent-service/src/http-server.ts",
+          "packages/agent-service/src/auth/sdk-grants.ts",
+          "packages/agent-service/src/auth/sdk-http.ts",
+          "packages/agent-service/src/routes/sdk-v1/index.ts",
+          "packages/agent-service/src/routes/sdk-v1/source.ts",
+          "packages/sdk/openapi/v1.json"
+        ]
+      },
+      "schemaRefs": [
+        "packages/schemas/src/public-sdk/v1/index.ts",
+        "packages/schemas/src/agent-service/sdk-grants.ts"
+      ],
+      "effectiveVersion": null,
+      "versionEvidence": null,
+      "verification": {
+        "record": "api/README.md",
+        "sdkVersion": "0.0.0-preview.5",
+        "sdkOpenApiSha256": "acb3432b02d6632692e6010fe9023d2447424e30934521ff217c7fa465c43273",
+        "scope": "Reviewed SDK v1 OpenAPI and standalone HTTPS route contract. The offline site checks do not execute a live deployment."
+      },
+      "spec": "static/openapi/sdk-v1.json",
+      "securitySchemes": [
+        "application"
+      ]
+    },
+    {
+      "operationId": "agents",
+      "service": "agent-service",
+      "method": "GET",
+      "path": "/api/sdk/v1/agents",
+      "doc": "api/node-sdk",
+      "deploymentModes": [
+        "standalone-https"
+      ],
+      "authentication": "X-DesireCore-App-Token issued to the backend application by the instance owner.",
+      "permissions": "An active application grant bound to the instance ID and subject reference returned by discovery.",
+      "resultDelivery": "HTTP 200 with the existing Agent IDs available for direct calls under this grant.",
+      "source": {
+        "repository": "desirecore/desirecore",
+        "revision": "bca61fdbad6fd071eabf817f763c92d381426733",
+        "files": [
+          "packages/agent-service/src/http-server.ts",
+          "packages/agent-service/src/auth/sdk-grants.ts",
+          "packages/agent-service/src/auth/sdk-http.ts",
+          "packages/agent-service/src/routes/sdk-v1/index.ts",
+          "packages/agent-service/src/agent/agent-exists.ts",
+          "packages/sdk/openapi/v1.json"
+        ]
+      },
+      "schemaRefs": [
+        "packages/schemas/src/public-sdk/v1/index.ts",
+        "packages/schemas/src/agent-service/sdk-grants.ts"
+      ],
+      "effectiveVersion": null,
+      "versionEvidence": null,
+      "verification": {
+        "record": "api/README.md",
+        "sdkVersion": "0.0.0-preview.5",
+        "scope": "Reviewed SDK v1 OpenAPI and standalone HTTPS route contract. The offline site checks do not execute a live deployment."
+      },
+      "spec": "static/openapi/sdk-v1.json",
+      "securitySchemes": [
+        "application"
+      ]
+    },
+    {
+      "operationId": "loadTeam",
+      "service": "agent-service",
+      "method": "POST",
+      "path": "/api/sdk/v1/teams/load",
+      "doc": "api/node-sdk",
+      "deploymentModes": [
+        "standalone-https"
+      ],
+      "authentication": "X-DesireCore-App-Token issued to the backend application by the instance owner.",
+      "permissions": "Submit permission and a dedicated native conversation grant bound to the instance, subject, team, supervisor and approved ZIP digest.",
+      "resultDelivery": "HTTP 200 after verifying the deployment. The receipt identifies the supervisor, other members, team and archive digest. Reloading preserves runtime changes.",
+      "source": {
+        "repository": "desirecore/desirecore",
+        "revision": "bca61fdbad6fd071eabf817f763c92d381426733",
+        "files": [
+          "packages/agent-service/src/http-server.ts",
+          "packages/agent-service/src/auth/sdk-grants.ts",
+          "packages/agent-service/src/auth/sdk-http.ts",
+          "packages/agent-service/src/routes/sdk-v1/index.ts",
+          "packages/agent-service/src/routes/sdk-v1/team.ts",
+          "packages/agent-service/src/storage/sdk-team-import.ts",
+          "packages/agent-service/src/storage/sdk-team-admission.ts",
+          "packages/agent-service/src/storage/sdk-team-archive.ts",
+          "packages/sdk/openapi/v1.json"
+        ]
+      },
+      "schemaRefs": [
+        "packages/schemas/src/public-sdk/v1/index.ts",
+        "packages/schemas/src/agent-service/sdk-grants.ts"
+      ],
+      "effectiveVersion": null,
+      "versionEvidence": null,
+      "verification": {
+        "record": "api/README.md",
+        "sdkVersion": "0.0.0-preview.5",
+        "scope": "Reviewed SDK v1 OpenAPI and standalone HTTPS route contract. The offline site checks do not execute a live deployment."
+      },
+      "spec": "static/openapi/sdk-v1.json",
+      "securitySchemes": [
+        "application"
+      ]
+    },
+    {
+      "operationId": "submit",
+      "service": "agent-service",
+      "method": "POST",
+      "path": "/api/sdk/v1/agents/:agentId/requests",
+      "doc": "api/node-sdk",
+      "deploymentModes": [
+        "standalone-https"
+      ],
+      "authentication": "X-DesireCore-App-Token issued to the backend application by the instance owner.",
+      "permissions": "Submit permission for the selected Agent, instance and subject. Native turns bind the prepared time and conversation reference. Team turns also bind the approved team and supervisor.",
+      "resultDelivery": "HTTP 202 reports admission. Observe execution and the result separately using the original request.",
+      "source": {
+        "repository": "desirecore/desirecore",
+        "revision": "bca61fdbad6fd071eabf817f763c92d381426733",
+        "files": [
+          "packages/agent-service/src/http-server.ts",
+          "packages/agent-service/src/auth/sdk-grants.ts",
+          "packages/agent-service/src/auth/sdk-http.ts",
+          "packages/agent-service/src/routes/sdk-v1/index.ts",
+          "packages/agent-service/src/routes/sdk-v1/source.ts",
+          "packages/agent-service/src/routes/sdk-v1/team.ts",
+          "packages/agent-service/src/routes/sdk-v1/requests.ts",
+          "packages/agent-service/src/query/sdk-execution.ts",
+          "packages/sdk/openapi/v1.json"
+        ]
+      },
+      "schemaRefs": [
+        "packages/schemas/src/public-sdk/v1/index.ts",
+        "packages/schemas/src/agent-service/sdk-grants.ts"
+      ],
+      "effectiveVersion": null,
+      "versionEvidence": null,
+      "verification": {
+        "record": "api/README.md",
+        "sdkVersion": "0.0.0-preview.5",
+        "scope": "Reviewed SDK v1 OpenAPI and standalone HTTPS route contract. The offline site checks do not execute a live deployment."
+      },
+      "spec": "static/openapi/sdk-v1.json",
+      "securitySchemes": [
+        "application"
+      ]
+    },
+    {
+      "operationId": "get",
+      "service": "agent-service",
+      "method": "GET",
+      "path": "/api/sdk/v1/agents/:agentId/requests/:requestId",
+      "doc": "api/node-sdk",
+      "deploymentModes": [
+        "standalone-https"
+      ],
+      "authentication": "X-DesireCore-App-Token issued to the backend application by the instance owner.",
+      "permissions": "Read permission for the original Agent, instance and subject. Preserve the original time, conversation and team references when present.",
+      "resultDelivery": "HTTP 200 with admission, execution and result observations for this request. An unknown outcome does not authorize replay.",
+      "source": {
+        "repository": "desirecore/desirecore",
+        "revision": "bca61fdbad6fd071eabf817f763c92d381426733",
+        "files": [
+          "packages/agent-service/src/http-server.ts",
+          "packages/agent-service/src/auth/sdk-grants.ts",
+          "packages/agent-service/src/auth/sdk-http.ts",
+          "packages/agent-service/src/routes/sdk-v1/index.ts",
+          "packages/agent-service/src/routes/sdk-v1/source.ts",
+          "packages/agent-service/src/routes/sdk-v1/team.ts",
+          "packages/agent-service/src/routes/sdk-v1/requests.ts",
+          "packages/agent-service/src/query/sdk-result.ts",
+          "packages/sdk/openapi/v1.json"
+        ]
+      },
+      "schemaRefs": [
+        "packages/schemas/src/public-sdk/v1/index.ts",
+        "packages/schemas/src/agent-service/sdk-grants.ts"
+      ],
+      "effectiveVersion": null,
+      "versionEvidence": null,
+      "verification": {
+        "record": "api/README.md",
+        "sdkVersion": "0.0.0-preview.5",
+        "scope": "Reviewed SDK v1 OpenAPI and standalone HTTPS route contract. The offline site checks do not execute a live deployment."
+      },
+      "spec": "static/openapi/sdk-v1.json",
+      "securitySchemes": [
+        "application"
+      ]
+    },
+    {
+      "operationId": "cancel",
+      "service": "agent-service",
+      "method": "POST",
+      "path": "/api/sdk/v1/agents/:agentId/requests/:requestId/cancel",
+      "doc": "api/node-sdk",
+      "deploymentModes": [
+        "standalone-https"
+      ],
+      "authentication": "X-DesireCore-App-Token issued to the backend application by the instance owner.",
+      "permissions": "Cancel permission for the original Agent, instance and subject. Preserve the original time, conversation and team references when present.",
+      "resultDelivery": "HTTP 200 with a cancellation receipt. Query the original request for the final outcome. Completed effects remain in place.",
+      "source": {
+        "repository": "desirecore/desirecore",
+        "revision": "bca61fdbad6fd071eabf817f763c92d381426733",
+        "files": [
+          "packages/agent-service/src/http-server.ts",
+          "packages/agent-service/src/auth/sdk-grants.ts",
+          "packages/agent-service/src/auth/sdk-http.ts",
+          "packages/agent-service/src/routes/sdk-v1/index.ts",
+          "packages/agent-service/src/routes/sdk-v1/source.ts",
+          "packages/agent-service/src/routes/sdk-v1/team.ts",
+          "packages/agent-service/src/routes/sdk-v1/requests.ts",
+          "packages/sdk/openapi/v1.json"
+        ]
+      },
+      "schemaRefs": [
+        "packages/schemas/src/public-sdk/v1/index.ts",
+        "packages/schemas/src/agent-service/sdk-grants.ts"
+      ],
+      "effectiveVersion": null,
+      "versionEvidence": null,
+      "verification": {
+        "record": "api/README.md",
+        "sdkVersion": "0.0.0-preview.5",
+        "scope": "Reviewed SDK v1 OpenAPI and standalone HTTPS route contract. The offline site checks do not execute a live deployment."
+      },
+      "spec": "static/openapi/sdk-v1.json",
+      "securitySchemes": [
+        "application"
       ]
     }
   ]

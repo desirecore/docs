@@ -164,6 +164,24 @@ function checkQuerySchemas(spec, catalog) {
     schemaRef(spec.paths[path]?.post?.responses?.[202], 'QueryAdmission')
 }
 
+// Only the two publication metadata fields may differ from the SDK's generated OpenAPI file.
+function checkSdkContract(spec, selected) {
+  const { 'x-service': service, 'x-source': source, ...published } = spec
+  const expected = selected.find(endpoint => endpoint.operationId === 'capabilities')?.verification?.sdkOpenApiSha256
+  const original = JSON.stringify(published, null, 2) + '\n'
+  if (createHash('sha256').update(original).digest('hex') !== expected)
+    fail('SDK OpenAPI differs from the reviewed package contract')
+  if (service !== 'agent-service' || !source?.revision)
+    fail('SDK OpenAPI needs Agent Service provenance')
+  const auth = spec.components?.securitySchemes?.application
+  if (auth?.type !== 'apiKey' || auth.in !== 'header' || auth.name !== 'X-DesireCore-App-Token')
+    fail('SDK operations require the X-DesireCore-App-Token header')
+  for (const endpoint of selected) {
+    if (endpoint.securitySchemes?.length !== 1 || endpoint.securitySchemes[0] !== 'application')
+      fail(endpoint.operationId + ': SDK operations only accept the application credential')
+  }
+}
+
 async function checkSpecs(catalog, pages) {
   const specFiles = [...new Set(catalog.endpoints.map(endpoint => endpoint.spec).filter(Boolean))]
   let operationCount = 0
@@ -177,6 +195,7 @@ async function checkSpecs(catalog, pages) {
     checkReferences(spec, spec, file)
     if (file === 'static/openapi/agent-service.json') checkQuerySchemas(spec, catalog)
     const selected = catalog.endpoints.filter(endpoint => endpoint.spec === file)
+    if (file === 'static/openapi/sdk-v1.json') checkSdkContract(spec, selected)
     const operations = new Map()
     for (const [route, item] of Object.entries(spec.paths)) {
       if (!route.startsWith('/') || !isRecord(item)) { fail(`${file}: invalid path item ${route}`); continue }
@@ -239,7 +258,7 @@ async function checkSpecs(catalog, pages) {
 }
 
 async function checkClientExampleMirror() {
-  for (const [maintained, published] of [['client.mjs', 'agent-client.mjs'], ['history.mjs', 'history.mjs'], ['attachments.mjs', 'attachments.mjs'], ['observe.mjs', 'observe.mjs'], ['taskboards.mjs', 'taskboards.mjs'], ['s3.mjs', 's3.mjs'], ['workers.mjs', 'workers.mjs'], ['admin.mjs', 'admin.mjs']]) {
+  for (const [maintained, published] of [['client.mjs', 'agent-client.mjs'], ['history.mjs', 'history.mjs'], ['attachments.mjs', 'attachments.mjs'], ['observe.mjs', 'observe.mjs'], ['taskboards.mjs', 'taskboards.mjs'], ['s3.mjs', 's3.mjs'], ['workers.mjs', 'workers.mjs'], ['admin.mjs', 'admin.mjs'], ['sdk-team.mjs', 'sdk-team.mjs']]) {
     const sourceFile = `api/examples/agent-client/${maintained}`
     const source = await readBytes(sourceFile)
     const downloadFile = `static/api-examples/${published}`

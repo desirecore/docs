@@ -7,11 +7,24 @@ sidebar_position: 7
 
 # OpenAPI 下载
 
-你可以把下面的 JSON 文件导入支持 [OpenAPI 3.1](https://spec.openapis.org/oas/v3.1.0.html) 的 API 工具，查看参数、响应和认证要求。请求与响应声明使用 JSON Schema Draft 7 方言；文件只描述表中列出的公开 HTTP 端点。
+你可以把下面的 JSON 文件导入支持 [OpenAPI 3.1](https://spec.openapis.org/oas/v3.1.0.html) 的 API 工具，查看参数、响应和认证要求。各文件只描述表中列出的公开 HTTP 端点。请以对应文件声明的 JSON Schema 方言为准。
 
 **[下载 Agent Service OpenAPI JSON](pathname:///openapi/agent-service.json)**
 
-另外提供 **[模型协议代理 OpenAPI JSON](pathname:///openapi/compat-proxy.json)** 和 **[Workflow Service OpenAPI JSON](pathname:///openapi/workflow-service.json)**。三份文件各自使用对应服务的地址与凭据。
+另外提供 **[模型协议代理 OpenAPI JSON](pathname:///openapi/compat-proxy.json)** 和 **[Workflow Service OpenAPI JSON](pathname:///openapi/workflow-service.json)**。按文件选择对应的地址和凭据。
+
+## Node.js SDK 应用接口
+
+**[下载 SDK v1 OpenAPI JSON](pathname:///openapi/sdk-v1.json)**。使用 standalone 主 HTTPS 地址与应用令牌。授权须包含目标操作。团队加载和请求操作通过 `X-DesireCore-Instance-Id` 与 `X-DesireCore-Subject-Ref` 核对目标。团队请求的提交、查询和取消均须带原 `X-DesireCore-Team-Id`、`X-DesireCore-Conversation-Ref` 和 `X-DesireCore-Prepared-At`。见 [Node.js SDK 与团队部署](./15-node-sdk.md)。
+
+| 方法与路径 | 用途 |
+|---|---|
+| `GET /api/sdk/v1/capabilities` | 核对实例、应用主体、能力、团队绑定和保留期限 |
+| `GET /api/sdk/v1/agents` | 列出授权允许直接调用的已安装智能体 |
+| `POST /api/sdk/v1/teams/load` | 上传所有者已核准的原始 ZIP（`application/zip`） |
+| `POST /api/sdk/v1/agents/{agentId}/requests` | 提交请求并检查接纳结果 |
+| `GET /api/sdk/v1/agents/{agentId}/requests/{requestId}` | 按原引用查询执行状态和结果 |
+| `POST /api/sdk/v1/agents/{agentId}/requests/{requestId}/cancel` | 请求取消，随后查询终态 |
 
 ## Agent Service 覆盖范围
 
@@ -102,11 +115,12 @@ sidebar_position: 7
 
 | 文件中的认证方案 | 提供什么 | 发送方式 |
 |---|---|---|
+| `application` | 受信后台的应用令牌 | `X-DesireCore-App-Token: <应用令牌>` |
 | `InstanceToken` | 已有实例访问令牌 | `X-Agent-Service-Token: <实例令牌>` |
 | `WebhookSecret` | 目标智能体的专用 Webhook 密钥 | `Authorization: Bearer <Webhook 密钥>` |
 | `SignedMediaSignature` | 媒体签发接口返回的短期签名 | URL 查询参数 `signature`，并保留 `expires` |
 
-上表适用于 Agent Service 文件。根据具体操作选择对应的方案。供应商 API Key 用于 DesireCore 连接模型供应商；模型代理和 Workflow 文件使用各自的地址与认证方案。
+上表适用于 Agent Service 与 SDK v1 文件。根据具体操作选择对应的方案。供应商 API Key 用于 DesireCore 连接模型供应商；模型代理和 Workflow 文件使用各自的地址与认证方案。
 
 ## 使用文件时注意响应含义
 
