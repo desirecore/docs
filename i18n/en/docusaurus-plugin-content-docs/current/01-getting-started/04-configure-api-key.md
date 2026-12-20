@@ -6,42 +6,21 @@ keywords: [API Key, configuration, OpenAI, Claude, DeepSeek, Gemini, SiliconFlow
 
 # Configure API Key
 
-DesireCore is a local-first application: core data is stored locally by default. AI capability can be connected either by signing in for DesireCore official cloud compute or by configuring your own API key. A self-managed key remains useful for advanced and enterprise users, but it is no longer the only way to start.
+Use your own API key for a provider, or connect to a local Ollama service without a key. If official cloud compute is already available to your account, you do not need another key. See [User Profile](../02-user-guide/10-settings/07-user-profile.md) for account and cloud features.
 
-## Quick Start: Cloud Compute or Your Own Key
-
-| Method | Best for | Description |
-|--------|----------|-------------|
-| Official cloud compute | Users who do not want to register with each model provider first | Sign in to bind the `desirecore-cloud` provider and use a subscription or credits |
-| Your own API key | Existing provider accounts, direct cost control, or enterprise compliance | The key is stored in the permission-protected local `secrets.json`; provider configuration stores only a reference |
-
-:::info Already using cloud compute?
-If you've signed in and bound official cloud compute, you can **skip this page** and go straight to [Your First Conversation](./05-first-conversation.md). Come back anytime to add more providers.
-:::
-
-### Getting Started with Official Cloud Compute
-
-If you choose official cloud compute, setup is very simple:
-
-1. Open DesireCore and click **Settings** (bottom-left) > **Account**
-2. Click **Sign In** and complete registration/login with your email or third-party account
-3. After signing in, DesireCore automatically binds the `desirecore-cloud` provider
-4. You can start chatting immediately — no manual API Key configuration needed
-
-:::tip When do I need my own key?
-Cloud compute is great for getting started quickly. If you need a specific model unique to a provider, want direct control over usage and costs, or have enterprise compliance requirements, you can always come back and add your own key later.
-:::
+| Connection | Prepare first |
+| --- | --- |
+| Your own API key | The provider’s API base URL, protocol, and an authorized key; check billing and balance |
+| Local Ollama | Run Ollama on this machine and prepare a model; no API key is required |
+| Official cloud compute | Sign in and check available models and credits; this page does not walk through sign-in or purchases |
 
 ## Page Navigation
 
-| Jump to | Description |
-|---------|-------------|
-| [What is an API Key?](#what-is-an-api-key) | Concept explanation |
-| [Configuring in DesireCore](#configuring-in-desirecore) | Configuration steps |
-| [OpenAI](#openai-gpt-series) · [Anthropic](#anthropic-claude-series) · [DeepSeek](#deepseek) · [Google](#google-gemini-series) · [SiliconFlow](#siliconflow) | Popular provider guides |
-| [More Providers](#more-providers) | 16+ other providers |
-| [Verifying the Connection](#verifying-the-connection) | Post-configuration verification |
-| [Troubleshooting](#troubleshooting) | Issue resolution |
+- [Configure a connection](#configuring-in-desirecore)
+- [Local Ollama without a key](#local-ollama-no-api-key-required)
+- [Obtain a provider key](#provider-api-key-guides)
+- [Check status and verify](#verifying-the-connection)
+- [Troubleshooting](#troubleshooting)
 
 ## What is an API Key?
 
@@ -53,17 +32,47 @@ Calls made with your own API key are billed by the corresponding provider. Offic
 
 ## Configuring in DesireCore
 
-1. Click the **Settings** icon (gear icon) in the bottom-left corner
-2. Select the **Compute Services** tab
-3. In the provider list, click the provider you want to configure
-4. Enter your API Key
-5. Click **Verify** to confirm the Key is valid
+### 1. Open Add connection
 
-<!-- Screenshot placeholder: Configure API Key (configure-api-key.png) -->
+1. Select **Settings → Compute** to open **Compute → AI Services**.
+2. Click **Add connection** to open **Add Provider**.
+3. For your own key, choose **Custom API**. You do not need to find a brand in an older provider-selection list first.
 
-:::note Key Security
-Your own API key is stored locally in `~/.desirecore/config/secrets.json` by default. The provider configuration stores only a reference. When you verify the connection or call a model, the key is sent to the endpoint you configured for that provider as an authentication credential. Use only endpoints you trust, and do not share the secrets file. See [compute configuration and API key security](../02-user-guide/10-settings/04-compute-service.md#api-key-security).
+![Linux v10.0.223 AI Services page with the Add connection entry](/img/user-guide/settings/compute/compute-entry-en.png)
+
+The images were captured in the real Linux `v10.0.223` app. Existing connections will change what appears in the list.
+
+### 2. Enter the URL and Key
+
+1. Enter a **Display Name** so you can identify the connection later.
+2. In **Base URL**, enter the API base address supplied by the provider, rather than its website homepage. Do not append a request path such as `/chat/completions` yourself.
+3. Choose **Billing** and the API protocol for your provider’s access method. **Pay as you go** and **Coding Plan** require their own authorized URLs and credentials. A chat subscription does not necessarily include API access.
+4. Enter the **API Key** and select only services supported by that endpoint. For conversations only, keep **Chat** selected.
+5. Click **Save**. If a name, URL, or service is missing, complete that field and save again.
+
+![Current Linux v10.0.223 Custom API form with billing, base URL, protocol, and an empty API Key](/img/getting-started/api-key/api-key-custom-en.png)
+
+:::note Credentials and Transport
+On the default local instance, your key is kept in permission-protected secret storage, while provider configuration holds a reference. Verification and calls send it as an authentication credential to the connection’s configured endpoint. Use trusted addresses and HTTPS for remote APIs. Never place a real key in chats, screenshots, or public issue reports. Also check that a remote instance is trusted before using it. See [compute configuration and API key security](../02-user-guide/10-settings/04-compute-service.md#api-key-security).
 :::
+
+### 3. Check the Saved Connection
+
+Select the saved connection and open **Connection settings** to check the URL and key status. A blank key can be saved, but the connection is **Disabled** and the key is **Not configured**. You can add it later; saving this record does not make a model callable.
+
+![A saved local example remains Disabled with its API key Not Configured](/img/user-guide/settings/compute/compute-saved-disabled-en.png)
+
+The loopback URL in this image is an example with no running service. Use your actual endpoint instead of copying it for a cloud provider. After saving a key, check the model as described below; saving a connection is separate from passing verification.
+
+## Local Ollama: No API Key Required
+
+1. Install and run Ollama on this machine, and prepare the model you want to use.
+2. Open **Settings → Compute → AI Services → Add connection** and select **One-click Ollama**.
+3. Check the URL, which defaults to `http://localhost:11434/v1`. **Display Name** is optional, and this local loopback connection needs no key.
+4. Click **Detect and Configure**. If **Ollama is not running. Please start Ollama first** appears, check the local service, address, and port before retrying.
+5. After detection succeeds, inspect the connection and model list. A reachable service with no installed models still needs a model before you can chat.
+
+![Detect and Configure reports that local Ollama is not running; this is not a successful connection](/img/user-guide/settings/compute/compute-ollama-error-en.png)
 
 ## Provider API Key Guides
 
@@ -185,19 +194,31 @@ In addition to the providers listed above, DesireCore also supports:
 | Perplexity | Search-augmented AI | USD |
 | Ollama | Run open-source models locally | Free |
 
-The configuration process is similar: go to Settings > Compute Services, select the provider, and enter your API Key.
+Use **Add connection → Custom API** for your own key. Ollama has a separate keyless detection flow. Match the URL, protocol, and supported services to the information supplied by the provider.
 
 ## Verifying the Connection
 
-After configuring your API Key, it's recommended to verify it immediately:
+Distinguish connection status from model status:
 
-1. On the provider detail page, click the **Verify** button
-2. DesireCore will send a test request to the AI service
-3. If it shows "Verified", the configuration is successful
+| Visible status | What it confirms |
+| --- | --- |
+| **Disabled**, key **Not configured** | A connection record may be saved without usable credentials |
+| **Configured** | The connection is configured; each model still needs its own call evidence |
+| **Credential or catalog check passed** | The corresponding credential or catalog check passed; this does not prove media-generation capability |
+| **This inference check passed** | This particular model-call check succeeded, without guaranteeing future requests |
 
-<!-- Screenshot placeholder: Verification result (api-key-verify.png) -->
+To check a specific model:
+
+1. Select the connection, open **Models**, and find **Verify** on the target model.
+2. Read its hint and check billing first. A chat-model check may send a real minimal inference request; it is not a free formatting check.
+3. Wait for the specific result. If it fails, check the endpoint, credential permissions, model name, and connectivity. **Configured** on a connection alone does not prove the model works.
+4. Once a chat model is available, choose a **Conversation default** and continue to [Your First Conversation](./05-first-conversation.md).
 
 ## Troubleshooting
+
+### Add connection is missing
+
+An unfinished draft may change the entry to **Resume connection setup**. Click it to return to the form. Closing the editor does not necessarily discard that draft.
 
 ### API Key reported as invalid
 
