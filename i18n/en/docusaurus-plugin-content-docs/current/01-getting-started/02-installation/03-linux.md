@@ -1,67 +1,82 @@
 ---
 title: Linux Installation (Including Chinese OS)
-description: Install and run DesireCore on Linux using DEB or AppImage, with support for x64 and ARM64 architectures. Compatible with Ubuntu, Fedora, UnionTech UOS, Kylin OS, Deepin, openKylin, and more.
+description: Choose a Linux x64 or ARM64 DEB/AppImage and check downloads, installation, FUSE, and sandbox requirements.
 keywords: [Linux, installation, AppImage, Ubuntu, Fedora, ARM64, UnionTech UOS, Kylin OS, Deepin, openKylin]
 ---
 
 # Linux Installation (Including Chinese OS)
 
-DesireCore is available for x64 and ARM64. Use the `.deb` on Debian, Ubuntu, or a compatible derivative if you want installation managed by APT. Use AppImage for portable use or a distribution without APT. Both formats are available from the [official releases](https://github.com/desirecore/agent-os/releases).
+Check the distribution and CPU architecture first, then choose a package from the [official releases](https://github.com/desirecore/agent-os/releases). Prefer DEB on Debian, Ubuntu, or a compatible APT distribution. For other distributions or portable use, check the FUSE and sandbox requirements before choosing AppImage.
 
 :::tip Experienced users — quick start
+This x64 DEB example uses the official `v10.0.223` filename. Run it in the download directory, substituting your actual filename:
+
 ```bash
-# Two commands after downloading:
-chmod +x DesireCore_x86_64_*.AppImage
-./DesireCore_x86_64_*.AppImage
+dpkg --print-architecture
+sudo apt install ./DesireCore_amd64_10.0.223.deb
 ```
-If you hit a sandbox error, jump to [Troubleshooting](#sandbox-diagnostics).
+
+Use the `arm64` package on ARM64. AppImage users should continue with [Installation Steps](#installation-steps) and [Troubleshooting](#troubleshooting).
 :::
 
 :::tip Chinese Domestic OS Users
-DesireCore has been tested and verified on UnionTech UOS, Kylin OS, Deepin, openKylin, and other Chinese domestic operating systems. For platform-specific installation instructions and compatibility details, please visit the [DesireCore China website](https://www.desirecore.cn).
+Versions of UnionTech UOS, Kylin, Deepin, and openKylin can differ in package management and security policy. Choose for your actual architecture and distribution; sharing the Linux name does not make every procedure interchangeable. See the [DesireCore China website](https://www.desirecore.cn) for distribution-specific information.
 :::
 
 ## Install a DEB package
 
-1. Run `dpkg --print-architecture`: choose the `amd64` package for x64 or the `arm64` package for ARM64.
-2. From the [official releases](https://github.com/desirecore/agent-os/releases), download one `.deb` for your architecture. In the download directory, install it with APT (replace the filename with your actual download):
+1. Run `uname -m`. On Debian/Ubuntu, you can also use `dpkg --print-architecture`:
+
+   | System reports | Architecture in DEB filename | Architecture in AppImage filename |
+   | --- | --- | --- |
+   | `x86_64` / `amd64` | `amd64` | `x86_64` |
+   | `aarch64` / `arm64` | `arm64` | `arm64` |
+
+2. Download one DEB for your version and architecture from the [official releases](https://github.com/desirecore/agent-os/releases). For `v10.0.223`, x64 is `DesireCore_amd64_10.0.223.deb` and ARM64 is `DesireCore_arm64_10.0.223.deb`.
+3. Check the package metadata in the download directory, then install with APT:
 
    ```bash
-   sudo apt install ./DesireCore_amd64_10.0.220.deb
+   dpkg-deb --field ./DesireCore_amd64_10.0.223.deb Package Version Architecture
+   sudo apt install ./DesireCore_amd64_10.0.223.deb
    ```
 
-3. Open **DesireCore** from the desktop application menu.
+   APT requires administrator permission, checks dependencies, and asks for confirmation. To inspect the plan first, use `apt-get -s install ./DesireCore_amd64_10.0.223.deb`. Simulation output does not mean the package is installed.
+4. After installation succeeds, open **DesireCore** from the application menu. If startup fails, keep the full error and follow the checks below; do not disable the sandbox to force startup.
 
-To uninstall, remove DesireCore in your package manager. To identify its exact package name for `apt remove`, run `dpkg-deb -f ./DesireCore_amd64_10.0.220.deb Package` on the downloaded file. Removing the package does not by itself remove your user data.
+![Real Debian amd64 terminal checks of official v10.0.223 architecture, version, SHA-256, and AppImage filename](/img/getting-started/linux/linux-package-checks.png)
+
+These SHA-256 values belong to this release’s assets. For another version, compare against that version’s release metadata. The underscores are part of the actual filenames.
 
 ## Installation Steps
 
-These steps are for AppImage.
+These steps are for AppImage. The examples use actual `v10.0.223` names; do not type “version” literally or run several wildcard matches as one command.
 
 1. **Download the AppImage**
 
-   Go to the [official website](https://www.desirecore.com) and click the download button. The website will automatically detect your architecture and provide the corresponding `.AppImage` file. To manually select a version (x64 / ARM64), click "More download options".
+   Expand Assets on the [official releases](https://github.com/desirecore/agent-os/releases) and choose your architecture: `DesireCore_x86_64_10.0.223.AppImage` for x64, or `DesireCore_arm64_10.0.223.AppImage` for ARM64. Use the filenames listed by the release you download.
 
 2. **Add execute permission**
 
-   Open a terminal, navigate to the download directory, and add execute permission to the AppImage file:
+   In the download directory, this is the x64 example:
 
    ```bash
-   chmod +x DesireCore_x86_64_version.AppImage
+   chmod +x "./DesireCore_x86_64_10.0.223.AppImage"
    ```
 
-   If you're on an ARM64 architecture (e.g., Raspberry Pi), the filename will be `DesireCore_arm64_version.AppImage`.
-
-3. **Run DesireCore**
-
-   Double-click the AppImage file, or run it from the terminal:
+3. **Check user namespaces, then launch from the terminal**
 
    ```bash
-   ./DesireCore_x86_64_version.AppImage
+   unshare -Ur true && "./DesireCore_x86_64_10.0.223.AppImage" --enable-sandbox
    ```
+
+   If the `unshare` check fails or the command is missing, the launch command will not execute. Ask your administrator for a supported installation path; do not disable the sandbox or change system-wide restrictions. For a missing `libfuse.so.2`, see [Dependencies](#dependencies).
+
+:::warning v10.0.223 x86_64 AppImage launch entry
+This package’s bundled `.desktop` entry contains `--no-sandbox`, and its AppRun adds a sandbox-disabling argument if the user-namespace check fails. Do not use that desktop entry or copy it into your own shortcut. The command above checks namespaces first and explicitly requires the sandbox. If safe startup still fails, use a distribution-supported installation method or contact DesireCore support instead of disabling protection.
+:::
 
 :::tip What is AppImage?
-AppImage is a portable application format — no installation required, just download and run. You can place it in any directory you prefer.
+AppImage is a portable format that can live in a directory you choose. It still relies on system FUSE, graphics libraries, and security capabilities; it is not guaranteed to launch by double-clicking on every Linux environment.
 :::
 
 ## Recommended: Install the AppImage Launcher
@@ -70,143 +85,77 @@ AppImage is a portable application format — no installation required, just dow
 `v10.0.178+` (AppImage launcher setup script).
 :::
 
-Linux packages include an AppImage launcher setup script. It places the AppImage in a fixed location and creates a command-line entry, application menu item, and desktop shortcut for you.
+Use only a trusted launcher that keeps the sandbox enabled. If a launcher automatically falls back to `--no-sandbox` after failure, stop using that fallback and ask support for a protected startup method. The bundled desktop entry, an additional setup script, and a manual shortcut are different files; do not assume every release package includes an extra script.
 
-Typical installation result:
+Existing default-edition launcher users can check these common locations. Custom XDG directories or another edition identity can change them:
 
 | Path | Purpose |
-|------|---------|
+| --- | --- |
 | `~/.local/share/desirecore/DesireCore.AppImage` | Fixed AppImage path |
 | `~/.local/bin/desirecore` | Command-line launcher |
 | `~/.local/share/applications/desirecore.desktop` | Application menu entry |
-| `~/.local/share/desirecore/launcher.env` | Sandbox or launch parameter configuration |
-
-If the script is not available, you can continue with the manual approach below.
+| `~/.config/desirecore/launcher.env` | Launcher configuration; check for sandbox-disabling settings |
 
 ## Creating a Desktop Shortcut
 
-If you'd like to launch DesireCore from the application menu, you can manually create a desktop entry file:
+DEB installation normally registers an application menu entry through the package manager; it does not require copying an AppImage entry.
 
-1. Move the AppImage file to a permanent location, for example:
+For AppImage, first confirm that terminal startup preserves the sandbox and reaches the first-run screen, then keep the file in a fixed location. For the `v10.0.223` x86_64 entry issue described above, contact support for a launch method that does not disable the sandbox. Do not copy its bundled `.desktop` file, or assume removing one argument changes AppRun’s fallback behavior.
 
-   ```bash
-   mkdir -p ~/Applications
-   mv DesireCore_x86_64_version.AppImage ~/Applications/DesireCore.AppImage
-   ```
-
-2. Create a desktop entry file:
-
-   ```bash
-   cat > ~/.local/share/applications/desirecore.desktop << 'EOF'
-   [Desktop Entry]
-   Type=Application
-   Name=DesireCore
-   Comment=AI Agent Operating System
-   Exec=/home/yourusername/Applications/DesireCore.AppImage
-   Icon=desirecore
-   Terminal=false
-   Categories=Utility;
-   EOF
-   ```
-
-   Replace `yourusername` with your actual username.
-
-3. You can now search for "DesireCore" in the application menu to launch it.
+With a confirmed launcher, the desktop entry commonly lives at `~/.local/share/applications/desirecore.desktop`. Check its fixed `Exec` path, execute permission, and actual launch arguments. Moving or deleting the AppImage also requires updating the shortcut.
 
 ## Dependencies
 
-AppImage typically bundles all necessary dependencies, but on some minimal distributions you may need to install FUSE:
+`dlopen(): error loading libfuse.so.2` means AppImage failed at the mounting stage, before normal app startup. Use your distribution’s repository for its **FUSE 2 compatibility library**. The package may be named `libfuse2`, `libfuse2t64`, or a distribution-specific equivalent. Do not copy a package name without checking the OS version, or assume FUSE 3 supplies the FUSE 2 library. See [AppImage’s official FUSE troubleshooting](https://docs.appimage.org/user-guide/troubleshooting/fuse.html).
 
-```bash
-# Ubuntu / Debian
-sudo apt install libfuse2
+![Actual Linux AppImage startup failure due to missing libfuse.so.2; the DEB entry was inspected without system installation](/img/getting-started/linux/linux-fuse-check.png)
 
-# Fedora
-sudo dnf install fuse
-```
+Where FUSE mounting is unavailable, the AppImage runtime provides `--appimage-extract`. Successful extraction proves only that its contents can be read; it does not complete sandbox setup, app startup, or first-run configuration. Safe startup requirements still apply. Do not disable system policies to run a portable package.
 
 ## Troubleshooting
 
 ### Sandbox Error: `chrome-sandbox` / `SUID sandbox helper`
 
-If you see an error like this when running the AppImage:
+Keep the full output if an error like this appears. Do not change ownership or permissions on a temporary mount just by copying the error text:
 
-```
+```text
 The SUID sandbox helper binary was found, but is not configured correctly.
 Rather than run without sandboxing I'm aborting now.
-You need to make sure that /tmp/.mount_Desire.../chrome-sandbox is owned by root and has mode 4755.
-Trace/breakpoint trap (core dumped)
 ```
 
-This occurs because DesireCore is built on Electron, whose Chromium engine requires Linux **unprivileged user namespaces** for sandboxing. Some distributions (especially Ubuntu 24.04+) restrict this feature by default via AppArmor.
+This message has several possible causes. Chromium/Electron user-namespace sandbox support, SUID helper permissions, and distribution AppArmor policies can all affect startup. One error does not identify a particular Ubuntu setting.
 
 <details id="sandbox-diagnostics">
-<summary><strong>🔧 Full diagnosis and fix steps</strong> (click to expand)</summary>
+<summary><strong>Full diagnosis steps</strong> (click to expand)</summary>
 
 #### Step 1: Diagnose the Issue
 
-Run the following commands to check your system's user namespaces status:
+Record the OS version, `uname -m`, package version/filename, and full error. Check whether `unshare -Ur true` succeeds. An administrator can also inspect:
 
 ```bash
 sysctl kernel.unprivileged_userns_clone
 sysctl kernel.apparmor_restrict_unprivileged_userns
 ```
 
-- If `kernel.unprivileged_userns_clone = 0`, user namespaces are disabled — see [Option 1](#option-1-enable-unprivileged-user-namespaces).
-- If `kernel.unprivileged_userns_clone = 1` but `kernel.apparmor_restrict_unprivileged_userns = 1`, AppArmor is blocking it — see [Option 2](#option-2-add-an-apparmor-profile-for-desirecore-recommended).
+Some kernels or distributions do not expose both settings. A missing key does not mean the sandbox is disabled or that the key must be created. Do not change global policy without your administrator’s confirmation.
 
 #### Option 1: Enable unprivileged user namespaces
 
-If unprivileged user namespaces are disabled by policy, ask your administrator for a supported installation path. Do not override the distribution or organization’s system-wide restrictions.
+If policy prohibits unprivileged user namespaces, ask your administrator to confirm a supported package and protected launch method. Keep distribution and organizational restrictions in place instead of adding a global exception.
 
 #### Option 2: Add an AppArmor profile for DesireCore (Recommended)
 
-On Ubuntu 24.04 or later, an administrator can use an AppArmor profile scoped to the verified DesireCore AppImage. Keep the system-wide policy in place. Do not attach the profile to an unverified binary.
-
-1. Move the AppImage to a fixed path (so the profile doesn't break on version updates):
-
-   ```bash
-   mkdir -p ~/Apps/DesireCore
-   mv ~/DesireCore_x86_64_version.AppImage ~/Apps/DesireCore/DesireCore.AppImage
-   chmod +x ~/Apps/DesireCore/DesireCore.AppImage
-   ```
-
-2. Create an AppArmor profile:
-
-   ```bash
-   sudo tee /etc/apparmor.d/desirecore-appimage >/dev/null <<'EOF'
-   abi <abi/4.0>,
-
-   include <tunables/global>
-
-   /home/yourusername/Apps/DesireCore/DesireCore.AppImage flags=(unconfined) {
-     userns,
-
-     include if exists <local/desirecore-appimage>
-   }
-   EOF
-   ```
-
-   Replace `yourusername` with your actual username.
-
-3. Load the profile and run:
-
-   ```bash
-   sudo apparmor_parser -r /etc/apparmor.d/desirecore-appimage
-   ~/Apps/DesireCore/DesireCore.AppImage
-   ```
+Some Ubuntu 24.04 and later systems restrict AppImage user namespaces. Ask an administrator to check application-specific policy supplied by the distribution or a trusted DEB package, including the verified binary and fixed path it covers. Do not copy a generic `unconfined` profile onto another machine. This guide does not require manually creating or loading one.
 
 </details>
 
-If sandbox errors persist, contact your system administrator or DesireCore support with the distribution, architecture, installer version, and error message. Keep the sandbox and system protections enabled.
+If startup with the sandbox still fails, stop retrying and give these details to your administrator or DesireCore support. A window appearing after adding `--no-sandbox` is not evidence that the issue is fixed.
 
 ## Uninstall
 
-Since AppImage doesn't require installation, uninstalling is simply deleting the files:
+- **DEB**: use the package manager. First identify the exact package name with `dpkg-deb -f ./DesireCore_amd64_10.0.223.deb Package`; an administrator can then perform the appropriate APT removal.
+- **AppImage**: quit the app, then remove the selected AppImage and shortcuts you created. If you installed an extra user-level launcher, also check its command entry, configuration, and icon; deleting the original download alone does not remove those files.
+- **Personal data**: removing the application and deleting data are separate actions. The default directory is usually `~/.desirecore/`; custom or remote instances can differ. Back up first and confirm whether conversations, settings, and credentials are still needed. Deleting data is not a required uninstall step.
+- **System policy**: let the package manager handle DEB-managed files. Any manually added AppArmor rules should be checked and removed by an administrator using the original installation procedure.
 
-1. Delete the AppImage file
-2. Delete the desktop entry file (if created): `rm ~/.local/share/applications/desirecore.desktop`
-3. Delete application data (optional): `rm -rf ~/.desirecore/`
-4. Delete the AppArmor profile (if created): `sudo rm /etc/apparmor.d/desirecore-appimage`
-
-After installation, head to [First Run](../03-first-run.md) to learn about the post-launch onboarding flow.
+After installation, continue to [First Run](../03-first-run.md). An open window does not prove account, model, or first-run configuration has completed.
