@@ -8,28 +8,43 @@ keywords: [API Key, connection timeout, model unavailable, Provider, vendor, con
 
 ## Where do I configure the API Key?
 
-1. Open "Settings" (gear icon at bottom left)
-2. Go to the "AI Services" page
-3. Find the corresponding Provider in the provider list (e.g., OpenAI, Anthropic, etc.)
-4. Click configure and enter your API Key
+1. Select **Settings → Compute** to open **Compute → AI Services**.
+2. For a new connection, click **Add connection → Custom API**. Enter the **Display Name**, provider-supplied **Base URL**, **Billing**, **API Protocol**, and **API Key**. Select only services supported by the endpoint, then click **Save**.
+3. For an existing connection, select it and open **Connection settings → Edit** to check its address and credentials.
 
-Or access the AI Services management page through the "AI Services" entry in the resource manager.
+![Linux v10.0.224 Custom API form with an empty key, billing and protocol fields, and Save](/img/faq/api-key/faq-custom-en.png)
+
+If the entry says **Resume connection setup**, click it to return to an unfinished form. See [Compute Services](../02-user-guide/10-settings/04-compute-service.md#adding-and-verifying-providers) for the full walkthrough.
+
+Use the API base address supplied by a trusted provider, rather than its website homepage or a specific request path. Use HTTPS for remote APIs. Verification and calls send the key as a credential to your configured endpoint. Keep real keys out of screenshots, chats, and public issue reports.
 
 ## "API Key invalid" prompt?
 
-1. **Check if the Key is complete** — Ensure you haven't missed characters at the beginning or end when copying the API Key
-2. **Check if the Key has expired** — Some provider keys have expiration dates; confirm on the provider's website
-3. **Check account balance** — If the provider account balance is insufficient, the key may be suspended
-4. **Confirm Key permissions** — Ensure the key has permission to call the corresponding model
+Read the specific error instead of relying on a color or a generic message:
+
+1. **Match the key to the access method**: check for missing characters, expiry, or revocation. Pay-as-you-go APIs and Coding Plans may require different URLs and keys; a chat subscription does not necessarily include API access.
+2. **Check the address, protocol, and model permissions**: use the endpoint for the key’s provider, project, and region, and confirm access to the target model.
+3. **Check usage and billing in the provider console**: an empty balance, spending cap, or plan limit is different from an invalid key string.
+
+HTTP status codes help narrow the issue, but the provider’s actual message takes precedence:
+
+| Message | Check first |
+| --- | --- |
+| **401 / 403** | Credentials, project/model permissions, and account or region restrictions. Do not repeatedly paste or publicly share the key |
+| **404** | Base URL, API protocol, request path, or model name. This does not directly prove that the key is invalid |
+| **429** with `rate_limit`, request-frequency, or concurrency details | Follow the provider’s retry delay, reduce concurrency and request frequency, and avoid repeatedly clicking Verify |
+| **429** with `insufficient_quota`, balance, quota, or spending-limit details | Check the relevant API account’s balance, budget, usage, and plan. Waiting or slowing requests alone may not fix it |
+
+A 429 response does not prove a successful model inference check. When asking for help, share a redacted status code, message, model name, and time; remove keys, authentication headers, and private endpoint details.
 
 ## Connection timeout?
 
 If requests to the model API frequently time out:
 
-1. **Check network connection** — Ensure you can normally access the corresponding provider's website
-2. **Check proxy settings** — If you use a proxy, ensure it's configured correctly and allows access to API endpoints
-3. **Try changing endpoints** — Some providers have multiple API endpoints (e.g., different regions for OpenAI), which can be modified in Provider configuration
-4. **Reduce request frequency** — If sending large numbers of requests in a short time, you may trigger the provider's rate limit
+1. **Check the actual API address**: opening the provider’s website does not prove that the device or running instance can reach its API endpoint. Check the Base URL, DNS, proxy, VPN, and firewall.
+2. **Check where the service runs**: for a remote instance, `localhost` refers to that instance’s machine. Do not assume it reaches Ollama on your own computer.
+3. **Use only provider-approved endpoints**: before changing region or gateway, confirm the URL, protocol, and key scope. Never send credentials to an unfamiliar address or bypass TLS certificate verification.
+4. **Separate timeouts from rate limits**: for 429, follow the specific message as described above. If the task is already recovering, read the network banner below before sending the same task again.
 
 ### What do the network banners in chat mean?
 
@@ -50,49 +65,58 @@ After connectivity returns, DesireCore reconciles the existing session before de
 
 ## A model shows "unavailable"?
 
-Common reasons for model unavailability:
+Select the connection and check **Connection settings** and **Models** separately rather than relying on list colors:
 
-| Reason | Solution |
-|------|---------|
-| Provider not enabled | Enable the corresponding Provider on the AI Services page |
-| Provider deleted | Re-add the Provider and configure the API Key |
-| Model discontinued | The provider may have discontinued the model; select an alternative |
-| API Key lacks permission | Confirm your key has access to this model |
+| Reason | What to do |
+| --- | --- |
+| Connection disabled or key not configured | Add the credentials required by that access method. A Custom API connection can be saved as disabled without a key; saving does not make it callable |
+| Connection deleted, or selection points to an old connection | Add an authorized connection again, then select the correct provider and model |
+| Model name, protocol, or supported service does not match | Check the provider’s model catalog and capabilities. A chat-only endpoint is not automatically an image or speech service |
+| Missing permissions, exhausted quota, or retired model | Read the specific message and check authorization, usage, and available models in the provider console |
 
 ## How to add a custom Provider?
 
-DesireCore supports custom Providers compatible with the OpenAI API format (such as locally deployed Ollama):
+**Custom API** accepts the address, protocol, key, and service types supplied by a provider or your own gateway; it is not limited to OpenAI-compatible APIs. Follow the steps at the start of this page, save the connection, then check its models.
 
-1. Click add provider on the AI Services page
-2. Select "Custom (OpenAI compatible)"
-3. Fill in the API endpoint address (e.g., `http://localhost:11434/v1`)
-4. Configure authentication information (if needed)
+Local Ollama has a separate entry:
 
-:::tip Local Models
-If you're running Ollama or other OpenAI API-compatible model services locally, you can add them directly as custom Providers without an API Key.
+1. Run Ollama on the machine running DesireCore and prepare the model you want to use.
+2. Open **Add connection → One-click Ollama** and check the URL, which defaults to `http://localhost:11434/v1`. **Display Name** is optional.
+3. Click **Detect and Configure**. This form does not require an API key. If detection fails, check the service, address, and port; a failure is not a successful configuration.
+4. After configuration completes, check the discovered models and select the conversation model you want to use.
+
+![Linux v10.0.224 One-click Ollama form with the loopback URL, no-key explanation, and Detect and Configure](/img/faq/api-key/faq-ollama-en.png)
+
+:::tip A local address does not prove fully offline use
+Ollama can run local models and connect to cloud models. `localhost` identifies DesireCore’s direct endpoint; it does not prove that inference, data processing, or billing stays on that machine. Leaving this form’s key blank does not prove that downstream services stay offline. For offline use, select a downloaded local model and check how Ollama is running and where the model comes from. Cloud models may still require an Ollama account, network access, and applicable allowance. See [Ollama’s official cloud model documentation](https://docs.ollama.com/cloud).
 :::
 
 ## Will API calls incur charges?
 
-DesireCore itself is free, but fees for calling AI model APIs are charged by the corresponding provider. Costs depend on:
+With your own API key, the corresponding provider bills usage. Official cloud compute uses the applicable subscription allowance or credits. Ollama cloud models follow their service’s billing rules; local models still use your device resources.
 
-- The model you choose (different models have different prices)
-- Message length (billed by Token)
-- Conversation context length
+- **Saving a connection** is separate from model inference.
+- **Detect and Configure** contacts the configured Ollama service and reads model information; it does not prove fully offline operation.
+- **Model verification** may make a real minimal inference request and incur charges. Read the prompt first; Verify All Models is not a free format check.
+- Conversations and tool tasks may make several requests. Prices also depend on the model, input/output, context, media, and provider billing rules.
 
-You can view reference prices for each model in the model selector. It's recommended to set usage budgets and alerts on the provider's website.
+Reference prices in the UI do not replace your bill. Check pricing, balance, and usage in the actual provider or cloud-service console, and set budgets and alerts.
 
 ## Multiple Providers configured with similar models, which one is used?
 
-DesireCore uses the following priority:
+Check the model and connection selected in the current conversation. To set a default, use **Compute → AI Services → Conversation default**. Identical model names can come from different providers, endpoints, and accounts with different permissions and costs. Do not infer the active connection from list order.
 
-1. Manually selected model in conversation (highest priority)
-2. Model specified in global default mapping
-3. Default model in the first available Provider
+If the current model is unavailable, fix that connection or explicitly choose another available model. Do not assume the app will switch to the first provider automatically. See [model selection](../02-user-guide/10-settings/04-compute-service.md#default-model-mapping).
 
 ## How to verify if the API Key is configured correctly?
 
-After configuring the API Key, the system will automatically perform connectivity verification. The verification result will be displayed on the Provider card:
+After saving, check Connection settings, then open **Models** to verify a specific model when needed. Read the displayed status; a saved record, automatic detection, or a green card is not complete evidence of a successful model call.
 
-- Green status — Connection successful
-- Red/Orange status — Connection failed or key invalid
+| Status | What it confirms |
+| --- | --- |
+| **Disabled** / key **Not configured** | A connection record may be saved, but required credentials are not ready |
+| **Configured** | Configuration is ready; this does not prove every model is callable |
+| **Credential or catalog check passed** | The relevant credential or model-catalog check passed; this does not prove inference or media-generation capability |
+| **This inference check passed** | This particular model call check succeeded; future requests may still fail |
+
+Confirm the target model, permissions, and cost before verification. Handle failures according to their specific errors. An old result does not replace a new check after a key, URL, or permission change. See [model verification](../02-user-guide/10-settings/04-compute-service.md#verification-results).
