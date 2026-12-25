@@ -14,6 +14,7 @@ This page records important changes in each version of DesireCore.
 
 | Version | Date | Summary |
 |---------|------|---------|
+| [v10.0.225](./v10.0.225) | 2026-12-23 | Local and real-time speech、Working-memory consolidation and recall、Background... |
 | [v10.0.224](./v10.0.224) | 2026-12-21 | Local speech recognition and synthesis、Working-memory consolidation and tempo... |
 | [v10.0.223](./v10.0.223) | 2026-12-17 | External A2A onboarding, existing agent registration, optional native real-time voice and SIP, Beta media generation profiles |
 | [v10.0.222](./v10.0.222) | 2026-12-15 | 打包时核对安装包内的发行版投影 / Verify the packaged edition projection (#9102)、聊天 Markdown ... |
