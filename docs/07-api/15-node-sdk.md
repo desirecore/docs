@@ -14,7 +14,7 @@ keywords: [Node.js, TypeScript, SDK, 团队部署, 多轮对话, 委派]
 
 在受信后端使用 Node.js 22 或更高版本。下文固定使用可公开安装的闭源预览包，许可证标识为 `UNLICENSED`。预览版的包版本、HTTP 契约版本和客户端版本分别编号。
 
-发布后，先核对 npm 的版本标签。`@preview` 跟随预览发布，`@latest` 是默认标签，省略标签通常也会安装 `latest`。标签可能变动，复现本例请固定安装以下版本。
+安装前先核对 npm 的版本标签。`@preview` 跟随预览发布，`@latest` 是默认标签，省略标签通常也会安装 `latest`。标签可能变动，复现本例请固定安装以下版本。
 
 ```bash
 npm view @desirecore/sdk dist-tags
@@ -98,6 +98,20 @@ export async function openTeam(baseUrl: string, token: string, zipPath: string) 
 通过 `const team = await openTeam(baseUrl, token, './support.zip')` 加载团队，再用 `team.prepare('ticket_42', input)` 准备请求。每个业务事件在数据库中按唯一键原子保存请求，仅首次插入成功后调用 `team.sendSaved(request)`。重复事件、响应丢失或进程重启时，取出原引用并调用 `team.status(request)`。查询和取消可去掉 `input`，请保留其余字段。对话引用使用 1–96 个英文字母、数字、下划线或短横线。
 
 只有 `admission === 'committed'`、`execution === 'completed'` 且 `result.status === 'available'` 时，才展示 `result.text`。结果未知或过期时，请保留原记录，由实例所有者核对。不要换 ID 重发可能已经执行过的业务动作。
+
+## 升级和回退 {#upgrade}
+
+先核对正在使用的入口和协议。当前 npm 默认安装也可能得到预览版。下表列出预览版已验证的范围，稳定版支持期限与弃用日期尚未公布。
+
+| 应用客户端 | 包内 v1 契约 | 可用范围 |
+| --- | --- | --- |
+| `0.0.0-preview.3` | `1.0.0-preview.1` | 独立文本请求和原请求对账 |
+| `0.0.0-preview.5` | `1.0.0-preview.3` | 兼容独立文本。原生对话、文件、工具、委派和团队加载还需要配套服务、授权和目标环境 |
+
+1. 保存现有的 `package.json`、锁文件和未决请求记录。对每个业务意图保留完整引用，包括原实例、协议、授权主体、请求 ID、准备时间以及已有的话题和团队标识。凭据单独保管。
+2. 在隔离实例固定安装目标版本。用应用凭据核对 `client.capabilities`、`await client.agents()` 和所需权限，确认原请求可查。原生对话需要 `nativeConversation`，团队还需核对 `team` 中的标识和摘要。能力缺失或认证失败时停下排查，切勿改用实例所有者令牌。
+3. 如果对账失败、出现重复副作用或授权范围变化，暂停新提交。恢复旧包清单和锁文件，再执行 `npm ci`。回到 preview.3 时只让它处理独立文本。保留 preview.5 和兼容服务处理已有原生对话和团队请求。单独回退客户端不会回退服务端数据。
+4. 用原入口和完整引用查询旧单。根入口的存量请求继续沿原协议对账。响应丢失或结果未知时，先用服务端回执核对副作用，避免生成新 ID 重发。若旧服务读不出新授权，恢复能读取原数据的服务和配置，勿删除授权字段。
 
 ## 排查接入问题 {#errors}
 

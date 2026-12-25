@@ -14,7 +14,7 @@ Test a team in DesireCore, then call the same configuration from a customer's ba
 
 Use Node.js 22 or newer on a trusted backend. This guide pins a publicly installable, closed-source preview package marked `UNLICENSED`. Package versions, HTTP contract revisions and desktop client versions are numbered independently.
 
-After publication, check the npm distribution tags. `@preview` follows preview releases. `@latest` is the default tag and is normally used when you omit a tag. Tags can change, so pin the version below to reproduce this example.
+Check the npm distribution tags before installing. `@preview` follows preview releases. `@latest` is the default tag and is normally used when you omit a tag. Tags can change, so pin the version below to reproduce this example.
 
 ```bash
 npm view @desirecore/sdk dist-tags
@@ -98,6 +98,20 @@ export async function openTeam(baseUrl: string, token: string, zipPath: string) 
 Load the team with `const team = await openTeam(baseUrl, token, './support.zip')`. Prepare a request with `team.prepare('ticket_42', input)`. Insert it atomically in your database using a unique business event key. Call `team.sendSaved(request)` only on the first successful insert. For a duplicate event, lost response or process restart, retrieve the stored reference and call `team.status(request)`. For lookup or cancellation you can remove `input` but must keep every other field. Use 1–96 ASCII letters, digits, underscores or hyphens for the conversation reference.
 
 Display `result.text` only if `admission === 'committed'`, `execution === 'completed'` and `result.status === 'available'`. If the result is unknown or expired, keep the original record and ask the owner to reconcile it. Do not resubmit a potentially completed action under a new ID.
+
+## Upgrade and roll back {#upgrade}
+
+Check which entry point and protocol you use. A default npm install can still select a preview. The table covers tested previews. Stable support and deprecation dates have yet to be announced.
+
+| Application client | Bundled v1 contract | Coverage |
+| --- | --- | --- |
+| `0.0.0-preview.3` | `1.0.0-preview.1` | Independent text requests and recovery of those requests |
+| `0.0.0-preview.5` | `1.0.0-preview.3` | Independent text requests. Native conversations, files, tools, delegation and team loading also require a compatible service, grants and target environment |
+
+1. Save the current `package.json`, lockfile and pending request records. Keep the complete reference for each intent, including the original instance, protocol, subject, request ID, preparation time and any conversation and team identifiers. Store credentials separately.
+2. Pin the target package in an isolated environment. Use application credentials to check `client.capabilities`, `await client.agents()`, required permissions and recovery of existing requests. Native conversations require `nativeConversation`. For teams, also verify the identifiers and digest in `team`. If a capability is missing or authentication fails, stop and investigate. Never switch to an owner token.
+3. Pause new submissions if recovery fails, side effects repeat or permissions change. Restore the old manifest and lockfile and run `npm ci`. Use preview.3 only for independent text requests. Keep preview.5 and a compatible service available for existing native conversations and team requests. Rolling back the client leaves service data unchanged.
+4. Look up earlier requests with their original entry point and intact references. Keep using the original protocol for requests from the root entry point. If a response is lost or the outcome is unknown, check service receipts for side effects before retrying. Avoid resubmitting with a new ID. If an older service cannot read new grants, restore the compatible service and configuration and keep all grant fields intact.
 
 ## Troubleshoot {#errors}
 

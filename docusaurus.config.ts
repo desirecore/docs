@@ -61,6 +61,15 @@ const config: Config = {
           sidebarPath: './sidebars.ts',
           editUrl: 'https://github.com/desirecore/docs/edit/main/',
           routeBasePath: '/',
+          // 达摩院更新说明保留在私有发布流程，不进入公共文档路由或客户端包。
+          // 保留 Docusaurus 3.9.2 默认排除规则；此 glob 对两种文档语言生效。
+          exclude: [
+            '**/_*.{js,jsx,ts,tsx,md,mdx}',
+            '**/_*/**',
+            '**/*.test.{js,jsx,ts,tsx}',
+            '**/__tests__/**',
+            '05-more/12-oem-changelog/**',
+          ],
           sidebarCollapsible: true,
           sidebarCollapsed: true,
         },
