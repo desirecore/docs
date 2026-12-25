@@ -6,7 +6,7 @@ keywords: [Web Access, Browser, CDP, SitePattern, LocalBookmarks]
 
 # Web Access
 
-Web tasks can use static reading, the built-in browser, or an external browser you specify. Tell the agent whether you want to see the page or only need its contents.
+Reading a public article often doesn’t require a browser. Ask the agent to open the page when you need to use a signed-in dashboard, interact with a form, or capture what is on screen.
 
 ## Choose how to access a page
 
@@ -16,7 +16,9 @@ Web tasks can use static reading, the built-in browser, or an external browser y
 | “Open this URL” | Opens it in DesireCore’s built-in browser by default. Dynamic pages, sign-in, and interactions may need web access tools. |
 | “Open this URL in my Chrome or Edge” | Uses the external-browser path you requested. It requires an available browser and permission. If the connection is unavailable, the agent should explain why rather than present the built-in browser as the external browser you chose. |
 
-The built-in browser, external browser, and dedicated external browser profiles may have different sign-in state. Do not assume your everyday profile’s accounts are signed in; check the actual window when a site requires sign-in. The Web Access skill provides richer browser controls, site patterns, and bookmark discovery as needed. Developer tools and external browser access still depend on platform and permissions. After taking over manually, ask the agent to continue in the same conversation.
+If a site asks you to sign in, check which window the agent opened. Being signed in to your everyday Chrome profile does not mean you are signed in to the built-in browser or a dedicated external browser profile. If you need to sign in yourself or complete a human verification step, do it on the actual page.
+
+Richer browser controls, site patterns, and bookmark lookup are loaded as needed; execution depends on the platform, actual session, and permissions. Tool availability does not prove a page was opened or an action succeeded. Manual pause and resume behavior varies by client version. The following behavior is present in the v10.0.228 tagged source; the installed version’s actual interface and tool state are authoritative.
 
 ## Capabilities
 
@@ -37,13 +39,13 @@ The built-in browser, external browser, and dedicated external browser profiles 
 | `BrowserAct` | Navigation, clicking, typing, waiting, and screenshots |
 | `BrowserDevtools` | Inspecting or debugging network activity, cookies, site storage, console output, and performance; raw CDP calls |
 
-Both tools check permission to operate the current session and follow approval rules.
+Both tools check permission to operate the current session and follow approval rules. A click receipt may establish only that the action was dispatched. Observe the actual page to establish whether a form was submitted, navigation completed, or a change was saved. If dispatch is unknown or the connection is lost, do not blindly repeat an action with external effects.
 
 ### Letting the agent continue after manual interaction
 
-1. Agent browser operations pause when you take control or interact with the controlled page yourself.
-2. When you finish, ask the agent in the same conversation: “Continue working on this page.”
-3. The agent rereads the page before continuing. Send the instruction to continue after the pause.
+1. In versions that use this behavior, the user and agent can interact with the same built-in browser session concurrently. The default is Only when I select pause: ordinary page or pointer actions do not automatically pause the agent. When my pointer enters the page is another setting.
+2. Select Pause the agent if you need to work on the page yourself. The agent may resume on its own when the task requires the browser. To keep it waiting, explicitly say so in chat. You can also select Let the agent continue or send a continuation instruction in the same conversation. The basic BrowserResume entry point does not require the Web Access skill to be loaded first, but session and authorization checks still apply.
+3. The page may have changed in the meantime; the agent should reread the actual page and target tab rather than repeat its earlier action.
 
 Resuming does not replay interrupted commands.
 
@@ -51,7 +53,7 @@ Resuming does not replay interrupted commands.
 
 | Reported condition | What to do |
 |---|---|
-| Control was lost | Check who is operating the page before granting control again |
+| Paused or session permission unavailable | Check session identity, pause state and permissions. Versions that use this behavior do not require exclusive takeover; legacy ownership handback still follows its authorization rules. |
 | Session closed or crashed | Check task progress before opening another session |
 | Browser space was deleted | The old session is invalid; select or create an available space |
 
@@ -74,10 +76,10 @@ LocalBookmarks searches the local browser's bookmarks and history for URL hints.
 
 ## Safety
 
-- Only `http` and `https` URLs are allowed by default
-- Actions with external impact, such as file uploads, form submissions, deletions, or publications, trigger approval
+- Website access uses `http` and `https` URLs by default; local HTML pages are subject to readable-directory and tool permissions
+- Actions with external impact, such as uploads, form submissions, deletion or publication, require authorization under the actual tool rules and effective approval mode; not every mode displays a human approval card
 - Browser sessions try to isolate tabs to avoid cross-task contamination
-- Screenshots and page content enter the current task context; avoid opening unrelated tasks on sensitive pages
+- Screenshots, page content, or developer-tool results can contain sensitive material and enter the current task context. Avoid opening unrelated tasks on sensitive pages or using screenshots or full-page snapshots to read credentials just entered into a non-password field
 
 ## Relationship to WebFetch / WebSearch
 
@@ -85,7 +87,7 @@ DesireCore's web capabilities are organized in three tiers. The agent automatica
 
 | Tier | Tool | Use case | Notes |
 |------|------|----------|-------|
-| 1 | WebSearch | Find public information, news, and technical docs | Returns search-result summaries without opening a browser |
+| 1 | WebSearch | Find public information, news, and technical docs | Usually uses server-side search or an independent search API; may fall back to a browser |
 | 2 | WebFetch | Read the body of a known URL | Smart content extraction, ad/navigation removal, 15-minute cache |
 | 3 | Web Access | Dynamic pages, signed-in dashboards, SPA forms, screenshots | Launches a controlled browser and simulates real user interaction |
 
@@ -103,5 +105,5 @@ If static fetching is sufficient, the agent does not open a browser.
 | Capture the current page state | Web Access | Requires screenshot capability |
 
 :::tip Automatic Fallback
-WebSearch itself has a fallback strategy: it prefers LLM server-side search, falls back to an independent search API, and only starts a browser sub-agent as a last resort. You do not need to choose manually; the agent decides based on the task.
+WebSearch first tries declared server-side search for the current model (P0), then configured independent search APIs (P2), then server-side search on other eligible declared models (P1), and finally an isolated browser-control subagent (P3). A successful earlier tier or a provider configured to stop on failure may end the search early. Cache hits, missing configuration, the remaining budget, or cancellation can also affect which tiers actually run; other models may incur usage charges. Check the actual search receipt for the source, fallback outcome, and status. Tool availability or an attempted search does not prove results were obtained.
 :::
