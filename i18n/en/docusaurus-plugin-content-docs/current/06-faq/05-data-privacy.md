@@ -30,10 +30,12 @@ Local protection does not make the data root safe to share. Copying all of `~/.d
 
 ## Where is conversation content sent?
 
-When you use DesireCore Cloud or an online model with your own key, the messages and context needed to generate a reply are sent to the selected compute service. Depending on the task, that context may include attachments, file excerpts, or tool results. Other online features, such as remote connections and third-party integrations, may also send the data needed for the operation to the relevant service. How that data is handled depends on the service. See the [Privacy Policy](../privacy.md).
+When you use DesireCore Cloud or an online model with your own key, the messages and context needed to generate a reply are sent to the selected compute service. If you ask it to summarize a document, the relevant passages can go with the request, just as attachments or tool results can. Local conversation storage and model requests are separate. Earlier messages may also be sent as part of the current context; do not assume those messages stay on the device simply because the conversation is stored locally.
+
+Remote connections and third-party integrations can also send data to the services they use. To find out how a service handles or retains data, check its policy, such as OpenAI’s data-use guidance or Anthropic’s privacy policy. For DesireCore itself, see the [Privacy Policy](../privacy.md).
 
 :::tip
-A local model such as Ollama keeps model inference on your device. It does not turn off sign-in, update checks, usage statistics, or other online features, which have their own data flows.
+If the material should not go to an online model, consider a downloaded model running on your device, such as an Ollama local model. A local endpoint alone does not prove that inference stays on the device. Switching models does not turn off sign-in, update checks, usage statistics, or other connected features; check these as well if you need to work offline.
 :::
 
 ## How to back up data?
@@ -78,12 +80,20 @@ To thoroughly clear all local data from DesireCore:
 4. Uninstall the application
 5. Clear application cache directory (optional)
 
+These steps concern local data; they do not erase data already received by third-party services or copies you previously shared.
+
 ## How can I protect data when using third-party APIs?
 
-Use trusted HTTPS endpoints. Before sending, check the message, attachments, and context that tools may supply. Keep passwords and other unnecessary sensitive data out of the task. Third-party services handle the data they receive under their own privacy policies and terms.
+Use an HTTPS endpoint you trust. Before sending the task, check three things:
+
+- **What did I put in the prompt?** Remove passwords, card numbers, and other details the task does not need.
+- **What did I attach?** Include only the files needed and consider what the tools might pass to the model.
+- **What will the service do with it?** Check the provider’s retention and data-use policies. Consider a model you have confirmed runs locally if the material cannot be sent to that service.
 
 ## What data does DesireCore itself collect?
 
 **Send Usage Statistics** is enabled by default and can be turned off at any time under **Settings → Data & Privacy**. While enabled, DesireCore sends two categories of pseudonymous statistics: installation statistics containing a device hash identifier, version, operating system, and CPU architecture; and product statistics containing a random statistics identifier, date, version, platform, and aggregate numeric counts such as task outcomes.
 
 The statistics do not involve the user's own data. DesireCore does not read or send usernames, email addresses, account profiles, conversations, prompts, model outputs, artifacts, filenames, file contents, paths, Agent names or identifiers, or task titles for this purpose. Turning the switch off stops transmission and local product counting and deletes the local random statistics identifier and pending queue. See the [Privacy Policy](../privacy.md) and [Data & Privacy settings](../02-user-guide/10-settings/06-data-privacy.md).
+
+These two kinds of usage statistics are separate from local API Audit and optional performance and error diagnostics. To examine a particular request, open API Audit in Activity and find its record. In records with transport evidence, assembly is not submission to the provider transport; without an observed response, provider receipt remains unknown. **Recording** settings govern local body retention. Turning capture off does not prevent requests from being sent or immediately erase earlier records. Missing bodies and redacted sharing copies do not prove that nothing was sent or that all outbound content was redacted. Before sharing again, check the body and attachments for sensitive material.
