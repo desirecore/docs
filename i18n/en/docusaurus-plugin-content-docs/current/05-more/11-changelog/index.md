@@ -14,6 +14,7 @@ This page records important changes in each version of DesireCore.
 
 | Version | Date | Summary |
 |---------|------|---------|
+| [v10.0.224](./v10.0.224) | 2026-12-21 | Local speech recognition and synthesis、Working-memory consolidation and tempo... |
 | [v10.0.223](./v10.0.223) | 2026-12-17 | External A2A onboarding, existing agent registration, optional native real-time voice and SIP, Beta media generation profiles |
 | [v10.0.222](./v10.0.222) | 2026-12-15 | 打包时核对安装包内的发行版投影 / Verify the packaged edition projection (#9102)、聊天 Markdown ... |
 | [v10.0.221](./v10.0.221) | 2026-12-10 | BrowserAct 少用动作的参数结构按需读取 (#8189)、省略 Excel 编辑器时从 Renderer 剔除 GridPath / Strip ... |
