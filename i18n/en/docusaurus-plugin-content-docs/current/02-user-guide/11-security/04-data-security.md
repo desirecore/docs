@@ -39,6 +39,8 @@ A request can also include system instructions, attachments, file excerpts, or t
 
 :::tip Want to check where a request went?
 Open API Audit in Activity and find the call. Records with transport evidence (such as MCP instruction outbound evidence) distinguish assembly, submission to the provider transport, and an observed response. Assembly alone does not establish actual submission; without an observed response, provider receipt remains unknown. For unobserved transports or older records, do not infer submission from a preview. Whether request and response bodies are retained depends on the capture settings for that call; missing bodies do not prove that nothing was sent, and a redacted sharing copy does not prove that all outbound content was redacted.
+
+The code defaults under API Audit **Recording** are request and response bodies on, raw stream chunks off, and 30 days of retention (including the current UTC day); check the effective settings in the UI, as deployment configuration may lock some switches. Turning a capture option off changes what is recorded going forward; it does not immediately delete existing records or prevent requests from being sent. Shortening retention is not an immediate erase either: the audit store checks UTC date shards and attempts to clean up expired data on subsequent successful writes.
 :::
 
 ## Data Encryption
