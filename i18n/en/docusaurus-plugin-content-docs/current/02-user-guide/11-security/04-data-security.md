@@ -10,7 +10,11 @@ Data security was a core consideration from the beginning of DesireCore's design
 
 ## Local-First Architecture
 
-Agent configurations, conversation history, skills, and settings are kept on your device by default. You can view, export, or delete them as needed. A local model can keep inference on the device. Online features such as cloud inference, remote connections, and third-party integrations still send the data needed for the operation to the relevant service. See the [Privacy Policy](../../privacy.md).
+DesireCore is **local-first**. Agent configurations, chats, skills, and settings are saved on your device by default. You can revisit past chats, organize your files, or export a backup on the device. View, export, or delete local data as needed.
+
+:::info Why local-first?
+Keeping a local copy means you can revisit yesterday’s chat without reconnecting to the model. For material you’d rather not send to an online model, consider a downloaded model running on your device, such as an Ollama local model. A local endpoint alone does not prove that inference or other connected features stay on the device. When you use cloud models, remote connections, or third-party integrations, check what the feature needs to send.
+:::
 
 ## API Key Secure Storage
 
@@ -25,9 +29,17 @@ OAuth, CLI, or subscription sign-in may be managed by the corresponding external
 
 ## Online Models and Other Connected Features
 
-When you use DesireCore Cloud or an online model with your own key, the request goes to the selected compute service. It may include messages, system instructions, attachments, file excerpts, and tool results. Your own key authenticates the request to the configured endpoint. Other connected features may send the data needed for the operation to the relevant service; third parties handle what they receive under their own policies.
+Say you ask an online model to summarize a document. The model service may receive your question and the document content used for the task:
 
-You can inspect call records under API Audit in Activity. Whether request or response bodies are visible depends on your local capture settings.
+```text
+On your device: question and relevant document → selected online model → reply returns to your device
+```
+
+A request can also include system instructions, attachments, file excerpts, or tool results. Your own API key authenticates the request to the endpoint you configured. Remote connections and third-party integrations may send the data they need to carry out the operation. Each third-party service handles the data it receives under its own policies. See the [Privacy Policy](../../privacy.md).
+
+:::tip Want to check where a request went?
+Open API Audit in Activity and find the call. Records with transport evidence (such as MCP instruction outbound evidence) distinguish assembly, submission to the provider transport, and an observed response. Assembly alone does not establish actual submission; without an observed response, provider receipt remains unknown. For unobserved transports or older records, do not infer submission from a preview. Whether request and response bodies are retained depends on the capture settings for that call; missing bodies do not prove that nothing was sent, and a redacted sharing copy does not prove that all outbound content was redacted.
+:::
 
 ## Data Encryption
 
@@ -47,7 +59,11 @@ Send Usage Statistics is on by default. You can turn it off under **Settings →
 - **Installation statistics**: A hashed device identifier, client version, operating-system platform, and CPU architecture. After a successful report, the same installation does not report again on the same UTC day.
 - **Product usage statistics**: Aggregate counts such as task outcomes, tagged with a separate random statistics identifier. Counts are aggregated locally by UTC day and sent the next day or after connectivity returns. Neither kind of statistics sends conversations, prompts, model output, or file contents.
 
-If your client offers Send performance and error diagnostics, it is off by default and available only while Send Usage Statistics is on. If enabled, it sends performance timings and aggregate counts to Tencent Cloud. Error reports can also include sanitized stack traces, related logs, and up to 10 recent user or assistant messages. File attachments are not included. Turning either switch off stops new diagnostics reports. This is separate from local API audit body capture and diagnostic bundles you export locally. See [Data & Privacy settings](../10-settings/06-data-privacy.md) and the [Privacy Policy](../../privacy.md).
+If you want to help troubleshoot slowdowns or failures, look for **Send performance and error diagnostics** on the same settings page. It is available only in some clients, is off by default, and requires Send Usage Statistics to be on.
+
+When enabled, it sends timing data and aggregate counts to Tencent Cloud. Error reports can also include sanitized stack traces, related logs, and up to 10 recent user or assistant messages. File attachments are not included. Leave diagnostics off if you do not want to send those reports. Turning either switch off stops new reports.
+
+That switch does not control local API Audit body capture or diagnostic bundles you export yourself. See [Data & Privacy settings](../10-settings/06-data-privacy.md) and the [Privacy Policy](../../privacy.md).
 
 ## Update Security
 
