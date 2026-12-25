@@ -72,13 +72,13 @@ If the target already has important data, create the regular backup required by 
 
 ## How to completely delete all data?
 
-To thoroughly clear all local data from DesireCore:
+If you no longer need the data of a particular local instance, first check its actual data location. Different editions, development instances, and custom deployments may use different directories.
 
-1. Close the DesireCore application
-2. Delete the `~/.desirecore/` directory
-3. If you used a sign-in managed by OAuth, a CLI, or a subscription tool, sign out and clear its credentials according to that tool's instructions
-4. Uninstall the application
-5. Clear application cache directory (optional)
+1. While the app is still running, switch to the local instance you intend to clear. In versions that provide this entry, open **Settings → Data & Privacy → Storage space → Technical details**. Confirm that it says “This computer” and check “Data location.” If it shows a remote device, an unknown location, or you cannot confirm which instance owns the directory, do not guess or delete a directory.
+2. Back up any data you need to keep. Check whether the directory is shared with other instances or editions or contains data you still need; do not delete the whole directory until you understand the scope.
+3. Quit the target instance completely. Delete only the confirmed local data directory that you no longer need. The unredirected standard edition typically uses `~/.desirecore/` as its default; this is only an example, not the location for every instance. Verify any shared data scope before deleting it; the directory name alone does not establish ownership.
+4. If you also want to clear credentials managed by OAuth, a CLI, or a subscription tool, follow that tool’s instructions and first confirm this will not affect other instances or accounts you still use.
+5. If you no longer need the application itself, you can uninstall it.
 
 These steps concern local data; they do not erase data already received by third-party services or copies you previously shared.
 
