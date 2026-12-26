@@ -30,52 +30,54 @@ DesireCore discovers skills from several locations:
 
 | Source | Location | Scope |
 |--------|----------|-------|
-| Global Skills | `~/.desirecore/skills/` | Available to all agents |
+| Global Skills | Standard edition default: `~/.desirecore/skills/`; actually `skills/` under the connected instance data root | Reusable by agents in that instance, subject to individual restrictions |
 | Agent Skills | The agent repository's `skills/` directory | Available to that agent |
-| Project Skills | `.agents/skills/` or `.claude/skills/` in the work directory | Available in that project context |
+| Project Skills | `.agents/skills/` or `.claude/skills/` in the work directory | Discovered in effective and configured working directories |
+| Plugin Skills | Contributions from enabled plugins | Subject to account, plugin and runtime conditions |
 
-Disabled skills are not injected into the agent context. Skills with tool restrictions, model preferences, or provider preferences are matched against the current runtime and compute configuration.
+Disabled skills are excluded from normal loading candidates. Enabled, discovered, loaded instruction text, and successful tool invocation are distinct states; tool and compute access still depend on agent and conversation permissions.
 
 ## Viewing Skills
 
-1. Open the agent details page
-2. Open **Skills** or **Skills Management**
-3. Review available, disabled, and updateable skills
+1. Open **Resources → Skills** to reach the skills management list.
+2. Filter by scope, status and type, search for the skill, and select the intended global, agent or project source.
+3. Check version, source, enabled state and dependencies in the details. For updates, use the Marketplace and verify the specific installation location.
 
-Skill cards can show name, description, source, version, author, status, direct-invocation setting, and tool or provider requirements. Click a skill to inspect `SKILL.md`, references, and scripts.
+Skill details can show name, description, source, version, author, status, tool and connection dependencies, risk and source-trust information, and the saved skill instructions (where shown). Global and private agent skills can be edited; project and plugin sources cannot be directly edited or deleted here. Editing a global copy affects other agents using it, so review the scope before saving. When editing with AI, unsaved edits remain in the editor while AI reads the saved file.
 
 ## Adding Skills
 
 ### From the Marketplace
 
-1. Open the skill marketplace or the agent skills panel
-2. Search or browse by category
-3. Review the skill description, dependencies, and risk notes
-4. Install and confirm when prompted
+1. Open the Marketplace and search or browse for the needed skill.
+2. Review source, version, dependencies, compatibility, data flow and possible costs.
+3. Choose **Install** and select global or a specified digital employee; for a collection, select only needed members. With **Ask Agent to install**, submit the task and wait for the outcome.
+4. After installation, return to **Resources → Skills** to check location, version and enabled state. Test actual execution in the target agent’s conversation.
 
-When installing a skill, you can choose the install target: global, a specific agent, or a project-level directory. Global marketplace skills are installed into the global skills directory where all agents can discover them. Agent-bound skills are written into the corresponding agent repository. Project-level skills only take effect in the corresponding work directory, making them ideal for maintaining team conventions, project scripts, and local templates alongside the project.
+Marketplace install targets are global or a specified agent, not a project directory. Project skills are discovered through working directories, suitable for conventions and scripts maintained with the project. After global installation, exclude access for one agent in that agent’s **Permissions & security → Skill Permissions**; this only restricts global sources and does not also block same-ID private or project copies.
 
 ### Local Import
 
-**Import Skill** supports three local formats:
+Under **Resources → Skills → Import Skill**, select the agent that will perform the work, then provide the source, target scope and name in chat. Common sources and how to handle them:
 
 | Format | Description |
 |--------|-------------|
-| `.md` file | Import a single Markdown skill file; DesireCore creates the skill directory |
-| Folder | Import a folder containing `SKILL.md`, scripts, references, or templates |
-| `.zip` package | Import a compressed skill directory for migration or sharing |
+| Single `SKILL.md` | Provide the skill instruction content; extra scripts, templates and resources are not included |
+| Folder | Provide an authorized readable full skill directory with a regular `SKILL.md` at its root; accompanying resources allowed for copying can be included |
+| ZIP package | Inspect and extract the complete skill folder, then provide the skill path for migration |
+| Repository link | Specify the skill path inside the repository to avoid importing just the instructions |
 
-The import flow validates structure, path safety, and required fields. If it fails, the UI shows the specific reason.
+For a complete local folder, ask the agent to use ImportLocalSkill with `check` to verify read access, structure and target without writing, then `import` to submit for approval and publish. An existing same-ID target returns a conflict, not an automatic merge or overwrite. Protected files, symlinks and runtime environment files can be skipped; inspect the receipt. Only `imported` confirms publication of that folder; `checked`, `conflict`, and `rejected` are not completed installations.
 
 ## Enable, Disable, Export, Remove
 
-- **Enable / Disable**: controls whether a skill can be loaded. Disabling does not delete files.
-- **Export**: in the skill detail panel, click **Export** to download a global skill or the current agent's embedded skill as a ZIP package. The package includes `SKILL.md` plus scripts, references, and assets under that skill directory, so it can be backed up, moved, or reinstalled through local import.
-- **Remove**: deletes the skill files. Agent repository skills can be recovered from version history.
-- **Update**: built-in and marketplace skills can detect updates. User-modified skills are not silently overwritten.
+- **Enable / Disable**: change the status of a global or private agent copy without deleting files. Disabling a global copy affects agents that use it; configure individual exclusions separately.
+- **Export**: in global or private agent skill details, click **Export** to download a ZIP. Inspect the actual package before backing up or migrating; see Skill Export below.
+- **Remove**: deletes the selected global or private agent copy. Credential files or runtime state may be deleted with it; export and inspect the backup and any removal confirmation inventory; an ordinary ZIP is not a complete backup of credentials or runtime state. Git history covers only tracked files. Private marketplace skills are not guaranteed to be tracked in the agent repository, and you should not assume deleted skills can be restored in one click from the skill manager.
+- **Update**: check the specific installation location, source and installed version in the Marketplace. Source revisions and content also matter; matching version numbers do not establish matching content. Updates that require a newer client are rejected, keeping the installed compatible version. Ordinary updates do not silently overwrite unverified or modified copies; Force Update may overwrite local changes, so back up first.
 
 :::info Built-in Global Skills
-DesireCore includes global skills for skill creation, document processing, PDF, PPT, spreadsheet, web access, frontend design, and mail operations. Built-in skills are maintained automatically through the client and marketplace sync, while user edits are preserved where possible.
+DesireCore includes global skills for skill creation, document processing, PDF, PPT, spreadsheet, web access, frontend design, and mail operations. Available built-in skills depend on edition, instance and sync state. Managed official defaults sync only when source, content and compatibility checks pass; diverged, unverified or incompatible copies are skipped.
 :::
 
 For incomplete Agent-declared Skill dependencies, review the missing reasons in the Agent marketplace details, repair retryable items, and refresh the status. See [Agent Marketplace](./02-marketplace.md#dependency-check).
@@ -90,7 +92,9 @@ A skill is instruction and resources; it does not bypass tool permissions. Runti
 | Medium | Uses network access, writes files, or connects external services | Web research, report generation, API calls |
 | High | May modify the system, run commands, send external messages, or handle sensitive data | Command execution, bulk file edits, mail sending, publishing |
 
-Sensitive actions still follow tool permissions, approval policies, and human gates after you enable a skill. Review the proposed action and its scope when asked to confirm.
+These examples explain risks, not fixed approval ratings. Sensitive actions still follow tool permissions, approval policies and human gates. Review the proposed action and its scope when asked to confirm.
+
+To verify a skill, select the correct working directory with the target agent and use a nonsensitive example. Confirm actual skill loading, authorized tool invocation and the execution result. Enabled state, version or usage statistics do not prove this task was completed; check the current turn’s actual results and output.
 
 ## Skill Metadata
 
@@ -102,12 +106,12 @@ Sensitive actions still follow tool permissions, approval policies, and human ga
 | `description` / `metadata.description` | Description used for matching |
 | `version` / `metadata.version` | Skill version |
 | `author` / `metadata.author` | Author |
-| `allowed-tools` | Tools allowed while running this skill |
-| `provider` | Preferred model or media provider slug |
-| `model` | Model to use when this skill is triggered |
+| `allowed-tools` | Can narrow the turn’s tool pool when selected or triggered at the start, without granting extra permissions |
+| `provider` | Provider identifier that may affect automatic candidate order, without granting access or credentials |
+| `model` | Model preference when selected or triggered, subject to configured available compute |
 | `user-invocable` | Whether users can call it directly |
-| `disable-model-invocation` | Whether automatic model-triggered invocation is disabled; `disable_model_invocation` is also accepted |
-| `context` | Execution context mode, such as default or fork |
+| `disable-model-invocation` | Defaults to `true` (load the instructions on demand via Skill); explicit `false` permits automatic injection; `disable_model_invocation` is an alias |
+| `context` | `fork` can change instruction placement in the prompt; it does not guarantee a separate conversation or isolation |
 
 These fields affect card display, command completion, automatic triggering, tool availability, and provider selection.
 
@@ -128,35 +132,35 @@ The clearer the skill description, the easier it is for the agent to choose it a
 
 ## Skill Source Priority
 
-When multiple skills are available for the same task, the agent considers them in the following order:
+When several local sources have a skill with the same ID, ordinary skills are selected according to the following source priorities:
 
 | Source | Typical Path | Scope |
 |--------|-------------|-------|
 | Project-level Skill | `<workdir>/.agents/skills/` | Current project or work directory |
 | Claude-compatible Skill | `<workdir>/.claude/skills/` | Compatible with existing Claude project configs |
 | Agent Skill | `agents/<agent_id>/skills/` | Current agent |
-| Global Skill | Global skills directory | All agents |
+| Global Skill | Global skills directory of the current instance | Subject to individual agent restrictions |
 
-When both `.agents/skills` and `.claude/skills` exist, DesireCore prefers `.agents/skills`. This lets you migrate to the native structure at your own pace without breaking older projects.
+For project skills, earlier effective working directories win; `.agents/skills` precedes `.claude/skills` only in the same working directory. A disabled higher-priority copy does not imply fallback to another copy. Critical safety-workflow skills prefer the official global copy; loading a nonofficial copy requires approval. Check the actual loaded source when investigating same-ID skills.
 
 ## Skill Export
 
-You can export individual skills from the skill detail panel. The exported ZIP includes:
+From global or private agent skill details, export a ZIP with ordinary files actually present in the skill directory:
 
 - `SKILL.md`
 - Optional scripts, references, templates, and asset files
-- Metadata, input/output schemas, and localized content
+- Existing metadata, input/output schemas and localized files, if present and included in the export
 
-Exporting skills is useful for sharing a single capability between teams rather than exporting an entire agent.
+The export excludes Git history, hidden files and omitted directories such as `node_modules/`. It is not a complete backup of external connections and runtimes. Check the package inventory and avoid sharing skills that contain sensitive material.
 
 ## Multi-language and Resource References
 
-Skills can declare localized content. When the UI language is set to Chinese, the agent prioritizes the Chinese description; when set to English, it loads the English version. This allows the same skill to behave consistently across multilingual teams.
+Skills can declare localized content. Name, description and body independently prefer the current language, then fall back to the declared default language and original content. Switching UI language does not guarantee every skill has a translation.
 
-Skill documents can use `${SKILL_DIR}` or `{{SKILL_DIR}}` to reference resources within the skill directory, such as templates, scripts, or sample files. At runtime, the system resolves these placeholders to real paths, avoiding hardcoded absolute paths across different machines.
+Skill documents can use `${SKILL_DIR}` or `{{SKILL_DIR}}` to reference resources within the skill directory, such as templates, scripts, or sample files. For local skills, loading resolves these placeholders to the actual skill directory; automatic loading substitutes directory placeholders only and does not execute dynamic commands. MCP server skills have no local skill directory for these paths.
 
 :::info Auto-injection
-Not every skill is automatically injected into the model context. Only skills that are explicitly invoked, determined to be needed by the agent, or allowed for auto-injection in their metadata are loaded. This reduces context pollution and unnecessary tool exposure.
+A catalog entry does not mean the instruction body has loaded. Skills default to on-demand loading through Skill; skills that permit automatic injection still depend on current context and runtime conditions.
 :::
 
 ## Next Steps
