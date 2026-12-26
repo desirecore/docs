@@ -15,7 +15,7 @@ If tools are the agent's "hands," skill packs are the agent's method. Tools answ
 | Essence | Atomic capability | Task method |
 | Granularity | Single call | Multi-step workflow |
 | Example | Read, Grep, PowerShell, WebFetch | Contract review, PDF form filling, web research |
-| Risk | Determined by tool and parameters | Determined by tools used in the skill flow |
+| Risk | Determined by tool and parameters | Depends on instructions, scripts, tools and accessed data |
 | Analogy | A hammer or pen | An operating manual |
 
 For example, Read only reads files. A "Data Analysis Report" skill tells the agent how to read data, clean it, analyze it, visualize it, and write the report. A skill does not create new permissions; it tells the agent how to combine available tools, in what order, and what to do when the flow hits an exception.
@@ -50,30 +50,40 @@ Technically, a skill pack is structured instruction plus related resources. When
 
 | Method | Description | Best For |
 |--------|-------------|----------|
-| Explicit invocation | The user selects or calls a skill directly | You know exactly which skill to use |
-| Automatic matching | The agent chooses a skill based on task and description | You describe the goal, not the implementation |
+| Explicit invocation | The user selects a skill or enters `/skill:skill-id` | You know exactly which skill to use |
+| On-demand loading | The agent uses the skill catalog and the Skill tool to load suitable instructions | You describe the goal, not the implementation |
+| Project discovery | Skills are found in `.agents/skills` or `.claude/skills` inside configured working directories | Project standards, scripts and templates |
+| Automatic injection | The skill explicitly permits its full instructions to be included during context assembly | Lightweight guidance or instructions needed up front |
 
-Skills can declare `user-invocable`, `disable-model-invocation`, `allowed-tools`, and `context` to control direct invocation, automatic triggering, tool scope, and forked execution. `disable_model_invocation` is also accepted as a compatibility alias for `disable-model-invocation`.
+Skills can declare the following settings:
+
+- `disable-model-invocation` defaults to `true`: the instructions load on demand, not that the model is prohibited from calling the Skill tool. Only explicit `false` permits automatic full-body injection; `disable_model_invocation` is an alias.
+- `user-invocable` defaults to `true`. Setting it to `false` excludes the skill from direct user-command candidates; it does not guarantee automatic loading.
+- `allowed-tools` narrows the tools for the turn when a skill is selected or triggered at the start. If several selected skills declare tool lists, the lists are combined and remain subject to agent and request permissions and delegation ceilings. It is not an independent security sandbox.
+- `context: fork` can change how skill instructions are placed in the prompt; it does not establish a separate conversation or isolated execution environment.
 
 ### Explicit Invocation
 
-When you select a skill in the list or explicitly ask for it in chat, the system adds that skill to the current task context. This is useful when you already know the workflow you want, such as "use the contract review skill on this agreement."
+If you know which skill to use, choose it from the target agent’s skill list or enter `/skill:skill-id` (for example, `/skill:contract-review`; use the actual installed ID), add the task and send. Check the working directory and skill source first. If you instead ask in natural language to use the contract review skill, the agent may need to find it in the catalog and then call Skill to load its instructions.
 
 ### Automatic Matching
 
-Automatic matching depends on the skill description and trigger conditions. You describe the goal, and the agent decides whether an enabled skill should be loaded.
+Catalog names and descriptions support discovery and selection; they are not evidence that full instructions have entered the context. Skills are loaded on demand by default. Even those opted into automatic loading depend on the current context, source and runtime conditions.
 
-Only enabled skills enter the candidate set. If a skill declares `allowed-tools`, the agent stays within that tool scope while following the skill. If a skill disables model invocation, the model will not select it automatically; it must be invoked by the user or UI.
+Disabled skills are excluded from normal loading candidates and a direct load returns a disabled notice. An enabled skill still needs the job’s runtime and permissions. If a skill declares `provides.tools`, loading it may make its already authorized tools available in subsequent model requests of the same turn. It cannot add tools outside permissions or raise a delegated conversation’s tool ceiling.
 
 ## Skill Sources
 
 | Source | Location | Notes |
 |--------|----------|-------|
-| Global Skills | `~/.desirecore/skills/` | Shared by all agents, including built-in skills |
-| Agent Skills | Inside the agent repository | Available only to that agent and can be published with it |
-| Project Skills | `.agents/skills/` or `.claude/skills/` in a work directory | Active only in that project context |
+| Global Skills | Standard edition default: `~/.desirecore/skills/`; the actual location is `skills/` under the connected instance’s data root, which can vary by edition or instance | Shared by agents in this instance, subject to individual agent restrictions |
+| Agent Skills | `skills/` inside the agent repository | Available only to that agent and can be published with it |
+| Project Skills | `.agents/skills/` or `.claude/skills/` in a work directory | Discovered in effective and configured working directories |
+| Plugin Skills | Contributions from enabled plugins | Subject to plugin, current account and runtime conditions |
 
-Only enabled skills are injected into the agent context. Capability declarations are gated by actual tool availability, so agents do not see tools that cannot be called in the current environment.
+Ordinary local skills with the same ID are normally selected in project, agent, then global order. Earlier effective working directories win; within one directory, `.agents/skills` takes precedence over `.claude/skills`. Disabling a higher-priority copy does not imply fallback to a lower-priority copy. Skills that define critical safety workflows prefer the official global copy; loading a nonofficial source goes through approval.
+
+To exclude a global skill for one agent, use **Permissions & security → Skill Permissions** in that agent’s settings. This does not also block private or project copies with the same ID. MCP servers can provide separate skills; see [MCP Server Integration](./03-mcp-integration.md).
 
 :::tip Global Skills vs. Agent Skills
 Global skills are best for general capabilities such as file handling, search optimization, and web access. Agent skills are best for a specific agent's professional workflow, project release process, or team convention.
@@ -81,46 +91,47 @@ Global skills are best for general capabilities such as file handling, search op
 
 ## Installing and Importing Skills
 
-You can install skills from the marketplace or import local skills.
+Install skills from the Marketplace or use **Resources → Skills** and **Import Skill** to have an agent install or create a skill.
 
-Marketplace details usually show:
+Marketplace details usually show what the skill does, required tools and permissions, author, source, version and runtime requirements.
 
-- What the skill does and when to use it
-- Required tools and permissions
-- Author, source, version, and update information
-- Provider, model, or runtime preferences
+1. In the Marketplace, review the skill source, version and compatibility, then install globally or to a specified digital employee. For a collection, select only the needed members. With **Ask Agent to install**, wait for the task result after submission.
+2. To import a skill, choose **Import Skill**, select the agent that will perform the work, and in chat provide the `SKILL.md`, complete folder, or repository link and the skill path. A single Markdown file omits scripts and templates. Check a ZIP package’s structure and provide the extracted complete skill folder for folder import.
+3. Confirm the installation scope: global or the specified agent. The agent performing the install and the final target are not necessarily the same. For a local full folder, an agent can use ImportLocalSkill with `check` (no writes), then `import` to submit for approval and publish. The folder must contain a regular `SKILL.md` at its root; the system checks read permissions and structure. Symlinks, runtime environment and sensitive files can be skipped; inspect the receipt. An existing target returns a conflict rather than being merged or overwritten. Installation itself should not run the skill.
+4. After actual installation succeeds, return to **Resources → Skills** and check location, source, version and enabled state. Use a small task without sensitive data to verify loading, dependencies and actual tool execution. Installation is not execution.
 
-Local import supports:
-
-- A single `.md` skill file
-- A folder containing `SKILL.md`
-- A `.zip` package
-
-The import flow checks path safety, file structure, and required metadata. If a skill declares a provider preference, runtime selection prefers matching providers with available keys. If it declares a tool allowlist, the agent executes inside that scope.
+Provider and model preferences do not grant a credential or access. Provider preferences may affect the order of automatically triggered candidates; model settings remain subject to configured and available compute.
 
 Dependency checks surface problems before you rely on a skill:
 
-- **Required tools are ready**: the skill can be enabled or imported
-- **Tools or capabilities are missing**: the UI explains which part cannot run in the current environment
-- **The package is incomplete**: import fails when `SKILL.md` is missing, metadata is invalid, or the archive layout is unsupported
+- **Declared dependencies match**: still verify the current device, model, connections and actual tool calls.
+- **Missing tools, connections or external commands**: use details to resolve the environment. Declaring an external command does not mean the system installs it automatically.
+- **Incomplete local-folder import**: check the receipt for `checked` (inspection only), `imported` (published), `conflict` (duplicate target), or `rejected` (with reason). Submission or a successful check is not installation.
 
 Installing a skill does not grant system permissions by itself. High-risk actions still go through tool permissions, user confirmation, and approval flows.
 
 ## Built-in Global Skills
 
-DesireCore includes global skills for skill creation, Word / Excel / PowerPoint document processing, PDF reading and forms, web access, frontend design, and mail operations. These skills are maintained through client and marketplace sync. You can inspect, disable, copy, or replace them with your own workflows.
+DesireCore includes global skills for skill creation, Word / Excel / PowerPoint document processing, PDF reading and forms, web access, frontend design, and mail operations. Available skills depend on edition, instance and actual sync state. Official default skills sync into the global directory from managed marketplace sources. To customize a workflow, copy it to your own version; do not assume an official critical skill can be overridden by a same-ID copy.
+
+### Project-level Skills
+
+For a project workflow, place the skill at `<project>/.agents/skills/<skill_id>/SKILL.md`; the legacy `.claude/skills/` path is also supported. Project skills follow the project working-directory context rather than a single agent.
+
+### Resource Directory Placeholder
+
+In a local skill, `${SKILL_DIR}/templates/report.docx` can identify a template inside that skill directory. When the local skill loads, `${SKILL_DIR}` resolves to the actual skill directory; automatic loading only substitutes directory placeholders and does not run dynamic commands.
 
 ## Managing Installed Skills
 
-Skill management lets you maintain availability and provenance:
+Open **Resources → Skills** to filter by scope and status. Details show source, version, dependencies and content.
 
-- **View skills**: inspect installed, built-in, project, and agent skills
-- **Enable or disable**: control whether a skill enters the agent context or matching set
-- **Review details**: check descriptions, dependencies, invocation mode, allowed tools, and resource files
-- **Copy or customize**: create your own version of a built-in skill when you need local workflow changes
-- **Uninstall or remove**: delete marketplace or local skills you no longer need
+- **Enable or disable**: change a global or private agent copy’s status; changing the global copy affects agents that use it.
+- **Review details**: check source, description, version and dependencies; project and plugin sources cannot be directly edited or deleted here.
+- **Copy to Agent / Export**: where available, copy to a target agent or export global and private agent skill packages for backup. Check whether the target has a matching skill.
+- **Uninstall or remove**: review the installation scope and local changes first. Remove marketplace skills in the Marketplace, manage project skills in the project, and manage the source plugin for plugin skills.
 
-Project skills also depend on the current work directory and whether the agent is using that project context.
+An enabled or listed skill is not necessarily loaded. If a skill is missing, check the current agent, working directory, same-ID sources and skill permissions before reviewing dependencies or invocation errors.
 
 ## Creating Custom Skills
 
@@ -138,8 +149,8 @@ Good skills are clear to trigger, executable, bounded, verifiable, and focused. 
 2. Write `SKILL.md` with the name, purpose, triggers, and execution steps
 3. Put long references in `references/` and reusable scripts in `scripts/`
 4. Declare tool boundaries, provider preferences, or context settings when needed
-5. Import and enable the skill
-6. Test trigger behavior, execution steps, and output format with simple examples
+5. Specify the scope in the import conversation; finish installation or creation and check the enabled state
+6. In a new turn with the target agent, verify actual loading, tool execution and output format using a simple example
 
 ### Writing Tips
 
@@ -157,4 +168,6 @@ Custom skills influence agent behavior. Test them on simple examples before usin
 
 ## Skill Updates
 
-Built-in and marketplace skills can detect available updates. Unmodified skills can sync automatically; modified skills are not silently overwritten. Copy a skill and give it your own name and ID if you want to keep local customization.
+When reviewing updates for installed skills in the Marketplace, check the scope, source and version. Matching version numbers alone do not prove identical content; source revisions and content also affect this decision. If a new marketplace source requires a newer client version, installation or update is rejected and an installed compatible version is kept.
+
+Managed official defaults can sync automatically when their source and content checks pass. Locally modified, unverified or incompatible copies are not silently overwritten. If the UI offers **Force Update**, it may overwrite local changes; export a backup or copy to an independent ID before deciding. After an update, check that the intended scope and version are still used, and verify them again with a small example.
