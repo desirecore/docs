@@ -7,18 +7,18 @@ sidebar_position: 0
 
 # More
 
-Here you'll find quick reference materials and changelog for DesireCore.
+Looking for a shortcut, the tools available now, where data is stored, or what changed in a release? Choose a reference below. Actual features and configuration depend on the version, edition, connected instance and permissions; check the specific guide and the current interface.
 
 | Content | Description |
 |---------|------|
-| [Keyboard Shortcuts](./02-keyboard-shortcuts.md) | Complete list of all keyboard shortcuts |
-| [Glossary](./03-glossary.md) | Definitions of 40+ core terms |
-| [Supported AI Providers](./04-supported-providers.md) | 20+ providers and their model lists |
-| [Built-in Tools Reference](./05-builtin-tools-reference.md) | Detailed descriptions of all built-in tools |
-| [File Formats](./06-file-formats.md) | Format specifications for files in AgentFS |
-| [Data Locations](./07-data-locations.md) | Data storage paths for each platform |
-| [Detailed System Requirements](./08-system-requirements-detail.md) | Complete hardware and software requirements |
+| [Keyboard Shortcuts](./02-keyboard-shortcuts.md) | Common default shortcuts, platform differences and custom bindings |
+| [Glossary](./03-glossary.md) | Understand common terms for agents, tools, memory and receipts |
+| [Supported AI Providers](./04-supported-providers.md) | Provider connection options and model reference; check the current connection and availability |
+| [Built-in Tools Reference](./05-builtin-tools-reference.md) | Common built-in tools and risk boundaries; availability depends on the current agent, configuration and permissions |
+| [File Formats](./06-file-formats.md) | Common AgentFS file formats and supported scope |
+| [Data Locations](./07-data-locations.md) | Identify the current edition, instance and actual data location |
+| [Detailed System Requirements](./08-system-requirements-detail.md) | Check hardware and software requirements for the platform, architecture and capabilities you use |
 | [Open Source Repositories](./09-open-source-repos.md) | Overview of official GitHub repositories |
-| [Third-Party Software & Licenses](./10-third-party-software.md) | Bundled third-party components and open-source licenses |
+| [Third-Party Software & Licenses](./10-third-party-software.md) | Bundled component versions, sources and license notices; refer to the materials for your installed edition |
 | [Changelog](./11-changelog/index.md) | Version update history |
-| [Integrations and API](../07-api/index.md) | Connect external programs, verify instance access, and call configured Webhooks |
+| [Integrations and API](../07-api/index.md) | Choose guides for conversations, Webhooks, model proxy, workflows or SDKs, and check their connection and authorization requirements |
