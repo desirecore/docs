@@ -1,32 +1,53 @@
 ---
 title: Interaction Cards Explained
-description: Comprehensive guide to the 5 types of interaction cards in DesireCore conversations, their color meanings, and operation methods
+description: Comprehensive guide to interaction cards in DesireCore conversations, their status meanings, and how to use them
 keywords: [interaction cards, workflow cards, action receipts, teaching cards, learned cards, delegation cards, card types]
 ---
 
 # Interaction Cards Explained
 
-DesireCore conversations are not just simple text exchanges. When Digital Companions work, they generate various structured interaction cards, each with clear color coding and meaning. This page is your quick reference manual for understanding these cards.
+DesireCore conversations are not just simple text exchanges. When Digital Companions work, they generate structured content such as cards, overlays, and standalone previews. This page is your quick reference manual for understanding these cards.
 
 ## Card Overview
 
-All function cards share a unified shell style: 18px rounded corners, semi-transparent glass material, with color-coded thin borders. You can identify the card type at a glance by its color.
+Interactive content may be a message card, overlay, or standalone preview. Styles and placement can vary. Check the title, status, and available actions rather than relying on color alone.
 
 | Card Type | Primary Color | Appearance Scenario | Meaning |
 |---------|--------|---------|------|
 | [Workflow Card](#workflow-execution-card) | Green | Digital Companion executes multi-step tasks according to plan | "I'm doing this step by step" |
-| [Action Receipt](#action-receipt-card) | Green/Orange/Blue | Reports results after operation completion | "What I did and the results" |
+| [Action Receipt](#action-receipt-card) | Green/Orange/Blue | Shows recorded operation status or results | "What I did and the results" |
+| [Question Card](#question-card) | Blue | The agent needs more information | "I need your answer" |
+| [Approval Card](#approval-card) | Orange/Red | An operation needs approval | "Please confirm whether to allow it" |
+| [Task Board](#task-board) | Green/Blue | Tasks are split or tracked | "Here is the current progress" |
 | [Teaching Card](#teaching-card) | Purple | When you teach the Digital Companion new rules | "You taught me this" |
 | [Learned Card](#learned-card) | Purple-Green Mix | Digital Companion confirms new knowledge learned | "I learned it" |
 | [Delegation Card](#delegation-card) | Blue | Task is handed over to another Digital Companion | "I handed it over to a professional colleague" |
 
 ---
 
+## Question Card
+
+When an agent needs more information, it may ask you to choose an option or enter an answer. Click **Submit Answer** to submit your response. Moving to the next question does not establish that an answer was delivered. If you see **Answer not delivered. Your draft is kept locally, please retry.** and the question is still pending, check your input and retry.
+
+- **Pending** means your response is still needed; **Answered** means the question was completed.
+- **Ended early** means the answers you gave were submitted; **Skipped** means you skipped the question.
+- **Interrupted** means the task stopped and the question was not completed, not that you skipped it. If the interface says the wait was exceeded but still offers submit, skip, or keep waiting, choose the appropriate action. If the question has ended, do not treat unsent text as a delivered answer.
+
+An MCP server may also prompt you to fill in a form or complete an action in a browser. Check the service's source and purpose. Do not enter passwords, API keys, tokens, or payment information in such a prompt. The service's returned result, which goes to the model, may include submitted values.
+
+## Approval Card
+
+Review the operation, its scope, and the parameters shown before approving or declining it. An approval request may appear in the notification center. Approval authorizes the operation; it does not establish that it executed or succeeded. Check the actual result afterward.
+
+## Task Board
+
+For a long-running task using the task board, inspect the individual tasks, owners, dependencies, and current status where available. An assigned or listed task has not necessarily started, let alone finished. Use `/steer` to redirect a running agent or Rewind to return to an applicable earlier checkpoint; separately check any external effects that already occurred.
+
 ## Workflow Execution Card
 
 **Primary Color: Green (#34C759)**
 
-When the Digital Companion needs to complete a task step by step, it displays a workflow execution card.
+When a workflow runs, its cards can show the steps and results.
 
 **Visual Characteristics:**
 
@@ -46,7 +67,7 @@ When the Digital Companion needs to complete a task step by step, it displays a 
 - If a step requires your confirmation, the card will prompt you to operate
 
 :::info
-Workflow cards are a visualization of the Digital Companion's autonomous planning execution path, helping you understand the Digital Companion's working thought process.
+Workflow cards show recorded steps and states. Not every ordinary conversation creates a workflow card; check the actual state and results.
 :::
 
 ---
@@ -55,7 +76,7 @@ Workflow cards are a visualization of the Digital Companion's autonomous plannin
 
 **Primary Color: Changes based on result status**
 
-Every time the Digital Companion completes an operation, it generates an action receipt to record execution evidence. Receipts are the core manifestation of DesireCore's auditability.
+Operations that support receipts show recorded execution evidence. Distinguish a request, ongoing execution, and actual results. Not every operation produces the same kind of receipt.
 
 ### Three States
 
@@ -77,7 +98,7 @@ Every time the Digital Companion completes an operation, it generates an action 
 **What You Can Do:**
 
 - View what was specifically done
-- Understand the reasoning process
+- Check recorded status, parameters, and results; confirm the actual outcome in the file or destination service when needed
 - Provide follow-up instructions for items with attention status
 
 :::tip Value of Receipts
@@ -90,7 +111,7 @@ Receipts are the "black box" for understanding Digital Companion behavior. When 
 
 **Primary Color: Purple (#AF52DE)**
 
-When you teach the Digital Companion new rules, preferences, or knowledge, a teaching card appears below your message, confirming that the Digital Companion has received your teaching content.
+When you teach the Digital Companion new rules, preferences, or knowledge, a teaching card may show your guidance. Receiving guidance does not establish that it was saved.
 
 **Visual Characteristics:**
 
@@ -107,7 +128,7 @@ Naturally tell the Digital Companion rules in the conversation, for example:
 - "When encountering contract clauses with amounts exceeding 100,000, mark them in red to remind me"
 - "Our team's code standard is to use 2-space indentation"
 
-DesireCore automatically recognizes this content as teaching intent without manually switching modes.
+No mode switch is required. Tell the agent explicitly what you want it to remember and check the actual memory-write result.
 
 ---
 
@@ -115,7 +136,7 @@ DesireCore automatically recognizes this content as teaching intent without manu
 
 **Primary Color: Purple + Green Mix**
 
-When the Digital Companion confirms that your teaching content has been transformed into persistent knowledge, a learned card appears below the Digital Companion's reply.
+When the agent saves guidance, check the learned card or memory-write receipt.
 
 **Visual Characteristics:**
 
@@ -126,10 +147,10 @@ When the Digital Companion confirms that your teaching content has been transfor
 
 **What This Represents:**
 
-The learned card means the Digital Companion has written your guidance into the Playbook (Operating Manual). This knowledge will be automatically applied in subsequent conversations and tasks.
+Check the actual memory-write receipt or related record to confirm the guidance was saved. Storage location, retrieval scope, and subsequent use depend on the agent and task. Not every instruction is written to a Playbook or automatically applied to every future task.
 
 :::warning Reversible
-If you find the Digital Companion has learned incorrect rules, you can tell it "forget this rule" or "undo what you just learned".
+If the agent learned an incorrect rule, ask it to undo or delete the corresponding memory. If the card offers Undo, follow the prompt and verify the result.
 :::
 
 ---
@@ -151,8 +172,8 @@ When the General Digital Companion (DesireCore) determines that a task needs to 
 **What You Can Do:**
 
 - Understand why the task was delegated
-- The delegated conversation will continue in the target Digital Companion's chat
-- You can switch to the corresponding conversation at any time to view progress
+- Check the delegation type and actual state; a handoff or accepted subtask is not proof of completion
+- If a corresponding conversation or execution-details view is available, check the target agent's progress and results
 
 ---
 
@@ -165,7 +186,7 @@ When the General Digital Companion (DesireCore) determines that a task needs to 
 | Purple (#AF52DE) | Teaching, Learning, Knowledge | Teaching cards, Learned cards |
 | Orange (#FF9500) | Warning, Attention Needed | Attention receipts |
 
-Remember this simple rule: **Green = Doing, Blue = System Flow, Purple = Learning & Growth, Orange = Needs Attention**.
+Color is a visual cue. Check the card's text and actual execution results for status and available actions.
 
 ---
 
