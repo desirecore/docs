@@ -12,6 +12,7 @@
  *   AI_API_KEY  — AI 网关 API Key（Bearer 鉴权）
  *   IMAGE_MODEL — 图像模型名（默认 image-2；与文本模型 AI_MODEL 区分）
  *   IMAGE_SIZE  — 请求生成尺寸（默认 2848x1600，与输出一致；最终都会 resize 到 2848×1600）
+ *   IMAGE_SINGLE_REQUEST — true 时仅发起一次 images POST，不自动重试或跟随 POST 重定向；仅显式审核图片模式启用
  *   IMAGE_BG_FILE — 本地背景图路径（设置后跳过 AI 生成直接使用，无需 API Key；用于本地调试文字排版）
  *
  * 用法：
@@ -282,7 +283,18 @@ function isRetryableGenError(err) {
  * 带重试的背景图生成：失败自动重试（同一个错误反复出现也计入同一上限），
  * 最多重试 MAX_GEN_RETRIES 次，指数退避 5s/10s/20s/40s/60s。
  */
-async function generateBgImage(prompt, apiKey) {
+async function generateBgImage(prompt, apiKey, singleRequest = false) {
+  if (singleRequest) {
+    try {
+      return await requestBgImageOnce(prompt, apiKey, true)
+    } catch (err) {
+      // Fail closed even if the provider may already have accepted/billed the request.
+      // Do not expose raw gateway response bodies, signed URLs, or transport details.
+      const message = String(err?.message ?? '')
+      throw new Error(/^IMAGE_SINGLE_REQUEST_HTTP_[1-5][0-9]{2}$/.test(message)
+        ? message : 'IMAGE_SINGLE_REQUEST_FAILED')
+    }
+  }
   let lastError
   for (let attempt = 0; attempt <= MAX_GEN_RETRIES; attempt++) {
     if (attempt > 0) {
@@ -303,11 +315,15 @@ async function generateBgImage(prompt, apiKey) {
   throw lastError
 }
 
-async function requestBgImageOnce(prompt, apiKey) {
+async function requestBgImageOnce(prompt, apiKey, singleRequest = false) {
   const endpoint = buildImagesEndpoint(IMAGE_BASE_URL)
   console.log('正在生成背景图...')
-  console.log(`Endpoint: ${endpoint}  Model: ${MODEL_ID}  Size: ${REQUEST_SIZE}`)
-  console.log(`Prompt: ${prompt}\n`)
+  if (singleRequest) {
+    console.log('Image generation: single request, no automatic retry')
+  } else {
+    console.log(`Endpoint: ${endpoint}  Model: ${MODEL_ID}  Size: ${REQUEST_SIZE}`)
+    console.log(`Prompt: ${prompt}\n`)
+  }
 
   // OpenAI 兼容 images/generations 请求体（最小字段，最大兼容性）
   const body = {
@@ -325,11 +341,13 @@ async function requestBgImageOnce(prompt, apiKey) {
       'Authorization': `Bearer ${apiKey}`,
     },
     body: JSON.stringify(body),
+    ...(singleRequest ? { redirect: 'error' } : {}),
   })
 
+  if (singleRequest && !response.ok) throw new Error(`IMAGE_SINGLE_REQUEST_HTTP_${response.status}`)
   // 部分上游（如 GptsAPI 的 image-2）不接受 response_format 参数直接 400，
   // 去掉后重试一次（下方已兼容 b64_json 与 url 两种默认返回）
-  if (!response.ok && response.status === 400) {
+  if (!singleRequest && !response.ok && response.status === 400) {
     const text = await response.text()
     if (/response_format/i.test(text)) {
       console.log('上游不支持 response_format 参数，去掉后重试…')
@@ -353,6 +371,8 @@ async function requestBgImageOnce(prompt, apiKey) {
   }
 
   const result = await response.json()
+  if (singleRequest && (!Array.isArray(result?.data) || result.data.length !== 1))
+    throw new Error('IMAGE_SINGLE_REQUEST_INVALID_DATA')
 
   if (result.error) {
     const e = result.error
@@ -710,7 +730,7 @@ async function compositeImage(bgBuffer, overlaySvg) {
     .toBuffer()
 }
 
-function insertImageRef(content, version, imgPath) {
+function insertImageRef(content, version, imgPath, alt = `${version} 更新概览`) {
   if (content.includes('![')) {
     console.log('Markdown 中已存在图片引用，跳过插入')
     return content
@@ -721,7 +741,7 @@ function insertImageRef(content, version, imgPath) {
 
   if (match) {
     const insertPos = match.index + match[0].length
-    const imgRef = `\n![${version} 更新概览](${imgPath})\n`
+    const imgRef = `\n![${alt}](${imgPath})\n`
     return content.slice(0, insertPos) + imgRef + content.slice(insertPos)
   }
 
@@ -729,7 +749,7 @@ function insertImageRef(content, version, imgPath) {
   const h1Match = content.match(h1Regex)
   if (h1Match) {
     const insertPos = h1Match.index + h1Match[0].length
-    const imgRef = `\n![${version} 更新概览](${imgPath})\n`
+    const imgRef = `\n![${alt}](${imgPath})\n`
     return content.slice(0, insertPos) + imgRef + content.slice(insertPos)
   }
 
@@ -738,7 +758,15 @@ function insertImageRef(content, version, imgPath) {
 }
 
 async function main() {
+  // Read-only handshake: older renderer versions reject this option before any provider request.
+  if (process.argv.length === 3 && process.argv[2] === '--supports-single-request') {
+    console.log('IMAGE_SINGLE_REQUEST_SUPPORTED_V1')
+    return
+  }
   const { version, force, edition } = parseArgs()
+  const singleRequest = process.env.IMAGE_SINGLE_REQUEST === 'true'
+  if (singleRequest && (edition !== 'desirecore' || process.env.IMAGE_BG_FILE))
+    throw new Error('IMAGE_SINGLE_REQUEST_INVALID_MODE')
   const { changelogDirZh: CHANGELOG_DIR_ZH, changelogDirEn: CHANGELOG_DIR_EN, imgDir: IMG_DIR, imgUrlPrefix, brand } = loadEdition(edition)
   const bgFile = process.env.IMAGE_BG_FILE
   const apiKey = bgFile ? null : checkApiKey()
@@ -794,7 +822,7 @@ async function main() {
       .toBuffer()
   } else {
     const bgPrompt = buildBgPrompt(version, zhSections)
-    bgBuffer = await generateBgImage(bgPrompt, apiKey)
+    bgBuffer = await generateBgImage(bgPrompt, apiKey, singleRequest)
     console.log(`背景图已生成 (${(bgBuffer.length / 1024 / 1024).toFixed(1)} MB)`)
   }
 
@@ -832,9 +860,10 @@ async function main() {
     console.log(`英文宣传图已保存: ${enImgFile} (${(enFinalBuffer.length / 1024 / 1024).toFixed(1)} MB)`)
 
     // 更新英文 markdown 引用英文配图
+    const enAlt = `${version} ${singleRequest ? 'Release Highlights' : 'Release Overview'}`
     const enImgRef = enContent.includes('![')
-      ? enContent.replace(/!\[.*?\]\(\/img\/changelog\/[^)]+\)/, `![${version} Release Overview](${enImgRefPath})`)
-      : insertImageRef(enContent, version, enImgRefPath)
+      ? enContent.replace(/!\[.*?\]\(\/img\/changelog\/[^)]+\)/, `![${enAlt}](${enImgRefPath})`)
+      : insertImageRef(enContent, version, enImgRefPath, singleRequest ? enAlt : undefined)
     if (enImgRef !== enContent) {
       writeFileSync(enMdFile, enImgRef)
       console.log(`已在英文 ${version}.md 中更新图片引用`)
