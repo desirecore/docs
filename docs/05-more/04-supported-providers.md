@@ -6,285 +6,208 @@ keywords: [供应商, Provider, AI 模型, API, OpenAI, Claude, DeepSeek]
 
 # 支持的 AI 供应商列表
 
-DesireCore 会自动更新供应商和模型列表。你能使用哪些模型，取决于客户端版本、供应商连接状态和账号权限。本文列出常见供应商和能力类型，作为配置参考；具体模型、价格和上下文长度请以「设置 > 算力服务」中的实时列表为准。
+正式版 `v10.0.228` 的供应商目录支持由预置数据更新；客户端版本、运行实例、连接启停、凭据和模型准入条件都会影响实际可用范围。下面按原有分类保留官方入口，**不是当前全部可用型号、价格表或实时兼容性测试结果**。目录出现某个名称不代表你的账号已获授权，也不代表该模型可用于所有服务。
 
-支持的服务类型包括对话、推理、工具调用、视觉理解、嵌入、语音合成、语音识别、图像生成、视频生成、音乐生成、OCR、Computer Use 等。
+**怎样找到适合自己的模型**
 
-查找 GPT-6.1 Sol、Claude Sonnet 5.5 或 Claude Opus 5.5 等模型时，先打开 **设置 → 算力服务**，连接并启用对应供应商，再查看模型列表。若使用网关接入 GPT-6.1 Sol，请选择支持 Responses API 的网关。
+1. 打开 **设置 → 算力服务 → AI 服务**，先确认当前运行实例，再选供应商连接。普通 API、Coding Plan 等套餐、账号托管连接以及官方云端算力可能使用不同授权和计费方式；不要把不同账号或端点的 Key 混用。
+2. 在连接设置核对显示名称、Base URL、接口协议、账号权限与服务类型。添加自定义 API 时，只使用可信、对应账号的供应商地址；不要根据模型名称猜测接口协议。部分型号需要 Responses API，有的需要 Chat Completions 或 Messages，媒体服务也可能使用不同地址。
+3. 在当前连接的 **模型** 列表选择实际需要的型号，核对对话、推理、工具、视觉、嵌入、语音或媒体等能力，以及上下文长度和可用状态。例如查找 GPT-6.1 Sol、Claude Sonnet 5.5 或 Claude Opus 5.5 时，以当前连接返回的型号及协议为准；这些名称不是可用性承诺。若型号不可选或需要更新客户端，先处理实际提示。目录刷新成功不代表真实推理成功，同名模型也可能来自不同接入。
+4. 保存设置不等于模型调用。按需要验证单个模型；“凭据或目录验证通过”与“本次调用验证通过”是不同结果。验证可能产生费用，避免为排查目录问题反复进行批量验证。需要指定模型时，在对话中选择对应连接下的型号；自动选择仍受允许来源与能力条件限制。
 
-下方型号和价格表是配置示例，并非完整的最新目录或实时报价。选择新模型时以应用当前列表为准，实际费用以供应商最新计价规则为准。
+完整配置见[算力服务配置](../02-user-guide/10-settings/04-compute-service.md)及[模型选择](../02-user-guide/02-conversations/04-model-selection.md)。
+
+**怎样看价格与用量**
+
+先看当前连接的实际计费方式，而不是其他连接下的同名模型。自备 API 的价格与结算以该供应商账号、具体接口及当前计价规则为准；套餐可能受用量额度和有效期限制。官方云端算力按适用的订阅额度或 credit 结算，不等同于自备 API 的币种与价格。
+
+- 对话请求可能分别计入输入、输出、缓存等用量；媒体、搜索等服务还可能按次、时长、字符等单位计费。不能将不同单位直接比较。
+- 界面价格是配置或目录中的参考信息，不能代替实际账单，也不能由未显示价格或验证失败断定费用为零。
+- 一次对话或 Agent 任务可能有多轮模型及工具请求，连接验证、目录检查和推理消耗应分别查看。遇到额度、账户或连接异常时，先核对实际错误，不要盲目重试。
 
 :::tip 生成类模型
-`image_gen`、`video_gen`、`music_gen`、`tts`、`asr` 等模型不会作为普通聊天模型出现。它们由对应工具或技能调用。
+`image_gen`、`video_gen`、`music_gen`、`tts`、`asr` 等服务按实际能力和默认映射选择，由对应工具或功能调用，不要把媒体模型直接当成普通对话模型。
 :::
+
+下面列出正式 v10.0.228 源码管理目录中的常见接入（可能包含历史、受限或当前未启用条目）。这些入口不是实时供应商目录；请到相应平台核对当前地区、套餐、接口、型号与价格。
+
+各表中的地址和接口协议均为正式 v10.0.228 随包普通 API 预置示例，不是当前实时端点清单。以你当前应用的连接设置和供应商官方说明为准；同一连接内的型号还可能覆盖默认协议。不要将普通 API 的地址与套餐、账号托管等凭据混用。
 
 ## 国际供应商
 
 ### OpenAI
 
 | 信息 | 详情 |
-|------|------|
-| **接入地址** | `https://api.openai.com/v1` |
-| **API 格式** | Chat Completions / Responses，按模型协议配置 |
-| **计价货币** | USD |
-| **API Key 获取** | [platform.openai.com](https://platform.openai.com/api-keys) |
-
-| 模型 | 类型 | 上下文 | 最大输出 | 输入价格 | 输出价格 | 特色 |
-|------|------|--------|---------|---------|---------|------|
-| GPT-5.2 | 对话 | 400K | 128K | $1.75 | $14 | 编码和智能体优化参考型号 |
-| GPT-5.2 Pro | 对话 | 400K | 128K | $21 | $168 | Pro 型号 |
-| GPT-5.1 | 对话 | 400K | 128K | $1.25 | $10 | GPT-5 系列 |
-| GPT-5 | 对话 | 400K | 128K | $1.25 | $10 | 通用型号 |
-| GPT-5-mini | 对话 | 128K | 32K | $0.25 | $2 | 日常对话 |
-| GPT-5-nano | 快速 | 128K | 16K | $0.02 | $0.08 | 快速响应 |
-| GPT-4.1 | 对话 | 1M | 32K | $2 | $8 | 百万上下文 |
-| GPT-4.1 mini | 对话 | 1M | 32K | $0.40 | $1.60 | 1M 上下文 |
-| GPT-4.1 nano | 快速 | 1M | 32K | $0.10 | $0.40 | Nano 系列 |
-| o3 | 推理 | 200K | 100K | $2 | $8 | 深度推理 |
-| o3-pro | 推理 | 200K | 100K | $20 | $80 | 高级推理 |
-| o3-mini | 推理 | 128K | 100K | $1.10 | $4.40 | 推理型号 |
-| o4-mini | 推理 | 200K | 100K | $1.10 | $4.40 | 推理 + 视觉 |
-| GPT-4o | 视觉 | 128K | 16K | $2.50 | $10 | 多模态 |
-| GPT-4o mini | 视觉 | 128K | 16K | $0.15 | $0.60 | 多模态性价比 |
-| DALL-E 3 | 图像生成 | - | - | - | - | 文生图 |
-| TTS-1 / TTS-1-HD | 语音合成 | - | - | - | - | 标准/高清语音合成 |
-| Whisper | 语音识别 | - | - | - | - | 通用语音识别 |
-| GPT-4o Realtime | 全能 | 128K | - | - | - | 实时语音 + 文本 + 视觉 |
-
-> 价格单位：USD / 百万 Token
+|---|---|
+| 源码目录接入参考 | OpenAI 普通 API；另有 Codex Plan 连接 |
+| 普通 API 预置示例 | `https://api.openai.com/v1` / OpenAI Chat Completions |
+| 官方入口 | [platform.openai.com](https://platform.openai.com/api-keys) |
+| 配置前核对 | 核对该型号需要 Chat Completions 还是 Responses。Codex Plan 与普通 API 的身份凭据及额度并非同一套。 |
 
 ### Anthropic
 
 | 信息 | 详情 |
-|------|------|
-| **接入地址** | `https://api.anthropic.com` |
-| **API 格式** | Anthropic Messages |
-| **计价货币** | USD |
-| **API Key 获取** | [console.anthropic.com](https://console.anthropic.com/) |
-
-| 模型 | 类型 | 上下文 | 最大输出 | 输入价格 | 输出价格 | 特色 |
-|------|------|--------|---------|---------|---------|------|
-| Claude Opus 4.6 | 对话 | 200K | 32K | $5 | $25 | Opus 系列参考型号 |
-| Claude Opus 4.5 | 对话 | 200K | 32K | $5 | $25 | Opus 系列 |
-| Claude Sonnet 4.5 | 对话 | 200K | 64K | $3 | $15 | Sonnet 系列 |
-| Claude Sonnet 4 | 对话 | 200K | 64K | $3 | $15 | Sonnet 系列 |
-| Claude Sonnet 4.5 CU | Computer Use | 200K | 64K | $3 | $15 | Computer Use 型号 |
+|---|---|
+| 源码目录接入参考 | Anthropic 普通 API；另有 Claude Plan 连接 |
+| 普通 API 预置示例 | `https://api.anthropic.com` / Anthropic Messages |
+| 官方入口 | [console.anthropic.com](https://console.anthropic.com/) |
+| 配置前核对 | 核对 Messages 协议及所选账号的可用模型、工具能力。不要把 Claude Plan 当作普通 API Key。 |
 
 ### Google
 
 | 信息 | 详情 |
-|------|------|
-| **接入地址** | `https://generativelanguage.googleapis.com/v1beta` |
-| **计价货币** | USD |
-| **API Key 获取** | [aistudio.google.com](https://aistudio.google.com/) |
-
-| 模型 | 类型 | 上下文 | 最大输出 | 输入价格 | 输出价格 | 特色 |
-|------|------|--------|---------|---------|---------|------|
-| Gemini 2.5 Pro | 对话 | 1M | 64K | $1.25 | $10 | 1M 上下文 |
-| Gemini 2.5 Flash | 对话 | 1M | 64K | $0.30 | $2.50 | 1M 上下文 |
-| Text Embedding 005 | 嵌入 | - | - | $0.10 | - | 文本嵌入 |
+|---|---|
+| 源码目录接入参考 | Google 普通 API |
+| 普通 API 预置示例 | `https://generativelanguage.googleapis.com/v1beta` / Google Generative AI |
+| 官方入口 | [aistudio.google.com](https://aistudio.google.com/) |
+| 配置前核对 | 核对具体接入支持的协议及模型能力，区分对话、嵌入等用途。 |
 
 ### Mistral AI
 
 | 信息 | 详情 |
-|------|------|
-| **接入地址** | `https://api.mistral.ai/v1` |
-| **计价货币** | USD |
-| **API Key 获取** | [console.mistral.ai](https://console.mistral.ai/) |
-
-| 模型 | 类型 | 上下文 | 输入价格 | 输出价格 | 特色 |
-|------|------|--------|---------|---------|------|
-| Mistral Large 3 | 对话 | 256K | $0.50 | $1.50 | 视觉 + 工具 |
-| Mistral Small 3.2 | 快速 | 130K | $0.10 | $0.30 | 低延迟高效 |
-| Codestral | 对话 | 256K | $0.30 | $0.90 | 专业代码模型 |
+|---|---|
+| 源码目录接入参考 | Mistral 普通 API |
+| 普通 API 预置示例 | `https://api.mistral.ai/v1` / OpenAI Chat Completions |
+| 官方入口 | [console.mistral.ai](https://console.mistral.ai/) |
+| 配置前核对 | 核对模型实际协议、工具和上下文能力；不要把代码模型视为必然支持所有工具。 |
 
 ### xAI
 
 | 信息 | 详情 |
-|------|------|
-| **接入地址** | `https://api.x.ai/v1` |
-| **计价货币** | USD |
-| **API Key 获取** | [console.x.ai](https://console.x.ai/) |
-
-| 模型 | 类型 | 上下文 | 输入价格 | 输出价格 | 特色 |
-|------|------|--------|---------|---------|------|
-| Grok 4 | 对话/推理 | 262K | $3 | $15 | 对话与推理 |
-| Grok 4.1 Fast | 对话 | 2M | $0.20 | $0.50 | 超长上下文高速 |
+|---|---|
+| 源码目录接入参考 | xAI 普通 API |
+| 普通 API 预置示例 | `https://api.x.ai/v1` / OpenAI Chat Completions |
+| 官方入口 | [console.x.ai](https://console.x.ai/) |
+| 配置前核对 | 核对模型 ID、推理能力和输入形式。 |
 
 ### Cohere
 
 | 信息 | 详情 |
-|------|------|
-| **接入地址** | `https://api.cohere.ai/compatibility/v1` |
-| **计价货币** | USD |
-| **API Key 获取** | [dashboard.cohere.com](https://dashboard.cohere.com/) |
-
-| 模型 | 类型 | 上下文 | 输入价格 | 输出价格 | 特色 |
-|------|------|--------|---------|---------|------|
-| Command A | 对话 | 262K | $2.50 | $10 | RAG 和工具调用 |
-| Embed V4 | 嵌入 | 131K | $0.12 | - | 多语言嵌入 |
-| Rerank V3.5 | 重排 | - | $2 | - | 语义重排序 |
+|---|---|
+| 源码目录接入参考 | Cohere 普通 API |
+| 普通 API 预置示例 | `https://api.cohere.ai/compatibility/v1` / OpenAI Chat Completions |
+| 官方入口 | [dashboard.cohere.com](https://dashboard.cohere.com/) |
+| 配置前核对 | 对话、向量化和重排是不同用途；确认具体连接和模型声明。 |
 
 ### Perplexity
 
 | 信息 | 详情 |
-|------|------|
-| **接入地址** | `https://api.perplexity.ai` |
-| **计价货币** | USD |
-| **API Key 获取** | [perplexity.ai](https://www.perplexity.ai/) |
-
-| 模型 | 类型 | 上下文 | 输入价格 | 输出价格 | 特色 |
-|------|------|--------|---------|---------|------|
-| Sonar Pro | 对话 | 200K | $3 | $15 | 内置联网搜索 |
-| Sonar Reasoning Pro | 对话 | 128K | $2 | $8 | 深度推理 + 搜索 |
-| Sonar | 对话 | 128K | $1 | $1 | 轻量搜索 |
+|---|---|
+| 源码目录接入参考 | Perplexity 普通 API |
+| 普通 API 预置示例 | `https://api.perplexity.ai` / OpenAI Chat Completions |
+| 官方入口 | [perplexity.ai](https://www.perplexity.ai/) |
+| 配置前核对 | 有联网搜索能力的模型可能产生搜索相关费用；以所选接入与供应商计费为准。 |
 
 ## 国内供应商
 
 ### DeepSeek
 
 | 信息 | 详情 |
-|------|------|
-| **接入地址** | `https://api.deepseek.com/v1` |
-| **计价货币** | CNY |
-| **API Key 获取** | [platform.deepseek.com](https://platform.deepseek.com/) |
-
-| 模型 | 类型 | 上下文 | 输入价格 | 输出价格 | 特色 |
-|------|------|--------|---------|---------|------|
-| DeepSeek V3.2 | 对话 | 64K | ¥2 | ¥8 | 通用对话 |
-| DeepSeek R1 | 推理 | 64K | ¥4 | ¥16 | 深度推理 |
+|---|---|
+| 源码目录接入参考 | DeepSeek 普通 API |
+| 普通 API 预置示例 | `https://api.deepseek.com` / OpenAI Chat Completions |
+| 官方入口 | [platform.deepseek.com](https://platform.deepseek.com/) |
+| 配置前核对 | 按当前模型 ID 与端点核对推理、工具调用和视觉等能力。 |
 
 ### 阿里 通义千问（DashScope）
 
 | 信息 | 详情 |
-|------|------|
-| **接入地址** | `https://dashscope.aliyuncs.com/compatible-mode/v1` |
-| **计价货币** | CNY |
-| **API Key 获取** | [dashscope.console.aliyun.com](https://dashscope.console.aliyun.com/) |
-
-| 模型 | 类型 | 上下文 | 输入价格 | 输出价格 | 特色 |
-|------|------|--------|---------|---------|------|
-| Qwen3.5-Plus | 对话 | 262K | ¥0.8 | ¥4.8 | 多模态 |
-| Qwen-Max | 对话 | 128K | ¥2.4 | ¥9.6 | Max 系列 |
-| Qwen-Plus | 对话 | 128K | ¥0.8 | ¥2 | 日常对话 |
-| Qwen-Turbo | 对话 | 1M | ¥0.3 | ¥0.6 | 百万上下文 |
-| Qwen-Long | 对话 | 10M | ¥0.5 | ¥2 | 10M 上下文 |
-| Qwen3-Max | 对话 | 262K | ¥2.5 | ¥10 | Max 系列 |
-| 通义万相 V2 | 图像生成 | - | - | - | 文生图 |
-| CosyVoice V2 | 语音合成 | - | - | - | 中英文语音 |
-| Paraformer V2 | 语音识别 | - | - | - | 中文优化 |
-
-> 价格单位：CNY / 百万 Token
+|---|---|
+| 源码目录接入参考 | DashScope 普通 API；另有 Coding Plan、Token Plan 接入 |
+| 普通 API 预置示例 | `https://dashscope.aliyuncs.com/compatible-mode/v1` / OpenAI Chat Completions |
+| 官方入口 | [dashscope.console.aliyun.com](https://dashscope.console.aliyun.com/) |
+| 配置前核对 | 普通 API、Coding Plan、Token Plan 应分别核对地址、授权及额度；图像、语音等媒体能力也要单独核对。 |
 
 ### 火山引擎 豆包
 
 | 信息 | 详情 |
-|------|------|
-| **接入地址** | `https://ark.cn-beijing.volces.com/api/v3` |
-| **计价货币** | CNY |
-| **API Key 获取** | [console.volcengine.com](https://console.volcengine.com/) |
-
-| 模型 | 类型 | 上下文 | 输入价格 | 输出价格 | 特色 |
-|------|------|--------|---------|---------|------|
-| 豆包 2.0 Pro | 对话 | 256K | ¥3.2 | ¥16 | Sonnet 系列 |
-| 豆包 Seed-1.8 | 对话 | 256K | ¥0.8 | ¥2 | 深度思考 + 多模态 |
-| 豆包 Seed-1.6 | 对话 | 256K | ¥0.8 | ¥8 | 通用型号 |
-| 豆包 Seed-Code | 对话 | 256K | ¥1.2 | ¥8 | 编程专用 |
+|---|---|
+| 源码目录接入参考 | 火山引擎普通 API；另有 Coding Plan 接入 |
+| 普通 API 预置示例 | `https://ark.cn-beijing.volces.com/api/v3` / OpenAI Chat Completions |
+| 官方入口 | [console.volcengine.com](https://console.volcengine.com/) |
+| 配置前核对 | 核对地域、项目、模型 ID 和具体调用地址；不要假设对话端点同时提供媒体服务。 |
 
 ### 月之暗面 Kimi
 
 | 信息 | 详情 |
-|------|------|
-| **接入地址** | `https://api.moonshot.cn/v1` |
-| **计价货币** | CNY |
-| **API Key 获取** | [platform.moonshot.cn](https://platform.moonshot.cn/) |
-
-| 模型 | 类型 | 上下文 | 输入价格 | 输出价格 | 特色 |
-|------|------|--------|---------|---------|------|
-| Kimi K2.5 | 对话 | 256K | ¥4 | ¥21 | 原生多模态，智能体集群 |
-| Kimi K2 | 对话 | 256K | ¥4 | ¥16 | 万亿参数 MoE |
-| Kimi K2 思考版 | 推理 | 256K | ¥4 | ¥16 | 深度推理 |
+|---|---|
+| 源码目录接入参考 | Moonshot 普通 API；另有 Coding Plan 接入 |
+| 普通 API 预置示例 | `https://api.moonshot.cn/v1` / OpenAI Chat Completions |
+| 官方入口 | [platform.moonshot.cn](https://platform.moonshot.cn/) |
+| 配置前核对 | 按连接区分普通 API 与套餐，核对模型 ID 和实际可用能力。 |
 
 ### 智谱 GLM
 
 | 信息 | 详情 |
-|------|------|
-| **接入地址** | `https://open.bigmodel.cn/api/paas/v4` |
-| **计价货币** | CNY |
-| **API Key 获取** | [open.bigmodel.cn](https://open.bigmodel.cn/) |
-
-| 模型 | 类型 | 上下文 | 输入价格 | 输出价格 | 特色 |
-|------|------|--------|---------|---------|------|
-| GLM-5 | 对话 | 200K | ¥4 | ¥18 | 744B 参数 |
-| GLM-4.7 | 对话 | 200K | ¥4 | ¥16 | 355B MoE |
-| GLM-4.7 Thinking | 推理 | 200K | ¥8 | ¥32 | 深度思考 |
-| GLM-4.6V | 视觉 | 128K | ¥8 | ¥32 | 多模态 |
+|---|---|
+| 源码目录接入参考 | 智谱普通 API；另有 Coding Plan、嵌入接入 |
+| 普通 API 预置示例 | `https://open.bigmodel.cn/api/anthropic` / Anthropic Messages |
+| 官方入口 | [open.bigmodel.cn](https://open.bigmodel.cn/) |
+| 配置前核对 | 不同接入可能采用不同协议；嵌入与聊天用途、地址和模型分别核对。 |
 
 ### 百度 文心
 
 | 信息 | 详情 |
-|------|------|
-| **接入地址** | `https://qianfan.baidubce.com/v2` |
-| **计价货币** | CNY |
-| **API Key 获取** | [console.bce.baidu.com](https://console.bce.baidu.com/) |
-
-| 模型 | 类型 | 上下文 | 输入价格 | 输出价格 | 特色 |
-|------|------|--------|---------|---------|------|
-| ERNIE 5.0 | 对话/推理 | 128K | ¥8 | ¥32 | 多模态 |
-| ERNIE 4.5 Turbo | 对话 | 128K | ¥0.8 | ¥3.2 | Turbo 系列 |
+|---|---|
+| 源码目录接入参考 | 百度普通 API；另有 Coding Plan 接入 |
+| 普通 API 预置示例 | `https://qianfan.baidubce.com/v2` / OpenAI Chat Completions |
+| 官方入口 | [console.bce.baidu.com](https://console.bce.baidu.com/) |
+| 配置前核对 | 核对账户、端点和模型 ID，不把普通 API 与套餐混用。 |
 
 ### 腾讯混元
 
 | 信息 | 详情 |
-|------|------|
-| **接入地址** | `https://api.hunyuan.cloud.tencent.com/v1` |
-| **计价货币** | CNY |
-| **API Key 获取** | [cloud.tencent.com](https://cloud.tencent.com/) |
-
-| 模型 | 类型 | 上下文 | 输入价格 | 输出价格 | 特色 |
-|------|------|--------|---------|---------|------|
-| 混元 2.0 Think | 推理 | 128K | ¥3.975 | ¥15.9 | 406B MoE 深度推理 |
-| 混元 Turbo S | 对话 | 262K | ¥0.8 | ¥2 | 高速推理 |
+|---|---|
+| 源码目录接入参考 | 腾讯普通 API；另有 Token Plan 接入 |
+| 普通 API 预置示例 | `https://api.hunyuan.cloud.tencent.com/v1` / OpenAI Chat Completions |
+| 官方入口 | [cloud.tencent.com](https://cloud.tencent.com/) |
+| 配置前核对 | 普通 API 与 Token Plan 接入、额度及计费分别核对。 |
 
 ### 其他国内供应商
 
-| 供应商 | 代表模型 | 特色 | API Key 获取 |
-|--------|---------|------|-------------|
-| 百川 Baichuan | M3-Plus, M2-Plus | 医疗增强 | [platform.baichuan-ai.com](https://platform.baichuan-ai.com/) |
-| 零一万物 Yi | Yi Lightning | 智能路由，Turbo 系列 | [platform.lingyiwanwu.com](https://platform.lingyiwanwu.com/) |
-| MiniMax | M2.5, M2.1 | 百万上下文 | [platform.minimaxi.com](https://platform.minimaxi.com/) |
-| 讯飞星火 | X1, 4.0 Ultra | 全国产算力 | [xinghuo.xfyun.cn](https://xinghuo.xfyun.cn/) |
+| 供应商 | 普通 API 预置示例（地址 / 协议） | 使用前核对 | 官方入口 |
+|---|---|---|---|
+| 百川 Baichuan | `https://api.baichuan-ai.com/v1` / OpenAI Chat Completions | 普通 API：核对当前账号及目标模型 | [platform.baichuan-ai.com](https://platform.baichuan-ai.com/) |
+| 零一万物 Yi | 正式随包目录未提供可核实的普通 API 预置地址，请查官网 | 源码目录存在该接入标识；核对当前服务是否仍可用 | [platform.lingyiwanwu.com](https://platform.lingyiwanwu.com/) |
+| MiniMax | `https://api.minimaxi.com/anthropic` / Anthropic Messages | 普通 API 与 Coding Plan 分别确认协议、账号和额度 | [platform.minimaxi.com](https://platform.minimaxi.com/) |
+| 讯飞星火 | `https://spark-api-open.xf-yun.com/v1` / OpenAI Chat Completions | 目录中有星火及其他接入条目；核对当前账号和端点 | [xinghuo.xfyun.cn](https://xinghuo.xfyun.cn/) |
 
 ## 聚合平台
 
 ### OpenRouter
 
 | 信息 | 详情 |
-|------|------|
-| **接入地址** | `https://openrouter.ai/api/v1` |
-| **特色** | 一个 Key 访问多家模型，部分模型免费 |
-| **API Key 获取** | [openrouter.ai](https://openrouter.ai/) |
-
-可用免费模型：Gemini 2.5 Flash、Qwen3 Coder 480B 等。
+|---|---|
+| 源码目录接入参考 | OpenRouter 聚合 API |
+| 普通 API 预置示例 | `https://openrouter.ai/api/v1` / OpenAI Chat Completions |
+| 官方入口 | [openrouter.ai](https://openrouter.ai/) |
+| 配置前核对 | 同一上游名称可能有不止一种接入配置；核对完整模型 ID、实际路由、可用额度和价格，不把历史免费列表当作当前可用承诺。 |
 
 ### 硅基流动
 
 | 信息 | 详情 |
-|------|------|
-| **接入地址** | `https://api.siliconflow.cn/v1` |
-| **特色** | 国内模型聚合，开源模型推理 |
-| **API Key 获取** | [cloud.siliconflow.cn](https://cloud.siliconflow.cn/) |
+|---|---|
+| 源码目录接入参考 | SiliconFlow 聚合 API |
+| 普通 API 预置示例 | `https://api.siliconflow.cn/v1` / OpenAI Chat Completions |
+| 官方入口 | [cloud.siliconflow.cn](https://cloud.siliconflow.cn/) |
+| 配置前核对 | 核对当前连接提供的模型 ID、服务类型、区域和实际计费。 |
 
 ## 创意生成
 
-| 供应商 | 服务类型 | 代表模型 | API Key 获取 |
-|--------|---------|---------|-------------|
-| Stability AI | 图像生成 | Stable Diffusion 3.5 | [platform.stability.ai](https://platform.stability.ai/) |
-| 快手 可灵 | 视频生成 | 可灵 V2.5 | [klingai.com](https://klingai.com/) |
+| 供应商 | 普通 API 预置示例（地址 / 协议） | 接入用途参考 | 官方入口 |
+|---|---|---|---|
+| Stability AI | `https://api.stability.ai/v2beta` / Stability REST API | 图像生成；核对当前模型与实际计费 | [platform.stability.ai](https://platform.stability.ai/) |
+| 快手 可灵 | `https://api.klingai.com/v1` / Kling Task API | 视频生成；核对任务接口、模型、额度和费用 | [klingai.com](https://klingai.com/) |
+
+通过媒体功能使用符合条件的模型，并核对实际服务类型、默认映射和费用；连接成功或模型验证通过并不代表已生成媒体。
 
 ## 本地部署
 
-| 供应商 | 服务类型 | 说明 | 无需 API Key |
-|--------|---------|------|-------------|
-| Ollama | 对话 | 本地运行开源模型（Llama 等） | 是 |
-| 本地 Whisper | 语音识别 | 本地运行 Whisper 模型 | 是 |
+| 供应商 | 服务类型参考 | 使用条件 |
+|---|---|---|
+| Ollama | 对话等受支持功能 | 选择「Ollama 一键配置」，正式预置示例 `http://localhost:11434/v1`（OpenAI Chat Completions）；地址相对于实际运行实例，核对模型。本机检测入口不要求 API Key |
+| 本地 Whisper | 语音识别 | 当前实例需提供相应本地语音能力及可用资源，不能仅凭目录名称判断已经就绪 |
+
+Ollama 本机地址免 Key 不等于离线或免费：通过本地服务使用云模型时，仍可能需要 Ollama 登录、网络和额度，也可能向云端传送数据；直接使用 Ollama 云 API 需要相应凭据。参见 [Ollama 官方快速上手](https://docs.ollama.com/quickstart)。
+
+若明确要求数据不出网，使用已经下载且确认在目标机器本地运行的模型，核对实际端点和固定模型，并另外检查联网工具及其他模型请求是否会向外部服务发送内容。本地推理仍占用设备资源。
