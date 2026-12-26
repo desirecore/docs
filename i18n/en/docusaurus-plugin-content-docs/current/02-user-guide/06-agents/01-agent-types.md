@@ -6,40 +6,45 @@ keywords: [Agent, General Agent, Specialized Agent, Pre-built Agent]
 
 # Agent Types
 
-Agents are the core of DesireCore. Each Agent has its own personality, memory, and skills, working for you like a true professional assistant.
+Agents are the core of DesireCore. Agents can be configured with personalities, principles, skills and tools, and can accumulate work memory when the applicable memory settings and authorization permit it. Choose or create an Agent for different kinds of work.
 
 ## General Agents vs. Specialized Agents
 
-Agents in DesireCore are divided into two categories:
+Two common groups in the sidebar and Agent picker are **General Agents** and **Specialist Agents**. They help organize Agents by use; a group does not determine actual capability or automatically grant a model, tools, professional knowledge or permissions.
 
 ### General Agents
 
-General Agents have no specific domain restrictions and can handle various daily tasks:
+General Agents are suited to cross-domain everyday tasks, for example:
 
 - Answering questions, organizing materials
 - Writing and polishing documents
 - Code assistance and technical Q&A
 - Schedule planning and information retrieval
 
-**DesireCore Core Agent** is a General Agent—it's your default assistant, ready to use out of the box.
+- **General Assistant (通用助手)**: “General Assistant” is a descriptive translation of the seed’s default name, 通用助手, not a fixed English UI label. It is suited to everyday questions, writing, analysis and programming. Organize conversations by topic.
+- **DesireCore Core Agent**: the system hub for finding or creating Agents, dispatching and coordinating tasks. It is also in the General Agents group by default.
+
+The standard edition treats these as two distinct system-managed built-in Agents. Completing a particular task still depends on the availability of its model, required tools and authorization.
 
 ### Specialized Agents
 
-Specialized Agents are deeply optimized for specific domains, with professional knowledge, behavioral guidelines, and exclusive skills in that field:
+Specialist Agents are suited to configuring a personality, principles, knowledge resources and skills for a particular field. The following are role examples you can look for or create, not a default installation list or a guarantee of the listed capabilities:
 
-| Domain | Example | Characteristics |
+| Domain | Example | Possible task areas |
 |---|---|---|
-| Legal | Legal Advisor | Familiar with legal provisions, rigorous wording, risk warnings |
-| Real Estate | Property Consultant | Market knowledge, contract review, investment analysis |
-| Translation | Translator | Multilingual proficiency, context awareness, terminology consistency |
+| Legal | Legal Advisor | Organizing legal materials, careful wording and assisting with risk flags |
+| Real Estate | Property Consultant | Organizing market information, assisting with contract review and analysis |
+| Translation | Translator | Multilingual translation, context and terminology checks |
 | Writing | AI Scribe | Document structuring, style adaptation, version management |
-| Data | Data Analyst | Python operations, visualization, insight extraction |
+| Data | Data Analyst | Python computation, visualization and analysis when the required tools are available |
 
 ## Pre-built Agents Overview
 
-DesireCore comes with multiple pre-built Agents that you can use directly or install more from the marketplace. Pre-built Agents are categorized by use case:
+The standard DesireCore edition includes the built-in Core Agent and the general assistant (seed name 通用助手). The Core Agent may have a different display name in other editions; use the names shown in your current client’s sidebar. Both built-ins are system-managed and cannot be deleted.
 
-| Category | Agents | Use Cases |
+To add other roles, look for them in the marketplace or create them yourself. Installation success does not prove the required model, skills, tools or data access permissions are available. The following are use-case examples, not a current marketplace or pre-installed inventory:
+
+| Category | Role Examples | Use Cases |
 |---|---|---|
 | Productivity | Project Assistant, Schedule Manager | Project management, task tracking |
 | Development | Programmer, Code Reviewer | Coding assistance, bug troubleshooting |
@@ -48,19 +53,21 @@ DesireCore comes with multiple pre-built Agents that you can use directly or ins
 | Creative | Copywriter, Brainstorming | Copywriting, inspiration generation |
 
 :::info Agents Grow
-Each Agent learns your preferences and habits through conversation. The more you use it, the more it understands you. These "growths" are saved as memories, which you can view and manage at any time.
+Preferences and experience from conversations can become memories. Review and manage actually saved memories where the applicable learning settings, memory scope and permissions allow it, but not every chat automatically becomes a memory, and an Agent's name alone does not establish that it has learned a skill.
 :::
 
 ## How to Choose the Right Agent
 
 Simple principles for choosing an Agent:
 
-1. **Daily miscellaneous tasks** → Use DesireCore Core Agent (General type)
-2. **Professional domain tasks** → Install or create a Specialized Agent from the marketplace
-3. **Specific workflows** → Create a custom Agent with exclusive skills and behavioral guidelines
+1. **Everyday tasks** → Choose the general assistant (通用助手, as named in the seed) in your current sidebar and start conversations by topic.
+2. **Cross-Agent coordination, management or task dispatch** → Use DesireCore Core Agent.
+3. **Domain-specific tasks or workflows** → Install or create an Agent and check its required skills, knowledge resources, model and permissions.
+
+To rearrange the sidebar, where the current instance and management permissions allow it, use **Move to General Agents** or **Move to Specialist Agents** in the Agent menu. The Core Agent stays in General Agents. Moving an Agent changes its list grouping, not its capabilities.
 
 :::tip Not sure which one to use?
-Just ask DesireCore Core Agent: "I need an assistant to help me review contracts," and it will recommend a suitable Agent or help you create one.
+Ask DesireCore Core Agent: "I need an assistant to help me review contracts," and request help finding or creating one. After installation or creation, check the scope, skills and permissions; professional outputs still need your review.
 :::
 
 ## Next Steps
