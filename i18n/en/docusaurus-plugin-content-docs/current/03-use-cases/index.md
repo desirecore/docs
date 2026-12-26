@@ -8,7 +8,7 @@ sidebar_position: 0
 
 # Use Cases
 
-Pick a task similar to yours. Each example lists what to prepare, which steps you can delegate, and what to check before sharing the result.
+Pick a task similar to yours. Each example lists what to prepare, which steps you can delegate, and what to check before sharing the result. Adapt these examples to your work; they do not mean that every capability is already installed, connected, or authorized.
 
 ---
 
@@ -18,7 +18,7 @@ Pick a task similar to yours. Each example lists what to prepare, which steps yo
 |------|------|---------|
 | [General Scenarios](./01-general/01-document-writing.md) | Daily office work and information processing, suitable for individuals or small teams to get started quickly | Document Writing, Data Analysis, Email Management, Meeting Assistant, Translation, Flowchart, Web Scraping |
 | [Professional Scenarios](./02-professional/01-legal-advisor.md) | Auxiliary work requiring industry rules, team standards, or professional judgment | Contract Review, Code Development, Financial Audit, Product Management, Bidding, Real Estate Analysis, User Behavior Analysis |
-| [Industry Solutions](./03-solutions/01-ai-copyright.md) | Long-process tasks completed by multiple agents collaborating | Software Copyright Materials, Bidding Collaboration, Enterprise Service Coordination |
+| [Industry Solutions](./03-solutions/01-ai-copyright.md) | Long-running tasks suited to collaboration between multiple agents | Software Copyright Materials, Bidding Collaboration, Enterprise Service Coordination |
 
 ## How to Choose a Scenario
 
@@ -36,15 +36,15 @@ For a monthly report, share last month’s template and this month’s data. Ask
 
 | Feature | Tasks to delegate | Examples |
 |---------------------|-------------------------------|---------------|
-| Natural Language Teaching | Teach rules, templates, terminology, policies, and styles first; subsequent tasks follow the same standards | Document Writing, Translation Assistant, Legal Advisor, Finance Assistant, Bidding Assistant |
-| Multi-Agent Collaboration | Split one task to different roles for parallel processing, then consolidate into a unified deliverable | AI Bidding, Enterprise Coordination, Data Analysis Reports |
-| Workflow / SOP | Solidify repetitive processes into executable steps, suitable for weekly reports, inspections, bidding checks, compliance reviews | Data Analysis Reports, Web Scraping, Enterprise Coordination |
-| Super Document | Document modifications are visible, controllable, and reversible; suitable for reports, tenders, contract review reports | Document Writing, AI Bidding, AI Copyright Registration |
-| Email Center | Multi-email unified inbox, categorization and summaries, draft replies, confirmation before sending important emails | Email Management |
-| Scheduled Inspection | Periodically check data sources or page changes, notify only when changes occur | Web Scraping, Data Analysis Reports |
-| Code & Desktop Automation | Read/write local files, execute commands, operate GUI, screenshot recognition, save results to real workspace | Code Assistant, AI Copyright Registration, Web Scraping |
+| Natural Language Teaching | Teach rules, templates, terminology, policies, and styles first. Later tasks can use saved, applicable rules; check that the deliverable actually follows them | Document Writing, Translation Assistant, Legal Advisor, Finance Assistant, Bidding Assistant |
+| Multi-Agent Collaboration | Split a task among roles with the appropriate permissions, then check their results before consolidating them into a deliverable | AI Bidding, Enterprise Coordination, Data Analysis Reports |
+| Workflow / SOP | Configure repetitive processes as executable steps with defined inputs, permissions, and completion criteria, suitable for weekly reports, inspections, bidding checks, and compliance reviews | Data Analysis Reports, Web Scraping, Enterprise Coordination |
+| Super Document | View document modifications, review differences, and load an earlier draft from available version history and save it after review; suitable for reports, tenders, and contract review reports | Document Writing, AI Bidding, AI Copyright Registration |
+| Email Center | Connect the necessary mailboxes for a unified inbox, categorization, summaries, and draft replies. Sending requires send access and follows the current approval settings | Email Management |
+| Scheduled Inspection | Configure scheduled tasks to check authorized data sources or pages periodically and notify according to the reporting conditions you set | Web Scraping, Data Analysis Reports |
+| Code & Desktop Automation | Read and write files and run commands in an accessible instance workspace; use GUI control and screenshot recognition when desktop-control capabilities are available, and verify the actual results | Code Assistant, AI Copyright Registration, Web Scraping |
 | Approvals and audits | Review actions according to your permission and approval settings, then check the execution records | Legal Advisor, Finance Assistant, Enterprise Coordination |
 
 :::tip Usage Suggestion
-First teach your agent fixed standards, such as report templates, terminology glossaries, expense policies, code standards, or bidding qualification libraries. The more repetitive rules appear, the more worthwhile it is to consolidate them in advance—subsequent tasks will be more stable.
+First teach your agent fixed standards, such as report templates, terminology glossaries, expense policies, code standards, or bidding qualification libraries. Repeated rules are worth saving in advance; spot-check that later deliverables actually follow them.
 :::
