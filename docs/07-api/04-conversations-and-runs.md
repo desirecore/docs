@@ -8,7 +8,7 @@ keywords: [API, 智能体, Run, Receipt, 对话, 运行状态, 分页]
 
 # 对话与运行记录
 
-需要在业务后台接入团队、按原请求查询结果或取消执行时，请使用[面向应用的 Node.js SDK](./15-node-sdk.md) 和应用令牌。
+需要在业务后台接入团队、按原请求查询结果或取消执行时，请使用[面向应用的 Node.js SDK](./15-node-sdk.md) 和应用令牌。本文后面的 HTTP / Socket.IO 对话示例适用于有权直接连接实例的部署所有者，不是应用 SDK 的接口合同；两种凭据和请求、状态处理方式不可互换。
 
 部署所有者可以查询自己的 standalone 实例中的智能体和运行记录，用于选择目标智能体、观察已知 Run 和读取执行回执。地址与实例令牌的取得方式见[连接实例与认证](./01-connection-and-auth.md)。以下只读请求均使用 `X-Agent-Service-Token`。
 
@@ -300,7 +300,7 @@ curl --silent --show-error --get \
 
 ## 发起与续接对话 {#submit-conversation}
 
-对话通过 HTTP 提交，通过 Socket.IO 接收进度和该轮终态。使用已经配置好模型与执行权限的目标智能体；HTTP 和 Socket.IO 必须连接同一实例，使用同一主体的实例令牌。
+以下是部署所有者的直接接入方式，以正式版 v10.0.228 为例。对话通过 HTTP 提交，通过 Socket.IO 接收进度和该轮终态。使用已经配置好模型与执行权限的目标智能体；HTTP 和 Socket.IO 必须连接同一实例，使用同一主体的实例令牌。不能将实例所有者令牌分发给只需要应用 SDK 权限的客户端。
 
 ### 运行 Node.js 示例 {#node-client-example}
 
@@ -351,7 +351,7 @@ node agent-client.mjs \
 | `options.fileReferences` | 可选，已上传通用文件的引用数组；示例从附件回执取得，不放在 start 请求顶层 |
 | `clientRequestId` | 一次提交的稳定 ID；同一请求恢复和有限重发时保留，新一轮使用新 ID |
 | `userMessageId` | 本轮用户消息的稳定 ID，与请求一起保存 |
-| `requestDigest` | `qrd1:` 开头的请求内容摘要，由示例按协议计算；它不是认证凭据 |
+| `requestDigest` | `qrd1:` 开头的请求内容摘要，由示例按协议计算；它不是认证凭据，服务仍独立核对实际业务请求内容 |
 | `originSocketId` | 当前已认证连接的 `socket.id`；重连后更新，不使用旧连接 ID |
 
 可靠关联与恢复需要以上稳定标识。完整请求字段与约束见[OpenAPI 下载](./07-openapi.md)；不要把未列出的权限对象或用户身份字段写入请求来尝试扩大授权。
@@ -381,6 +381,8 @@ node agent-client.mjs \
 | `requestDigest` | 示例计算并保存的该轮 `qrd1:` 内容摘要 |
 
 续问接纳响应为 `202`，包含 `ok: true`、`sessionId` 和相应 `clientRequestId`；重复接纳时可能带 `duplicate`。不要把 start 的 `prompt/options` 对象原样当成 follow-up 请求。
+
+正式版 v10.0.228 的 start 和 follow-up 均拒绝已退役的执行式 Mention 字段 `mentionOccurrences`、`mentionRecipientRequests`（HTTP `400`）。如需随消息表达对其他智能体的非执行引用，可按实际 Schema 使用 `agentReferences`；它只表达引用，不会因此直接派发任务、触发执行或扩大权限。需要跨智能体执行时，由智能体按当前获准的委派流程处理。修改这类引用属于请求内容变化，不能当作同一请求的传输重试。
 
 ### 接收事件并判定该轮结束 {#conversation-events}
 
@@ -415,7 +417,7 @@ node agent-client.mjs \
 
 ## 接纳未知、重试与断线对账 {#request-reconciliation}
 
-发生超时、响应丢失或断线后，先保留原请求的 ID、内容摘要和提交时间。用只读接纳查询确认观察结果，再决定是否允许有限重发；不要为了重试而生成新的请求 ID。
+发生超时、响应丢失或断线后，先保留原请求的 ID、内容摘要和提交时间。用只读接纳查询确认观察结果，再决定是否允许有限重发；不要为了重试而生成新的请求 ID。幂等保护针对同一实例、同一已认证用户、同一目标 Agent 和同一请求身份，不是跨用户或跨智能体的全局去重，也不授予读取或执行权限。对话、消息、附件和非执行引用等业务内容应与原请求一致，不要将同一 ID 复用于不同业务。
 
 ### `POST /api/query/client-requests/lookup`
 
@@ -466,7 +468,7 @@ node agent-client.mjs \
 node agent-client.mjs --resume ./request.json
 ```
 
-示例保持原请求 ID 和内容，只更新重连后的 `originSocketId`。已提交请求不重发，已预留请求继续观察，未知或保护窗外请求停止自动重发。恢复不会用一条新 start 替换已经失效的原会话。URL 与握手实例身份必须与保存的目标一致。
+示例保持原请求 ID 和内容，只更新重连后的、属于同一认证主体的 `originSocketId`。如果来源连接不可用且服务返回 `503`、`retryable: true`，先恢复该主体的连接并进行只读对账；只有满足上述重试条件才用同一 ID 和内容有限重发。若返回 `403` 来源主体不匹配，不应自动重试。已提交请求不重发，已预留请求继续观察，未知或保护窗外请求停止自动重发。恢复不会用一条新 start 替换已经失效的原会话。URL 与握手实例身份必须与保存的目标一致。
 
 仅查看接纳与可读取的运行记录：
 
@@ -491,6 +493,7 @@ node agent-client.mjs --cancel ./request.json
 | HTTP 状态或标识 | 处理方式 |
 |---|---|
 | `400`，请求或接纳查询不符合字段要求 | 按对应端点的请求形状修正；lookup 的错误为 `client request lookup body does not match schema` |
+| `400`，已退役的执行式 Mention 字段 | 移除 `mentionOccurrences` 和 `mentionRecipientRequests`；如需非执行引用，按 Schema 使用 `agentReferences`，不要把引用当作委派 |
 | `401` / `403` | 核对实例令牌、页面来源及 HTTP/Socket 主体与目标连接，不通过修改标记绕过认证 |
 | `409`，`busy: true` 且 `retryable: true` | 会话正在清空；等待清空结束后沿用原请求 ID 和内容重试，不更换 ID |
 | `409 CLIENT_REQUEST_BODY_MISMATCH`，`retryable: false` | 原 ID 与请求内容不一致；停止重发，核对保存的原请求 |
