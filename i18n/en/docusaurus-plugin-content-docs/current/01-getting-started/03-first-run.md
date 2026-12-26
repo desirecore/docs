@@ -6,80 +6,86 @@ keywords: [first run, welcome, onboarding, interface, main window, permissions, 
 
 # First Run
 
-After installation, open DesireCore and you'll see a sleek, elegant interface with a glass-like aesthetic. Here's a quick tour of what happens after launch.
+After installing the desktop app, open DesireCore and follow the startup prompts to complete necessary setup before starting your first conversation. If you use the web interface, the connected instance may be on another device; the interface and entry points can differ.
 
 ## Startup
 
-On the first launch, DesireCore performs some initialization:
+On first launch, the app needs to prepare the current instance's data directory, built-in agent, and required local configuration and resources. Bundled content depends on the edition, and subsequent remote marketplace or skill synchronization also depends on connectivity and actual status.
 
-- Creates local data directories
-- Installs the built-in core agent (DesireCore)
-- Syncs global skills
+Initialization time varies with your device, data state, and environment. There is no guaranteed completion within a few seconds. Seeing the main interface does not mean all background resources are ready.
 
-This process usually takes only a few seconds, during which you'll see a brief loading screen.
+- If the first-run welcome appears, read the current Terms of Service and Privacy Policy. If you agree, select **Agree & Get Started**. Existing users may also need to accept current versions after an agreement update.
+- If you see **Can't read your profile right now**, check the service connection, network, and connection settings, then select **Retry**. This is not a request to accept the agreements again and should not change existing acceptance records.
+- If a startup failure page appears, follow the guidance for the actual error and export diagnostics when the option is available. Review their contents before sharing; do not delete the data directory just to resolve a startup issue.
 
 ## Permissions
 
-Depending on your operating system, DesireCore may request the following permissions on first run:
+Permissions and available features depend on the device, edition, and task. You do not need to grant every permission on first run.
 
-| Permission | Platform | Purpose | Required? |
+| Permission or Condition | Platform | Purpose | Required? |
 |-----------|----------|---------|-----------|
-| **Accessibility** | macOS | GUI automation — lets agents control other app windows | Optional, only needed for GUI automation |
-| **Screen Recording** | macOS | Screen capture — lets agents see screen content | Optional, only needed for screen awareness |
-| **Network Access** | All platforms | Calling AI model APIs, syncing data | Required |
-| **Local File Access** | All platforms | Reading and writing work files and knowledge base | Required |
+| **Accessibility** | macOS | Use an available local computer-control component to operate apps | Grant following system prompts when this type of operation is needed |
+| **Screen Recording** | macOS | Read screen content when needed | Grant when screen awareness is needed |
+| **Network Connection** | All platforms | Sign-in, remote instances, online compute, remote synchronization, etc. | Required for the applicable online operation, not every local operation |
+| **File Access** | All platforms | Read or modify files needed for a task | Depends on the task, current instance, working directory, and authorized scope |
 
 :::info macOS Users
-macOS will display a system permission dialog when first requested. If you deny a permission, you can always enable it later in **System Settings** → **Privacy & Security**. You can also check and manage permission status in DesireCore's **Settings** → **System Permissions**.
+If you need local computer control, check the relevant permissions under **System Settings** → **Privacy & Security**, following system prompts. Standard DesireCore uses the bundled CUA Driver; some other editions use HostAgent. Check the actual interface and available component. System permission does not authorize an agent to operate arbitrary apps.
 :::
 
 :::tip Principle of Least Privilege
-DesireCore follows a principle of least privilege — it only requests permissions when actually needed. For your initial experience, even without granting Accessibility and Screen Recording permissions, core features like conversation and agent management work perfectly fine.
+You do not need to pre-grant Accessibility and Screen Recording permissions for an ordinary text conversation. Select a working model, confirm the actual connection, and address permissions as the task requires.
 :::
 
 ## Main Interface Overview
 
-After startup, you'll enter DesireCore's main interface. It uses a three-column layout:
+The desktop conversation view typically consists of left navigation, a conversation list, and the chat area. Layout, visible sections, and entry points may vary by version, edition, connected instance, and screen size.
+
+<details>
+<summary>Historical interface layout and screenshot</summary>
+
+These existing historical figures illustrate the layout. They do not establish the current version's exact buttons, order, or appearance. This revision does not include a new client screenshot.
 
 ![Main Interface Layout](/img/getting-started/main-layout-en.svg)
 
-Below is a real interface screenshot (dark mode):
-
 ![DesireCore Main Interface](/img/getting-started/main-interface-clean.png)
+
+</details>
 
 ### Navigation Bar (Left)
 
-The narrow strip on the far left is the navigation bar, with the following items from top to bottom:
+Look for these common entry points in the actual navigation bar; their order and availability are not fixed:
 
-- **Logo**: DesireCore icon (click to return to home)
-- **Conversations**: Chat interface (default page)
-- **Agents**: Manage your AI companions
-- **Knowledge Base**: View and manage knowledge resources
-- **Notifications**: View system notifications and alerts
-- **Settings**: Application settings (bottom area)
-- **Avatar**: Your profile and account management (very bottom)
+- **Chat**: Open conversations with agents.
+- **Resource Manager**: View available resources, files, and related tools.
+- **Market**: Discover available agents, skills, and other resources.
+- **Apps**: View available apps and plugins.
+- **Operations**: View background task activity and states needing attention.
+- **Settings and Account**: Open desktop settings with the settings button; sign-in state and the web interface's **More** menu may provide different entry points.
 
 :::info More Entries
-The navigation bar may also contain entries for Marketplace, Automation, Compute Management, etc. Specific items may change with version updates. Hover over icons to see feature names.
+The navigation bar may also display pinned apps or other features. Check the actual environment. Hover over icons to see feature names.
 :::
 
 ### Conversation List (Center)
 
-The list displays all your conversation sessions. On first launch, you'll see a pre-installed core agent — **DesireCore**, your general-purpose AI assistant.
+View existing conversations and select agents within the scope of the connected instance and current identity. Standard DesireCore generally provides a built-in core agent; names and availability may differ in other editions. After first installation or when starting a new conversation, use the list that actually loads.
 
 ### Chat Area (Right)
 
-This is the main area for interacting with your AI companion:
+This is the main area for interacting with agents:
 
-- **Top**: Shows the current conversation's agent name, online status, and description
-- **Center**: Conversation message stream (empty on first launch)
-- **Bottom Input Box**: Type your message and press **Enter** to send, **Shift + Enter** for a new line. Below the input box are auxiliary buttons for attachments (+), image upload, model selection, etc.
-- **Status Bar** (very bottom): Shows keyboard shortcuts, such as `↵ Send`, `⇧ New Line`
+- **Top**: View information about the current conversation and agent.
+- **Center**: Read messages and execution feedback in the current conversation.
+- **Bottom Input Box**: Enter a message. Sending and newlines follow the current shortcut settings and interface hints; attachment and model entries depend on the available features.
+- **Status Hints**: Check connection, model, permission, or execution feedback; if an error appears, a local interface change alone does not prove a request was sent or an operation was completed.
 
 :::tip Tip
-Hover over navigation bar icons to see feature names. For detailed descriptions of each interface area, see [Interface Navigation](../02-user-guide/01-interface/01-layout-overview.md).
+For detailed descriptions of each interface area, see [Interface Navigation](../02-user-guide/01-interface/01-layout-overview.md).
 :::
 
 ## Next Step
 
-[Connect a model](./04-configure-api-key.md) next. Sign in under **Settings → Account** to use official cloud compute without your own API key, or configure a provider key under **Settings → Compute Services**. If you already have a working model, go straight to [First Conversation](./05-first-conversation.md).
+[Connect a model](./04-configure-api-key.md) next. Sign in under **Settings → Account** to use available official cloud compute without your own API key, or configure a provider key under **Settings → Compute Services**. When using DesireCore Cloud, DesireCore commits not to persist ordinary model-inference request or response content on its servers; required billing metadata is the exception. This does not mean data stays on the device; see [Data & Privacy FAQ](../06-faq/05-data-privacy.md).
+
+If you already have a working model, go straight to [First Conversation](./05-first-conversation.md).
