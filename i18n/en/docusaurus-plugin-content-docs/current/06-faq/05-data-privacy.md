@@ -32,10 +32,12 @@ Local protection does not make the data root safe to share. Copying all of `~/.d
 
 When you use DesireCore Cloud or an online model with your own key, the messages and context needed to generate a reply are sent to the selected compute service. If you ask it to summarize a document, the relevant passages can go with the request, just as attachments or tool results can. Local conversation storage and model requests are separate. Earlier messages may also be sent as part of the current context; do not assume those messages stay on the device simply because the conversation is stored locally.
 
+**DesireCore Cloud’s zero-retention commitment for inference content:** DesireCore Cloud commits not to persist ordinary model-inference request or response content on its servers. This includes prompts, submitted conversation context, attachment-related content sent with the request, tool results, and model responses. Necessary metadata for authorization, billing, and similar operations is handled under the current Privacy Policy. The zero-retention commitment does not mean data stays on the device or imply the same assurance for every upstream processing practice, asynchronous task, or other connected feature.
+
 Remote connections and third-party integrations can also send data to the services they use. To find out how a service handles or retains data, check its policy, such as OpenAI’s data-use guidance or Anthropic’s privacy policy. For DesireCore itself, see the [Privacy Policy](../privacy.md).
 
 :::tip
-If the material should not go to an online model, consider a downloaded model running on your device, such as an Ollama local model. A local endpoint alone does not prove that inference stays on the device. Switching models does not turn off sign-in, update checks, usage statistics, or other connected features; check these as well if you need to work offline.
+For material that may be sent to a cloud service but is unsuitable for third-party online models that retain content, you can use DesireCore Cloud. Verify that you selected the official cloud service and check whether the task uses other connected services. If the material must not leave the device or its required retention conditions cannot be confirmed, use a downloaded model running on your device, such as an Ollama local model. A local endpoint alone does not prove that inference stays on the device. Switching models does not turn off sign-in, update checks, usage statistics, or other connected features; check these as well if you need to work offline.
 :::
 
 ## How to back up data?
