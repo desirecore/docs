@@ -14,6 +14,7 @@ This page records important changes in each version of DesireCore.
 
 | Version | Date | Summary |
 |---------|------|---------|
+| [v10.0.232](./v10.0.232) | 2026-12-26 | File reminders、Link decisions to tasks，修复 8 项问题，改进 5 项 |
 | [v10.0.231](./v10.0.231) | 2026-12-26 | Mind Maps、Decision Maps、Legacy Decision Tree Conversion、Tasks and Projects、Vi... |
 | [v10.0.226](./v10.0.226) | 2026-12-23 | Goal progress display, independent speech recognition settings, on-demand plugin resources, and agent tools from plugins; 4 fixes and 5 improvements. |
 | [v10.0.225](./v10.0.225) | 2026-12-23 | Local and real-time speech、Working-memory consolidation and recall、Background... |
