@@ -6,7 +6,7 @@ keywords: [AI approval, tool approval, unattended, delegation, permissions]
 
 # Tool and Command Approval Modes
 
-Each Agent has independent approval preferences. Approval decides whether an operation may proceed; the executor must still satisfy tool access, file scope, deny rules, and dedicated authorization gates.
+Each Agent has independent approval preferences. When unset, the system defaults to Full AI Approval; check the current Agent's confirmed mode rather than assuming it uses the default. Approval decides whether an operation may proceed; the executor must still satisfy tool access, file scope, deny rules, and dedicated authorization gates.
 
 :::info Effective version
 `v10.0.178+` (unattended delegation reads the immediate parent's approval settings). Earlier clients may still read the executor's settings.
@@ -36,7 +36,15 @@ Cross-Agent resource operations that previously read the target Agent's settings
 `v10.0.178+` (independent file access settings and outside read-only mode).
 :::
 
-The approval pill in the chat composer and the resource panel offer quick choices for both approval mode and **file access**. The agent detail approval picker and configuration form also expose the setting. File access defaults to **Unrestricted**; existing restricted configurations remain restricted. A successfully saved choice applies on the next turn.
+Open the approval pill in the chat composer or the approval picker in the Agent's resource details. Choose one of three main options:
+
+- **Full access**: skips ordinary approvals but does not expand existing permissions.
+- **AI approval**: selects **Full AI Approval** by default, using the AI's valid decision. Open **More options** to select **Timed AI Approval** instead.
+- **I decide**: selects **Always Ask** by default. Open **More options** for **AI Advice Only**, **Allowlist**, or **External Tools Only**. Unattended runs still follow the mapping below.
+
+Wait for a successful save and check the confirmed mode. If the interface says it is saving or unconfirmed, do not assume the new choice is effective.
+
+This quick approval panel does not set file access. To change file scope, review the Agent's `agent.json` configuration in its resources. The independent `file_security.accessMode` setting determines file scope. Unrestricted remains the default; existing restrictions remain in place. Save and check the next turn. Changing approval mode does not change file scope.
 
 | File access option | Read/write inside the workspace | Read outside | Write outside with file tools |
 |---|---|---|---|
@@ -51,11 +59,11 @@ All allowed operations remain subject to sensitive path protection, platform res
 | Read inside the workspace | Allowed | Unchanged |
 | Write or edit inside the workspace | Allowed | The current approval mode may still require confirmation. |
 | Read outside | Ordinary files allowed; sensitive paths remain protected | Unchanged |
-| Write outside with file tools | Denied | Allow-all, AI and human decisions cannot expand file scope |
+| Write outside with file tools | Denied | Full access, AI and human decisions cannot expand file scope |
 | Bash, PowerShell, terminals and external executors | Existing execution permissions | Command rules, approval and elevation remain unchanged |
 | Unattended delegation | Executor's file scope and the current run's ceilings | Ordinary approval still uses the immediate parent's settings |
 
-This option controls file tools; **it does not isolate the filesystem access of command processes**. Approved commands may still write outside the workspace. Temporary Workers and already-created background tasks retain their existing ceilings rather than gaining authority from the new selection. Legacy `restrictToWorkDirs=true` remains Workspace only; omission/false remains Unrestricted. Explicit `file_security.accessMode` takes precedence. The seven approval modes and unattended mappings do not change.
+This option controls file tools; **it does not isolate the filesystem access of command processes**. Approved commands may still write outside the workspace. Temporary Workers and already-created background tasks retain their existing ceilings rather than gaining authority from the new selection. Legacy `restrictToWorkDirs=true` remains Workspace only; omission/false remains Unrestricted. Explicit `file_security.accessMode` takes precedence. File-scope and approval settings are saved independently.
 
 ## Seven approval modes
 
@@ -63,19 +71,25 @@ This table describes ordinary tool and command approval. Remembered rules, comma
 
 | Configured mode | Attended | Unattended |
 |---|---|---|
-| **AI Approval** `ai-approve` (default) | Retain the human-first window; use AI after the window, continuing to wait if AI has not returned | Decide when a valid AI result arrives, without a human window |
-| **AI Automatic** `ai-auto` | Decide when AI returns; the user can decide earlier | Apply the existing AI-approval mapping, without a human window |
-| **AI Assisted** `ai-assist` | AI advises only; wait for the user | Convert to AI approval |
+| **Timed AI Approval** `ai-approve` | Retain the human-first window; use AI after the window, continuing to wait if AI has not returned | Decide when a valid AI result arrives, without a human window |
+| **Full AI Approval** `ai-auto` (system default) | Decide on a valid AI result; the user can decide earlier. Expiry or AI unavailability does not automatically approve | Apply the existing AI-approval mapping, without a human window |
+| **AI Advice Only** `ai-assist` | AI advises only; wait for the user | Convert to AI approval |
 | **Always Ask** `ask-always` | Wait for the user | Convert to AI approval rather than waiting indefinitely for an absent user |
 | **Allowlist** `allow-listed` | Matching rules allow; otherwise wait for the user | Matching rules allow; otherwise ask AI |
 | **External Tools Only** `ask-external` | Exempt internal operations under existing rules; wait for the user for external executors | Exempt internal operations under existing rules; ask AI for external executors |
-| **Allow All** `allow-all` | Exempt ordinary approval | Exempt ordinary approval, without an AI request |
+| **Full access** `allow-all` | Exempt ordinary approval | Exempt ordinary approval, without an AI request |
 
-External executors include MCP, HTTP, and script tools. Shell counts as a built-in tool even when it accesses the internet. With `allow-all`, explicit denials, sensitive path protections, execution limits, tool availability, and administrator elevation requirements still apply.
+External executors include MCP, HTTP, and script tools. Some built-in tools also classify a particular operation as external, for example when calling a third-party service on your behalf. If that classification fails, the operation is treated as external. Do not assume that a tool's name makes it exempt; Shell follows its separate command rules. With `allow-all`, explicit denials, sensitive-path protections, execution limits, tool availability, and dedicated authorization still apply.
 
 ## AI and user decisions
 
-The default human-first window is 30 seconds. It is a user decision window, not an AI response deadline. If AI is still running at expiry, the system waits for the actual result. Explicit AI unavailability follows the mode's failure rules; missing results never count as approval. Attended `ai-assist` continues waiting for a human.
+Distinguish the two default 30-second periods:
+
+- **Timed AI Approval (`ai-approve`)**: this is the human-first decision window, not the AI response deadline. If the AI has not returned a valid decision when the window ends, the system keeps waiting. In attended runs, a human decision remains available when further review is needed or the AI is unavailable.
+- **Full AI Approval (`ai-auto`)**: this is the limit for waiting for an AI suggestion. A valid result takes effect when it arrives. AI unavailability or expiry does not automatically grant approval. Unattended runs follow the applicable mapping and do not allow the operation without a valid allow decision.
+- **AI Advice Only (`ai-assist`)**: in attended runs, the AI offers advice and waits for your decision.
+
+These defaults can be configured by tool source. Administrator elevation, enabling computer control, and computer-app authorization require the user's own decision. Full AI Approval or Full access does not let AI approve on the user's behalf. Even after ordinary approval, check the subsequent execution result.
 
 Unattended delegation changes only the settings source. AI still evaluates the executor's task and actual effects. Execution identity, compute calls, timeout rules, and the existing settlement flow are not replaced by those of the parent.
 
