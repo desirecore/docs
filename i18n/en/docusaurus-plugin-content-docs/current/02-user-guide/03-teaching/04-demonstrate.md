@@ -6,25 +6,27 @@ keywords: [Demonstrate, examples, counter-examples, teaching, pattern recognitio
 
 # Giving Examples (Demonstrate)
 
-If "teaching rules" is telling the agent "what should be done," then "giving examples" is letting it **see with its own eyes** what the correct approach looks like.
+If "teaching rules" is telling the agent "what should be done," then "giving examples" is letting it refer to material actually available to it, to understand what an approved approach looks like.
 
 ## What Are Examples
 
-Examples are specific cases you provide to the agent—work you've done, results you approve of, or negative examples you're dissatisfied with. The agent generalizes patterns from these cases and learns to make correct judgments in similar situations.
+Examples are specific cases you provide to the agent—work you've done, results you approve of, or negative examples you're dissatisfied with. The Agent can infer patterns from cases in its current context. Providing an example does not mean it has learned to judge every similar task correctly, or that the example will automatically load in every future turn.
 
-:::tip Why Are Examples More Effective Than Rules?
-Rules tell the agent "penalty fees cannot exceed 20%"—this is very clear.
+You can paste text or provide files, images and references it is permitted to read for this task. Check whether the Agent actually has access to the corresponding content. A thumbnail, filename or path does not prove the model saw the original image pixels or full file. Image activity may also record only a reference or delegated analysis. See [Message Types](../02-conversations/02-message-types.md). Before using real business material, remove customer identities, credentials and other sensitive details unrelated to the demonstration.
 
-But if you want to teach it "what makes a good review report," it's hard to describe clearly with just rules. Show it a high-quality review report you wrote, and it immediately understands what the format, tone, and level of detail should look like.
+:::tip Why Do Rules Need Examples?
+For example, you might agree that “penalty fees cannot exceed 20%” for a particular business. This is an illustrative company rule, not a built-in DesireCore rule or general legal standard.
 
-**Rules define the "bottom line," examples define the "standard." They work best together.**
+But if you want to teach it "what makes a good review report," it's hard to describe clearly with just rules. Show it a high-quality review report, and identify which format, tone and level of detail it should imitate, and which facts belong only to that case.
+
+**Rules define the applicable boundaries; examples show the expected result. Combine them and test against a new sample.**
 :::
 
 ## How to Give an Effective Example
 
 ### Positive Examples
 
-Show the agent results you're satisfied with:
+Show the agent results you're satisfied with. The report, amounts, identifiers and assessment below are illustrative data, not a review or signing authorization for a real contract:
 
 ```
 You: "This is a contract review report I wrote before. All future review reports should follow
@@ -54,11 +56,11 @@ You: "This is a contract review report I wrote before. All future review reports
 
     IV. Comprehensive Evaluation
     Overall risk level: Medium
-    Suggestion: Can sign after revising 2 risk clauses
+    Suggestion: Submit for human review after revising 2 risk clauses
     -----"
 ```
 
-From this example, the agent learns not just the format, but also:
+Ask the Agent to infer the following requirements from this example, then check them with another sample:
 - What sections the report should include
 - Risk points and compliance items listed separately
 - Each risk point should be labeled with level and specific suggestions
@@ -113,7 +115,7 @@ You: "For example, write it like this:
     1. Design drafts for Feature B haven't come out yet, need to follow up with design team"
 ```
 
-This way, the agent knows both "what the structure is" (rules) and "what it specifically looks like when written" (examples).
+This way, the Agent can refer to both “what the structure is” (rules) and “what it looks like when written” (examples). Do not treat accomplishments in the sample as facts about the current project.
 
 ## Multiple Examples Help Understand Patterns
 
@@ -121,11 +123,12 @@ If one example isn't enough, give several examples from different scenarios to h
 
 ```
 You: "Let me show you a few more customer email replies with different styles.
+    All of these are mock drafts; none has actually been sent.
     Notice how the tone adjusts based on the situation:
 
     Situation 1: Customer complaint (tone should be sincere, action should be quick)
-    'We sincerely apologize for the inconvenience. I have arranged for the team to prioritize this issue,
-     and we expect to give you feedback by 5 PM this afternoon.'
+    'We sincerely apologize for the inconvenience. We will first check the handling status,
+     and the response timing will depend on the confirmed arrangements.'
 
     Situation 2: Customer inquiry (tone should be professional, information should be complete)
     'Thank you for your inquiry. Regarding XX product pricing, there are currently three options:
@@ -133,11 +136,11 @@ You: "Let me show you a few more customer email replies with different styles.
      You can choose based on actual needs. If you need a detailed comparison, I can organize it for you.'
 
     Situation 3: Customer praise (tone should be humble, guide to next step)
-    'Thank you for your recognition. This is the result of our team's joint efforts. Next, we
-     also plan to make improvements in XX, and will communicate with you as soon as possible.'"
+    'Thank you for your recognition. This is the result of our team's joint efforts.
+     If there are confirmed improvements, we will communicate through the agreed channel.'"
 ```
 
-Through three examples of different situations, the agent learns the **pattern**: reply tone should adjust based on customer emotion, rather than using a fixed template.
+Use the three mock situations to check whether the Agent can infer the **pattern**: adjust reply tone to the situation instead of copying a fixed template. Actual sending, price or delivery commitments and staff arrangements still require factual grounding and actual authorization; examples are neither execution results nor approvals.
 
 ## Best Practices for Giving Examples
 
@@ -149,6 +152,8 @@ Through three examples of different situations, the agent learns the **pattern**
 | **Progressive escalation** | Start with simple examples, then give complex ones |
 | **Explain context** | Tell the agent what background this example was produced in |
 
+If the example is only for the current task, say that it need not be retained long-term. For future reuse, specify the scope and what should be retained. Where memory writing is permitted, personal preferences can be summarized in the current user–Agent relationship memory; only nonprivate reusable knowledge belongs in shared memory. Project material belongs in the working directory; reusable procedures can also be organized into [skill packs](../09-capabilities/04-skill-packs.md). Do not substitute saving an entire customer document for a scoped summary.
+
 :::info Next Step
-After teaching rules and giving examples, you need to confirm whether the agent learned correctly. Go to [Learning Feedback](./05-learning-feedback.md) to learn how to check learning effectiveness.
+After giving examples, ask the Agent to restate the reusable criteria, then verify them with a fresh nonsensitive sample. For long-term retention, check the actual write location and content; verify separately whether a new conversation loads and follows them. Prompt preview proves only assembly; inspect actual requests and results separately in [Audit Trail](../11-security/03-audit-trail.md). Go to [Learning Feedback](./05-learning-feedback.md) to learn how to check learning effectiveness.
 :::
