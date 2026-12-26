@@ -6,76 +6,75 @@ keywords: [performance, memory usage, response speed, optimization, GPU, lag, di
 
 # Performance Issues
 
+This page describes the official v10.0.228 release. First distinguish a sluggish interface, slow agent execution, network waiting, and low disk space. Resource usage varies with the device, model, task, and instance; one fixed number is not a reliable measure of abnormal behavior.
+
 ## Is the app using too much memory?
 
-The DesireCore desktop client is built on Electron and uses a baseline amount of memory (typically 200–400 MB). If memory usage is abnormally high:
+The DesireCore desktop client is based on Electron. Observe client, renderer, and execution-service resources separately.
 
-1. **Check your version** --- Check for updates under **Settings → About**, update the app, and try again
-2. **Check Agent count** --- Running more than 300 Agents simultaneously significantly increases memory overhead
-3. **Close unused conversations** --- Each active conversation occupies rendering memory; close tabs you don't need
-4. **Restart the app** --- Memory may gradually grow over long sessions; periodic restarts release accumulated memory
+1. **Confirm what you are measuring**: In your system's process monitor, record the current device, version, and memory changes while idle and doing actual work. When connected to a remote device, do not infer remote execution-service memory from the local client.
+2. **Check actual runs**: Look at conversations in progress, background tasks, browsers, and local tools. Switching or closing a viewing surface you no longer need does not mean its run has stopped.
+3. **Compare symptoms**: Record whether the issue occurs when you open a long conversation, browser, or file preview, or whether usage keeps increasing while idle. Agent count alone does not establish a memory leak.
+4. **Check versions and recovery**: In **Settings → About**, check the version and available updates. After saving documents and checking active tasks, you can try a normal restart. Measure again; a one-time memory decrease does not establish that the issue is fixed.
 
 ## Is AI response speed slow?
 
-Response speed depends primarily on the AI model API's performance, not the DesireCore client itself. Optimization suggestions:
+A reply may be delayed during queuing, context assembly, model generation, tool execution, approval, network transmission, or retries. A slow model response is different from an unresponsive interface.
 
-1. **Switch API endpoint** --- Switch to a faster AI model provider
-2. **Check network quality** --- Use a stable network connection to reduce packet loss and latency
-3. **Check model load** --- Provider APIs may queue during peak hours; retry later
+1. **See what the run is waiting for**: Check the actual waiting notice, tool process, and [Execution Monitoring](../02-user-guide/04-delegation/03-execution-monitoring.md) in chat. A model request in flight does not mean content is being generated; retries and approval waits are not model generation speed.
+2. **Check the connection**: Confirm the connected device, selected compute service, and model. Record network state and errors. First check whether the existing run is still active or waiting for backoff; avoid duplicate sends.
+3. **Compare like-for-like tasks**: Compare time to the first visible response and time to complete the entire turn with the same model, input scope, capabilities, and environment. Do not directly compare a longer, multi-tool task with a simple chat.
+4. **Check permissions and costs**: Before changing a model or compute connection, confirm capabilities, data destination, authorization, and cost. Changing a model or endpoint is not a guaranteed speed-up for every task.
 
 ## Is disk usage too large?
 
-DesireCore's data directory (`~/.desirecore/`) grows over time. Main sources of disk usage:
+Open **Settings → Data & Privacy → Storage space** to view the connected instance's data usage, disk space, and categories. This measures application-saved data, not the application installation or external work files. When a scan is incomplete, check Technical details and rescan rather than assuming uncounted data is zero.
 
-| Source | Typical Size | Cleanup Method |
-|--------|-------------|----------------|
-| App cache | Hundreds of MB | Delete system app cache directory (see paths below) |
-| Market repo cache | 50–200 MB | Safe to delete; rebuilds automatically on next launch |
-| Session records | Varies by usage | Clean history sessions in settings |
-| Agent data | Varies by count | Delete unneeded Agents |
+| Category | What's included | How to manage it |
+|------|---------|---------|
+| Cache | Full temporary-conversation transcripts and API audit records | Inspect records, select items no longer needed, preview and confirm cleanup |
+| Chat records | Regular conversations, session state, and shared attachments | Back up or export needed content before deciding whether to clean up |
+| Backups | Managed backups inside the current data directory | Check backup scope and recovery needs; manage external backups separately |
+| Other | Agents, configuration, runtimes, and other files | Do not bulk-delete as ordinary cache; determine their purpose first |
 
-Cache directory paths:
-- macOS: `~/Library/Application Support/desirecore/Cache`
-- Windows: `%APPDATA%/desirecore/Cache`
-- Linux: `~/.config/desirecore/Cache`
+1. Confirm the connected instance and its actual data directory. See [Data Storage Locations](../05-more/07-data-locations.md). The client runtime data directory and execution-service data directory may differ.
+2. Open cache management in Storage space and select the items to clean. Temporary-conversation transcripts can be viewed or exported first; API audit records are managed by date.
+3. Review the cleanup preview and expected space to be released, then confirm. The system skips active, changed, or unsafe-to-read items and reports deleted and skipped results. The preview does not guarantee that all estimated space will be freed.
 
-:::tip
-Close DesireCore before deleting cache. Cache is automatically rebuilt on next launch without affecting your data.
+:::warning
+Cleaning temporary conversations and API audit records deletes actual records, not ordinary browser cache that can be automatically restored. Do not bulk-delete data directories or market resources based on fixed system paths. Confirm their purpose and retain the records you need first.
 :::
 
 ## Is GPU usage high or fans spinning loudly?
 
-DesireCore uses GPU acceleration for UI rendering (glass materials, animations, etc.). If GPU usage is abnormal:
+Use the system monitor to determine which device and process is consuming resources. Interface rendering, browsers, video, and local models can generate different loads. Fan speed alone does not establish the cause.
 
-1. **Check GPU drivers** --- Outdated drivers may cause inefficient GPU usage; update to the latest version
-2. **Close other GPU-intensive apps** --- Games, video editors compete for GPU resources
-3. **Reduce motion effects** --- Enable "Reduce Motion" in system settings to decrease GPU load
-4. **Disable hardware acceleration** --- Launch DesireCore with `--disable-gpu` flag to completely disable GPU acceleration (UI smoothness will decrease)
+1. Record changes when opening a particular interface, previewing a file, running a local tool, or remaining idle.
+2. After saving work, you may exit unneeded independent viewing windows or other resource-intensive applications and observe again. Do not infer that background tasks have stopped.
+3. Check for operating-system and compatible GPU driver updates. Do not treat unverified launch flags, disabling sandboxes, or disabling security protections as routine performance optimization.
 
 ## Does the app slow down after running for a long time?
 
-Electron applications may experience performance degradation after extended runtime. Recommendations:
-
-1. **Restart periodically** --- Restart the app weekly or when noticeably slow
-2. **Clean conversation history** --- Excessive history messages increase rendering load
-3. **Check background tasks** --- Many concurrent scheduled tasks or heartbeats consume Agent Service resources
+1. **Capture evidence first**: Record time, version, connected device, symptoms, and resource changes in the system monitor. Check active tasks, approvals, scheduled tasks, and heartbeat activity.
+2. **Separate history from the interface**: Chat lists use pagination and virtualized rendering. History size is not the number of messages rendered simultaneously. Do not delete conversation history as a first response to sluggishness; switch the viewing surface and compare whether the issue is limited to a particular conversation.
+3. **Choose a recovery method**: If a restart is necessary, save unfinished edits and check active runs and background-service state. After normal exit or restart, compare the same scenario. A weekly restart is not a fixed requirement, nor does restarting guarantee removal of the root cause.
 
 ## What's the impact of many Agents online simultaneously?
 
-Each online Agent occupies Agent Service memory and scheduling resources:
+Registered or online Agents, actual execution, and waiting runs are different concepts. Workload depends on actual runs, models, context size, tools, scheduled triggers, browsers, and device resources.
 
-- **1–50 Agents**: Normal usage, no noticeable impact
-- **50–200 Agents**: Increased memory usage; consider disabling rarely-used Agents
-- **200+ Agents**: May affect response speed; consider trimming the Agent list
+- Check actual active runs and queues rather than only counting Agents. Top-level execution has concurrency and serial admission limits; these do not establish a recommended number of installed Agents.
+- See [Automation Issues](./08-automation.md) to review the scheduled tasks and heartbeat frequency you need to retain. Pausing future triggers does not cancel a run that is already active.
+- To determine what a device can actually support, measure specific tasks, concurrency, and hardware, including peak resource usage, waits, and completion. There is no universal capacity threshold independent of device and workload.
 
 :::tip
-Deleting unneeded Agents frees resources. Agent memory and configuration are permanently removed, so confirm before deleting.
+Deleting Agents is not a routine way to free memory; it may affect their configuration, history, or work. Before intentional deletion, verify data scope and backups instead of deleting Agents just to reduce a list count.
 :::
 
 ## How do I check resource usage?
 
-- **macOS**: Open Activity Monitor, search for `DesireCore` to view CPU, memory, and GPU usage
-- **Windows**: Open Task Manager (Ctrl+Shift+Esc), find DesireCore in the Processes tab
-- **Linux**: Use `htop` or system monitor, search for `desirecore` processes
+- **macOS**: In Activity Monitor, check CPU and memory for DesireCore and related processes. Use system GPU observation features if needed.
+- **Windows**: Open Task Manager (Ctrl+Shift+Esc) and check related processes for CPU, memory, disk, and GPU; the available metrics depend on your device.
+- **Linux**: Use System Monitor or `htop` to check CPU and memory for related processes. GPU metrics depend on the drivers and monitoring tools.
 
-DesireCore consists of multiple sub-processes (main process, renderer process, Agent Service); total resource usage is the sum of all sub-processes.
+Distinguish the client main process, renderers, Agent Service, and browser or tool processes. Avoid double-counting shared memory or omitting the load of independently deployed or remote services. When reporting a performance issue, include the actual app version, operating system and hardware, connection method, time, reproduction steps, key states, and like-for-like before-and-after measurements. Review diagnostic materials and remove unnecessary personal information before sending.
