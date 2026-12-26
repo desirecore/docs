@@ -14,7 +14,7 @@ AgentFS stores agent identity, behavior, memory, skills, and runtime policy as o
 
 ## agent.json -- Agent Entry Configuration
 
-Every agent has an `agent.json` at its root. It defines identity, default model, permissions, and runtime environment injection.
+Every agent has an `agent.json` at its root. It defines identity, default model, permissions, and runtime environment injection. The examples below illustrate the released v10.0.228 schema, not recommended settings. Use the UI to manage the current instance; do not copy credentials or assume a model is available.
 
 ```json
 {
@@ -27,14 +27,9 @@ Every agent has an `agent.json` at its root. It defines identity, default model,
     "color": "blue"
   },
   "llm": {
-    "provider": "anthropic",
-    "providerId": "provider-anthropic-001",
-    "model": "claude-sonnet-4-5",
-    "thinkingBudgets": {
-      "low": 1024,
-      "medium": 4096,
-      "high": 8192,
-      "xhigh": 16384
+    "routingMode": "smart",
+    "smart": {
+      "profile": {"tier": "balanced"}
     },
     "maxRetryDelayMs": 32000
   },
@@ -66,7 +61,7 @@ Every agent has an `agent.json` at its root. It defines identity, default model,
 | `llm` | Agent-level default model configuration |
 | `env` | Date, time, timezone, and session-start injection policy |
 | `heartbeat` | Heartbeat capability switch; inspection content lives in `heartbeat/HEARTBEAT.md` |
-| `tool_permissions` | Tool allowlist or denylist |
+| `tool_permissions` | An absent or empty `allowed` list adds no allowlist; `["none"]` denies all, and `denied` further narrows access |
 | `mcp_servers` | Agent-specific MCP server configuration |
 | `webhooks` | External webhook triggers |
 | `agents` | Sub-agent definitions |
@@ -80,14 +75,17 @@ Each key is a server ID and each value configures one server. MCP tool names fol
 
 | Field | Meaning |
 |-------|---------|
-| `transport` | `stdio`, `streamable-http`, or `sse` |
-| `enabled` | Whether the connection is enabled |
+| `transport` | `stdio`, `streamable-http`, or legacy `sse` |
+| `enabled` | Whether the connection is enabled; omission defaults on in non-strict mode and off in strict mode |
 | `command`, `args`, `env` | stdio executable, argument array, and environment variables |
-| `cwd` | Explicit stdio working directory, defaulting to the application process directory |
+| `cwd` | Explicit stdio working directory, defaulting to the Agent Service process working directory, not the agent or conversation working directory |
 | `url`, `headers` | HTTP or SSE endpoint and request headers |
 | `oauth` | OAuth client overrides for a remote server |
 | `version_negotiation` | `auto`, `legacy`, or `modern` for stdio and Streamable HTTP, defaulting to `auto` |
 | `sampling` | Explicit Sampling authorization and quotas, disabled by default |
+| `server_instructions` | `include` (default) or `ignore`; only applies when the current tool pool includes that server’s tools, resources or prompts |
+| `skills` | `include` (default) or `ignore`; does not disable the server’s tools, resources or prompts |
+| `elicitation` | Form and URL modes enabled by default; background runs without interactive support cancel interactive requests |
 
 :::info Effective version
 `v10.0.202+` (dual-era `version_negotiation` behavior and turn-bound Sampling quotas).
@@ -100,7 +98,7 @@ Each key is a server ID and each value configures one server. MCP tool names fol
     "docs": {
       "transport": "streamable-http",
       "url": "https://mcp.example.com/mcp",
-      "enabled": true,
+      "enabled": false,
       "version_negotiation": "auto"
     }
   }
@@ -111,16 +109,22 @@ When publishing an agent with a non-default protocol strategy, set `requiredClie
 
 `sampling` requires `enabled: true`, `max_tokens` (1–32768), and `max_requests_per_query` (1–32). Quotas apply to each initiating request and server. Every embedded request counts, including failed, rejected, and cancelled requests. Reconnection preserves the current turn's consumed quota.
 
+This is a partial configuration example with an illustrative endpoint and the connection disabled. Use `{{secrets.<key>}}` references rather than plaintext secrets in `env` or `headers`. Sampling can invoke an inference model and incur charges. With `server_instructions` and `skills`, use a `requiredClientVersion` of at least `10.0.204` when publishing a package that relies on these policies. Server instructions identify their source and are limited to 4,000 characters per server and 12,000 total; appearing in the assembled prompt does not prove they were sent.
+
 ### `llm` Model Configuration
 
 `llm` is the current agent-level model configuration. Legacy `runtime` model fields are accepted for compatibility, but new files should use `llm`.
 
 | Field | Description |
 |-------|-------------|
+| `routingMode` | `smart` for automatic selection or `fixed` for a fixed model |
+| `smart.profile.tier` | Required for smart mode: `flagship`, `balanced` or `lightweight` |
+| `smart.providerPolicy` | Optional provider order and allowed provider IDs; an explicit allowlist limits selection |
 | `provider` | Provider protocol or type, such as `anthropic`, `openai`, or `deepseek` |
 | `providerId` | Concrete provider instance ID, used to bind the correct Base URL and API Key |
-| `model` | Default model name |
-| `thinkingBudgets` | Budgets for `low`, `medium`, `high`, and `xhigh` reasoning levels |
+| `model` | Actual model ID for the selected provider instance |
+| `reasoning` | Reasoning preference from `auto` or `off` through supported levels up to `max` |
+| `thinkingBudgets` | Optional overrides for `minimal`, `low`, `medium`, `high`, and `xhigh`; omit to use the defaults |
 | `maxRetryDelayMs` | Maximum retry delay for failed API calls |
 
 ### `env` Environment Injection
@@ -160,7 +164,7 @@ When publishing an agent with a non-default protocol strategy, set `requiredClie
 - State what is uncertain and give a verification path. Escalate to the user when the uncertainty affects risk.
 ```
 
-`persona.md` stores role, expression style, and communication preferences. Put safety boundaries and confirmation rules in `principles.md`, and stable responsibilities and delivery requirements in `instructions.md`, so each requirement has one home.
+`persona.md` stores role, expression style, and communication preferences. Put safety boundaries and confirmation rules in `principles.md`, and stable responsibilities and delivery requirements in `instructions.md`, so each requirement has one home. The example uses ordinary Markdown; without detected layers the loader uses the full body and reports a warning. Use `## L0`, `## L1` and `## L2` headings when configuring layered prompts.
 
 ## principles.md -- Behavioral Rules
 
@@ -181,7 +185,7 @@ When publishing an agent with a non-default protocol strategy, set `requiredClie
 - Escalate operations above USD 10,000
 ```
 
-`Never Do` rules and safety boundaries should stay concise and unambiguous. These constraints affect long-running agent behavior, so avoid writing them as vague preferences.
+`Never Do` rules and safety boundaries should stay concise and unambiguous. These constraints affect long-running agent behavior, so avoid writing them as vague preferences. The unlayered example follows the same full-body compatibility behavior as `persona.md`; prose alone does not grant tools or change runtime approval.
 
 ## instructions.md -- Agent Standing Instructions
 
@@ -219,18 +223,18 @@ This file is one source for the dynamically assembled system prompt; it does not
 
 ## SKILL.md -- Skill Definition
 
-Each skill pack must include `SKILL.md`. Frontmatter can use top-level fields or a `metadata` wrapper.
+Each skill pack must include `SKILL.md`. Use a top-level `name` (skill identifier), `description`, and optional `version`; `metadata` is for metadata, not a replacement for required top-level fields. The example illustrates the format, not legal advice or a required workflow.
 
 ```markdown
 ---
-name: Contract Review
+name: contract-review
 description: Review contract clauses, identify risks, and suggest edits
-version: 1.0.0
-author: DesireCore Team
+version: "1.0.0"
+metadata:
+  author: Example author
 allowed-tools: [Read, Write, Edit]
 user-invocable: true
 risk_level: medium
-provider: anthropic
 ---
 
 # Contract Review
@@ -253,37 +257,37 @@ Skill bodies can mark deterministic steps, adaptive steps, and human gates in pr
 
 | Field | Description |
 |-------|-------------|
-| `name` / `metadata.name` | Display name |
-| `description` / `metadata.description` | Matching description |
-| `version` / `metadata.version` | Skill version |
-| `author` / `metadata.author` | Author |
+| `name` | Top-level skill identifier; the display label can be localized via `metadata.i18n` |
+| `description` | Required top-level matching description |
+| `version` | Optional skill version (`major.minor.patch`) |
+| `metadata.author` | Author |
 | `tags` | Search and marketplace tags |
 | `requires.tools` | Required tool list |
 | `requires.optional_tools` | Optional tool list |
 | `requires.connections` | Required external connections or accounts |
 | `risk_level` | Risk level: `low`, `medium`, or `high` |
 | `status` | Skill status: `enabled` or `disabled` |
-| `allowed-tools` | Tools allowed while running the skill |
+| `allowed-tools` | Restricts tools available to the skill; does not independently grant access |
 | `provider` | Preferred provider slug |
-| `model` | Model to use when triggered |
+| `model` | Requested model override, subject to actual availability and authorization |
 | `user-invocable` | Whether users can call it directly |
-| `disable-model-invocation` | Whether automatic model invocation is disabled; `disable_model_invocation` is also accepted |
+| `disable-model-invocation` | Defaults to `true` (on-demand loading); `false` allows automatic full-body prompt injection. Explicit invocation remains separate; `disable_model_invocation` is also accepted |
 | `context` | Execution context mode, such as `default` or `fork` |
 | `agent` | Child-agent role description when `context=fork` |
 | `argument-hint` | Argument hint for command completion or explicit invocation |
 | `market` | Marketplace metadata, such as category, maintainer, and minimum client version |
-| `json_output` | Declares expected JSON output and enables automatic repair strategy |
+| `json_output` | `enabled: true` enables JSON output repair; `shape` selects `object` or `array`, not semantic validation |
 
 ## schedules/*.json -- Scheduled Task Definition
 
-Each scheduled task is stored as `schedules/<schedule_id>.json`. It describes the trigger rule, action, status, and lifecycle controls.
+Each scheduled task is stored as `schedules/<schedule_id>.json`. It describes the trigger rule, action, status, and lifecycle controls. The example is paused and disabled; use the current instance’s UI to establish and authorize a real schedule.
 
 ```json
 {
   "id": "daily-briefing",
   "display_name": "Daily Briefing",
-  "enabled": true,
-  "status": "active",
+  "enabled": false,
+  "status": "paused",
   "schedule": {
     "kind": "cron",
     "cron": "0 8 * * 1-5",
@@ -304,7 +308,7 @@ Each scheduled task is stored as `schedules/<schedule_id>.json`. It describes th
 | `id` | Schedule ID, unique inside the agent |
 | `display_name` | Name shown in the Automation panel |
 | `enabled` | Whether the schedule is enabled |
-| `status` | `pending`, `active`, `paused`, `completed`, or `cancelled` |
+| `status` | `pending`, `active`, `paused`, `completed`, `failed`, or `cancelled` |
 | `schedule.kind` | Trigger type, commonly `at`, `delay`, `interval`, or `cron` |
 | `schedule.at` / `delay` / `interval` / `cron` | Time parameter for the selected trigger type |
 | `schedule.timezone` | IANA timezone, commonly used by `at` and `cron` |
@@ -317,7 +321,7 @@ Each scheduled task is stored as `schedules/<schedule_id>.json`. It describes th
 | `retry` | Optional retry configuration |
 | `failureAlert` | Optional consecutive-failure alert configuration |
 
-The regular UI and `CreateSchedule` tool mainly create `at`, `delay`, `interval`, and `cron` schedules. The lower-level schedule definition also includes `rrule` for more complex iCalendar rules.
+The regular UI and `CreateSchedule` tool mainly create `at`, `delay`, `interval`, and `cron` schedules. The lower-level schedule definition also includes `rrule` for iCalendar rules; the schema alone does not prove that every rule can be scheduled. The `script` action can execute a registered runtime script directly without asking a model; it is not an arbitrary shell command.
 
 ## memory/_policy.json -- Memory Policy
 
@@ -354,14 +358,15 @@ Legacy `threshold_days` is read compatibly as `max_recent_matters`; new files sh
 
 ## Memory Files
 
-Memory files are Markdown files under `memory/`, with optional frontmatter for type, importance, creation time, and source.
+Memory records use Markdown under the applicable `memory/` scope with a typed frontmatter. The example is a made-up preference, not actual user data or a legal standard. Older records may lack frontmatter; schema checks are observational and do not reject or discard them. Scope is determined by the actual file path.
 
 ```markdown
 ---
 type: preference
-importance: high
-created: 2026-01-15T10:30:00Z
-source: user_teaching
+importance: 0.8
+created_at: "2026-01-15T10:30:00Z"
+source: user_explicit
+confidence: 1
 ---
 
 # User Preference: Contract Review
@@ -374,44 +379,42 @@ Preferred report format: summary first, then details.
 
 | Frontmatter Field | Description |
 |-------------------|-------------|
-| `type` | Memory type, such as `fact`, `preference`, `experience`, or `rule` |
-| `importance` | Importance: `high`, `medium`, or `low` |
-| `created` | Creation time |
-| `source` | Source, such as `user_teaching`, `interaction`, or `reflection` |
+| `type` | Required type: `fact`, `preference`, `decision`, `commitment`, `milestone`, or `lesson` |
+| `importance` | Numeric importance from 0 to 1 |
+| `created_at` | ISO creation timestamp |
+| `source` | `user_explicit`, `agent_inferred`, or `auto_deposit` |
+| `confidence` | Numeric confidence from 0 to 1 |
 
 ## Receipts
 
-Receipts record task goals, steps, tool calls, outputs, risks, and timing. They are used for audit and traceability.
+The runtime writes receipts to `runs/<run_id>/receipts/receipts.jsonl`, one JSON object per line; detailed tool invocations are recorded separately in `tool-invocations.jsonl`. This fictional receipt is formatted over multiple lines only for readability.
 
-```yaml
-receipt_id: "rcpt_20260115_143022_abc123"
-repo_ref: "a1b2c3d4..."
-session:
-  session_id: "sess_xyz789"
-  agent_id: "legal-advisor"
-  user_id: "user_001"
-task:
-  input_summary: "Review supplier contract clause 3"
-  output_summary: "Found 2 high-risk clauses"
-  outcome:
-    status: completed
-step_types:
-  deterministic: 3
-  adaptive: 5
-  human_gate: 1
-time_metrics:
-  agent_execution_time: 45
-  actual_human_time: 120
+```json
+{
+  "receipt_id": "example-receipt",
+  "run_id": "example-run",
+  "goal": "Answer a question about a supplied clause",
+  "input": "What payment deadline does this clause state?",
+  "output": "Example: 30 days.",
+  "tool_calls": [],
+  "outcome": {
+    "status": "success",
+    "auto_completed": true
+  },
+  "started_at": "2026-01-15T14:30:22Z",
+  "completed_at": "2026-01-15T14:30:23Z",
+  "duration_ms": 1000
+}
 ```
 
-Receipts may also include session ID, agent ID, repository reference, approval state, tool-call chain, file-change summary, and error reasons. They are system-generated audit material rather than files users normally write by hand.
+A receipt records the goal, input, output, tool calls, outcome and start/end times. `outcome.status` is `success`, `partial`, or `failed`; a success status alone does not prove an external effect. Fields such as duration and usage may also appear. Receipts are generated audit material, not hand-written settings.
 
 ## Directory Conventions
 
 | Path | Management | Description |
 |------|------------|-------------|
-| `agents/<id>/` | Git-managed | Agent body; shareable and publishable |
-| `users/<id>/` | Local private | User profile, preferences, relationship memory |
-| `runs/` | Local runtime records | Sessions, receipts, audit records |
-| `cache/` | Rebuildable | Indexes, market cache, temporary data |
+| `agents/<id>/` | Git-managed when repository initialization succeeds | Agent body; shareable and publishable subject to authorization |
+| `users/<id>/` | Private to the applicable runtime/user scope | User profile, preferences, relationship memory |
+| `runs/` | Persisted runtime records | Sessions, receipts, audit records |
+| `cache/` | Some derived caches are rebuildable; some local records must be retained | Includes indexes and market caches; do not assume temporary conversations or compute-audit records are rebuildable |
 | `logs/` | Local logs | App and service logs |
