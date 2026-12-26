@@ -8,7 +8,7 @@ keywords: [API, standalone, Agent Service, 实例令牌, 认证, client-handshak
 
 # 连接实例与认证
 
-部署所有者可以从自己的程序或命令行访问独立部署的 DesireCore 实例。本页以已经运行的 **standalone Agent Service** 为例，说明地址和凭据的来源，并完成一次只读连接验证。
+部署所有者可以从自己的程序或命令行访问独立部署的 DesireCore 实例。本页以已经运行的 **standalone Agent Service** 为例，说明地址和凭据的来源，并说明如何完成一次只读连接验证。只连接你有权访问的实例；实例发现、账号登录、连接验证和实际操作授权不是同一件事。
 
 ## 准备地址和令牌
 
@@ -23,7 +23,7 @@ keywords: [API, standalone, Agent Service, 实例令牌, 认证, client-handshak
 
 例如，对外地址为 `https://agent.example.com` 时，使用这个地址作为 `BASE_URL`；交付地址带有端口时保留端口。`BASE_URL` 不包含 `/api`、页面路径、查询参数或末尾斜杠。容器内服务端口不是对外交付地址，不能据此猜测外部调用端口。
 
-`https://docs.desirecore.com/api` 是文档阅读地址。下面的请求应发往你自己的实例。
+`https://docs.desirecore.com/api` 是文档阅读地址。下面的请求应发往你自己的实例。先核对交付地址和 HTTPS 证书，不要在未知地址或证书校验失败时发送实例令牌。
 
 ## 选择对应的凭据
 
@@ -34,13 +34,15 @@ keywords: [API, standalone, Agent Service, 实例令牌, 认证, client-handshak
 | 从外部服务触发管理员已配置并验证的 Agent Webhook | 管理员提供的目标 Agent Webhook secret | `Authorization: Bearer <Webhook secret>` |
 | 让 DesireCore 连接模型供应商 | 供应商 API Key | 在[配置 API Key](../01-getting-started/04-configure-api-key.md)中设置 |
 
-实例访问令牌代表实例所有者的访问权限，应由部署所有者或受信任的服务保管。Webhook secret 只用于对应 Agent 的触发入口；仅需要触发事件的服务使用该 secret 即可。各接口仍有自己的配置、执行权限和审批要求。
+实例访问令牌代表实例所有者的访问权限，应由部署所有者或受信任的服务保管。Webhook secret 只用于对应 Agent 的触发入口；仅需要触发事件的服务使用该 secret 即可。各接口仍有自己的配置、执行权限和审批要求。应用令牌仅用于 SDK 的受保护接口，绑定实例和授权主体，按实际授权限定智能体、团队及操作；令牌过期或授权被撤销、变更后不可依赖先前的连接成功继续操作。它不是通用实例所有者令牌。
 
-桌面客户端的实例地址和凭据由其连接机制管理，本页的部署清单路径不适用于桌面客户端。桌面配对取得的客户端凭据持续有效至撤销，重启不会自动撤销；`interactive` 标记不代表严格的最小权限。配对凭据不能与所有者令牌互换，也不能直接套用下面的所有者接入流程。
+本机模型代理使用独立的安全句柄，不使用实例所有者令牌连接模型；详见[模型协议代理](./05-model-proxy.md)。这些凭据不可相互替代，也不应用账号登录凭据替代。
+
+桌面客户端的实例地址和凭据由其连接机制管理，本页的部署清单路径不适用于桌面客户端。桌面配对取得的客户端凭据持续有效至撤销，重启不会自动撤销；`interactive` 标记不代表严格的最小权限。只配对受信任的客户端，不再使用时主动在所属实例撤销配对凭据。配对凭据不能与所有者令牌互换，也不能直接套用下面的所有者接入流程。
 
 ## 验证连接
 
-将下列占位值替换为你已有实例的地址和令牌，在命令行执行：
+将下列占位值替换为你已有实例的地址和令牌，在受保护的调用环境执行。不要将实际令牌输入聊天、公开网页或会保存命令历史的共享环境，以下均为示例占位值：
 
 ```bash
 BASE_URL='https://agent.example.com'
@@ -93,16 +95,18 @@ curl --silent --show-error --include \
 | 字段 | 如何使用 |
 |---|---|
 | `service` | 必须为 `desirecore-agent-service`，避免连接到其它服务或网页 |
-| `instanceId` | 标识该实例的数据空间；保存后可用于发现是否连到了另一个实例 |
+| `instanceId` | 标识该实例的数据空间；与此前核验的标识不一致时先停止，确认是否连接到预期实例，不要自动接受身份变化 |
 | `deploymentMode` | `external` 和 `owner` 均为 standalone 形态；`embedded` 表示桌面实例 |
 | `apiProtocolVersion` | 握手与连接协议编号，当前为字符串 `"1"` |
 | `serverVersion` | 实例的软件版本，用于排查兼容问题 |
 | `clientCompatibility` | DesireCore 客户端的连接兼容范围，`maximumVersion: null` 表示未设上限 |
-| `capabilities` | 当前部署的能力信息；功能不可用时不能仅凭连接成功推断可用 |
-| `authentication` | 部署形态的认证类型和实例作用域，具体操作还需满足相应接口的权限要求 |
+| `capabilities` | 当前部署声明的能力；部分布尔位仅表明支持读取相应能力状态，不表示某用户已经启用、获得权限或实际调用成功。缺席的能力按具体契约处理，不根据软件版本猜测 |
+| `authentication` | 部署形态声明的认证类型和实例作用域。在正式 v10.0.228 中，返回的 `scopes: ["owner"]` 是部署元数据，不是当前请求者已取得所有者权限的证明；具体操作仍需使用符合接口要求的凭据并满足权限约束 |
 | `serverTime` | 服务端响应时间，可用于排查时钟差异 |
 
 握手验证已有凭据和目标服务，成功后不会签发新令牌，也不代表模型服务、Agent 权限或所有可选功能都已经配置完成。客户端连接兼容范围与单个功能的生效版本分别按各自含义使用。
+
+正式 v10.0.228 还支持通过 `X-DesireCore-Handshake-Extensions` 协商额外的诊断元数据：`product-identity` 返回发行版身份，`deployment-capabilities` 返回部署能力原因，`query-dispatch` 返回当前进程代际 `queryDispatch.serverInstanceId`。只在服务支持并返回对应字段时使用；进程代际重启会变，不是持久实例标识，也不是凭据。旧客户端或旧服务可能没有扩展字段；扩展不授予任何额外权限。
 
 ### 启动期间的响应
 
@@ -145,7 +149,7 @@ Cache-Control: no-store
 
 ## 保管与更新令牌
 
-把实例令牌保存在受信任的服务配置中，避免写入网页源码、公开仓库、URL 或共享日志。standalone 启动日志只说明令牌已设置，不回显令牌值。
+把实例令牌保存在受信任的服务配置中，避免写入网页源码、公开仓库、URL 或共享日志。需要记录诊断信息时只保留必要元数据，不记录完整令牌，也不要共享含令牌的部署清单。standalone 启动日志只说明令牌已设置，不回显令牌值。
 
 更新实例令牌时，修改你保管的启动配置中的 `AGENT_SERVICE_TOKEN`，重新启动或重建对应服务进程，再更新调用方配置。仍使用原配置重启不会撤销旧令牌。使用部署清单时也要同步维护其中的令牌，避免下次启动恢复旧值。Webhook secret 由管理员在目标 Agent 的 Webhook 配置中单独更新，并通知调用方替换。
 

@@ -8,7 +8,7 @@ keywords: [API, standalone, Agent Service, instance token, authentication, clien
 
 # Connect to an Instance and Authenticate
 
-Deployment owners can access their own DesireCore instance from a program or command line. This page uses an already running **standalone Agent Service** to explain where to obtain its address and credentials and perform a read-only connection check.
+Deployment owners can access their own DesireCore instance from a program or command line. This page uses an already running **standalone Agent Service** to explain where to obtain its address and credentials and how to perform a read-only connection check. Connect only to instances you are authorized to access. Instance discovery, account sign-in, connection verification, and authorization for actual operations are different things.
 
 ## Obtain the Address and Token
 
@@ -23,7 +23,7 @@ If the instance provisioning tool saved a deployment manifest, its `token` field
 
 For example, use `https://agent.example.com` as `BASE_URL` if that is the public address. Preserve any port included in the delivered address. `BASE_URL` contains no `/api`, page path, query parameters, or trailing slash. Container service ports are different from the public delivery address and do not determine its external port.
 
-`https://docs.desirecore.com/api` is the documentation address. Send the requests below to your own instance.
+`https://docs.desirecore.com/api` is the documentation address. Send the requests below to your own instance. Verify the delivered address and HTTPS certificate first; do not send the instance token to an unknown address or when certificate validation fails.
 
 ## Choose the Appropriate Credential
 
@@ -34,13 +34,15 @@ For example, use `https://agent.example.com` as `BASE_URL` if that is the public
 | Trigger an Agent Webhook configured and verified by an administrator | The target Agent's Webhook secret supplied by the administrator | `Authorization: Bearer <webhook-secret>` |
 | Connect DesireCore to a model provider | Provider API key | Configure it in [Configure API Key](../01-getting-started/04-configure-api-key.md) |
 
-The instance access token represents the instance owner's access and should be held by the deployment owner or a trusted service. A Webhook secret is used for the corresponding Agent's trigger endpoint; a service that only needs to trigger events can use that secret. Each endpoint still has its own configuration, execution permissions, and approval requirements.
+The instance access token represents the instance owner's access and should be held by the deployment owner or a trusted service. A Webhook secret is used for the corresponding Agent's trigger endpoint; a service that only needs to trigger events can use that secret. Each endpoint still has its own configuration, execution permissions, and approval requirements. An application token is only for protected SDK endpoints, binds the instance and authorized subject, and restricts Agents, teams, and operations according to actual grants. When a token expires or a grant is revoked or changes, do not rely on an earlier successful connection to continue. It is not a general instance-owner token.
 
-Desktop instance addresses and credentials are managed by the desktop connection mechanism. The deployment manifest path above does not apply to desktop clients. Credentials obtained through desktop pairing remain valid until revoked; restarting does not revoke them. The `interactive` label does not imply strictly minimal permissions. Pairing credentials are not interchangeable with the owner token, so the owner connection procedure below does not directly apply to them.
+The local model proxy uses a separate safe handle, not an instance-owner token to connect to models; see [Model Protocol Proxy](./05-model-proxy.md). These credentials are not interchangeable and must not be replaced with account sign-in credentials.
+
+Desktop instance addresses and credentials are managed by the desktop connection mechanism. The deployment manifest path above does not apply to desktop clients. Credentials obtained through desktop pairing remain valid until revoked; restarting does not revoke them. The `interactive` label does not imply strictly minimal permissions. Pair only trusted clients and actively revoke their pairing credentials on the owning instance when no longer needed. Pairing credentials are not interchangeable with the owner token, so the owner connection procedure below does not directly apply to them.
 
 ## Verify the Connection
 
-Replace the placeholders with your existing instance address and token, then run:
+Replace the placeholders with your existing instance address and token, then run in a protected calling environment. Do not enter actual tokens into conversations, public web pages, or shared environments that retain command history. The values below are example placeholders:
 
 ```bash
 BASE_URL='https://agent.example.com'
@@ -93,16 +95,18 @@ Check these fields before calling a specific feature:
 | Field | How to use it |
 |---|---|
 | `service` | Must be `desirecore-agent-service`; reject a different service or a web page |
-| `instanceId` | Identifies the instance's data space; saving it helps detect a connection to a different instance |
+| `instanceId` | Identifies the instance's data space. If it differs from the previously verified identifier, stop and confirm whether this is the intended instance; do not automatically accept an identity change |
 | `deploymentMode` | `external` and `owner` are standalone modes; `embedded` indicates a desktop instance |
 | `apiProtocolVersion` | Handshake and connection protocol identifier, currently the string `"1"` |
 | `serverVersion` | Instance software version, useful for diagnosing compatibility issues |
 | `clientCompatibility` | Connection compatibility range for DesireCore clients; `maximumVersion: null` means no upper bound is set |
-| `capabilities` | Capabilities of the current deployment; a successful connection alone does not make an unavailable feature usable |
-| `authentication` | Authentication type and instance scope for the deployment; specific operations still require their corresponding permissions |
+| `capabilities` | Capabilities declared by the current deployment. Some booleans only indicate support for reading a capability state; they do not establish that a user enabled it, has permission, or invoked it successfully. Handle absent fields according to their specific contract, not guesses based on software version |
+| `authentication` | Declared authentication type and instance scope for the deployment. In released v10.0.228, the returned `scopes: ["owner"]` is deployment metadata, not proof that the current caller has owner permissions. Specific operations still require the appropriate credential and authorization |
 | `serverTime` | Response time on the server, useful for diagnosing clock differences |
 
 The handshake verifies existing credentials and the target service. It does not issue a new token or confirm that model services, Agent permissions, or all optional features have been configured. Interpret client connection compatibility and individual feature effective versions separately.
+
+Released v10.0.228 also supports negotiating additional diagnostic metadata through `X-DesireCore-Handshake-Extensions`: `product-identity` returns edition identity, `deployment-capabilities` returns deployment capability reasons, and `query-dispatch` returns the current process generation as `queryDispatch.serverInstanceId`. Use these fields only when supported and returned. The process generation changes after restart; it is neither a persistent instance identifier nor a credential. Older clients or services may omit extension fields; extensions grant no additional permissions.
 
 ### Responses During Startup
 
@@ -145,7 +149,7 @@ A direct probe also receives `503 service_not_ready` during startup. Once the se
 
 ## Store and Update Tokens
 
-Keep the instance token in trusted service configuration. Avoid placing it in page source, public repositories, URLs, or shared logs. Standalone startup logs state that a token is configured without printing its value.
+Keep the instance token in trusted service configuration. Avoid placing it in page source, public repositories, URLs, or shared logs. Record only necessary diagnostic metadata, not full tokens, and do not share deployment manifests containing tokens. Standalone startup logs state that a token is configured without printing its value.
 
 To update the instance token, change `AGENT_SERVICE_TOKEN` in the startup configuration you maintain, restart or recreate the corresponding service process, and update callers. Restarting with unchanged configuration does not revoke the old token. If you use a deployment manifest, update its token as well to prevent a later startup from restoring the old value. An administrator updates the Webhook secret separately in the target Agent's Webhook configuration and informs callers of the replacement.
 
