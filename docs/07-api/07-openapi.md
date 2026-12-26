@@ -134,6 +134,8 @@ Socket.IO 的连接、订阅与异步事件需要配套客户端逻辑。OpenAPI
 
 对话提交的 `202` 也不是运行完成反馈。先连接 Socket.IO，再使用当前连接的 `socket.id` 作为 `originSocketId` 提交；HTTP 请求与 Socket 连接必须属于同一认证主体。稳定的 `clientInstanceId` 位于 Socket 认证数据中。断线后按[对话与运行](./04-conversations-and-runs.md)的对账步骤处理，不把 Run 的 `idle` 状态当作某次提交成功的证据。
 
+正式版 v10.0.228 的对话提交与续问已退役执行式 Mention 字段 `mentionOccurrences` 和 `mentionRecipientRequests`。Agent Service 下载文件的 `QueryStartRequest` 仍将它们列作废弃属性，导入工具可能仍显示这些字段；但首轮和续问的整体请求 Schema 均明确排除这两个字段，服务也拒绝其提交（HTTP `400`）。请完全省略它们，而不是发送空数组或 `null`。需要随消息表达非执行的智能体引用时，按对应请求 Schema 使用 `agentReferences`，它不直接派发任务或扩大执行授权。续问 Schema 中允许额外属性不表示每个附加字段均受支持，更不代表获得额外权限。
+
 文件的 `info.version` 是这份 HTTP 接口描述的版本。它不代表 DesireCore 客户端的生效版本，也不代替握手中的 `serverVersion` 或 `apiProtocolVersion`。
 
 媒体原生播放使用签发端点返回的完整 `/media/{filename}?expires=…&signature=…` 链接；该读取入口不使用实例令牌，链接应按短期凭据保管。附件下载仍使用实例认证。历史、话题和媒体的权限与响应范围见各自指南。
