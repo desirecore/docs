@@ -6,7 +6,7 @@ keywords: [tools, built-in tools, reference]
 
 # Built-in Tools Reference
 
-DesireCore built-in tools evolve with the client. This page groups common tools by capability area; the exact tools available to an agent depend on the agent, enabled skills, permissions, and platform.
+DesireCore built-in tools evolve with the client. This page groups common tools by capability area; the exact tools available to an agent depend on the agent, enabled skills, permissions, and platform. Risk and confirmation values in the tables are references rather than fixed approval outcomes; registered and model-facing tool names may differ.
 
 ## Files and Search
 
@@ -19,7 +19,9 @@ DesireCore built-in tools evolve with the client. This page groups common tools 
 | `Ls` | List directory contents | Low | No |
 | `Glob` | Search by filename pattern | Low | No |
 | `Grep` | Search file contents | Low | No |
-| `ToolSearch` / `DiscoverTools` | Inspect authorized tools / load declarations on demand | Low | No |
+| `ToolCatalog` / `LoadTools` | Inspect tools and parameters authorized for this session / load declarations by exact name | Low | No |
+
+`ToolCatalog` with `load=false` only inspects; omitting this parameter may automatically load a single exact MCP match. `LoadTools` loads exact tool names from the current session's authorized pool, not the actual business operation. Availability, loaded declarations, invocation, and results must be checked separately.
 
 `Read` chooses a strategy by file type. PDFs may be read as text, rendered page by page for vision models, or loaded by range for large files.
 
@@ -27,14 +29,14 @@ DesireCore built-in tools evolve with the client. This page groups common tools 
 
 | Tool | Function | Risk | Confirmation |
 |------|----------|------|--------------|
-| `Bash` | Run shell commands | High | Yes |
-| `PowerShell` | Run PowerShell commands on Windows | High | Yes |
+| `Bash` | Run shell commands | High | Effective approval mode |
+| `PowerShell` | Run PowerShell commands on Windows | High | Effective approval mode |
 | `Which` | Check command availability | Low | No |
 | `ManageWorkDirs` | Manage working directories | Medium | Usually |
 | `GenerateUUID` | Generate UUIDs | Low | No |
 | `JsonRepair` | Repair common JSON formatting problems | Low | No |
 
-Under the default approval mode, command execution asks you to review the full command before it runs (modes such as External Tools Only or Allow All follow their own rules — see the approval modes in the security settings). Work directories provide the agent's default operating context; if you enable "restrict to work directories" in an agent's configuration, file reads and writes are strictly confined to the work-directory whitelist (with it disabled — the default — the agent may access regular local files while sensitive paths stay protected).
+When no approval mode is explicitly set, the v10.0.228 tagged and current development source default to AI automatic approval (`ai-auto`): a valid AI decision can settle approval, while a human can act first before it arrives. This does not require human confirmation for every command. Whether an approval card appears depends on the effective mode, operation, and execution scope; unattended runs may use a different effective mode. Even Allow All remains subject to hard boundaries such as built-in deny rules, sensitive paths, and execution scope. Work directories provide default operating context; if you enable "restrict to work directories", that configuration and actual permissions still apply.
 
 ## Web and Browser
 
@@ -42,40 +44,39 @@ Under the default approval mode, command execution asks you to review the full c
 |------|----------|------|--------------|
 | `WebFetch` | Fetch a webpage as Markdown | Low | No |
 | `WebSearch` | Search the web | Low | No |
-| `HttpRequest` | Send HTTP requests, primarily for Windows environments | Medium | Depends |
+| `HttpRequest` | Send HTTP requests across platforms, subject to external-operation approval | Medium | Depends |
 | `BrowserAct` | Navigation, input, waiting, screenshots, and browsing interactions | Low-Medium | Depends |
 | `BrowserDevtools` | Network, site storage, console, performance, and raw CDP | Low-High | Depends |
-| `BrowserResume` | Resume browser operations after the user asks to continue | Low | Verifies a new user turn |
+| `BrowserResume` | Resume a user-paused built-in browser session without replaying the original command | Low | No new user turn required; session and authority still checked |
 | `SitePattern*` | Read or write site usage patterns | Low-Medium | May be needed |
 | `LocalBookmarks` | Search local browser bookmarks/history hints | Low | No |
 
-Opening a URL, reading it without opening a browser, and using a named external browser are different operations. The Web Access skill can provide richer browser controls, site patterns, and bookmarks. Developer tools also depend on platform and permissions. See [Web Access](../user-guide/capabilities/web-access).
+Opening a URL, reading it without opening a browser, and using a named external browser are different operations. The Web Access skill provides richer browser controls, site patterns, and bookmarks as needed. Developer tools depend on platform and permissions. After pausing agent browser operations, you can ask it to continue. In versions with this behavior, unless you explicitly ask it to wait, the agent may also resume when the task requires it without waiting for a new message. It should re-read the page you may have changed: resuming neither replays the interrupted operation nor grants new permissions. `BrowserResume` does not require loading the Web Access skill. See [Web Access](../user-guide/capabilities/web-access) for choosing a browser.
 
 ## Collaboration and Tasks
 
 | Tool | Function | Risk | Confirmation |
 |------|----------|------|--------------|
-| `Delegate` | Delegate work to another agent, team, or preset flow | Medium | Depends |
-| `SpawnAgent` | Create a temporary sub-agent | Medium | Usually |
-| `Handoff` | Transfer work to another agent | Medium | Usually |
-| `RequestHelp` | Ask a persistent agent for help | Medium | Usually |
+| `Delegate` | Delegate work to another agent or temporary sub-agent | Medium | Depends |
+| `DelegateControl` | Control an existing delegated or active run (such as resuming your own failed delegated run or interrupting an active run within authority) | Medium | Depends |
+| `InspectRuns` | Inspect delegated runs and their records within scope (deep summaries may call a model and incur charges) | Low | Depends on query |
 | `SendMessage` / `SendUserMessage` | Communicate between agents or proactively message the user | Low | No |
 | `AskUserQuestion` | Ask the user a structured question | Low | No |
 | `ManageTeam` | Create or adjust an agent team | Medium | Depends |
 | `TaskBoardCreate` | Create a team task board in the current trusted team context and choose its review/responsibility policy | Low | No |
-| `TaskCreate` / `TaskUpdate` | Register and maintain tasks; state changes require run binding and authority | Low | No |
+| `TaskCreate` / `TaskUpdate` | Register and maintain tasks; check origin, run context, and authority | Low | Authority checks |
 | `TaskResponsibility` | Assignment, claim, handoff, and staged review, subject to server-authorized actions | Medium | Authority checks |
-| `TaskList` / `TaskGet` | Query task board state | Low | No |
+| `TaskRead` | Query tasks and task boards, including currently available actions | Low | Authority checks |
 
-`TaskBoardCreate` creates a team task board only when trusted team context is available. The agent uses the returned board ID when it creates tasks. An ordinary `TaskCreate` without a board ID still uses the basic policy board.
+Task registration, acceptance of delegation, actual execution, and completion are distinct. `TaskBoardCreate` creates a team task board only when trusted team context is available. The agent uses the returned board ID when it creates tasks. An ordinary `TaskCreate` without a board ID still uses the basic policy board.
 
 Task tool sequence:
 
 1. Register the task with `TaskCreate` and obtain its `taskRef`. This does not claim or start the task.
-2. Assign the executor, then start execution through `Delegate` with explicit `taskRef` and `contextMode`.
-3. After server admission checks pass, the executor can claim the task, advance its state, or submit it for review.
+2. When dispatching work, follow board assignment rules and pass `taskRef` and the applicable context selection through `Delegate`; basic-policy boards do not require multi-person responsibility actions first.
+3. After server admission checks pass, the executor can claim the task, advance its dispatched state, or submit it for review. An ordinary self-created task never claimed or submitted for review may also have its actual progress updated in a normal conversation when task origin and permissions permit.
 
-Use `TaskGet` to inspect currently available actions and rejection reasons.
+Use `TaskRead(action="get")` to inspect currently available actions and rejection reasons. Plan files may reference tasks but do not establish execution authority or task state.
 
 ## Context, Memory, and Skills
 
@@ -86,18 +87,20 @@ Use `TaskGet` to inspect currently available actions and rejection reasons.
 | `CompactSession` | Compact long conversation context | Low | No |
 | `Skill` | Load or invoke a skill | Depends | Depends |
 
-`ManageContext` lets an agent actively curate its own conversation context: pin key content it wants to keep around, discard tool results it no longer needs, collapse history down to just the system layer plus whatever is pinned, or temporarily adjust how much context budget the current session is allowed to use. None of this physically deletes the original record — the full history remains available to look back on (actions with information loss, such as clearing history or discarding a tool result, require confirmation; other operations do not).
+`ManageContext` lets an agent actively curate its own conversation context: pin key content it wants to keep around, discard tool results it no longer needs, collapse subsequent context to the current turn, system layer, and pinned content, or temporarily adjust how much context budget the current session is allowed to use. Context curation itself does not physically delete original records; permissions and confirmation for individual operations follow the effective rules.
 
 ## Automation
 
 | Tool | Function | Risk | Confirmation |
 |------|----------|------|--------------|
-| `CreateSchedule` | Create delay, at, interval, or cron schedules | Medium | Yes |
+| `ManageSchedule` | Create, inspect, and manage delay, at, interval, or cron schedules | Depends | Depends |
 | `HeartbeatRespond` | Submit heartbeat outcome, notifications, and file links | Low | No |
 | `WorkflowCreate` | Create workflow definitions | Medium | Usually |
 | `WorkflowValidate` / `WorkflowTest` | Validate or test workflow definitions | Low | No |
 | `WorkflowRun` | Run workflows | Medium | Usually |
 | `WorkflowView` | Open the workflow canvas for inspection | Low | No |
+
+The heartbeat entry point declares only the internal result tool `HeartbeatRespond` and suits lightweight checks that do not need other tools. Use schedules for timed work requiring data collection, browser calls, or commands. Query schedules run prompts in new conversations, and script schedules directly execute registered frozen scripts without calling a model; scripts run with host permissions, so registration is not an OS sandbox. Schedules do not inherit temporary input-box content.
 
 ## Documents and Media
 
