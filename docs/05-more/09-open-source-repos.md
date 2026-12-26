@@ -15,10 +15,10 @@ DesireCore 项目在 GitHub 上维护了多个官方仓库，欢迎关注和参�
 | 仓库 | 说明 | 状态 |
 |------|------|------|
 | `desirecore` | DesireCore 客户端软件主仓库 | 初步计划稳定后开源，根据公司融资情况和经营战略决定，不作为最终承诺。各可解耦模块会逐步开源 |
-| `desirecore-hostagent` | 原生 HostAgent 平台代码，用于 GUI 操作、设备能力、发现、配对与常驻执行 | macOS 实现当前已作为 GUI 操作载体；Windows、Linux、其他桌面与移动端实现仍在开发。初步计划稳定后开源，根据公司融资情况和经营战略决定，不作为最终承诺 |
+| `desirecore-hostagent` | 原生 HostAgent 平台代码，用于 GUI 操作、设备能力、发现、配对与常驻执行 | HostAgent 的使用取决于发行版及其支持的设备能力，不是标准版 macOS 的 GUI 操作载体。Windows、Linux、其他桌面与移动端实现仍在开发。初步计划稳定后开源，根据公司融资情况和经营战略决定，不作为最终承诺 |
 
 :::info 不同平台的当前载体
-macOS 的 GUI 操作使用 DesireCore HostAgent；Windows 使用安装包内的独立第三方 CUA Driver。第三方组件的来源和许可证请查看 [第三方软件与许可](./10-third-party-software.md)。
+在标准 DesireCore v10.0.228 中，macOS 和 Windows 的 GUI 操作均使用安装包内的独立第三方 CUA Driver；HostAgent 是独立的设备能力组件，其他发行版可采用不同载体。第三方组件的来源和许可证请查看 [第三方软件与许可](./10-third-party-software.md)。
 :::
 
 ## 文档与分发

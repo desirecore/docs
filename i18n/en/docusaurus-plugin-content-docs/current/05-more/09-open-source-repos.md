@@ -15,10 +15,10 @@ The DesireCore project maintains several official repositories on GitHub. Feel f
 | Repository | Description | Status |
 |------------|-------------|--------|
 | `desirecore` | DesireCore client main repository | Tentatively planned to open source after stabilization, subject to company funding and business strategy - not a final commitment. Decoupled modules will be open-sourced progressively |
-| `desirecore-hostagent` | Native HostAgent platform code for GUI operations, device capabilities, discovery, pairing, and persistent execution | The macOS implementation is currently the GUI-operation carrier. Windows, Linux, other desktop, and mobile implementations remain under development. Tentatively planned to open source after stabilization, subject to company funding and business strategy, and not a final commitment |
+| `desirecore-hostagent` | Native HostAgent platform code for GUI operations, device capabilities, discovery, pairing, and persistent execution | HostAgent usage depends on the edition and its supported device capabilities; it is not the standard macOS edition’s GUI-operation carrier. Windows, Linux, other desktop, and mobile implementations remain under development. Tentatively planned to open source after stabilization, subject to company funding and business strategy, and not a final commitment |
 
 :::info Current platform carriers
-macOS GUI operations use DesireCore HostAgent; Windows uses the independent third-party CUA Driver included in the installer. See [Third-Party Software and Licenses](./10-third-party-software.md) for component sources and licenses.
+In standard DesireCore v10.0.228, GUI operations on both macOS and Windows use the independent third-party CUA Driver included in the installer. HostAgent is a separate device-capability component; other editions may use different carriers. See [Third-Party Software and Licenses](./10-third-party-software.md) for component sources and licenses.
 :::
 
 ## Documentation & Distribution
