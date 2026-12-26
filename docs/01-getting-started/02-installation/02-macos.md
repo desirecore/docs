@@ -9,14 +9,16 @@ keywords: [macOS, 安装, DMG, Gatekeeper, Apple Silicon, Intel]
 本指南介绍如何在 macOS 上安装 DesireCore。
 
 :::tip 预计耗时
-整个安装过程通常只需 **1 分钟**——下载 DMG、拖入 Applications 即完成。
+下载 DMG 后，将应用拖入 Applications 即可开始安装。下载、首次安全检查和引导所需的时间取决于网络及系统状态。
 :::
 
 ## 安装步骤
 
 1. **下载 DMG 文件**
 
-   前往 [官网](https://www.desirecore.cn)，点击下载按钮。网站会自动检测你的 Mac 芯片类型（Apple Silicon 或 Intel）并提供对应的 `.dmg` 安装包。
+   前往 [官网](https://www.desirecore.cn)，选择 macOS 的 `.dmg` 安装包。先通过苹果菜单 → 关于本机确认芯片或处理器类型：Apple Silicon（M 系列）选 arm64，Intel 选 x64。如果网站推荐的架构不对，在所有下载中手动选择。
+
+   例如，[标准 DesireCore v10.0.228 正式发布页](https://github.com/desirecore/agent-os/releases/tag/v10.0.228) 提供 `DesireCore_arm64_10.0.228.dmg` 和 `DesireCore_x64_10.0.228.dmg`。下载时以你选择的版本和发行版实际提供的文件为准，不必固定使用这一版本。
 
 2. **打开 DMG 文件**
 
@@ -32,11 +34,11 @@ keywords: [macOS, 安装, DMG, Gatekeeper, Apple Silicon, Intel]
 
    打开"应用程序"文件夹，双击 DesireCore 启动。
 
-## GUI 自动化与 HostAgent
+## GUI 自动化：CUA Driver 与 HostAgent {#gui-自动化与-hostagent}
 
-macOS 通过 **HostAgent** 操作本机应用界面。使用前请确认 HostAgent 已连接到 DesireCore。
+在标准 DesireCore v10.0.228 中，macOS 本机 GUI 自动化使用随包的 **CUA Driver**，不需要额外安装或连接 HostAgent。部分其他发行版使用 HostAgent 伴生应用，请按该发行版的连接提示操作。安装 DesireCore 本身不等于已经开启电脑操控。
 
-首次使用界面读取、点击、输入或截图等能力时，macOS 可能要求授予 **辅助功能**、**屏幕录制**等权限。请只按实际任务需要授权；如果权限变更后能力没有立即恢复，重新启动 HostAgent 或 DesireCore 后再试。
+在「设置 → 实例与连接」确认连接的是这台 Mac 的本地实例，打开「设置 → 电脑操控」，按界面开启「电脑操作」插件和本机控制。远程连接不能使用这台 Mac 的本机授权。首次使用界面读取、点击、输入或截图等能力时，macOS 可能要求授予 **辅助功能**、**屏幕录制**等权限；按实际任务需要授权。系统权限已授予也不代表所有应用都可以操作，还需按任务确认目标应用的授权。若权限变更后尚未恢复，按提示重启相关组件，再用无敏感信息的窗口检查实际读取结果。详情见 [GUI 桌面自动化](../../02-user-guide/09-capabilities/05-computer-use.md)。
 
 ## 处理 Gatekeeper 提示
 
@@ -48,16 +50,13 @@ macOS 通过 **HostAgent** 操作本机应用界面。使用前请确认 HostAge
 
 如果你需要卸载 DesireCore：
 
-1. 打开 **Finder** > **应用程序**
-2. 将 DesireCore 拖入废纸篓
-3. 清空废纸篓
+1. 先退出 DesireCore，再打开 **Finder** > **应用程序**。
+2. 将 DesireCore 应用拖入废纸篓。
+3. 确认无需恢复该应用后，再清空废纸篓。
 
-如果你还想清除应用数据，可以删除以下目录：
+仅卸载应用与清除实例数据是两件事。计划重新安装或保留智能体、记忆、配置及对话时，不要把数据目录一起删除。未重定向的标准 DesireCore 默认数据根为 `~/.desirecore/`；其他发行版、独立或自定义实例可能不同，界面缓存也可能另有位置。
 
-```
-~/Library/Application Support/DesireCore/
-~/.desirecore/
-```
+如确实要清除数据，先确认实际实例及其数据位置，备份需要保留的内容并确认备份可用，再决定需要清理哪些内容。不要按固定目录名称整批删除。卸载本机应用也不会自动删除远程服务的数据。请参阅 [数据存储位置](../../05-more/07-data-locations.md)。
 
 ## 遇到问题？
 

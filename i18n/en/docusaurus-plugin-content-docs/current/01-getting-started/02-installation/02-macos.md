@@ -9,18 +9,16 @@ keywords: [macOS, installation, DMG, Gatekeeper, Apple Silicon, Intel]
 This guide covers how to install DesireCore on macOS.
 
 :::tip Estimated time
-The entire installation typically takes just **1 minute** — download the DMG, drag to Applications, done.
+Once the DMG is downloaded, drag the app to Applications to install it. Downloading, the first security check, and onboarding take different amounts of time depending on the network and system state.
 :::
 
 ## Installation Steps
 
 1. **Download the DMG file**
 
-   Go to the [official website](https://www.desirecore.com) and click the download button. The website will automatically detect your Mac's chip type (Apple Silicon or Intel) and provide the corresponding `.dmg` installer.
+   Go to the [official website](https://www.desirecore.com) and select a macOS `.dmg` installer. Open the Apple menu → About This Mac to check the chip or processor: choose arm64 for Apple Silicon (M series), or x64 for Intel. If the website recommends the wrong architecture, choose manually under All Downloads.
 
-   :::tip Manually select architecture
-   If the auto-detection is inaccurate, click "More download options" to choose manually. Click  > **About This Mac** in the top-left corner and check the "Chip" field: select the ARM64 version for "Apple M series", or the x64 version for "Intel".
-   :::
+   For example, the [standard DesireCore v10.0.228 official release](https://github.com/desirecore/agent-os/releases/tag/v10.0.228) lists `DesireCore_arm64_10.0.228.dmg` and `DesireCore_x64_10.0.228.dmg`. Use the actual file offered for your chosen version and edition; you do not have to install this specific version.
 
 2. **Open the DMG file**
 
@@ -36,11 +34,11 @@ The entire installation typically takes just **1 minute** — download the DMG, 
 
    Open the Applications folder and double-click DesireCore to launch.
 
-## GUI Automation and HostAgent
+## GUI Automation: CUA Driver and HostAgent {#gui-automation-and-hostagent}
 
-macOS uses **HostAgent** to operate local application interfaces. Before using GUI automation, check that HostAgent is connected to DesireCore.
+In standard DesireCore v10.0.228, local macOS GUI automation uses the bundled **CUA Driver**; there is no need to install or connect HostAgent separately. Some other editions use the HostAgent companion app instead; follow the connection prompts for that edition. Installing DesireCore does not by itself enable computer control.
 
-The first time you use interface inspection, clicking, typing, screenshots, or similar capabilities, macOS may request **Accessibility**, **Screen Recording**, or other permissions. Grant only what the task requires. If a capability does not recover immediately after a permission change, restart HostAgent or DesireCore and try again.
+Confirm the local connection to this Mac in Settings → Instances & Connections, open Settings → Computer use, and enable the Computer Control plugin and Local control as prompted. A remote connection cannot use this Mac’s local permission. The first time you inspect interfaces, click, type, or capture screenshots, macOS may request **Accessibility**, **Screen Recording**, or other permissions. Grant only what the task requires. System permissions do not authorize access to every application; confirm access to the target app for the task. If access has not recovered after a permission change, restart the relevant component as prompted and verify actual reading of a window without sensitive information. See [GUI Desktop Automation](../../02-user-guide/09-capabilities/05-computer-use.md).
 
 ## Handling Gatekeeper Prompts
 
@@ -52,16 +50,13 @@ First check that the installer came from the [official download site](https://ww
 
 To uninstall DesireCore:
 
-1. Open **Finder** > **Applications**
-2. Drag DesireCore to the Trash
-3. Empty the Trash
+1. Quit DesireCore, then open **Finder** > **Applications**.
+2. Drag the DesireCore application to the Trash.
+3. Empty the Trash only after confirming that you no longer need to restore the app.
 
-To also remove application data, delete the following directories:
+Uninstalling the app and clearing instance data are separate actions. If you plan to reinstall or keep your agents, memories, configuration, and conversations, do not delete the data directories along with the application. Standard DesireCore uses `~/.desirecore/` as its default data root when not redirected; other editions, independent or custom instances may differ, and UI caches may live elsewhere.
 
-```
-~/Library/Application Support/DesireCore/
-~/.desirecore/
-```
+If you really want to clear data, first identify the actual instance and its data location, back up what you need to retain, and verify that the backup is usable before deciding what to remove. Do not delete entire directories based on fixed directory names. Uninstalling the local app does not automatically delete data from a remote service. See [Data Storage Locations](../../05-more/07-data-locations.md).
 
 ## Troubleshooting
 
