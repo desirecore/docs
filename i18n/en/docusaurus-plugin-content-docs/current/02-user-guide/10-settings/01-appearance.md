@@ -42,6 +42,15 @@ After selecting Dark:
 
 ![Appearance settings after selecting the Dark theme](/img/user-guide/settings/theme-dark-en-us.png)
 
+## Message Style
+
+If you prefer a wider reading area or a traditional chat bubble layout, open **Settings → Appearance → Message style**. This setting is independent of the light or dark theme.
+
+- **Flat** (default): Agent reply text has no enclosing bubble, giving it more reading space; your own messages still appear in bubbles.
+- **Bubble**: Agent replies retain their glass bubble container, for a traditional chat layout.
+
+After selecting a style, look at the **Message style preview** below to compare the sample user message and Agent reply before deciding which style to keep. The preview uses built-in sample text; it does not read or modify your actual conversations or make a model request. The selected platform default is saved in the current client's settings. If an Agent has its own message style, that style takes precedence in the Agent's conversations, so the actual conversation may differ from the platform-default preview.
+
 ## Design Style
 
 Regardless of which theme you choose, DesireCore adopts a Glassmorphism design language, with interface elements featuring semi-transparent and blur effects to create a sense of depth and modernity.
