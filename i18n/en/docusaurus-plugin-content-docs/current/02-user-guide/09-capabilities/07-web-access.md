@@ -14,9 +14,9 @@ Reading a public article often doesn’t require a browser. Ask the agent to ope
 |---|---|
 | “Summarize this public article” | Search or static reading is often enough. A browser does not have to open. |
 | “Open this URL” | Opens it in DesireCore’s built-in browser by default. Dynamic pages, sign-in, and interactions may need web access tools. |
-| “Open this URL in my Chrome or Edge” | Make sure the browser you chose is available and you’ve allowed the connection. If it fails, check the browser and its permissions. |
+| “Open this URL in my Chrome or Edge” | Make sure the browser you chose is available and you’ve allowed the connection. If it fails, check the browser and its permissions; the agent should not switch to the built-in browser without your agreement. |
 
-Sign in or complete any human verification in the window the agent opened. The built-in browser and dedicated external profiles may have separate sign-ins from your usual Chrome profile.
+Sign in or complete any human verification in the window the agent actually opened or resumed. The built-in browser and dedicated external profiles may have separate sign-ins from your usual Chrome profile. A request to launch an external browser does not prove that the agent is connected to the actual page or can interact with it. Check which browser and original tab the agent is using; do not treat the state of a built-in browser page as the result from the external browser.
 
 Advanced controls, site patterns, and bookmark lookup load on demand. Availability depends on your platform, session, and permissions.
 
