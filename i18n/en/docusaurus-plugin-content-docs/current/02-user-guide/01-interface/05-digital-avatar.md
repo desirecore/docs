@@ -1,78 +1,78 @@
 ---
 title: Digital Avatar Interface
-description: Learn about DesireCore's 3D Digital Avatar interface, flip interaction, and immersive conversation mode.
+description: Learn about DesireCore's immersive interaction, digital avatar, speech configuration, and conversation status.
 keywords: [digital avatar, Digital Human, 3D, flip view, immersive interaction, BackFace]
 ---
 
 # Digital Avatar Interface
 
-DesireCore provides a unique **3D Digital Avatar interface** — you can "flip" the chat panel over to interact with the Agent's virtual avatar more intuitively.
+In DesireCore v10.0.228, you can enter **Immersive Interaction** from your current chat for a focused interface for text, voice, and content presentation. Editions with avatar support can display a 3D avatar; editions without an avatar can still provide the immersive interface. Displaying an avatar and being able to have a real conversation are separate capabilities.
 
 ## Flip View
 
 The main interface uses a **card flip** design:
 
-- **Front Face**: Standard three-column chat interface, the interface you use daily
-- **Back Face**: 3D Digital Avatar interface, presenting the Agent from a new perspective
+- **Front Face**: Your everyday chat and workspace interface
+- **Back Face**: Immersive interaction for the current Agent and conversation
 
-The flip has about a 1-second 3D card flip animation, and the background color changes from light to dark space theme.
+Flipping switches the interaction surface; it does not create a new conversation or grant additional tool permissions. Animation and theme depend on the current interface and settings.
 
 ## How to Enter the Digital Avatar Interface
 
-There are two ways to enter:
+Open the Agent and conversation you want to use. When the conversation supports immersive interaction and you have permission to operate it, use either entry:
 
-1. **Chat Header Button**: Click the "Immersive Interaction" button (blue label) on the right side of the header
-2. **More Menu**: In compact mode, select "Immersive Interaction" from the "More" menu
+1. **Chat Header Button**: Click the “Immersive Interaction” button on the right side of the header.
+2. **More Menu**: In compact mode, choose “Immersive Interaction” from the “More” menu.
 
-Click the same button again to flip back to the chat interface.
+Once inside, use “Back” at the top to return to chat. If the entry is not visible, check the current conversation and which features are available.
 
 ## Interface Composition
 
-The Digital Avatar interface contains the following core elements:
+The immersive interface presents the Agent, the current interaction state, and content and settings that can be opened as needed.
 
-### 3D Core Orb
+### 3D Avatar and Loading Status {#3d-core-orb}
 
-A dynamic 3D sphere in the center of the interface is the visualization of the Agent's "consciousness":
+The core orb described in earlier documentation is not a fixed element of the formal v10.0.228 release. Editions with avatar support use a 3D avatar presenter that reads the current Agent’s avatar configuration and may use a default avatar.
 
-- Sphere color changes dynamically with Agent status
-- Surrounded by particle shells and glowing rings, creating a sci-fi atmosphere
-- Real-time audio waveform below the sphere (displayed during voice interaction)
+- If the avatar is loading or fails to load, check the actual displayed status; retry when “Retry” is available.
+- Editions without a 3D avatar can display an immersive interaction interface without one.
+- Avatar appearance, lip movements, and voice status are presentation signals; they do not prove model reasoning, tool execution, or task completion.
 
 ### Status Panels
 
-Information panels are distributed around the Digital Avatar interface, each identified by a different color:
+Select “Agent Info” at the top to view information about the current Agent. If a resource is loading or unavailable, check its actual status.
 
-| Panel | Color | Content |
+| Panel | Content | How to interpret it |
 |------|------|------|
-| **Persona** | Cyan | Agent's identity definition and personality traits |
-| **Memory** | Purple | Currently active memory entries and associations |
-| **Tools** | Green | Available tools and skill list |
-| **Activity** | Orange | Operations being performed and status |
+| **Persona** | Retrieved identity and personality traits | Persona information available to display |
+| **Memory** | Retrieved memory summaries | Not proof that the model retrieved and used those memories in this turn |
+| **Tools** | Effective tools and recorded activity status | Availability is not proof of a successful tool call |
+| **Activity** | Conversation status, active tools, and recorded usage | Does not replace execution receipts or verification of actual deliverables |
 
 ### Agent States
 
-The Digital Avatar has four main states, each with unique visual representation:
+The interface displays the current interaction phase using text labels rather than relying on fixed orb colors:
 
-| State | Color Tone | Description |
+| State | Description | What to check |
 |------|---------|------|
-| **Idle** | Cyan | Default state, sphere breathes gently |
-| **Listening** | Light Cyan | Receiving voice input, waveform animation active |
-| **Thinking** | Purple | Processing request, sphere pulsation accelerates |
-| **Speaking** | Green | Voice reply in progress, waveform follows speech rhythm |
+| **Waiting** (Idle) | The current voice interaction is idle | Does not mean every background task has finished |
+| **Listening** | Voice input phase; microphone volume can be shown | Volume changes do not prove recognition success or request submission |
+| **Thinking** | The current interaction request is being processed | Does not mean processing or delivery has finished |
+| **Replying** | The current voice reply phase | Does not guarantee the entire reply has played |
 
 ## Interaction Methods
 
 In the Digital Avatar interface, you can:
 
-- **Text Input**: There is still an input box at the bottom of the interface, you can type to communicate with the Agent
-- **Voice Interaction**: Have voice conversations with the Agent through the microphone (voice function needs to be enabled)
-- **Real-time Subtitles**: Agent replies are displayed in real-time as subtitles
-- **Settings Adjustment**: Adjust the appearance and behavior parameters of the Digital Avatar through the settings panel
+- **Text Input**: Use “Enter instruction” at the bottom to expand the input. Press Enter to send or Esc to collapse and keep the draft.
+- **Voice Interaction**: Enable the voice input and output you need in “Settings” and confirm recognition and synthesis services are available in “Speech Config”; grant microphone access when the system requests it. Check the microphone control for input or mute status. Waiting for approval or similar conditions can temporarily block voice input.
+- **Real-time Subtitles**: When enabled, subtitles can display current recognized or reply text, subject to the actual recognition and generation results.
+- **Settings Adjustment**: Use “Settings” to adjust voice, subtitles, and supported avatar parameters such as position and size. Wait for configuration to load and confirm the save result.
 
 :::tip Performance Tip
-The 3D Digital Avatar interface uses WebGL rendering. After returning to the chat interface, the 3D scene is automatically unloaded after the flip animation completes, without continuously occupying GPU resources.
+A 3D avatar requires rendering support. Returning to chat changes the immersive interaction state, but some components may stay mounted. The end of a flip animation does not prove zero GPU usage. If an avatar fails, return to chat and continue with text.
 :::
 
-:::info Feature Evolution
-The Digital Avatar interface currently mainly provides visualized status display and basic voice interaction. Richer interaction capabilities (such as gesture recognition, expression feedback) will be gradually introduced in subsequent versions.
+:::info Feature Scope
+Immersive interaction, 3D avatar display, speech recognition, and voice playback depend separately on the edition, configuration, and runtime state. Enabling one does not guarantee the others are available or change the Agent’s tool permissions and approval scope.
 :::
