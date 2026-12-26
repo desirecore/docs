@@ -21,7 +21,7 @@ Provide the source text, a glossary, and the intended audience. Review a sample 
 
 ## Recommended Agent
 
-**Translator** — Supports mutual translation among Chinese, English, Japanese, Korean, French, German, Spanish, Russian and other mainstream languages; suitable for business documents, technical materials, product localization and cross-language email communication.
+**Translator** — Suitable for business documents, technical materials, product localization and cross-language email communication. Translation quality across Chinese, English, Japanese, Korean, French, German, Spanish, Russian and other languages depends on the current model and materials; validate a representative sample first.
 
 ## Teaching First: Master Your Terminology and Style
 
@@ -30,57 +30,57 @@ Provide the source text, a glossary, and the intended audience. Review a sample 
 ### Teaching Rules
 
 ```
-You: Here's our official product glossary. From now on, always follow it strictly for translations.
+You: Here's our official product glossary. First confirm you can read it, and save the translation rules within the authorized scope for future use.
      [Upload Product Glossary (Chinese-English).xlsx]
      I also have a few style requirements:
      1. Always use American English spelling, e.g., "organize" not "organise" (mandatory)
      2. Technical docs: concise and direct, avoid overly polite phrasing (preference)
      3. Marketing docs: upbeat tone, use short sentences for better rhythm (preference)
 
-Translator: 📝 New learning recorded
-            Source: Product Glossary (Chinese-English).xlsx (247 term pairs) + style notes
-            Type: Rule (Translation standards)
-            Level: Mandatory × 1 (including glossary), Preference × 2
+Translator: I'll first check whether the file can be read, the glossary version,
+            and its fields, then list the terms used in a sample translation.
+            My understanding: prioritize approved glossary translations and use
+            American English spelling. Technical docs go concise; marketing docs go lively.
+            If saving succeeds, I'll report the actual location and content. Please check.
 
-            My understanding:
-            Strictly use glossary translations -- no improvising. Spelling follows
-            American English. Technical docs go concise, marketing docs go lively.
-
-            [✓ Correct]  [✎ Modify]  [✗ Undo]
-
-You: [✓ Correct] By the way, I'll send you updated glossaries whenever they change.
+You: That's correct. Check the save result, then validate it using a new sample.
+     I'll provide the new glossary when it changes.
 ```
 
-Check a sample against your glossary and style preferences before translating the rest. When the glossary changes, share the new version and check the sample again.
+This is a teaching example. Before translating, verify that the current agent actually read the glossary, then check terminology and tone against a sample. For future reuse, check the actual saved location, content, and whether later tasks load the rules. Share the new glossary when it changes, to avoid mixing versions.
 
 ## Complete Conversation Example
+
+This translation example uses fictional source material. The API rate limits and estimated development timeline in the email are supplied example values, not DesireCore product limits or delivery commitments.
 
 ```
 You: Help me translate this API documentation into English. Make sure technical terms are accurate.
 
-    "User Authentication
-    All API requests must include an authentication token in the request header.
-    Request rate limits:
-    - Free tier: 100 requests per hour
-    - Pro tier: 10,000 requests per hour"
+    "用户认证
+    所有 API 请求必须在请求头中包含认证令牌。
+    请求频率限制：
+    - 免费版：每小时 100 次请求
+    - 专业版：每小时 10,000 次请求
+    请求示例：`GET /users/{id}`"
 
 Translator: Text type identified: Technical Documentation
          Translation result:
 
-         Authentication
+         User Authentication
          All API requests must include an authentication token
          in the request header.
 
          Rate Limiting:
          - Free tier: 100 requests per hour
          - Pro tier: 10,000 requests per hour
+         Example request: `GET /users/{id}`
 
          Terminology:
          - 认证令牌 → authentication token
          - 请求头 → request header
          - 请求频率限制 → rate limiting
 
-         Code snippets kept as-is without translation.
+         Compare with the source: `GET /users/{id}` stays unchanged, as do the limits and time units.
 
 You: Also help me translate a client email from Chinese to English,
     make it formal, business style.
@@ -100,10 +100,11 @@ Translator: Text type identified: Business Email (Formal)
          - "我司" translates to "our" only, avoiding over-formality
          - Number "2 周" uses "two weeks" spelled out, more appropriate for formal emails
 
-        📋 Receipt Summary
-        Glossary applied: Product Glossary v2.1 (23 terms matched)
-        Rules applied: American English spelling · Technical doc concise style
-        All from your teaching (last month) ✓
+        Review suggestion: check the source's evaluation status and estimated two-week timeline;
+        do not turn an estimate into a commitment.
+        If the glossary was actually read, list the version, terms used, and their translations.
+        If an execution receipt is available, check actual inputs and tool results;
+        this fictional dialogue is not an execution receipt.
 ```
 
 ## Key Steps
@@ -112,7 +113,7 @@ Translator: Text type identified: Business Email (Formal)
 2. **Prepare Localization Package** — Provide glossary, product names, variable/placeholder rules, style guide and historical translations
 3. **Translate by Context** — Technical docs preserve code and API names, marketing copy preserves tone, UI text considers length and button context
 4. **Terminology and Format QA** — Check terminology consistency, number units, links, variables, punctuation and untranslatable content
-5. **Consolidate Translation Memory** — Store confirmed terminology and expressions for consistent batch translation later
+5. **Consolidate Translation Memory** — Request saving confirmed terms and expressions, verify the actual save result, and check the loaded version before batch translation
 
 ## Final Deliverable
 
@@ -120,7 +121,7 @@ A reviewable translation, usually accompanied by terminology mapping, style note
 
 :::tip Best Practices
 - Before translation, tell the agent the document's purpose and target audience (e.g., "API documentation for American developers"), the translation style will be more stable
-- If you have internal company glossaries, provide them upfront, and the agent will strictly follow them
+- If you have internal company glossaries, provide them upfront, check that the agent read the correct version, and spot-check the translation for consistency
 - For long documents, translate in batches and confirm terminology consistency between each batch
 - Legal documents, contracts and other critical translations should be reviewed by legal professionals for final approval
 - Before batch translation, confirm unified glossary and style requirements, then send multiple documents to the translator for processing
