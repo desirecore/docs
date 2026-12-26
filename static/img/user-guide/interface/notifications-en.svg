@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 458 330" xml:lang="en" width="458" height="330">
+  <title>Notification Center</title>
+  <style id="diagram-theme">
+    :root { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif; }
+    :root { --paper: #f7f9fa; --surface: #ffffff; --line: #dce3e7; --ink: #192731; --green: #087453; --muted: #506270; --green-soft: #dff5ea; --red: #ab3944; --blue-soft: #e4efff; --blue: #225ea6; }
+    @media (prefers-color-scheme: dark) {
+      :root { --paper: #11161b; --surface: #1b232a; --line: #35424d; --ink: #eff5fa; --green: #76e3b3; --muted: #b1c0cd; --green-soft: #153d33; --red: #ffabb2; --blue-soft: #1b3451; --blue: #94c3ff; }
+    }
+  </style>
+  <rect x="0" y="0" width="458" height="330" fill="var(--paper)"/>
+  <rect x="16" y="16" width="426" height="298" rx="16" fill="var(--surface)" stroke="var(--line)"/>
+  <text x="36" y="60" font-size="19" font-weight="650" fill="var(--ink)">Notifications</text>
+  <text x="322" y="60" font-size="14" font-weight="600" text-anchor="end" fill="var(--green)">Read All</text>
+  <text x="420" y="60" font-size="14" font-weight="500" text-anchor="end" fill="var(--muted)">Clear</text>
+  <rect x="36" y="84" width="92" height="34" rx="9" fill="var(--green-soft)"/>
+  <text x="82" y="106" font-size="14" font-weight="600" text-anchor="middle" fill="var(--green)">All</text>
+  <text x="180" y="106" font-size="14" font-weight="500" text-anchor="middle" fill="var(--muted)">Messages</text>
+  <text x="278" y="106" font-size="14" font-weight="500" text-anchor="middle" fill="var(--muted)">System</text>
+  <text x="376" y="106" font-size="14" font-weight="500" text-anchor="middle" fill="var(--muted)">Tasks</text>
+  <path d="M16 134L442 134" stroke="var(--line)" stroke-width="1"/>
+  <rect x="28" y="146" width="402" height="76" rx="12" fill="var(--paper)"/>
+  <circle cx="408" cy="197" r="4" fill="var(--red)"/>
+  <rect x="44" y="165" width="38" height="38" rx="11" fill="var(--blue-soft)"/>
+  <path transform="translate(53 174) scale(0.8333)" d="M19 3H5a3 3 0 0 0-3 3v15l5-4h12a3 3 0 0 0 3-3V6a3 3 0 0 0-3-3Z" fill="none" stroke="var(--blue)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="98" y="179" font-size="16" font-weight="600" fill="var(--ink)">Legal Assistant</text>
+  <text x="98" y="202" font-size="14" fill="var(--muted)">Your contract review is ready.</text>
+  <text x="414" y="179" font-size="13" text-anchor="end" fill="var(--muted)">3m ago</text>
+  <rect x="44" y="245" width="38" height="38" rx="11" fill="var(--green-soft)"/>
+  <path transform="translate(53 254) scale(0.8333)" d="M4 12l5 5L20 6" fill="none" stroke="var(--green)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="98" y="259" font-size="16" font-weight="600" fill="var(--ink)">Task completed</text>
+  <text x="98" y="282" font-size="14" fill="var(--muted)">Your data analysis report is ready.</text>
+  <text x="414" y="259" font-size="13" text-anchor="end" fill="var(--muted)">1h ago</text>
+</svg>

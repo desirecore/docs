@@ -1,135 +1,72 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 720" width="360" height="720">
-  <defs>
-    <filter id="shadow">
-      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-opacity="0.08"/>
-    </filter>
-    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#007AFF"/>
-      <stop offset="100%" stop-color="#5AC8FA"/>
-    </linearGradient>
-    <linearGradient id="purple" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#AF52DE"/>
-      <stop offset="100%" stop-color="#BF5AF2"/>
-    </linearGradient>
-    <linearGradient id="green" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#34C759"/>
-      <stop offset="100%" stop-color="#30D158"/>
-    </linearGradient>
-    <marker id="arrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 0 L 10 5 L 0 10 z" fill="#8E8E93"/>
-    </marker>
-  </defs>
-
-  <style>
-    text {
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      font-size: 15px;
-      fill: #FFFFFF;
-      text-anchor: middle;
-      dominant-baseline: central;
-    }
-    .sub {
-      font-size: 11px;
-      fill: rgba(255,255,255,0.8);
-    }
-      /* Secondary / inset backgrounds */
-      rect[fill="#F2F2F7"], rect[fill="#f2f2f2"] { fill: #2C2C2E !important; }
-
-      /* Tinted backgrounds → dark versions */
-      rect[fill="#FFFBE6"] { fill: #3A3520 !important; }
-      rect[fill="#FFF3E0"] { fill: #3A2E20 !important; }
-      rect[fill="#E8F5E9"] { fill: #1A3020 !important; }
-      rect[fill="#F3E5F5"], rect[fill="#F3E8FF"] { fill: #2A1A30 !important; }
-      rect[fill="#E3F2FD"] { fill: #1A2530 !important; }
-
-      /* Near-black text → light */
-      [fill="#1C1C1E"] { fill: #F5F5F7 !important; }
-      [fill="#333"], [fill="#333333"] { fill: #F5F5F7 !important; }
-      [fill="#4a4a4a"] { fill: #E5E5E7 !important; }
-      [fill="#3f3d56"] { fill: #E5E5E7 !important; }
-      [fill="#3A3A3C"] { fill: #D1D1D6 !important; }
-      [fill="#555"] { fill: #D1D1D6 !important; }
-      [fill="#666"] { fill: #C7C7CC !important; }
-
-      /* Medium gray text → brighter */
-      [fill="#636366"] { fill: #AEAEB2 !important; }
-      [fill="#8E8E93"] { fill: #A1A1A6 !important; }
-      [fill="#888"] { fill: #AEAEB2 !important; }
-      [fill="#999"] { fill: #AEAEB2 !important; }
-      [fill="#a8a8a8"] { fill: #C7C7CC !important; }
-
-      /* Gray shape fills */
-      rect[fill="#E5E5EA"] { fill: #48484A !important; }
-      rect[fill="#d8d8d8"] { fill: #48484A !important; }
-      rect[fill="#C7C7CC"] { fill: #48484A !important; }
-      circle[fill="#C7C7CC"] { fill: #48484A !important; }
-      circle[fill="#d8d8d8"] { fill: #48484A !important; }
-
-      /* Borders and strokes */
-      [stroke="#E5E5EA"] { stroke: #38383A !important; }
-      [stroke="#D1D1D6"] { stroke: #38383A !important; }
-      [stroke="#C6C6C8"] { stroke: #38383A !important; }
-      [stroke="#C7C7CC"] { stroke: #48484A !important; }
-      [stroke="#F2F2F7"] { stroke: #2C2C2E !important; }
-
-      /* Arrows and connectors */
-      [stroke="#999"] { stroke: #636366 !important; }
-      [stroke="#AAA"] { stroke: #636366 !important; }
-      [stroke="#8E8E93"] { stroke: #58585A !important; }
-      path[fill="#999"] { fill: #636366 !important; }
-
-      /* Warning stroke */
-      rect[stroke="#FFD60A"] { stroke: #B39700 !important; }
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 478" width="500" height="478" xml:lang="zh-Hans">
+  <title>创建自定义智能体</title>
+  <style id="diagram-theme">
+    :root { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif; }
+    :root { --paper: #f7f9fa; --surface: #ffffff; --line: #dce3e7; --green: #087453; --solid: #087453; --white: #ffffff; --ink: #192731; --muted: #506270; --wire: #738491; --green-soft: #dff5ea; }
+    @media (prefers-color-scheme: dark) {
+      :root { --paper: #11161b; --surface: #1b232a; --line: #35424d; --green: #76e3b3; --solid: #087453; --white: #ffffff; --ink: #eff5fa; --muted: #b1c0cd; --wire: #879aaa; --green-soft: #153d33; }
     }
   </style>
+  <rect width="500" height="478" fill="var(--paper)"/>
+  <rect x="18" y="18" width="464" height="442" rx="16" fill="var(--surface)" stroke="var(--line)"/>
 
-  <!-- Step 1: Blue -->
-  <rect x="55" y="20" width="250" height="52" rx="12" fill="url(#blue)" filter="url(#shadow)"/>
-  <text x="180" y="46">选择创建方式</text>
+  <!-- 选择创建方式 -->
+  <path d="M56 74v30" fill="none" stroke="var(--green)" stroke-width="1.2"/>
+  <circle cx="56" cy="59" r="15" fill="var(--solid)"/>
+  <text x="56" y="64" font-size="14" font-weight="650" fill="var(--white)" text-anchor="middle">1</text>
+  <path d="M4 3h6v6H4zM14 15h6v6h-6z M10 6h4q3 0 3 3v6M3 18h6m-3-3v6" transform="translate(99 49) scale(0.833)" fill="none" stroke="var(--green)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="131" y="65" font-size="16" font-weight="650" fill="var(--ink)" text-anchor="start">选择创建方式</text>
+  <text x="447" y="64" font-size="14" font-weight="400" fill="var(--muted)" text-anchor="end">对话创建或手动创建</text>
+  <path d="M95 89H447" fill="none" stroke="var(--line)" stroke-width="1"/>
 
-  <!-- Arrow 1-2 -->
-  <line x1="180" y1="72" x2="180" y2="108" stroke="#8E8E93" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <!-- 填写基础信息 -->
+  <path d="M56 134v30" fill="none" stroke="var(--green)" stroke-width="1.2"/>
+  <circle cx="56" cy="119" r="15" fill="var(--solid)"/>
+  <text x="56" y="124" font-size="14" font-weight="650" fill="var(--white)" text-anchor="middle">2</text>
+  <path d="M4 15 16 3q1-1 2 0l3 3q1 1 0 2L9 20l-6 1zM14 5l5 5" transform="translate(99 109) scale(0.833)" fill="none" stroke="var(--green)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="131" y="125" font-size="16" font-weight="650" fill="var(--ink)" text-anchor="start">填写基础信息</text>
+  <text x="447" y="124" font-size="14" font-weight="400" fill="var(--muted)" text-anchor="end">名称、描述</text>
+  <path d="M95 149H447" fill="none" stroke="var(--line)" stroke-width="1"/>
 
-  <!-- Step 2: Purple -->
-  <rect x="55" y="112" width="250" height="52" rx="12" fill="url(#purple)" filter="url(#shadow)"/>
-  <text x="180" y="132">填写基础信息</text>
-  <text x="180" y="150" class="sub">名称、描述</text>
+  <!-- 配置人格设定 -->
+  <path d="M56 194v30" fill="none" stroke="var(--wire)" stroke-width="1.2" stroke-dasharray="3 4"/>
+  <circle cx="56" cy="179" r="15" fill="var(--solid)"/>
+  <text x="56" y="184" font-size="14" font-weight="650" fill="var(--white)" text-anchor="middle">3</text>
+  <path d="M12 3a4 4 0 1 1 0 8 4 4 0 0 1 0-8 M4 21a8 7 0 0 1 16 0" transform="translate(99 169) scale(0.833)" fill="none" stroke="var(--green)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="131" y="185" font-size="16" font-weight="650" fill="var(--ink)" text-anchor="start">配置人格设定</text>
+  <text x="447" y="184" font-size="14" font-weight="400" fill="var(--muted)" text-anchor="end">角色定位、语气风格</text>
+  <path d="M95 209H447" fill="none" stroke="var(--line)" stroke-width="1"/>
 
-  <!-- Arrow 2-3 -->
-  <line x1="180" y1="164" x2="180" y2="200" stroke="#8E8E93" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <!-- 配置行为准则 -->
+  <path d="M56 254v30" fill="none" stroke="var(--wire)" stroke-width="1.2" stroke-dasharray="3 4"/>
+  <circle cx="56" cy="239" r="15" fill="var(--surface)" stroke="var(--wire)" stroke-dasharray="3 3"/>
+  <text x="56" y="244" font-size="14" font-weight="650" fill="var(--muted)" text-anchor="middle">4</text>
+  <path d="M12 2l8 3v7q0 6-8 10-8-4-8-10V5z M8 11l3 3 5-5" transform="translate(99 229) scale(0.833)" fill="none" stroke="var(--muted)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="131" y="245" font-size="16" font-weight="650" fill="var(--ink)" text-anchor="start">配置行为准则</text>
+  <text x="447" y="244" font-size="14" font-weight="400" fill="var(--muted)" text-anchor="end">可选，后续可添加</text>
+  <path d="M95 269H447" fill="none" stroke="var(--line)" stroke-width="1"/>
 
-  <!-- Step 3: Green -->
-  <rect x="55" y="204" width="250" height="52" rx="12" fill="url(#green)" filter="url(#shadow)"/>
-  <text x="180" y="230">配置人格设定</text>
+  <!-- 添加技能 -->
+  <path d="M56 314v30" fill="none" stroke="var(--wire)" stroke-width="1.2" stroke-dasharray="3 4"/>
+  <circle cx="56" cy="299" r="15" fill="var(--surface)" stroke="var(--wire)" stroke-dasharray="3 3"/>
+  <text x="56" y="304" font-size="14" font-weight="650" fill="var(--muted)" text-anchor="middle">5</text>
+  <path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z" transform="translate(99 289) scale(0.833)" fill="none" stroke="var(--muted)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="131" y="305" font-size="16" font-weight="650" fill="var(--ink)" text-anchor="start">添加技能</text>
+  <text x="447" y="304" font-size="14" font-weight="400" fill="var(--muted)" text-anchor="end">可选，后续可添加</text>
+  <path d="M95 329H447" fill="none" stroke="var(--line)" stroke-width="1"/>
 
-  <!-- Arrow 3-4 -->
-  <line x1="180" y1="256" x2="180" y2="292" stroke="#8E8E93" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <!-- 创建完成 -->
+  <path d="M56 374v30" fill="none" stroke="var(--green)" stroke-width="1.2"/>
+  <circle cx="56" cy="359" r="15" fill="var(--solid)"/>
+  <text x="56" y="364" font-size="14" font-weight="650" fill="var(--white)" text-anchor="middle">6</text>
+  <path d="M6 7v10M6 17q0-5 6-5t6-5M6 7a2.5 2.5 0 1 1 0-5 2.5 2.5 0 1 1 0 5M6 22a2.5 2.5 0 1 1 0-5 2.5 2.5 0 1 1 0 5M18 7a2.5 2.5 0 1 1 0-5 2.5 2.5 0 1 1 0 5" transform="translate(99 349) scale(0.833)" fill="none" stroke="var(--green)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="131" y="365" font-size="16" font-weight="650" fill="var(--ink)" text-anchor="start">创建完成</text>
+  <text x="447" y="364" font-size="14" font-weight="400" fill="var(--muted)" text-anchor="end">初始化 Git 仓库</text>
 
-  <!-- Step 4: Purple, dashed (optional) -->
-  <rect x="55" y="296" width="250" height="52" rx="12" fill="url(#purple)" fill-opacity="0.7" stroke="#BF5AF2" stroke-width="1.5" stroke-dasharray="6 3" filter="url(#shadow)"/>
-  <text x="180" y="316">配置行为准则</text>
-  <text x="180" y="334" class="sub">可选，后续可添加</text>
-
-  <!-- Arrow 4-5 -->
-  <line x1="180" y1="348" x2="180" y2="384" stroke="#8E8E93" stroke-width="1.5" marker-end="url(#arrow)"/>
-
-  <!-- Step 5: Green, dashed (optional) -->
-  <rect x="55" y="388" width="250" height="52" rx="12" fill="url(#green)" fill-opacity="0.7" stroke="#30D158" stroke-width="1.5" stroke-dasharray="6 3" filter="url(#shadow)"/>
-  <text x="180" y="408">添加技能</text>
-  <text x="180" y="426" class="sub">可选，后续可添加</text>
-
-  <!-- Arrow 5-6 -->
-  <line x1="180" y1="440" x2="180" y2="476" stroke="#8E8E93" stroke-width="1.5" marker-end="url(#arrow)"/>
-
-  <!-- Step 6: Purple -->
-  <rect x="55" y="480" width="250" height="52" rx="12" fill="url(#purple)" filter="url(#shadow)"/>
-  <text x="180" y="500">创建完成</text>
-  <text x="180" y="518" class="sub">初始化 Git 仓库</text>
-
-  <!-- Arrow 6-7 -->
-  <line x1="180" y1="532" x2="180" y2="568" stroke="#8E8E93" stroke-width="1.5" marker-end="url(#arrow)"/>
-
-  <!-- Step 7: Blue -->
-  <rect x="55" y="572" width="250" height="52" rx="12" fill="url(#blue)" filter="url(#shadow)"/>
-  <text x="180" y="598">开始使用</text>
+  <!-- 开始使用 -->
+  <circle cx="56" cy="419" r="15" fill="var(--solid)"/>
+  <text x="56" y="424" font-size="14" font-weight="650" fill="var(--white)" text-anchor="middle">7</text>
+  <rect x="85" y="397" width="378" height="44" rx="11" fill="var(--green-soft)"/>
+  <path d="M4 13l5 5L20 6" transform="translate(99 409) scale(0.833)" fill="none" stroke="var(--green)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="131" y="425" font-size="16" font-weight="650" fill="var(--green)" text-anchor="start">开始使用</text>
 </svg>

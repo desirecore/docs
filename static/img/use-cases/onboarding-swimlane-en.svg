@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 636 526" width="636" height="526" xml:lang="en">
+  <title>Employee onboarding swimlanes</title>
+  <style id="diagram-theme">
+    :root { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif; }
+    :root { --wire: #738491; --paper: #f7f9fa; --green-soft: #dff5ea; --green: #087453; --surface: #ffffff; --line: #dce3e7; --ink: #192731; --blue-soft: #e4efff; --blue: #225ea6; --violet-soft: #efeaff; --violet: #6847ac; }
+    @media (prefers-color-scheme: dark) {
+      :root { --wire: #879aaa; --paper: #11161b; --green-soft: #153d33; --green: #76e3b3; --surface: #1b232a; --line: #35424d; --ink: #eff5fa; --blue-soft: #1b3451; --blue: #94c3ff; --violet-soft: #342c50; --violet: #c7b2ff; }
+    }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1 7 4 1 7" fill="none" stroke="var(--wire)" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+    </marker>
+  </defs>
+  <rect width="636" height="526" fill="var(--paper)"/>
+
+  <!-- HR -->
+  <rect x="20" y="15" width="140" height="52" rx="10" fill="var(--green-soft)"/>
+  <path d="M9 4a3.5 3.5 0 1 1 0 7 3.5 3.5 0 0 1 0-7 M2 21a7 6 0 0 1 14 0 M16 4a3.5 3.5 0 0 1 0 7M18 15q4 1 4 6" transform="translate(28 32) scale(0.75)" fill="none" stroke="var(--green)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="100" y="46" font-size="15" font-weight="650" fill="var(--green)" text-anchor="middle">HR</text>
+  <rect x="30" y="91" width="120" height="56" rx="11" fill="var(--surface)" stroke="var(--line)"/>
+  <text x="90" y="124" font-size="14" font-weight="550" fill="var(--ink)" text-anchor="middle">Send offer</text>
+  <path d="M90 147v29" fill="none" stroke="var(--wire)" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <rect x="30" y="179" width="120" height="56" rx="11" fill="var(--surface)" stroke="var(--line)"/>
+  <text x="90" y="202" font-size="14" font-weight="550" fill="var(--ink)" text-anchor="middle">Prepare</text>
+  <text x="90" y="222" font-size="14" font-weight="550" fill="var(--ink)" text-anchor="middle">contract</text>
+  <path d="M90 235v29" fill="none" stroke="var(--wire)" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <rect x="30" y="267" width="120" height="56" rx="11" fill="var(--surface)" stroke="var(--line)"/>
+  <text x="90" y="290" font-size="14" font-weight="550" fill="var(--ink)" text-anchor="middle">Register</text>
+  <text x="90" y="310" font-size="14" font-weight="550" fill="var(--ink)" text-anchor="middle">employee</text>
+  <path d="M90 323v29" fill="none" stroke="var(--wire)" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <path d="M150 295h29" fill="none" stroke="var(--wire)" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <rect x="30" y="355" width="120" height="56" rx="11" fill="var(--surface)" stroke="var(--line)"/>
+  <text x="90" y="378" font-size="14" font-weight="550" fill="var(--ink)" text-anchor="middle">Set up social</text>
+  <text x="90" y="398" font-size="14" font-weight="550" fill="var(--ink)" text-anchor="middle">insurance</text>
+  <path d="M90 411v29" fill="none" stroke="var(--wire)" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <rect x="30" y="443" width="120" height="56" rx="11" fill="var(--surface)" stroke="var(--line)"/>
+  <text x="90" y="476" font-size="14" font-weight="550" fill="var(--ink)" text-anchor="middle">Archive files</text>
+
+  <!-- IT -->
+  <path d="M166 33V500" fill="none" stroke="var(--line)" stroke-width="1"/>
+  <rect x="172" y="15" width="140" height="52" rx="10" fill="var(--blue-soft)"/>
+  <path d="M5 4h14q2 0 2 2v12q0 2-2 2H5q-2 0-2-2V6q0-2 2-2M7 9l3 3-3 3M13 15h4" transform="translate(180 32) scale(0.75)" fill="none" stroke="var(--blue)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="252" y="46" font-size="15" font-weight="650" fill="var(--blue)" text-anchor="middle">IT</text>
+  <rect x="182" y="267" width="120" height="56" rx="11" fill="var(--surface)" stroke="var(--line)"/>
+  <text x="242" y="290" font-size="14" font-weight="550" fill="var(--ink)" text-anchor="middle">Set up</text>
+  <text x="242" y="310" font-size="14" font-weight="550" fill="var(--ink)" text-anchor="middle">account</text>
+  <path d="M242 323v29" fill="none" stroke="var(--wire)" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <path d="M302 295h29" fill="none" stroke="var(--wire)" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <rect x="182" y="355" width="120" height="56" rx="11" fill="var(--surface)" stroke="var(--line)"/>
+  <text x="242" y="378" font-size="14" font-weight="550" fill="var(--ink)" text-anchor="middle">Issue</text>
+  <text x="242" y="398" font-size="14" font-weight="550" fill="var(--ink)" text-anchor="middle">equipment</text>
+
+  <!-- Hiring team -->
+  <path d="M318 33V500" fill="none" stroke="var(--line)" stroke-width="1"/>
+  <rect x="324" y="15" width="140" height="52" rx="10" fill="var(--violet-soft)"/>
+  <path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z" transform="translate(332 32) scale(0.75)" fill="none" stroke="var(--violet)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="404" y="46" font-size="15" font-weight="650" fill="var(--violet)" text-anchor="middle">Hiring team</text>
+  <rect x="334" y="267" width="120" height="56" rx="11" fill="var(--surface)" stroke="var(--line)"/>
+  <text x="394" y="290" font-size="14" font-weight="550" fill="var(--ink)" text-anchor="middle">Assign</text>
+  <text x="394" y="310" font-size="14" font-weight="550" fill="var(--ink)" text-anchor="middle">workspace</text>
+  <path d="M394 323v29" fill="none" stroke="var(--wire)" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <path d="M454 295h29" fill="none" stroke="var(--wire)" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <rect x="334" y="355" width="120" height="56" rx="11" fill="var(--surface)" stroke="var(--line)"/>
+  <text x="394" y="378" font-size="14" font-weight="550" fill="var(--ink)" text-anchor="middle">Introduce</text>
+  <text x="394" y="398" font-size="14" font-weight="550" fill="var(--ink)" text-anchor="middle">the team</text>
+
+  <!-- New employee -->
+  <path d="M470 33V500" fill="none" stroke="var(--line)" stroke-width="1"/>
+  <rect x="476" y="15" width="140" height="52" rx="10" fill="var(--green-soft)"/>
+  <path d="M12 3a4 4 0 1 1 0 8 4 4 0 0 1 0-8 M4 21a8 7 0 0 1 16 0" transform="translate(484 32) scale(0.75)" fill="none" stroke="var(--green)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="556" y="46" font-size="15" font-weight="650" fill="var(--green)" text-anchor="middle">New hire</text>
+  <rect x="486" y="179" width="120" height="56" rx="11" fill="var(--surface)" stroke="var(--line)"/>
+  <text x="546" y="202" font-size="14" font-weight="550" fill="var(--ink)" text-anchor="middle">Confirm</text>
+  <text x="546" y="222" font-size="14" font-weight="550" fill="var(--ink)" text-anchor="middle">start</text>
+  <path d="M546 235v29" fill="none" stroke="var(--wire)" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <rect x="486" y="267" width="120" height="56" rx="11" fill="var(--surface)" stroke="var(--line)"/>
+  <text x="546" y="290" font-size="14" font-weight="550" fill="var(--ink)" text-anchor="middle">Report</text>
+  <text x="546" y="310" font-size="14" font-weight="550" fill="var(--ink)" text-anchor="middle">for work</text>
+  <path d="M546 323v29" fill="none" stroke="var(--wire)" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <rect x="486" y="355" width="120" height="56" rx="11" fill="var(--surface)" stroke="var(--line)"/>
+  <text x="546" y="378" font-size="14" font-weight="550" fill="var(--ink)" text-anchor="middle">Attend</text>
+  <text x="546" y="398" font-size="14" font-weight="550" fill="var(--ink)" text-anchor="middle">training</text>
+  <path d="M546 411v29" fill="none" stroke="var(--wire)" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <rect x="486" y="443" width="120" height="56" rx="11" fill="var(--surface)" stroke="var(--line)"/>
+  <text x="546" y="466" font-size="14" font-weight="550" fill="var(--ink)" text-anchor="middle">Begin</text>
+  <text x="546" y="486" font-size="14" font-weight="550" fill="var(--ink)" text-anchor="middle">probation</text>
+</svg>

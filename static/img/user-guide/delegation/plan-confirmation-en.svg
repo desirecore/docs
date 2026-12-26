@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 714" xml:lang="en" width="600" height="714">
+  <title>Execution plan</title>
+  <style id="diagram-theme">
+    :root { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif; }
+    :root { --paper: #f7f9fa; --surface: #ffffff; --line: #dce3e7; --green-soft: #dff5ea; --green: #087453; --ink: #192731; --muted: #506270; --blue-soft: #e4efff; --blue: #225ea6; --violet-soft: #efeaff; --violet: #6847ac; --amber-soft: #fff0d8; --amber: #925109; --solid: #087453; --white: #ffffff; --red: #ab3944; }
+    @media (prefers-color-scheme: dark) {
+      :root { --paper: #11161b; --surface: #1b232a; --line: #35424d; --green-soft: #153d33; --green: #76e3b3; --ink: #eff5fa; --muted: #b1c0cd; --blue-soft: #1b3451; --blue: #94c3ff; --violet-soft: #342c50; --violet: #c7b2ff; --amber-soft: #46331d; --amber: #ffc477; --solid: #087453; --white: #ffffff; --red: #ffabb2; }
+    }
+  </style>
+  <rect x="0" y="0" width="600" height="714" fill="var(--paper)"/>
+  <rect x="16" y="16" width="568" height="682" rx="16" fill="var(--surface)" stroke="var(--line)"/>
+  <rect x="36" y="34" width="36" height="36" rx="11" fill="var(--green-soft)"/>
+  <path transform="translate(43 41) scale(0.9167)" d="M9 5H6a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-3M9 3h6v4H9zM8 12l1 1 2-2m2 1h3m-8 5 1 1 2-2m2 1h3" fill="none" stroke="var(--green)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="84" y="59" font-size="19" font-weight="650" fill="var(--ink)">Execution plan</text>
+  <text x="36" y="107" font-size="17" font-weight="600" fill="var(--ink)">Review procurement contract XX-2025-001</text>
+  <text x="36" y="132" font-size="14" fill="var(--muted)">6 steps · About 3–5 minutes</text>
+  <path d="M36 150L564 150" stroke="var(--line)" stroke-width="1"/>
+  <text x="36" y="173" font-size="13" font-weight="600" fill="var(--muted)">Steps</text>
+  <text x="564" y="173" font-size="13" font-weight="600" text-anchor="end" fill="var(--muted)">Estimate</text>
+
+  <!-- Steps -->
+  <g>
+    <path d="M50 203L50 457" stroke="var(--line)" stroke-width="2"/>
+    <circle cx="50" cy="203" r="13" fill="var(--surface)" stroke="var(--line)"/>
+    <text x="50" y="208" font-size="14" font-weight="600" text-anchor="middle" fill="var(--muted)">1</text>
+    <rect x="78" y="191" width="112" height="24" rx="7" fill="var(--blue-soft)"/>
+    <text x="134" y="208" font-size="13" font-weight="600" text-anchor="middle" fill="var(--blue)">Deterministic</text>
+    <text x="204" y="208" font-size="15" font-weight="500" fill="var(--ink)">Extract key contract clauses</text>
+    <text x="564" y="208" font-size="14" font-weight="500" text-anchor="end" fill="var(--muted)">30 sec</text>
+    <circle cx="50" cy="247" r="13" fill="var(--surface)" stroke="var(--line)"/>
+    <text x="50" y="252" font-size="14" font-weight="600" text-anchor="middle" fill="var(--muted)">2</text>
+    <rect x="78" y="235" width="112" height="24" rx="7" fill="var(--blue-soft)"/>
+    <text x="134" y="252" font-size="13" font-weight="600" text-anchor="middle" fill="var(--blue)">Deterministic</text>
+    <text x="204" y="252" font-size="15" font-weight="500" fill="var(--ink)">Check the penalty rate (≤ 20%)</text>
+    <text x="564" y="252" font-size="14" font-weight="500" text-anchor="end" fill="var(--muted)">10 sec</text>
+    <circle cx="50" cy="291" r="13" fill="var(--surface)" stroke="var(--line)"/>
+    <text x="50" y="296" font-size="14" font-weight="600" text-anchor="middle" fill="var(--muted)">3</text>
+    <rect x="78" y="279" width="112" height="24" rx="7" fill="var(--blue-soft)"/>
+    <text x="134" y="296" font-size="13" font-weight="600" text-anchor="middle" fill="var(--blue)">Deterministic</text>
+    <text x="204" y="296" font-size="15" font-weight="500" fill="var(--ink)">Check payment terms (≥ 30 days)</text>
+    <text x="564" y="296" font-size="14" font-weight="500" text-anchor="end" fill="var(--muted)">10 sec</text>
+    <circle cx="50" cy="345" r="13" fill="var(--surface)" stroke="var(--line)"/>
+    <text x="50" y="350" font-size="14" font-weight="600" text-anchor="middle" fill="var(--muted)">4</text>
+    <rect x="78" y="333" width="112" height="24" rx="7" fill="var(--violet-soft)"/>
+    <text x="134" y="350" font-size="13" font-weight="600" text-anchor="middle" fill="var(--violet)">Adaptive</text>
+    <text x="204" y="350" font-size="15" font-weight="500" fill="var(--ink)">Analyze imported equipment terms</text>
+    <text x="204" y="373" font-size="14" fill="var(--muted)">AI interprets the meaning of these clauses.</text>
+    <text x="564" y="350" font-size="14" font-weight="500" text-anchor="end" fill="var(--muted)">1–2 min</text>
+    <circle cx="50" cy="405" r="13" fill="var(--surface)" stroke="var(--line)"/>
+    <text x="50" y="410" font-size="14" font-weight="600" text-anchor="middle" fill="var(--muted)">5</text>
+    <rect x="78" y="393" width="112" height="24" rx="7" fill="var(--violet-soft)"/>
+    <text x="134" y="410" font-size="13" font-weight="600" text-anchor="middle" fill="var(--violet)">Adaptive</text>
+    <text x="204" y="410" font-size="15" font-weight="500" fill="var(--ink)">Assess risks and draft a report</text>
+    <text x="564" y="410" font-size="14" font-weight="500" text-anchor="end" fill="var(--muted)">1–2 min</text>
+    <circle cx="50" cy="457" r="13" fill="var(--surface)" stroke="var(--line)"/>
+    <text x="50" y="462" font-size="14" font-weight="600" text-anchor="middle" fill="var(--muted)">6</text>
+    <rect x="78" y="445" width="112" height="24" rx="7" fill="var(--amber-soft)"/>
+    <text x="134" y="462" font-size="13" font-weight="600" text-anchor="middle" fill="var(--amber)">Human gate</text>
+    <text x="204" y="462" font-size="15" font-weight="500" fill="var(--ink)">Wait for approval before sending</text>
+    <text x="204" y="485" font-size="14" fill="var(--muted)">Review and approve the report before it is sent.</text>
+  </g>
+  <rect x="36" y="510" width="528" height="90" rx="11" fill="var(--amber-soft)"/>
+  <path transform="translate(51 524) scale(0.75)" d="M10 4a2.3 2.3 0 0 1 4 0l8 14a2 2 0 0 1-1.8 3H3.8A2 2 0 0 1 2 18zM12 9v4m0 4v.1" fill="none" stroke="var(--amber)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="78" y="538" font-size="14" font-weight="600" fill="var(--amber)">Risks to review</text>
+  <text x="78" y="561" font-size="13" fill="var(--ink)">OCR may misread parts of the scanned contract.</text>
+  <text x="78" y="582" font-size="13" fill="var(--ink)">A person must review the imported equipment terms.</text>
+  <path d="M36 620L564 620" stroke="var(--line)" stroke-width="1"/>
+  <rect x="36" y="639" width="168" height="38" rx="10" fill="var(--solid)"/>
+  <path transform="translate(81 650) scale(0.6667)" d="M4 12l5 5L20 6" fill="none" stroke="var(--white)" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="132" y="663" font-size="15" font-weight="600" text-anchor="middle" fill="var(--white)">Confirm</text>
+  <rect x="216" y="639" width="168" height="38" rx="10" fill="var(--surface)" stroke="var(--line)"/>
+  <path transform="translate(274 650) scale(0.6667)" d="M5 15L17 3l4 4L9 19l-6 2z M14 6l4 4" fill="none" stroke="var(--ink)" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="312" y="663" font-size="15" font-weight="600" text-anchor="middle" fill="var(--ink)">Edit</text>
+  <rect x="396" y="639" width="168" height="38" rx="10" fill="var(--surface)" stroke="var(--line)"/>
+  <path transform="translate(444 650) scale(0.6667)" d="M6 6l12 12M6 18L18 6" fill="none" stroke="var(--red)" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="492" y="663" font-size="15" font-weight="600" text-anchor="middle" fill="var(--red)">Cancel</text>
+</svg>

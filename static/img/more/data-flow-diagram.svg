@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" xml:lang="zh-Hans" viewBox="0 0 620 489" width="620" height="489">
+  <title>本地数据存储</title>
+  <style id="diagram-theme">
+    :root { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif; }
+    :root { --paper: #f7f9fa; --surface: #ffffff; --line: #dce3e7; --green: #087453; --ink: #192731; --wire: #738491; --blue: #225ea6; --muted: #506270; --inset: #edf1f4; }
+    @media (prefers-color-scheme: dark) {
+      :root { --paper: #11161b; --surface: #1b232a; --line: #35424d; --green: #76e3b3; --ink: #eff5fa; --wire: #879aaa; --blue: #94c3ff; --muted: #b1c0cd; --inset: #252e37; }
+    }
+  </style>
+  <rect width="620" height="489" fill="var(--paper)"/>
+
+  <!-- Local file system -->
+  <rect x="20" y="21" width="580" height="72" rx="14" fill="var(--surface)" stroke="var(--line)"/>
+  <path transform="translate(40.5 46.5) scale(0.875)" d="M16 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0M4 21v-1a8 6 0 1 1 16 0v1" fill="none" stroke="var(--green)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="72" y="62" font-size="14" font-weight="550" fill="var(--ink)">用户操作</text>
+  <path d="M162 57h34" fill="none" stroke="var(--wire)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M192 53l4 4-4 4" fill="none" stroke="var(--wire)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="264" y="62" font-size="16" font-weight="650" fill="var(--ink)" text-anchor="middle">DesireCore</text>
+  <path d="M334 57h34" fill="none" stroke="var(--wire)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M364 53l4 4-4 4" fill="none" stroke="var(--wire)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path transform="translate(392 46) scale(0.917)" d="M2 6q0-2 2-2h5l3 3h8q2 0 2 2v9q0 2-2 2H4q-2 0-2-2ZM2 10h20" fill="none" stroke="var(--green)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="425" y="62" font-size="16" font-weight="650" fill="var(--green)">~/.desirecore/</text>
+  <path d="M310 93V107Q310 114 303 114H180Q167 114 167 127V140M310 107Q310 114 317 114H455Q468 114 468 127V140" fill="none" stroke="var(--wire)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M163 136l4 4 4-4" fill="none" stroke="var(--wire)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M464 136l4 4 4-4" fill="none" stroke="var(--wire)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Data to back up -->
+  <rect x="20" y="144" width="294" height="325" rx="14" fill="var(--surface)" stroke="var(--line)"/>
+  <rect x="322" y="144" width="278" height="325" rx="14" fill="var(--surface)" stroke="var(--line)"/>
+  <path transform="translate(38 161) scale(0.833)" d="M3 7l9-5 9 5v10l-9 5-9-5zM3 7l9 5 9-5M12 12v10" fill="none" stroke="var(--green)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="69" y="176" font-size="16" font-weight="650" fill="var(--green)">核心数据 · 建议备份</text>
+  <path transform="translate(340 161) scale(0.833)" d="M4 4q0-2 2-2h8l6 6v12q0 2-2 2H6q-2 0-2-2zM14 2v6h6M8 12h8m-8 4h5" fill="none" stroke="var(--blue)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="371" y="176" font-size="16" font-weight="650" fill="var(--blue)">缓存与日志</text>
+  <path d="M40 196h254" fill="none" stroke="var(--line)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="40" y="214" font-size="15" font-weight="650" fill="var(--green)">config/</text>
+  <text x="40" y="235" font-size="14" font-weight="450" fill="var(--muted)">偏好设置、算力配置与密钥存储</text>
+  <path d="M40 251h254" fill="none" stroke="var(--line)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="40" y="269" font-size="15" font-weight="650" fill="var(--green)">agents/</text>
+  <text x="40" y="290" font-size="14" font-weight="450" fill="var(--muted)">智能体文件，按 Git 仓库管理</text>
+  <path d="M40 306h254" fill="none" stroke="var(--line)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="40" y="324" font-size="15" font-weight="650" fill="var(--green)">users/</text>
+  <text x="40" y="345" font-size="14" font-weight="450" fill="var(--muted)">画像、偏好与关系记忆</text>
+  <path d="M40 361h254" fill="none" stroke="var(--line)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="40" y="379" font-size="15" font-weight="650" fill="var(--green)">skills/</text>
+  <text x="40" y="400" font-size="14" font-weight="450" fill="var(--muted)">全局技能包</text>
+  <path d="M40 416h254" fill="none" stroke="var(--line)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="40" y="434" font-size="15" font-weight="650" fill="var(--green)">runs/</text>
+  <text x="40" y="455" font-size="14" font-weight="450" fill="var(--muted)">会话记录与任务回执</text>
+  <path d="M342 196h238" fill="none" stroke="var(--line)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="342" y="214" font-size="15" font-weight="650" fill="var(--blue)">cache/</text>
+  <text x="342" y="235" font-size="14" font-weight="450" fill="var(--muted)">索引与关系图谱缓存</text>
+  <path d="M342 251h238" fill="none" stroke="var(--line)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="342" y="269" font-size="15" font-weight="650" fill="var(--blue)">logs/</text>
+  <text x="342" y="290" font-size="14" font-weight="450" fill="var(--muted)">运行日志与排错信息</text>
+  <path d="M342 306h238" fill="none" stroke="var(--line)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="342" y="324" font-size="15" font-weight="650" fill="var(--blue)">market/</text>
+  <text x="342" y="345" font-size="14" font-weight="450" fill="var(--muted)">市场仓库缓存</text>
+  <rect x="342" y="374" width="238" height="75" rx="9" fill="var(--inset)"/>
+  <text x="461" y="405" font-size="14" font-weight="500" fill="var(--ink)" text-anchor="middle">缓存可重新生成或下载</text>
+  <text x="461" y="429" font-size="14" font-weight="450" fill="var(--muted)" text-anchor="middle">删除日志会丢失历史记录</text>
+</svg>

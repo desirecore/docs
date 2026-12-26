@@ -1,51 +1,73 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 380" fill="none">
-  <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="520" y2="380" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#1a1a2e"/>
-      <stop offset="1" stop-color="#16213e"/>
-    </linearGradient>
-    <filter id="blur1"><feGaussianBlur in="SourceGraphic" stdDeviation="2"/></filter>
-  </defs>
-  <rect width="520" height="380" rx="12" fill="url(#bg)"/>
-  <!-- Title -->
-  <text x="24" y="36" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="600" fill="#e2e8f0">外观设置</text>
-  <line x1="24" y1="48" x2="496" y2="48" stroke="#334155" stroke-width="1"/>
-  <!-- Theme selector -->
-  <rect x="24" y="64" width="472" height="56" rx="8" fill="#1e293b" stroke="#334155" stroke-width="1"/>
-  <text x="40" y="88" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="500" fill="#cbd5e1">主题</text>
-  <text x="40" y="106" font-family="system-ui, -apple-system, sans-serif" font-size="11" fill="#64748b">跟随系统（默认）</text>
-  <!-- Dropdown indicator -->
-  <rect x="380" y="76" width="104" height="32" rx="6" fill="#0f172a" stroke="#475569" stroke-width="1"/>
-  <text x="392" y="96" font-family="system-ui, -apple-system, sans-serif" font-size="12" fill="#94a3b8">跟随系统</text>
-  <path d="M472 90 L476 96 L480 90" stroke="#64748b" stroke-width="1.5" fill="none"/>
-  <!-- Three theme previews -->
-  <rect x="24" y="136" width="472" height="100" rx="8" fill="#1e293b" stroke="#334155" stroke-width="1"/>
-  <text x="40" y="158" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="500" fill="#cbd5e1">主题预览</text>
-  <!-- Light theme preview -->
-  <rect x="40" y="172" width="136" height="52" rx="6" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
-  <rect x="48" y="180" width="48" height="6" rx="2" fill="#e2e8f0"/>
-  <rect x="48" y="192" width="80" height="4" rx="2" fill="#cbd5e1"/>
-  <rect x="48" y="200" width="64" height="4" rx="2" fill="#e2e8f0"/>
-  <text x="108" y="216" font-family="system-ui, -apple-system, sans-serif" font-size="10" fill="#64748b" text-anchor="middle">浅色</text>
-  <!-- Dark theme preview -->
-  <rect x="192" y="172" width="136" height="52" rx="6" fill="#0f172a" stroke="#334155" stroke-width="1"/>
-  <rect x="200" y="180" width="48" height="6" rx="2" fill="#334155"/>
-  <rect x="200" y="192" width="80" height="4" rx="2" fill="#1e293b"/>
-  <rect x="200" y="200" width="64" height="4" rx="2" fill="#334155"/>
-  <text x="260" y="216" font-family="system-ui, -apple-system, sans-serif" font-size="10" fill="#64748b" text-anchor="middle">暗色</text>
-  <!-- System theme preview -->
-  <rect x="344" y="172" width="136" height="52" rx="6" fill="#0f172a" stroke="#3b82f6" stroke-width="1.5"/>
-  <rect x="352" y="180" width="48" height="6" rx="2" fill="#334155"/>
-  <rect x="352" y="192" width="80" height="4" rx="2" fill="#1e293b"/>
-  <rect x="352" y="200" width="64" height="4" rx="2" fill="#3b82f6" opacity="0.6"/>
-  <text x="412" y="216" font-family="system-ui, -apple-system, sans-serif" font-size="10" fill="#3b82f6" text-anchor="middle">跟随系统 ✓</text>
-  <!-- Glassmorphism section -->
-  <rect x="24" y="252" width="472" height="108" rx="8" fill="#1e293b" stroke="#334155" stroke-width="1"/>
-  <text x="40" y="276" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="500" fill="#cbd5e1">毛玻璃效果（Glassmorphism）</text>
-  <rect x="40" y="292" width="140" height="52" rx="6" fill="#1e293b" fill-opacity="0.6" stroke="#475569" stroke-width="0.5" filter="url(#blur1)"/>
-  <text x="110" y="314" font-family="system-ui, -apple-system, sans-serif" font-size="10" fill="#94a3b8" text-anchor="middle">半透明面板</text>
-  <rect x="196" y="292" width="140" height="52" rx="6" fill="#1e293b" fill-opacity="0.6" stroke="#475569" stroke-width="0.5" filter="url(#blur1)"/>
-  <text x="266" y="314" font-family="system-ui, -apple-system, sans-serif" font-size="10" fill="#94a3b8" text-anchor="middle">背景模糊</text>
-  <rect x="352" y="292" width="140" height="52" rx="6" fill="#1e293b" fill-opacity="0.6" stroke="#60a5fa" stroke-width="0.5" filter="url(#blur1)"/>
-  <text x="422" y="314" font-family="system-ui, -apple-system, sans-serif" font-size="10" fill="#94a3b8" text-anchor="middle">柔和阴影</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 544 430" xml:lang="zh-Hans" width="544" height="430">
+  <title>外观设置</title>
+  <style id="diagram-theme">
+    :root { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif; }
+    :root { --paper: #f7f9fa; --surface: #ffffff; --line: #dce3e7; --green-soft: #dff5ea; --green: #087453; --ink: #192731; --inset: #edf1f4; --muted: #506270; }
+    @media (prefers-color-scheme: dark) {
+      :root { --paper: #11161b; --surface: #1b232a; --line: #35424d; --green-soft: #153d33; --green: #76e3b3; --ink: #eff5fa; --inset: #252e37; --muted: #b1c0cd; }
+    }
+  </style>
+  <rect x="0" y="0" width="544" height="430" fill="var(--paper)"/>
+  <rect x="16" y="16" width="512" height="398" rx="16" fill="var(--surface)" stroke="var(--line)"/>
+  <rect x="36" y="34" width="36" height="36" rx="11" fill="var(--green-soft)"/>
+  <path transform="translate(43 41) scale(0.9167)" d="M12 2a10 10 0 1 0 10 10A10 10 0 0 1 12 2Z" fill="none" stroke="var(--green)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="84" y="59" font-size="19" font-weight="650" fill="var(--ink)">外观设置</text>
+  <path d="M36 86L508 86" stroke="var(--line)" stroke-width="1"/>
+  <text x="36" y="125" font-size="15" font-weight="600" fill="var(--ink)">主题</text>
+  <rect x="308" y="100" width="200" height="38" rx="10" fill="var(--inset)"/>
+  <text x="322" y="124" font-size="14" font-weight="500" fill="var(--ink)">跟随系统（默认）</text>
+  <path transform="translate(477 110) scale(0.75)" d="M6 9l6 6 6-6" fill="none" stroke="var(--muted)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Theme previews -->
+  <g>
+    <text x="36" y="176" font-size="15" font-weight="600" fill="var(--ink)">主题预览</text>
+    <rect x="36" y="192" width="148" height="125" rx="12" fill="var(--paper)" stroke="var(--line)"/>
+    <rect x="47" y="204" width="126" height="74" rx="7" fill="#ffffff" stroke="var(--line)"/>
+    <rect x="48" y="205" width="32" height="72" rx="6" fill="#eff1f4"/>
+    <rect x="54" y="215" width="20" height="5" rx="2" fill="#a5e2c0"/>
+    <rect x="54" y="227" width="20" height="5" rx="2" fill="#d8e1e2"/>
+    <rect x="54" y="239" width="20" height="5" rx="2" fill="#d8e1e2"/>
+    <rect x="54" y="251" width="20" height="5" rx="2" fill="#d8e1e2"/>
+    <rect x="88" y="216" width="52" height="10" rx="5" fill="#d8e1e2"/>
+    <rect x="127" y="233" width="36" height="10" rx="5" fill="#a5e2c0"/>
+    <rect x="88" y="250" width="64" height="10" rx="5" fill="#d8e1e2"/>
+    <text x="110" y="302" font-size="14" font-weight="500" text-anchor="middle" fill="var(--ink)">浅色</text>
+    <rect x="198" y="192" width="148" height="125" rx="12" fill="var(--paper)" stroke="var(--line)"/>
+    <rect x="209" y="204" width="126" height="74" rx="7" fill="#202932" stroke="var(--line)"/>
+    <rect x="210" y="205" width="32" height="72" rx="6" fill="#151c23"/>
+    <rect x="216" y="215" width="20" height="5" rx="2" fill="#34765e"/>
+    <rect x="216" y="227" width="20" height="5" rx="2" fill="#485561"/>
+    <rect x="216" y="239" width="20" height="5" rx="2" fill="#485561"/>
+    <rect x="216" y="251" width="20" height="5" rx="2" fill="#485561"/>
+    <rect x="250" y="216" width="52" height="10" rx="5" fill="#485561"/>
+    <rect x="289" y="233" width="36" height="10" rx="5" fill="#34765e"/>
+    <rect x="250" y="250" width="64" height="10" rx="5" fill="#485561"/>
+    <text x="272" y="302" font-size="14" font-weight="500" text-anchor="middle" fill="var(--ink)">暗色</text>
+    <rect x="360" y="192" width="148" height="125" rx="12" fill="var(--green-soft)" stroke="var(--green)" stroke-width="1.6"/>
+    <rect x="371" y="204" width="126" height="74" rx="7" fill="#ffffff" stroke="var(--line)"/>
+    <rect x="372" y="205" width="32" height="72" rx="6" fill="#eff1f4"/>
+    <rect x="378" y="215" width="20" height="5" rx="2" fill="#a5e2c0"/>
+    <rect x="378" y="227" width="20" height="5" rx="2" fill="#d8e1e2"/>
+    <rect x="378" y="239" width="20" height="5" rx="2" fill="#d8e1e2"/>
+    <rect x="378" y="251" width="20" height="5" rx="2" fill="#d8e1e2"/>
+    <rect x="412" y="216" width="52" height="10" rx="5" fill="#d8e1e2"/>
+    <rect x="451" y="233" width="36" height="10" rx="5" fill="#a5e2c0"/>
+    <rect x="412" y="250" width="64" height="10" rx="5" fill="#d8e1e2"/>
+    <path d="M434 204h56q7 0 7 7v60q0 7-7 7h-56Z" fill="#202932"/>
+    <path d="M434 216h25a5 5 0 0 1 0 10H434Z" fill="#485561"/>
+    <path d="M434 250h37a5 5 0 0 1 0 10H434Z" fill="#485561"/>
+    <rect x="451" y="233" width="36" height="10" rx="5" fill="#34765e"/>
+    <path transform="translate(479 289) scale(0.6667)" d="M4 12l5 5L20 6" fill="none" stroke="var(--green)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="434" y="302" font-size="14" font-weight="600" text-anchor="middle" fill="var(--green)">跟随系统</text>
+  </g>
+  <text x="36" y="352" font-size="15" font-weight="600" fill="var(--ink)">毛玻璃效果（Glassmorphism）</text>
+  <rect x="36" y="366" width="148" height="32" rx="9" fill="var(--inset)"/>
+  <path transform="translate(48 374) scale(0.6667)" d="M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5" fill="none" stroke="var(--muted)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="72" y="387" font-size="14" font-weight="500" fill="var(--ink)">半透明面板</text>
+  <rect x="198" y="366" width="148" height="32" rx="9" fill="var(--inset)"/>
+  <path transform="translate(210 374) scale(0.6667)" d="M12 2C9 7 5 10 5 14a7 7 0 0 0 14 0c0-4-4-7-7-12ZM9 14a3 3 0 0 0 3 3" fill="none" stroke="var(--muted)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="234" y="387" font-size="14" font-weight="500" fill="var(--ink)">背景模糊</text>
+  <rect x="360" y="366" width="148" height="32" rx="9" fill="var(--inset)"/>
+  <path transform="translate(372 374) scale(0.6667)" d="M4 3h10a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1ZM9 18v2a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V10a1 1 0 0 0-1-1h-2" fill="none" stroke="var(--muted)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="396" y="387" font-size="14" font-weight="500" fill="var(--ink)">柔和阴影</text>
 </svg>

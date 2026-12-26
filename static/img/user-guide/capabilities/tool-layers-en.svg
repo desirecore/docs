@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 536 334" width="536" height="334" xml:lang="en">
+  <title>Three layers of tools</title>
+  <style id="diagram-theme">
+    :root { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif; }
+    :root { --paper: #f7f9fa; --surface: #ffffff; --line: #dce3e7; --violet-soft: #efeaff; --violet: #6847ac; --ink: #192731; --muted: #506270; --blue-soft: #e4efff; --blue: #225ea6; --green-soft: #dff5ea; --green: #087453; }
+    @media (prefers-color-scheme: dark) {
+      :root { --paper: #11161b; --surface: #1b232a; --line: #35424d; --violet-soft: #342c50; --violet: #c7b2ff; --ink: #eff5fa; --muted: #b1c0cd; --blue-soft: #1b3451; --blue: #94c3ff; --green-soft: #153d33; --green: #76e3b3; }
+    }
+  </style>
+  <rect width="536" height="334" fill="var(--paper)"/>
+
+  <!-- Custom tools -->
+  <rect x="18" y="18" width="500" height="298" rx="16" fill="var(--surface)" stroke="var(--line)"/>
+  <rect x="35" y="35" width="36" height="36" rx="12" fill="var(--violet-soft)"/>
+  <path d="M7 7l-5 5 5 5m10-10 5 5-5 5M14 3l-4 18" transform="translate(43 43) scale(0.833)" fill="none" stroke="var(--violet)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="82" y="59" font-size="17" font-weight="650" fill="var(--ink)" text-anchor="start">Layer 3 · Custom tools</text>
+  <text x="498" y="58" font-size="14" font-weight="400" fill="var(--muted)" text-anchor="end">HTTP API / local scripts</text>
+
+  <!-- MCP tools -->
+  <rect x="36" y="88" width="464" height="210" rx="16" fill="var(--paper)" stroke="var(--line)"/>
+  <rect x="53" y="105" width="36" height="36" rx="12" fill="var(--blue-soft)"/>
+  <path d="M8 3v5m8-5v5M5 8h14v3a7 7 0 0 1-14 0zM12 18v4" transform="translate(61 113) scale(0.833)" fill="none" stroke="var(--blue)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="100" y="129" font-size="17" font-weight="650" fill="var(--ink)" text-anchor="start">Layer 2 · MCP tools</text>
+  <text x="480" y="128" font-size="14" font-weight="400" fill="var(--muted)" text-anchor="end">External MCP servers</text>
+
+  <!-- Built-in tools -->
+  <rect x="54" y="158" width="428" height="122" rx="16" fill="var(--surface)" stroke="var(--line)"/>
+  <rect x="71" y="175" width="36" height="36" rx="12" fill="var(--green-soft)"/>
+  <path d="M5 4h14q2 0 2 2v12q0 2-2 2H5q-2 0-2-2V6q0-2 2-2M7 9l3 3-3 3M13 15h4" transform="translate(79 183) scale(0.833)" fill="none" stroke="var(--green)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="118" y="199" font-size="17" font-weight="650" fill="var(--ink)" text-anchor="start">Layer 1 · Built-in tools</text>
+  <text x="462" y="198" font-size="14" font-weight="400" fill="var(--muted)" text-anchor="end">Included in DesireCore</text>
+  <rect x="74" y="229" width="124" height="37" rx="8" fill="var(--green-soft)"/>
+  <text x="136" y="253" font-size="14" font-weight="550" fill="var(--green)" text-anchor="middle">File operations</text>
+  <rect x="206" y="229" width="124" height="37" rx="8" fill="var(--green-soft)"/>
+  <text x="268" y="253" font-size="14" font-weight="550" fill="var(--green)" text-anchor="middle">Search</text>
+  <rect x="338" y="229" width="124" height="37" rx="8" fill="var(--green-soft)"/>
+  <text x="400" y="253" font-size="14" font-weight="550" fill="var(--green)" text-anchor="middle">Commands</text>
+</svg>

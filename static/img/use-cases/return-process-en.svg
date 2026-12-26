@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 532 624" width="532" height="624" xml:lang="en">
+  <title>E-commerce returns</title>
+  <style id="diagram-theme">
+    :root { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif; }
+    :root { --wire: #738491; --paper: #f7f9fa; --green-soft: #dff5ea; --green: #087453; --surface: #ffffff; --line: #dce3e7; --ink: #192731; --blue-soft: #e4efff; --blue: #225ea6; --muted: #506270; --red-soft: #ffe8ea; --red: #ab3944; }
+    @media (prefers-color-scheme: dark) {
+      :root { --wire: #879aaa; --paper: #11161b; --green-soft: #153d33; --green: #76e3b3; --surface: #1b232a; --line: #35424d; --ink: #eff5fa; --blue-soft: #1b3451; --blue: #94c3ff; --muted: #b1c0cd; --red-soft: #49282f; --red: #ffabb2; }
+    }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1 7 4 1 7" fill="none" stroke="var(--wire)" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+    </marker>
+  </defs>
+  <rect width="532" height="624" fill="var(--paper)"/>
+
+  <!-- Review -->
+  <rect x="24" y="24" width="244" height="52" rx="13" fill="var(--green-soft)" stroke="var(--green)"/>
+  <path d="M2 7l10-5 10 5v10l-10 5-10-5z M2 7l10 5 10-5 M12 12v10 M7 4.5l10 5" transform="translate(43 40) scale(0.833)" fill="none" stroke="var(--green)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="81" y="55" font-size="15" font-weight="600" fill="var(--green)" text-anchor="start">Request a return</text>
+  <path d="M146 76v25" fill="none" stroke="var(--wire)" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <rect x="24" y="104" width="244" height="52" rx="13" fill="var(--surface)" stroke="var(--line)"/>
+  <rect x="37" y="113" width="34" height="34" rx="11" fill="var(--green-soft)"/>
+  <path d="M5 3h14q2 0 2 2v11q0 2-2 2H9l-6 4V5q0-2 2-2M7 8h10M7 12h5" transform="translate(44 120) scale(0.833)" fill="none" stroke="var(--green)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="81" y="135" font-size="15" font-weight="600" fill="var(--ink)" text-anchor="start">Support team review</text>
+  <path d="M146 156v25" fill="none" stroke="var(--wire)" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <rect x="24" y="184" width="244" height="52" rx="13" fill="var(--blue-soft)" stroke="var(--blue)"/>
+  <path d="M53 201l9 9-9 9-9-9z" fill="none" stroke="var(--blue)" stroke-width="1.8" stroke-linejoin="round"/>
+  <text x="81" y="215" font-size="15" font-weight="600" fill="var(--blue)" text-anchor="start">Return approved?</text>
+  <path d="M146 236v47" fill="none" stroke="var(--wire)" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <text x="158" y="266" font-size="13" font-weight="600" fill="var(--green)" text-anchor="start">Yes</text>
+
+  <!-- Inspection -->
+  <rect x="24" y="286" width="244" height="52" rx="13" fill="var(--surface)" stroke="var(--line)"/>
+  <rect x="37" y="295" width="34" height="34" rx="11" fill="var(--green-soft)"/>
+  <path d="M2 6h12v11H8M3 17H2V6M14 10h4l4 4v3h-1M14 17h2 M6 15a2.5 2.5 0 1 1 0 5 2.5 2.5 0 1 1 0-5M18.5 15a2.5 2.5 0 1 1 0 5 2.5 2.5 0 1 1 0-5" transform="translate(44 302) scale(0.833)" fill="none" stroke="var(--green)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="81" y="317" font-size="15" font-weight="600" fill="var(--ink)" text-anchor="start">Ship the item back</text>
+  <path d="M146 338v25" fill="none" stroke="var(--wire)" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <rect x="24" y="366" width="244" height="52" rx="13" fill="var(--surface)" stroke="var(--line)"/>
+  <rect x="37" y="375" width="34" height="34" rx="11" fill="var(--green-soft)"/>
+  <path d="M10 3a7 7 0 1 1 0 14 7 7 0 1 1 0-14M15 15l6 6M7 10l2 2 4-4" transform="translate(44 382) scale(0.833)" fill="none" stroke="var(--green)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="81" y="397" font-size="15" font-weight="600" fill="var(--ink)" text-anchor="start">Warehouse inspection</text>
+  <path d="M146 418v25" fill="none" stroke="var(--wire)" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <rect x="24" y="446" width="244" height="52" rx="13" fill="var(--blue-soft)" stroke="var(--blue)"/>
+  <path d="M53 463l9 9-9 9-9-9z" fill="none" stroke="var(--blue)" stroke-width="1.8" stroke-linejoin="round"/>
+  <text x="81" y="477" font-size="15" font-weight="600" fill="var(--blue)" text-anchor="start">Inspection passed?</text>
+  <path d="M146 498v47" fill="none" stroke="var(--wire)" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <text x="158" y="527" font-size="13" font-weight="600" fill="var(--green)" text-anchor="start">Yes</text>
+  <rect x="24" y="548" width="244" height="52" rx="13" fill="var(--green-soft)" stroke="var(--green)"/>
+  <path d="M4 13l5 5L20 6" transform="translate(43 564) scale(0.833)" fill="none" stroke="var(--green)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="81" y="579" font-size="15" font-weight="600" fill="var(--green)" text-anchor="start">Refund complete</text>
+
+  <!-- Either failed check ends the return -->
+  <path d="M268 210h68" fill="none" stroke="var(--wire)" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <text x="301" y="200" font-size="13" font-weight="600" fill="var(--muted)" text-anchor="middle">No</text>
+  <rect x="339" y="184" width="169" height="52" rx="13" fill="var(--red-soft)"/>
+  <path d="M6 6l12 12M6 18 18 6" transform="translate(352.5 201.5) scale(0.708)" fill="none" stroke="var(--red)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="439" y="215" font-size="15" font-weight="600" fill="var(--red)" text-anchor="middle">Return rejected</text>
+  <path d="M268 472h68" fill="none" stroke="var(--wire)" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <text x="301" y="462" font-size="13" font-weight="600" fill="var(--muted)" text-anchor="middle">No</text>
+  <rect x="339" y="446" width="169" height="52" rx="13" fill="var(--red-soft)"/>
+  <path d="M6 6l12 12M6 18 18 6" transform="translate(352.5 463.5) scale(0.708)" fill="none" stroke="var(--red)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="439" y="477" font-size="15" font-weight="600" fill="var(--red)" text-anchor="middle">Return rejected</text>
+</svg>

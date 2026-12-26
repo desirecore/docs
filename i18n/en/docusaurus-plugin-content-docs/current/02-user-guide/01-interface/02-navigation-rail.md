@@ -12,28 +12,7 @@ The Navigation Rail (NavRail) is located at the far left of the window, 62px wid
 
 The navigation rail is divided into three areas from top to bottom:
 
-```
-+--------+
-| Traffic|  <- macOS window control buttons (macOS only)
-| Lights |
-+--------+
-|  Logo  |  <- DesireCore brand identity
-+--------+
-|  Chat  |  Tab 0
-|  Rel.  |  Tab 1
-|  Res.  |  Tab 2
-|  Apps  |  Tab 3
-|  Mkt.  |  Tab 4
-|        |
-| (blank)|  <- Draggable area (desktop window dragging)
-|        |
-+--------+
-|  Notif.|  Bell button + unread badge
-|  Activ.|  Tab 5
-|Settings|  Gear button (opens settings panel)
-| Avatar |  User avatar (click to edit profile)
-+--------+
-```
+![The rail shows window controls and the logo, navigation buttons, then the bottom toolbar.](/img/user-guide/interface/navigation-rail-en.svg)
 
 ## Function Navigation Buttons
 

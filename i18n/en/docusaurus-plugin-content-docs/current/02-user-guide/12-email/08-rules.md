@@ -10,7 +10,7 @@ When you receive many emails daily, manual sorting is time-consuming and easy to
 
 ## How Rules Work
 
-![Rule execution flow](/img/user-guide/email/rule-flow.svg)
+![Rule execution flow](/img/user-guide/email/rule-flow-en.svg)
 
 Rules execute automatically during background sync—each time new emails arrive, the system matches them against rules in priority order.
 

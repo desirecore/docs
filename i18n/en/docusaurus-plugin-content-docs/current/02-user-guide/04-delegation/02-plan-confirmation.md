@@ -42,7 +42,7 @@ See "Asking the Agent to Always Plan First" below—you can **force** the agent 
 
 The plan created by the agent typically includes the following information:
 
-![Execution Plan](/img/user-guide/delegation/plan-confirmation.svg)
+![Execution Plan](/img/user-guide/delegation/plan-confirmation-en.svg)
 
 The full plan is a structured Markdown document, automatically saved at **`.desirecore/plans/<plan-id>/PLAN.md`** in the current working directory (e.g. `.desirecore/plans/plan-review-contract/PLAN.md`). Even if you close the conversation, the file stays there for later review or version control. Each plan revision creates an immutable historical version under the `revisions/` subdirectory.
 

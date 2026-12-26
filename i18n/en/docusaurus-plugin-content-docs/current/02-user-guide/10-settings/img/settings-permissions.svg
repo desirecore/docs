@@ -1,53 +1,50 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 420" fill="none">
-  <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="520" y2="420" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#1a1a2e"/>
-      <stop offset="1" stop-color="#16213e"/>
-    </linearGradient>
-  </defs>
-  <rect width="520" height="420" rx="12" fill="url(#bg)"/>
-  <!-- Title -->
-  <text x="24" y="36" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="600" fill="#e2e8f0">Permissions</text>
-  <line x1="24" y1="48" x2="496" y2="48" stroke="#334155" stroke-width="1"/>
-  <!-- Permission items -->
-  <rect x="24" y="60" width="472" height="44" rx="8" fill="#1e293b" stroke="#334155" stroke-width="1"/>
-  <circle cx="48" cy="82" r="10" fill="#0f172a" stroke="#22c55e" stroke-width="1.5"/>
-  <text x="48" y="86" font-family="system-ui, -apple-system, sans-serif" font-size="10" fill="#22c55e" text-anchor="middle">✓</text>
-  <text x="68" y="78" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="500" fill="#cbd5e1">Screen Recording</text>
-  <text x="68" y="94" font-family="system-ui, -apple-system, sans-serif" font-size="11" fill="#64748b">Screenshots, screen sharing</text>
-  <text x="472" y="86" font-family="system-ui, -apple-system, sans-serif" font-size="11" fill="#22c55e" text-anchor="end">Authorized</text>
-
-  <rect x="24" y="112" width="472" height="44" rx="8" fill="#1e293b" stroke="#334155" stroke-width="1"/>
-  <circle cx="48" cy="134" r="10" fill="#0f172a" stroke="#22c55e" stroke-width="1.5"/>
-  <text x="48" y="138" font-family="system-ui, -apple-system, sans-serif" font-size="10" fill="#22c55e" text-anchor="middle">✓</text>
-  <text x="68" y="130" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="500" fill="#cbd5e1">Microphone</text>
-  <text x="68" y="146" font-family="system-ui, -apple-system, sans-serif" font-size="11" fill="#64748b">Voice input, voice calls</text>
-  <text x="472" y="138" font-family="system-ui, -apple-system, sans-serif" font-size="11" fill="#22c55e" text-anchor="end">Authorized</text>
-
-  <rect x="24" y="164" width="472" height="44" rx="8" fill="#1e293b" stroke="#334155" stroke-width="1"/>
-  <circle cx="48" cy="186" r="10" fill="#0f172a" stroke="#eab308" stroke-width="1.5"/>
-  <text x="48" y="190" font-family="system-ui, -apple-system, sans-serif" font-size="10" fill="#eab308" text-anchor="middle">!</text>
-  <text x="68" y="182" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="500" fill="#cbd5e1">Camera</text>
-  <text x="68" y="198" font-family="system-ui, -apple-system, sans-serif" font-size="11" fill="#64748b">Video calls, photos</text>
-  <text x="472" y="190" font-family="system-ui, -apple-system, sans-serif" font-size="11" fill="#eab308" text-anchor="end">Not Authorized</text>
-
-  <rect x="24" y="216" width="472" height="44" rx="8" fill="#1e293b" stroke="#334155" stroke-width="1"/>
-  <circle cx="48" cy="238" r="10" fill="#0f172a" stroke="#eab308" stroke-width="1.5"/>
-  <text x="48" y="242" font-family="system-ui, -apple-system, sans-serif" font-size="10" fill="#eab308" text-anchor="middle">!</text>
-  <text x="68" y="234" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="500" fill="#cbd5e1">Accessibility</text>
-  <text x="68" y="250" font-family="system-ui, -apple-system, sans-serif" font-size="11" fill="#64748b">Automation, global shortcuts</text>
-  <text x="472" y="242" font-family="system-ui, -apple-system, sans-serif" font-size="11" fill="#eab308" text-anchor="end">Not Authorized</text>
-
-  <rect x="24" y="268" width="472" height="44" rx="8" fill="#1e293b" stroke="#334155" stroke-width="1"/>
-  <circle cx="48" cy="290" r="10" fill="#0f172a" stroke="#22c55e" stroke-width="1.5"/>
-  <text x="48" y="294" font-family="system-ui, -apple-system, sans-serif" font-size="10" fill="#22c55e" text-anchor="middle">✓</text>
-  <text x="68" y="286" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="500" fill="#cbd5e1">Notifications</text>
-  <text x="68" y="302" font-family="system-ui, -apple-system, sans-serif" font-size="11" fill="#64748b">Desktop notification push</text>
-  <text x="472" y="294" font-family="system-ui, -apple-system, sans-serif" font-size="11" fill="#22c55e" text-anchor="end">Authorized</text>
-
-  <!-- Platform note -->
-  <rect x="24" y="332" width="472" height="72" rx="8" fill="#0f172a" stroke="#1e40af" stroke-width="1"/>
-  <text x="40" y="356" font-family="system-ui, -apple-system, sans-serif" font-size="12" fill="#60a5fa">ℹ️  Platform notes</text>
-  <text x="40" y="374" font-family="system-ui, -apple-system, sans-serif" font-size="11" fill="#94a3b8">macOS: Screen Recording needs an app restart after granting.</text>
-  <text x="40" y="390" font-family="system-ui, -apple-system, sans-serif" font-size="11" fill="#64748b">Windows: Most permissions live under Settings → Privacy.</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 544 536" xml:lang="en" width="544" height="536">
+  <title>Permissions</title>
+  <style id="diagram-theme">
+    :root { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif; }
+    :root { --paper: #f7f9fa; --surface: #ffffff; --line: #dce3e7; --green-soft: #dff5ea; --green: #087453; --ink: #192731; --muted: #506270; --amber-soft: #fff0d8; --amber: #925109; --blue-soft: #e4efff; --blue: #225ea6; }
+    @media (prefers-color-scheme: dark) {
+      :root { --paper: #11161b; --surface: #1b232a; --line: #35424d; --green-soft: #153d33; --green: #76e3b3; --ink: #eff5fa; --muted: #b1c0cd; --amber-soft: #46331d; --amber: #ffc477; --blue-soft: #1b3451; --blue: #94c3ff; }
+    }
+  </style>
+  <rect x="0" y="0" width="544" height="536" fill="var(--paper)"/>
+  <rect x="16" y="16" width="512" height="504" rx="16" fill="var(--surface)" stroke="var(--line)"/>
+  <rect x="36" y="34" width="36" height="36" rx="11" fill="var(--green-soft)"/>
+  <path transform="translate(43 41) scale(0.9167)" d="M12 2L3 5v6c0 5 4 9 9 11 5-2 9-6 9-11V5zM8 12l3 3 5-6" fill="none" stroke="var(--green)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="84" y="59" font-size="19" font-weight="650" fill="var(--ink)">Permissions</text>
+  <path d="M36 86L508 86" stroke="var(--line)" stroke-width="1"/>
+  <path transform="translate(44 108) scale(0.8333)" d="M4 3h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM12 17v4M7 21h10" fill="none" stroke="var(--muted)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="84" y="114" font-size="15" font-weight="600" fill="var(--ink)">Screen recording</text>
+  <text x="84" y="134" font-size="13" fill="var(--muted)">Screenshots and screen sharing</text>
+  <rect x="412" y="106" width="96" height="24" rx="7" fill="var(--green-soft)"/>
+  <text x="460" y="123" font-size="13" font-weight="600" text-anchor="middle" fill="var(--green)">Authorized</text>
+  <path d="M36 150L508 150" stroke="var(--line)" stroke-width="1"/>
+  <path transform="translate(44 172) scale(0.8333)" d="M9 5a3 3 0 1 1 6 0v6a3 3 0 1 1-6 0zM5 10v1a7 7 0 0 0 14 0v-1M12 18v4" fill="none" stroke="var(--muted)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="84" y="178" font-size="15" font-weight="600" fill="var(--ink)">Microphone</text>
+  <text x="84" y="198" font-size="13" fill="var(--muted)">Voice input and calls</text>
+  <rect x="412" y="170" width="96" height="24" rx="7" fill="var(--green-soft)"/>
+  <text x="460" y="187" font-size="13" font-weight="600" text-anchor="middle" fill="var(--green)">Authorized</text>
+  <path d="M36 214L508 214" stroke="var(--line)" stroke-width="1"/>
+  <path transform="translate(44 236) scale(0.8333)" d="M3 7h4l2-3h6l2 3h4a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1ZM16 13a4 4 0 1 1-8 0 4 4 0 1 1 8 0" fill="none" stroke="var(--muted)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="84" y="242" font-size="15" font-weight="600" fill="var(--ink)">Camera</text>
+  <text x="84" y="262" font-size="13" fill="var(--muted)">Video calls and photos</text>
+  <rect x="386" y="234" width="122" height="24" rx="7" fill="var(--amber-soft)"/>
+  <text x="447" y="251" font-size="13" font-weight="600" text-anchor="middle" fill="var(--amber)">Not authorized</text>
+  <path d="M36 278L508 278" stroke="var(--line)" stroke-width="1"/>
+  <path transform="translate(44 300) scale(0.8333)" d="M10 4a2 2 0 1 1 4 0 2 2 0 1 1-4 0M3 8l9 2 9-2m-9 2v4l-5 8m5-8 5 8" fill="none" stroke="var(--muted)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="84" y="306" font-size="15" font-weight="600" fill="var(--ink)">Accessibility</text>
+  <text x="84" y="326" font-size="13" fill="var(--muted)">Automation and global shortcuts</text>
+  <rect x="386" y="298" width="122" height="24" rx="7" fill="var(--amber-soft)"/>
+  <text x="447" y="315" font-size="13" font-weight="600" text-anchor="middle" fill="var(--amber)">Not authorized</text>
+  <path d="M36 342L508 342" stroke="var(--line)" stroke-width="1"/>
+  <path transform="translate(44 364) scale(0.8333)" d="M5 10a7 7 0 0 1 14 0v4l2 4H3l2-4ZM10 21q2 2 4 0" fill="none" stroke="var(--muted)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="84" y="370" font-size="15" font-weight="600" fill="var(--ink)">Notifications</text>
+  <text x="84" y="390" font-size="13" fill="var(--muted)">Desktop notifications</text>
+  <rect x="412" y="362" width="96" height="24" rx="7" fill="var(--green-soft)"/>
+  <text x="460" y="379" font-size="13" font-weight="600" text-anchor="middle" fill="var(--green)">Authorized</text>
+  <rect x="36" y="414" width="472" height="90" rx="11" fill="var(--blue-soft)"/>
+  <path transform="translate(51 428) scale(0.75)" d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 11v6m0-10v.1" fill="none" stroke="var(--blue)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="78" y="442" font-size="14" font-weight="600" fill="var(--blue)">Platform notes</text>
+  <text x="78" y="465" font-size="13" fill="var(--ink)">On macOS, restart the app after granting screen recording.</text>
+  <text x="78" y="486" font-size="13" fill="var(--ink)">On Windows, manage most permissions in Settings → Privacy.</text>
 </svg>

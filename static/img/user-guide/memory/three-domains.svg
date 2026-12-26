@@ -1,125 +1,43 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 340" fill="none">
-  <defs>
-    <filter id="shadow" x="-4%" y="-4%" width="108%" height="116%">
-      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-opacity="0.08" flood-color="#000"/>
-    </filter>
-    <linearGradient id="headerGrad" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#007AFF"/>
-      <stop offset="100%" stop-color="#005EC4"/>
-    </linearGradient>
-    <linearGradient id="coreGrad" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#007AFF"/>
-      <stop offset="100%" stop-color="#5AC8FA"/>
-    </linearGradient>
-    <linearGradient id="relGrad" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#AF52DE"/>
-      <stop offset="100%" stop-color="#BF5AF2"/>
-    </linearGradient>
-    <linearGradient id="sharedGrad" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#34C759"/>
-      <stop offset="100%" stop-color="#30D158"/>
-    </linearGradient>
-  </defs>
-
-  <style>
-    text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
-      /* Secondary / inset backgrounds */
-      rect[fill="#F2F2F7"], rect[fill="#f2f2f2"] { fill: #2C2C2E !important; }
-
-      /* Tinted backgrounds → dark versions */
-      rect[fill="#FFFBE6"] { fill: #3A3520 !important; }
-      rect[fill="#FFF3E0"] { fill: #3A2E20 !important; }
-      rect[fill="#E8F5E9"] { fill: #1A3020 !important; }
-      rect[fill="#F3E5F5"], rect[fill="#F3E8FF"] { fill: #2A1A30 !important; }
-      rect[fill="#E3F2FD"] { fill: #1A2530 !important; }
-
-      /* Near-black text → light */
-      [fill="#1C1C1E"] { fill: #F5F5F7 !important; }
-      [fill="#333"], [fill="#333333"] { fill: #F5F5F7 !important; }
-      [fill="#4a4a4a"] { fill: #E5E5E7 !important; }
-      [fill="#3f3d56"] { fill: #E5E5E7 !important; }
-      [fill="#3A3A3C"] { fill: #D1D1D6 !important; }
-      [fill="#555"] { fill: #D1D1D6 !important; }
-      [fill="#666"] { fill: #C7C7CC !important; }
-
-      /* Medium gray text → brighter */
-      [fill="#636366"] { fill: #AEAEB2 !important; }
-      [fill="#8E8E93"] { fill: #A1A1A6 !important; }
-      [fill="#888"] { fill: #AEAEB2 !important; }
-      [fill="#999"] { fill: #AEAEB2 !important; }
-      [fill="#a8a8a8"] { fill: #C7C7CC !important; }
-
-      /* Gray shape fills */
-      rect[fill="#E5E5EA"] { fill: #48484A !important; }
-      rect[fill="#d8d8d8"] { fill: #48484A !important; }
-      rect[fill="#C7C7CC"] { fill: #48484A !important; }
-      circle[fill="#C7C7CC"] { fill: #48484A !important; }
-      circle[fill="#d8d8d8"] { fill: #48484A !important; }
-
-      /* Borders and strokes */
-      [stroke="#E5E5EA"] { stroke: #38383A !important; }
-      [stroke="#D1D1D6"] { stroke: #38383A !important; }
-      [stroke="#C6C6C8"] { stroke: #38383A !important; }
-      [stroke="#C7C7CC"] { stroke: #48484A !important; }
-      [stroke="#F2F2F7"] { stroke: #2C2C2E !important; }
-
-      /* Arrows and connectors */
-      [stroke="#999"] { stroke: #636366 !important; }
-      [stroke="#AAA"] { stroke: #636366 !important; }
-      [stroke="#8E8E93"] { stroke: #58585A !important; }
-      path[fill="#999"] { fill: #636366 !important; }
-
-      /* Warning stroke */
-      rect[stroke="#FFD60A"] { stroke: #B39700 !important; }
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 552 332" width="552" height="332" xml:lang="zh-Hans">
+  <title>三域记忆</title>
+  <style id="diagram-theme">
+    :root { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif; }
+    :root { --paper: #f7f9fa; --ink: #192731; --muted: #506270; --surface: #ffffff; --line: #dce3e7; --green-soft: #dff5ea; --green: #087453; --blue-soft: #e4efff; --blue: #225ea6; --violet-soft: #efeaff; --violet: #6847ac; }
+    @media (prefers-color-scheme: dark) {
+      :root { --paper: #11161b; --ink: #eff5fa; --muted: #b1c0cd; --surface: #1b232a; --line: #35424d; --green-soft: #153d33; --green: #76e3b3; --blue-soft: #1b3451; --blue: #94c3ff; --violet-soft: #342c50; --violet: #c7b2ff; }
     }
   </style>
+  <rect width="552" height="332" fill="var(--paper)"/>
+  <text x="32" y="38" font-size="16" font-weight="650" fill="var(--ink)" text-anchor="start">智能体记忆</text>
+  <text x="442" y="38" font-size="14" font-weight="550" fill="var(--muted)" text-anchor="middle">类比</text>
 
-  <!-- Header bar -->
-  <rect x="20" y="20" width="740" height="60" rx="12" fill="url(#headerGrad)" filter="url(#shadow)"/>
-  <text x="390" y="58" text-anchor="middle" fill="#fff" font-size="22" font-weight="700">智能体记忆</text>
+  <!-- Core Memory -->
+  <rect x="18" y="56" width="516" height="78" rx="13" fill="var(--surface)" stroke="var(--line)"/>
+  <rect x="36" y="74" width="42" height="42" rx="14" fill="var(--green-soft)"/>
+  <path d="M12 2l10 5-10 5L2 7zM2 12l10 5 10-5M2 17l10 5 10-5" transform="translate(47 85) scale(0.833)" fill="none" stroke="var(--green)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="95" y="90" font-size="16" font-weight="650" fill="var(--ink)" text-anchor="start">核心记忆</text>
+  <text x="170" y="90" font-size="13" font-weight="400" fill="var(--muted)" text-anchor="start">Core Memory</text>
+  <text x="95" y="114" font-size="14" font-weight="400" fill="var(--muted)" text-anchor="start">智能体的出厂知识</text>
+  <rect x="371" y="78" width="142" height="34" rx="10" fill="var(--green-soft)"/>
+  <text x="442" y="100" font-size="14" font-weight="600" fill="var(--green)" text-anchor="middle">性格特征</text>
 
-  <!-- Core Memory Card -->
-  <rect x="20" y="100" width="236" height="220" rx="12" fill="#fff" filter="url(#shadow)"/>
-  <rect x="20" y="100" width="236" height="52" rx="12" fill="url(#coreGrad)"/>
-  <rect x="20" y="132" width="236" height="20" fill="url(#coreGrad)"/>
-  <text x="138" y="127" text-anchor="middle" fill="#fff" font-size="18" font-weight="700">核心记忆</text>
-  <text x="138" y="147" text-anchor="middle" fill="#fff" font-size="13" font-weight="500" opacity="0.9">Core Memory</text>
+  <!-- Relationship Memory -->
+  <rect x="18" y="146" width="516" height="78" rx="13" fill="var(--surface)" stroke="var(--line)"/>
+  <rect x="36" y="164" width="42" height="42" rx="14" fill="var(--blue-soft)"/>
+  <path d="M5 3h14q2 0 2 2v11q0 2-2 2H9l-6 4V5q0-2 2-2M7 8h10M7 12h5" transform="translate(47 175) scale(0.833)" fill="none" stroke="var(--blue)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="95" y="180" font-size="16" font-weight="650" fill="var(--ink)" text-anchor="start">关系记忆</text>
+  <text x="170" y="180" font-size="13" font-weight="400" fill="var(--muted)" text-anchor="start">Relationship Memory</text>
+  <text x="95" y="204" font-size="14" font-weight="400" fill="var(--muted)" text-anchor="start">你和智能体之间的互动经验</text>
+  <rect x="371" y="168" width="142" height="34" rx="10" fill="var(--blue-soft)"/>
+  <text x="442" y="190" font-size="14" font-weight="600" fill="var(--blue)" text-anchor="middle">私人日记</text>
 
-  <text x="138" y="185" text-anchor="middle" fill="#333" font-size="14">智能体的出厂知识</text>
-
-  <line x1="52" y1="205" x2="224" y2="205" stroke="#E5E5EA" stroke-width="1"/>
-
-  <text x="138" y="232" text-anchor="middle" fill="#8E8E93" font-size="12">类比</text>
-  <rect x="88" y="244" width="100" height="32" rx="8" fill="#007AFF" opacity="0.1"/>
-  <text x="138" y="265" text-anchor="middle" fill="#007AFF" font-size="15" font-weight="600">性格特征</text>
-
-  <!-- Relationship Memory Card -->
-  <rect x="272" y="100" width="236" height="220" rx="12" fill="#fff" filter="url(#shadow)"/>
-  <rect x="272" y="100" width="236" height="52" rx="12" fill="url(#relGrad)"/>
-  <rect x="272" y="132" width="236" height="20" fill="url(#relGrad)"/>
-  <text x="390" y="127" text-anchor="middle" fill="#fff" font-size="18" font-weight="700">关系记忆</text>
-  <text x="390" y="147" text-anchor="middle" fill="#fff" font-size="13" font-weight="500" opacity="0.9">Relationship Memory</text>
-
-  <text x="390" y="185" text-anchor="middle" fill="#333" font-size="14">你和智能体之间的互动经验</text>
-
-  <line x1="304" y1="205" x2="476" y2="205" stroke="#E5E5EA" stroke-width="1"/>
-
-  <text x="390" y="232" text-anchor="middle" fill="#8E8E93" font-size="12">类比</text>
-  <rect x="340" y="244" width="100" height="32" rx="8" fill="#AF52DE" opacity="0.1"/>
-  <text x="390" y="265" text-anchor="middle" fill="#AF52DE" font-size="15" font-weight="600">私人日记</text>
-
-  <!-- Shared Memory Card -->
-  <rect x="524" y="100" width="236" height="220" rx="12" fill="#fff" filter="url(#shadow)"/>
-  <rect x="524" y="100" width="236" height="52" rx="12" fill="url(#sharedGrad)"/>
-  <rect x="524" y="132" width="236" height="20" fill="url(#sharedGrad)"/>
-  <text x="642" y="127" text-anchor="middle" fill="#fff" font-size="18" font-weight="700">共享记忆</text>
-  <text x="642" y="147" text-anchor="middle" fill="#fff" font-size="13" font-weight="500" opacity="0.9">Shared Memory</text>
-
-  <text x="642" y="185" text-anchor="middle" fill="#333" font-size="14">多个智能体共享的团队知识</text>
-
-  <line x1="556" y1="205" x2="728" y2="205" stroke="#E5E5EA" stroke-width="1"/>
-
-  <text x="642" y="232" text-anchor="middle" fill="#8E8E93" font-size="12">类比</text>
-  <rect x="592" y="244" width="100" height="32" rx="8" fill="#34C759" opacity="0.1"/>
-  <text x="642" y="265" text-anchor="middle" fill="#34C759" font-size="15" font-weight="600">团队手册</text>
+  <!-- Shared Memory -->
+  <rect x="18" y="236" width="516" height="78" rx="13" fill="var(--surface)" stroke="var(--line)"/>
+  <rect x="36" y="254" width="42" height="42" rx="14" fill="var(--violet-soft)"/>
+  <path d="M9 4a3.5 3.5 0 1 1 0 7 3.5 3.5 0 0 1 0-7 M2 21a7 6 0 0 1 14 0 M16 4a3.5 3.5 0 0 1 0 7M18 15q4 1 4 6" transform="translate(47 265) scale(0.833)" fill="none" stroke="var(--violet)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="95" y="270" font-size="16" font-weight="650" fill="var(--ink)" text-anchor="start">共享记忆</text>
+  <text x="170" y="270" font-size="13" font-weight="400" fill="var(--muted)" text-anchor="start">Shared Memory</text>
+  <text x="95" y="294" font-size="14" font-weight="400" fill="var(--muted)" text-anchor="start">多个智能体共享的团队知识</text>
+  <rect x="371" y="258" width="142" height="34" rx="10" fill="var(--violet-soft)"/>
+  <text x="442" y="280" font-size="14" font-weight="600" fill="var(--violet)" text-anchor="middle">团队手册</text>
 </svg>

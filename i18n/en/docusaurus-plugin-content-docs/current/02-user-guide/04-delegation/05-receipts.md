@@ -23,6 +23,8 @@ You can analogize it to:
 
 A complete receipt contains the following:
 
+![Example execution receipt for a procurement contract review](/img/user-guide/delegation/receipt-example-en.svg)
+
 ### Basic Information
 
 ```

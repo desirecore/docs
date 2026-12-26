@@ -104,20 +104,17 @@ You: "This contract is quite urgent, need review results by 3 PM this afternoon.
 
 After you give a task, the agent operates according to the following process:
 
-```
-You give a task
-    ↓
-Agent creates or reads a Plan in the working directory
-    ↓
-Agent asks naturally for clarification when information is missing
-    ↓
-Agent creates a new Plan revision from your answer
-    ↓
-Agent begins execution within the active permission boundaries
-    ↓
-Pauses for confirmation at key nodes (Human Gate)
-    ↓
-Execution complete, submits receipt (Reflect)
+```mermaid
+flowchart TD
+    accTitle: How the agent clarifies a task, executes it and submits a receipt
+    A["You assign a task"]:::info --> B["The agent creates or reads<br/>a plan in the working directory"]
+    B -->|Unclear| C["Asks for details<br/>(Clarify)"]:::caution
+    C --> D["Revises the plan<br/>using your reply"]
+    B -->|Ready| E["Works within its<br/>permissions<br/>(Execute)"]
+    D --> E
+    E -->|Key step| F["Waits for approval<br/>(Human Gate)"]:::caution
+    F -->|Approved| E
+    E -->|Done| G["Sends a receipt<br/>(Reflect)"]:::accent
 ```
 
 You can see and control every step. This is the difference between "delegation" and "handing it to AI and forgetting about it."

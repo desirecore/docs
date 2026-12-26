@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 556" width="500" height="556" xml:lang="en">
+  <title>Email sync</title>
+  <style id="diagram-theme">
+    :root { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif; }
+    :root { --wire: #738491; --paper: #f7f9fa; --green-soft: #dff5ea; --green: #087453; --surface: #ffffff; --line: #dce3e7; --ink: #192731; --muted: #506270; --blue-soft: #e4efff; --blue: #225ea6; }
+    @media (prefers-color-scheme: dark) {
+      :root { --wire: #879aaa; --paper: #11161b; --green-soft: #153d33; --green: #76e3b3; --surface: #1b232a; --line: #35424d; --ink: #eff5fa; --muted: #b1c0cd; --blue-soft: #1b3451; --blue: #94c3ff; }
+    }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1 7 4 1 7" fill="none" stroke="var(--wire)" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+    </marker>
+  </defs>
+  <rect width="500" height="556" fill="var(--paper)"/>
+
+  <!-- Initial sync -->
+  <rect x="55" y="24" width="244" height="52" rx="13" fill="var(--green-soft)" stroke="var(--green)"/>
+  <path d="M12 4v16M4 12h16" transform="translate(74 40) scale(0.833)" fill="none" stroke="var(--green)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="112" y="55" font-size="15" font-weight="600" fill="var(--green)" text-anchor="start">Add an account</text>
+  <path d="M177 76v25" fill="none" stroke="var(--wire)" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <rect x="55" y="104" width="244" height="68" rx="13" fill="var(--surface)" stroke="var(--line)"/>
+  <rect x="68" y="121" width="34" height="34" rx="11" fill="var(--green-soft)"/>
+  <path d="M4 4h16q2 0 2 2v12q0 2-2 2H4q-2 0-2-2V6q0-2 2-2M2 6l10 7L22 6" transform="translate(75 128) scale(0.833)" fill="none" stroke="var(--green)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="112" y="134" font-size="15" font-weight="600" fill="var(--ink)" text-anchor="start">Fetch recent mail</text>
+  <text x="112" y="155" font-size="13" font-weight="400" fill="var(--muted)" text-anchor="start">Latest 50 messages</text>
+  <path d="M177 172v25" fill="none" stroke="var(--wire)" stroke-width="1.6" marker-end="url(#arrow)"/>
+
+  <!-- Polling cycle -->
+  <rect x="55" y="200" width="244" height="68" rx="13" fill="var(--surface)" stroke="var(--line)"/>
+  <rect x="68" y="217" width="34" height="34" rx="11" fill="var(--green-soft)"/>
+  <path d="M21 10a9 9 0 0 0-16-4L3 9m0-6v6h6m-6 5a9 9 0 0 0 16 4l2-3m0 6v-6h-6" transform="translate(75 224) scale(0.833)" fill="none" stroke="var(--green)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="112" y="230" font-size="15" font-weight="600" fill="var(--ink)" text-anchor="start">Poll in background</text>
+  <text x="112" y="251" font-size="13" font-weight="400" fill="var(--muted)" text-anchor="start">Every 30 s by default</text>
+  <path d="M177 268v25" fill="none" stroke="var(--wire)" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <rect x="55" y="296" width="244" height="52" rx="13" fill="var(--blue-soft)" stroke="var(--blue)"/>
+  <path d="M84 313l9 9-9 9-9-9z" fill="none" stroke="var(--blue)" stroke-width="1.8" stroke-linejoin="round"/>
+  <text x="112" y="327" font-size="15" font-weight="600" fill="var(--blue)" text-anchor="start">New messages?</text>
+  <path d="M299 322h59" fill="none" stroke="var(--wire)" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <text x="328" y="312" font-size="13" font-weight="600" fill="var(--muted)" text-anchor="middle">No</text>
+  <rect x="361" y="289" width="118" height="66" rx="12" fill="var(--surface)" stroke="var(--line)"/>
+  <path d="M12 2a10 10 0 1 1 0 20 10 10 0 1 1 0-20M12 6v6l4 2" transform="translate(410 299) scale(0.833)" fill="none" stroke="var(--muted)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="420" y="339" font-size="13" font-weight="550" fill="var(--ink)" text-anchor="middle">Wait for next poll</text>
+  <path d="M420 289v-43q0-12-12-12H302" fill="none" stroke="var(--wire)" stroke-width="1.6" stroke-dasharray="4 5" marker-end="url(#arrow)"/>
+  <path d="M177 348v47" fill="none" stroke="var(--wire)" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <text x="188" y="377" font-size="13" font-weight="600" fill="var(--green)" text-anchor="start">Yes</text>
+  <rect x="55" y="398" width="244" height="52" rx="13" fill="var(--surface)" stroke="var(--line)"/>
+  <rect x="68" y="407" width="34" height="34" rx="11" fill="var(--green-soft)"/>
+  <path d="M12 2v13m-5-5 5 5 5-5M3 16v3q0 2 2 2h14q2 0 2-2v-3" transform="translate(75 414) scale(0.833)" fill="none" stroke="var(--green)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="112" y="429" font-size="15" font-weight="600" fill="var(--ink)" text-anchor="start">Download and save</text>
+  <path d="M177 450v25" fill="none" stroke="var(--wire)" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <rect x="55" y="478" width="244" height="52" rx="13" fill="var(--green-soft)" stroke="var(--green)"/>
+  <path d="M5 10a7 7 0 0 1 14 0q0 5 2 7H3q2-2 2-7M10 20q2 3 4 0" transform="translate(74 494) scale(0.833)" fill="none" stroke="var(--green)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="112" y="509" font-size="15" font-weight="600" fill="var(--green)" text-anchor="start">Send notification</text>
+  <path d="M55 504H34q-12 0-12-12V246q0-12 12-12h18" fill="none" stroke="var(--wire)" stroke-width="1.6" stroke-dasharray="4 5" marker-end="url(#arrow)"/>
+</svg>

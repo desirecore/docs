@@ -18,7 +18,7 @@ DesireCore answers these questions through the **Three-Layer Controllability** m
 
 ## Three-Layer Controllability Model
 
-![Three-Layer Pyramid](/img/concepts/three-layer-pyramid.svg)
+![Three-Layer Pyramid](/img/concepts/three-layer-pyramid-en.svg)
 
 ### L1: Visible — "I Can See What It's Doing"
 
@@ -66,7 +66,7 @@ DesireCore answers these questions through the **Three-Layer Controllability** m
 
 These three layers form a **trust ladder**:
 
-![Trust Ladder](/img/concepts/trust-ladder.svg)
+![Trust Ladder](/img/concepts/trust-ladder-en.svg)
 
 All three layers are indispensable:
 

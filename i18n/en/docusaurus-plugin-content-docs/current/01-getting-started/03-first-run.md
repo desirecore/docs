@@ -41,7 +41,7 @@ DesireCore follows a principle of least privilege — it only requests permissio
 
 After startup, you'll enter DesireCore's main interface. It uses a three-column layout:
 
-![Main Interface Layout](/img/getting-started/main-layout.svg)
+![Main Interface Layout](/img/getting-started/main-layout-en.svg)
 
 Below is a real interface screenshot (dark mode):
 

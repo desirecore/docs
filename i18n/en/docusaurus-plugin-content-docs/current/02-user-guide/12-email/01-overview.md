@@ -39,7 +39,7 @@ Gmail and Outlook connect through official OAuth authorization—secure and full
 
 Email management consists of three main views:
 
-![Navigation structure](/img/user-guide/email/navigation-structure.svg)
+![Navigation structure](/img/user-guide/email/navigation-structure-en.svg)
 
 ## Data Security
 

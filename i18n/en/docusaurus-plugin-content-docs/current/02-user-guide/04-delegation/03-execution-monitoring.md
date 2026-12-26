@@ -16,30 +16,7 @@ After the plan is written, the agent follows your natural-language direction to 
 
 When a task is executing, you will see a real-time updated progress panel:
 
-```
-┌──────────────────────────────────────────────────────┐
-│  🔄 Executing: Review procurement contract            │
-├──────────────────────────────────────────────────────┤
-│                                                        │
-│  ✅ Step 1/6  Parse contract file          Done (0.8s) │
-│  ✅ Step 2/6  Check penalty percentage     Done (0.2s) │
-│     └─ Result: 15%, meets standard (≤20%)            │
-│  ✅ Step 3/6  Check payment terms          Done (0.2s) │
-│     └─ Result: ⚠️ 15 days, below standard (≥30 days) │
-│  🔄 Step 4/6  Analyze imported equipment clauses  In progress... │
-│     └─ Analyzing clauses 12-15...                    │
-│  ⏳ Step 5/6  Comprehensive risk assessment  Waiting │
-│  ⏳ Step 6/6  Wait for confirmation before sending  Waiting │
-│                                                        │
-│  Total progress: ━━━━━━━━━━━━░░░░░░░░  60%            │
-│  Time elapsed: 1 min 15 sec | Est. remaining: 1-2 min │
-│                                                        │
-│  ┌──────────┐  ┌──────────┐                            │
-│  │  ⏸ Pause  │  │  ⏹ Stop  │                            │
-│  └──────────┘  └──────────┘                            │
-│                                                        │
-└──────────────────────────────────────────────────────┘
-```
+![A procurement contract review is 60% complete. The agent is analyzing clauses 12–15 and has flagged a short payment period.](/img/user-guide/delegation/execution-monitoring-en.svg)
 
 ### Step Status Indicators
 

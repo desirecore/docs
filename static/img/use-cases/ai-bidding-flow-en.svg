@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 608 675" width="608" height="675" xml:lang="en">
+  <title>Multi-agent bidding workflow</title>
+  <style id="diagram-theme">
+    :root { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif; }
+    :root { --wire: #738491; --paper: #f7f9fa; --green-soft: #dff5ea; --green: #087453; --muted: #506270; --line: #dce3e7; --surface: #ffffff; --ink: #192731; --solid: #087453; --white: #ffffff; }
+    @media (prefers-color-scheme: dark) {
+      :root { --wire: #879aaa; --paper: #11161b; --green-soft: #153d33; --green: #76e3b3; --muted: #b1c0cd; --line: #35424d; --surface: #1b232a; --ink: #eff5fa; --solid: #087453; --white: #ffffff; }
+    }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1 7 4 1 7" fill="none" stroke="var(--wire)" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+    </marker>
+  </defs>
+  <rect width="608" height="675" fill="var(--paper)"/>
+  <rect x="186" y="20" width="236" height="42" rx="21" fill="var(--green-soft)"/>
+  <path d="M5 4q0-2 2-2h7l5 5v13q0 2-2 2H7q-2 0-2-2z M14 2v6h5M9 12h6m-6 4h6" transform="translate(203 31) scale(0.833)" fill="none" stroke="var(--green)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="315" y="47" font-size="16" font-weight="650" fill="var(--green)" text-anchor="middle">Tender documents</text>
+  <path d="M304 62v24" fill="none" stroke="var(--wire)" stroke-width="1.6" marker-end="url(#arrow)"/>
+
+  <!-- Bidding Assistant coordinates -->
+  <rect x="149" y="89" width="310" height="44" rx="12" fill="var(--green-soft)" stroke="var(--green)"/>
+  <text x="304" y="117" font-size="16" font-weight="650" fill="var(--green)" text-anchor="middle">Bidding Assistant coordinates</text>
+  <text x="31" y="116" font-size="13" font-weight="600" fill="var(--muted)" text-anchor="start">PHASE 01</text>
+  <path d="M105 111h27" fill="none" stroke="var(--line)" stroke-width="1.5"/>
+  <path d="M304 133v31" fill="none" stroke="var(--wire)" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <path d="M304 150h-183q-9 0 -9 9v5" fill="none" stroke="var(--wire)" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <path d="M304 150h183q9 0 9 9v5" fill="none" stroke="var(--wire)" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <rect x="23" y="167" width="178" height="64" rx="12" fill="var(--surface)" stroke="var(--line)"/>
+  <text x="112" y="193" font-size="16" font-weight="650" fill="var(--ink)" text-anchor="middle">Legal Advisor</text>
+  <text x="112" y="215" font-size="14" font-weight="400" fill="var(--muted)" text-anchor="middle">Compliance review</text>
+  <path d="M112 231v7q0 9 9 9H304" fill="none" stroke="var(--wire)" stroke-width="1.6"/>
+  <rect x="215" y="167" width="178" height="64" rx="12" fill="var(--surface)" stroke="var(--line)"/>
+  <text x="304" y="193" font-size="16" font-weight="650" fill="var(--ink)" text-anchor="middle">Finance Assistant</text>
+  <text x="304" y="215" font-size="14" font-weight="400" fill="var(--muted)" text-anchor="middle">Cost estimate</text>
+  <path d="M304 231v16" fill="none" stroke="var(--wire)" stroke-width="1.6"/>
+  <rect x="407" y="167" width="178" height="64" rx="12" fill="var(--surface)" stroke="var(--line)"/>
+  <text x="496" y="193" font-size="16" font-weight="650" fill="var(--ink)" text-anchor="middle">Data Analyst</text>
+  <text x="496" y="215" font-size="14" font-weight="400" fill="var(--muted)" text-anchor="middle">Competitor analysis</text>
+  <path d="M496 231v7q0 9 -9 9H304" fill="none" stroke="var(--wire)" stroke-width="1.6"/>
+  <path d="M304 247v13" fill="none" stroke="var(--wire)" stroke-width="1.6" marker-end="url(#arrow)"/>
+
+  <!-- Consolidate the analysis -->
+  <rect x="149" y="263" width="310" height="44" rx="12" fill="var(--green-soft)" stroke="var(--green)"/>
+  <text x="304" y="291" font-size="16" font-weight="650" fill="var(--green)" text-anchor="middle">Consolidate the analysis</text>
+  <text x="31" y="290" font-size="13" font-weight="600" fill="var(--muted)" text-anchor="start">PHASE 02</text>
+  <path d="M105 285h27" fill="none" stroke="var(--line)" stroke-width="1.5"/>
+  <path d="M304 307v17" fill="none" stroke="var(--wire)" stroke-width="1.6"/>
+  <path d="M304 324h-108q-9 0 -9 9v5" fill="none" stroke="var(--wire)" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <path d="M304 324h108q9 0 9 9v5" fill="none" stroke="var(--wire)" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <rect x="78" y="341" width="218" height="64" rx="12" fill="var(--surface)" stroke="var(--line)"/>
+  <text x="187" y="367" font-size="16" font-weight="650" fill="var(--ink)" text-anchor="middle">Bidding Assistant</text>
+  <text x="187" y="389" font-size="14" font-weight="400" fill="var(--muted)" text-anchor="middle">Technical proposal</text>
+  <path d="M187 405v7q0 9 9 9H304" fill="none" stroke="var(--wire)" stroke-width="1.6"/>
+  <rect x="312" y="341" width="218" height="64" rx="12" fill="var(--surface)" stroke="var(--line)"/>
+  <text x="421" y="367" font-size="16" font-weight="650" fill="var(--ink)" text-anchor="middle">AI Copywriter</text>
+  <text x="421" y="389" font-size="14" font-weight="400" fill="var(--muted)" text-anchor="middle">Document layout</text>
+  <path d="M421 405v7q0 9 -9 9H304" fill="none" stroke="var(--wire)" stroke-width="1.6"/>
+  <path d="M304 421v13" fill="none" stroke="var(--wire)" stroke-width="1.6" marker-end="url(#arrow)"/>
+
+  <!-- Review the combined bid -->
+  <rect x="149" y="437" width="310" height="44" rx="12" fill="var(--green-soft)" stroke="var(--green)"/>
+  <text x="304" y="465" font-size="16" font-weight="650" fill="var(--green)" text-anchor="middle">Review the combined bid</text>
+  <text x="31" y="464" font-size="13" font-weight="600" fill="var(--muted)" text-anchor="start">PHASE 03</text>
+  <path d="M105 459h27" fill="none" stroke="var(--line)" stroke-width="1.5"/>
+  <path d="M304 481v17" fill="none" stroke="var(--wire)" stroke-width="1.6"/>
+  <path d="M304 498h-108q-9 0 -9 9v5" fill="none" stroke="var(--wire)" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <path d="M304 498h108q9 0 9 9v5" fill="none" stroke="var(--wire)" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <rect x="78" y="515" width="218" height="64" rx="12" fill="var(--surface)" stroke="var(--line)"/>
+  <text x="187" y="541" font-size="16" font-weight="650" fill="var(--ink)" text-anchor="middle">Legal Advisor</text>
+  <text x="187" y="563" font-size="14" font-weight="400" fill="var(--muted)" text-anchor="middle">Cross-review</text>
+  <path d="M187 579v7q0 9 9 9H304" fill="none" stroke="var(--wire)" stroke-width="1.6"/>
+  <rect x="312" y="515" width="218" height="64" rx="12" fill="var(--surface)" stroke="var(--line)"/>
+  <text x="421" y="541" font-size="16" font-weight="650" fill="var(--ink)" text-anchor="middle">Finance Assistant</text>
+  <text x="421" y="563" font-size="14" font-weight="400" fill="var(--muted)" text-anchor="middle">Pricing review</text>
+  <path d="M421 579v7q0 9 -9 9H304" fill="none" stroke="var(--wire)" stroke-width="1.6"/>
+  <path d="M304 595v13" fill="none" stroke="var(--wire)" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <rect x="186" y="611" width="236" height="44" rx="22" fill="var(--solid)"/>
+  <path d="M4 13l5 5L20 6" transform="translate(203 623) scale(0.833)" fill="none" stroke="var(--white)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="315" y="639" font-size="16" font-weight="650" fill="var(--white)" text-anchor="middle">Final bid documents</text>
+</svg>

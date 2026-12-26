@@ -87,34 +87,9 @@ image: /img/use-cases/covers/cover-flowchart-agent.jpg
 ⬇️ 智能体处理后
 
 📊 输出：退货流程图.png
-    ┌─────────┐
-    │ 用户申请 │
-    │  退货   │
-    └────┬────┘
-         ↓
-    ┌─────────┐
-    │ 客服审核 │
-    └────┬────┘
-         ↓
-    ◇ 审核结果 ◇───否──→ 【拒绝退货】
-         │是
-         ↓
-    ┌─────────┐
-    │ 用户寄回 │
-    │  商品   │
-    └────┬────┘
-         ↓
-    ┌─────────┐
-    │ 仓库验收 │
-    └────┬────┘
-         ↓
-    ◇ 验收结果 ◇───否──→ 【拒绝退货】
-         │是
-         ↓
-    ┌─────────┐
-    │ 退款完成 │
-    └─────────┘
 ```
+
+![客服审核和仓库验收都通过后完成退款，任一环节不通过则拒绝退货。](/img/use-cases/return-process.svg)
 
 ### 场景二：技术架构图
 
@@ -128,10 +103,11 @@ image: /img/use-cases/covers/cover-flowchart-agent.jpg
 ⬇️ 智能体处理后
 
 📊 输出：微服务架构图.draw.io
-
-
 ```
-![微服务架构图](./assets/microservice-architecture.png)
+
+![React 前端经 Nginx 网关访问用户、订单和支付服务。订单服务还会调用另外两项服务，三个服务均连接 MySQL 和 Redis。](/img/use-cases/microservice-architecture.svg)
+
+[查看原始截图（PNG）](./assets/microservice-architecture.png) · [打开可编辑源文件（draw.io）](./assets/flowchart/microservice-architecture.drawio)
 
 ### 场景三：从文档提取流程
 
@@ -143,19 +119,9 @@ image: /img/use-cases/covers/cover-flowchart-agent.jpg
 ⬇️ 智能体处理后
 
 📊 输出：入职流程泳道图.png
-
-    HR          │  IT部门      │  用工部门     │  新员工
-    ────────────┼──────────────┼──────────────┼──────────
-    发送offer   │              │              │
-        ↓       │              │              │
-    准备合同    │              │              │ 确认入职
-        ↓       │              │              │     ↓
-    入职登记 ───┼→ 开通账号 ───┼→ 安排工位 ───┼→ 报到
-        ↓       │      ↓       │      ↓       │     ↓
-    社保办理    │  配发设备    │  介绍团队    │  入职培训
-        ↓       │              │              │     ↓
-    归档        │              │              │  试用期开始
 ```
+
+![员工入职泳道图。HR 登记后由 IT 开通账号，用工部门安排工位，新员工报到并参加培训。](/img/use-cases/onboarding-swimlane.svg)
 
 ---
 

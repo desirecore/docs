@@ -215,6 +215,23 @@ const config: Config = {
       contextualSearch: true,
       askAi: 'giKzdtAUC3FW',
     },
+    mermaid: {
+      options: {
+        fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", system-ui, sans-serif',
+        themeVariables: { fontSize: '15px' },
+        // Apply font weight during Mermaid's label measurement as well as display.
+        themeCSS: '.nodeLabel { font-weight: 500; }',
+        flowchart: {
+          useMaxWidth: false,
+          curve: 'basis',
+          padding: 9,
+          diagramPadding: 24,
+          nodeSpacing: 26,
+          rankSpacing: 32,
+          wrappingWidth: 320,
+        },
+      },
+    },
     prism: {
       theme: prismThemes.github,
       darkTheme: prismThemes.dracula,

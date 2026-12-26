@@ -31,38 +31,7 @@ Read-only operations such as reading files, analyzing data, and generating draft
 
 When Human Gate is triggered, you will see a confirmation dialog:
 
-```
-┌──────────────────────────────────────────────────────┐
-│  ⚠️ Needs Your Confirmation                    [Cancel] │
-├──────────────────────────────────────────────────────┤
-│                                                        │
-│  Operation type: Write file                            │
-│  Impact scope: docs/review-report-XX-2025-001.md      │
-│  Risk level: 🟡 Medium                                 │
-│                                                        │
-│  ──────────────────────────────────────────────────    │
-│                                                        │
-│  Source trace:                                         │
-│  According to your instruction "Help me review this procurement contract," the agent plans │
-│  to generate a review report and save it to the documents directory.                      │
-│                                                        │
-│  ▼ View details                                        │
-│  ┌──────────────────────────────────────────────┐      │
-│  │  File content preview:                        │      │
-│  │  # Contract Review Report                     │      │
-│  │  ## I. Basic Information                      │      │
-│  │  Party A: XX Technology Co., Ltd.             │      │
-│  │  ...                                          │      │
-│  └──────────────────────────────────────────────┘      │
-│                                                        │
-│  ☐ Allow and remember (don't ask again for similar operations) │
-│                                                        │
-│  ┌──────────┐  ┌──────────┐  ┌──────────┐            │
-│  │  ✓ Allow  │  │  ✗ Deny  │  │  ✎ Modify  │            │
-│  └──────────┘  └──────────┘  └──────────┘            │
-│                                                        │
-└──────────────────────────────────────────────────────┘
-```
+![A medium-risk request to save a contract review report, with a file preview and options to allow, deny, or modify.](/img/user-guide/delegation/human-gate-dialog-en.svg)
 
 ### Information Included in Confirmation Dialog
 

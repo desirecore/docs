@@ -29,21 +29,7 @@ Throughout this process, you don't need to care which tool the agent used - it w
 
 DesireCore's tool system is divided into three layers, from inner to outer, with capabilities gradually expanding:
 
-```
-+-----------------------------------------------+
-|         Layer 3: Custom Tools                 |
-|         HTTP API / Local Scripts              |
-|  +---------------------------------------+    |
-|  |        Layer 2: MCP Tools             |    |
-|  |      Provided by external MCP Server  |    |
-|  |  +-------------------------------+   |    |
-|  |  |      Layer 1: Built-in Tools  |   |    |
-|  |  |   Built into DesireCore       |   |    |
-|  |  |   File ops / Search / Commands|   |    |
-|  |  +-------------------------------+   |    |
-|  +---------------------------------------+    |
-+-----------------------------------------------+
-```
+![Built-in, MCP, and custom tools from the inside out](/img/user-guide/capabilities/tool-layers-en.svg)
 
 ### Layer 1: Built-in Tools
 
@@ -94,15 +80,7 @@ External actions such as sending messages cannot be undone through local restora
 
 Tool actual availability is determined by three layers of policies:
 
-```
-Global Policy (Agent default configuration)
-    AND
-User Policy (Your personalized configuration)
-    AND
-Session Policy (Current conversation permission mode)
-    -------------
-    = Final available tool set
-```
+![Available tools are the intersection of global, user, and session permissions](/img/user-guide/capabilities/permission-layers-en.svg)
 
 You can configure the following:
 

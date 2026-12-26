@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 556 478" width="556" height="478" xml:lang="en">
+  <title>Creating a custom agent</title>
+  <style id="diagram-theme">
+    :root { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif; }
+    :root { --paper: #f7f9fa; --surface: #ffffff; --line: #dce3e7; --green: #087453; --solid: #087453; --white: #ffffff; --ink: #192731; --muted: #506270; --wire: #738491; --green-soft: #dff5ea; }
+    @media (prefers-color-scheme: dark) {
+      :root { --paper: #11161b; --surface: #1b232a; --line: #35424d; --green: #76e3b3; --solid: #087453; --white: #ffffff; --ink: #eff5fa; --muted: #b1c0cd; --wire: #879aaa; --green-soft: #153d33; }
+    }
+  </style>
+  <rect width="556" height="478" fill="var(--paper)"/>
+  <rect x="18" y="18" width="520" height="442" rx="16" fill="var(--surface)" stroke="var(--line)"/>
+
+  <!-- Choose a method -->
+  <path d="M56 74v30" fill="none" stroke="var(--green)" stroke-width="1.2"/>
+  <circle cx="56" cy="59" r="15" fill="var(--solid)"/>
+  <text x="56" y="64" font-size="14" font-weight="650" fill="var(--white)" text-anchor="middle">1</text>
+  <path d="M4 3h6v6H4zM14 15h6v6h-6z M10 6h4q3 0 3 3v6M3 18h6m-3-3v6" transform="translate(99 49) scale(0.833)" fill="none" stroke="var(--green)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="131" y="65" font-size="16" font-weight="650" fill="var(--ink)" text-anchor="start">Choose a method</text>
+  <text x="503" y="64" font-size="14" font-weight="400" fill="var(--muted)" text-anchor="end">Chat or manual setup</text>
+  <path d="M95 89H503" fill="none" stroke="var(--line)" stroke-width="1"/>
+
+  <!-- Enter the basics -->
+  <path d="M56 134v30" fill="none" stroke="var(--green)" stroke-width="1.2"/>
+  <circle cx="56" cy="119" r="15" fill="var(--solid)"/>
+  <text x="56" y="124" font-size="14" font-weight="650" fill="var(--white)" text-anchor="middle">2</text>
+  <path d="M4 15 16 3q1-1 2 0l3 3q1 1 0 2L9 20l-6 1zM14 5l5 5" transform="translate(99 109) scale(0.833)" fill="none" stroke="var(--green)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="131" y="125" font-size="16" font-weight="650" fill="var(--ink)" text-anchor="start">Enter the basics</text>
+  <text x="503" y="124" font-size="14" font-weight="400" fill="var(--muted)" text-anchor="end">Name and description</text>
+  <path d="M95 149H503" fill="none" stroke="var(--line)" stroke-width="1"/>
+
+  <!-- Set the persona -->
+  <path d="M56 194v30" fill="none" stroke="var(--wire)" stroke-width="1.2" stroke-dasharray="3 4"/>
+  <circle cx="56" cy="179" r="15" fill="var(--solid)"/>
+  <text x="56" y="184" font-size="14" font-weight="650" fill="var(--white)" text-anchor="middle">3</text>
+  <path d="M12 3a4 4 0 1 1 0 8 4 4 0 0 1 0-8 M4 21a8 7 0 0 1 16 0" transform="translate(99 169) scale(0.833)" fill="none" stroke="var(--green)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="131" y="185" font-size="16" font-weight="650" fill="var(--ink)" text-anchor="start">Set the persona</text>
+  <text x="503" y="184" font-size="14" font-weight="400" fill="var(--muted)" text-anchor="end">Role and tone</text>
+  <path d="M95 209H503" fill="none" stroke="var(--line)" stroke-width="1"/>
+
+  <!-- Set the principles -->
+  <path d="M56 254v30" fill="none" stroke="var(--wire)" stroke-width="1.2" stroke-dasharray="3 4"/>
+  <circle cx="56" cy="239" r="15" fill="var(--surface)" stroke="var(--wire)" stroke-dasharray="3 3"/>
+  <text x="56" y="244" font-size="14" font-weight="650" fill="var(--muted)" text-anchor="middle">4</text>
+  <path d="M12 2l8 3v7q0 6-8 10-8-4-8-10V5z M8 11l3 3 5-5" transform="translate(99 229) scale(0.833)" fill="none" stroke="var(--muted)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="131" y="245" font-size="16" font-weight="650" fill="var(--ink)" text-anchor="start">Set the principles</text>
+  <text x="503" y="244" font-size="14" font-weight="400" fill="var(--muted)" text-anchor="end">Optional now or later</text>
+  <path d="M95 269H503" fill="none" stroke="var(--line)" stroke-width="1"/>
+
+  <!-- Add skills -->
+  <path d="M56 314v30" fill="none" stroke="var(--wire)" stroke-width="1.2" stroke-dasharray="3 4"/>
+  <circle cx="56" cy="299" r="15" fill="var(--surface)" stroke="var(--wire)" stroke-dasharray="3 3"/>
+  <text x="56" y="304" font-size="14" font-weight="650" fill="var(--muted)" text-anchor="middle">5</text>
+  <path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z" transform="translate(99 289) scale(0.833)" fill="none" stroke="var(--muted)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="131" y="305" font-size="16" font-weight="650" fill="var(--ink)" text-anchor="start">Add skills</text>
+  <text x="503" y="304" font-size="14" font-weight="400" fill="var(--muted)" text-anchor="end">Optional now or later</text>
+  <path d="M95 329H503" fill="none" stroke="var(--line)" stroke-width="1"/>
+
+  <!-- Create the agent -->
+  <path d="M56 374v30" fill="none" stroke="var(--green)" stroke-width="1.2"/>
+  <circle cx="56" cy="359" r="15" fill="var(--solid)"/>
+  <text x="56" y="364" font-size="14" font-weight="650" fill="var(--white)" text-anchor="middle">6</text>
+  <path d="M6 7v10M6 17q0-5 6-5t6-5M6 7a2.5 2.5 0 1 1 0-5 2.5 2.5 0 1 1 0 5M6 22a2.5 2.5 0 1 1 0-5 2.5 2.5 0 1 1 0 5M18 7a2.5 2.5 0 1 1 0-5 2.5 2.5 0 1 1 0 5" transform="translate(99 349) scale(0.833)" fill="none" stroke="var(--green)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="131" y="365" font-size="16" font-weight="650" fill="var(--ink)" text-anchor="start">Create the agent</text>
+  <text x="503" y="364" font-size="14" font-weight="400" fill="var(--muted)" text-anchor="end">Initialize the Git repository</text>
+
+  <!-- Start using the agent -->
+  <circle cx="56" cy="419" r="15" fill="var(--solid)"/>
+  <text x="56" y="424" font-size="14" font-weight="650" fill="var(--white)" text-anchor="middle">7</text>
+  <rect x="85" y="397" width="434" height="44" rx="11" fill="var(--green-soft)"/>
+  <path d="M4 13l5 5L20 6" transform="translate(99 409) scale(0.833)" fill="none" stroke="var(--green)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="131" y="425" font-size="16" font-weight="650" fill="var(--green)" text-anchor="start">Start using the agent</text>
+</svg>

@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" xml:lang="zh-Hans" viewBox="0 0 638 502" width="638" height="502">
+  <title>版本管理架构</title>
+  <style id="diagram-theme">
+    :root { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif; }
+    :root { --paper: #f7f9fa; --green: #087453; --ink: #192731; --blue: #225ea6; --violet: #6847ac; --amber: #925109; --surface: #ffffff; --muted: #506270; --wire: #738491; --line: #dce3e7; --green-soft: #dff5ea; }
+    @media (prefers-color-scheme: dark) {
+      :root { --paper: #11161b; --green: #76e3b3; --ink: #eff5fa; --blue: #94c3ff; --violet: #c7b2ff; --amber: #ffc477; --surface: #1b232a; --muted: #b1c0cd; --wire: #879aaa; --line: #35424d; --green-soft: #153d33; }
+    }
+  </style>
+  <rect width="638" height="502" fill="var(--paper)"/>
+  <path transform="translate(23 25) scale(0.917)" d="M5 3v13m3 3a3 3 0 1 1-6 0 3 3 0 1 1 6 0M19 8q0 11-11 11M22 5a3 3 0 1 1-6 0 3 3 0 1 1 6 0" fill="none" stroke="var(--green)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="54" y="42" font-size="19" font-weight="650" fill="var(--ink)">分支与合并</text>
+
+  <!-- Branch history -->
+  <path d="M203 92H596" fill="none" stroke="var(--green)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M592 88l4 4-4 4" fill="none" stroke="var(--green)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M203 137H596" fill="none" stroke="var(--blue)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M592 133l4 4-4 4" fill="none" stroke="var(--blue)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M224 137C251 137 246 182 273 182H322C349 182 344 137 371 137" fill="none" stroke="var(--violet)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M381 137C409 137 404 92 432 92" fill="none" stroke="var(--blue)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M463 92C488 92 475 227 500 227H520C545 227 532 92 557 92" fill="none" stroke="var(--amber)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M540 156Q543 137 566 137" fill="none" stroke="var(--amber)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4"/>
+  <path d="M562 133l4 4-4 4" fill="none" stroke="var(--amber)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="224" cy="137" r="5" fill="var(--surface)" stroke="var(--blue)" stroke-width="2.2"/>
+  <circle cx="273" cy="182" r="5" fill="var(--surface)" stroke="var(--violet)" stroke-width="2.2"/>
+  <circle cx="322" cy="182" r="5" fill="var(--surface)" stroke="var(--violet)" stroke-width="2.2"/>
+  <circle cx="371" cy="137" r="5" fill="var(--surface)" stroke="var(--blue)" stroke-width="2.2"/>
+  <circle cx="432" cy="92" r="5" fill="var(--surface)" stroke="var(--green)" stroke-width="2.2"/>
+  <circle cx="463" cy="92" r="5" fill="var(--surface)" stroke="var(--green)" stroke-width="2.2"/>
+  <circle cx="500" cy="227" r="5" fill="var(--surface)" stroke="var(--amber)" stroke-width="2.2"/>
+  <circle cx="520" cy="227" r="5" fill="var(--surface)" stroke="var(--amber)" stroke-width="2.2"/>
+  <circle cx="557" cy="92" r="5" fill="var(--surface)" stroke="var(--green)" stroke-width="2.2"/>
+  <text x="26" y="97" font-size="16" font-weight="650" fill="var(--green)">main</text>
+  <text x="111" y="97" font-size="13" font-weight="500" fill="var(--muted)">稳定发布</text>
+  <text x="26" y="142" font-size="16" font-weight="650" fill="var(--blue)">dev</text>
+  <text x="111" y="142" font-size="13" font-weight="500" fill="var(--muted)">日常集成</text>
+  <text x="26" y="187" font-size="16" font-weight="650" fill="var(--violet)">feature/*</text>
+  <text x="111" y="187" font-size="13" font-weight="500" fill="var(--muted)">特性开发</text>
+  <text x="26" y="232" font-size="16" font-weight="650" fill="var(--amber)">hotfix/*</text>
+  <text x="111" y="232" font-size="13" font-weight="500" fill="var(--muted)">紧急修复</text>
+  <text x="336" y="83" font-size="12" font-weight="600" fill="var(--blue)">PR</text>
+  <path d="M358 80H375L399 109" fill="none" stroke="var(--wire)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="292" y="160" font-size="12" font-weight="600" fill="var(--violet)">PR</text>
+  <text x="295" y="232" font-size="14" font-weight="550" fill="var(--amber)">修复同步回 dev</text>
+
+  <!-- Promotion -->
+  <path d="M24 267H614" fill="none" stroke="var(--line)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <path transform="translate(23 289) scale(0.917)" d="M3 7l9-5 9 5v10l-9 5-9-5zM3 7l9 5 9-5M12 12v10" fill="none" stroke="var(--green)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="54" y="306" font-size="19" font-weight="650" fill="var(--ink)">发布渠道</text>
+  <rect x="24" y="334" width="172" height="64" rx="12" fill="var(--surface)" stroke="var(--line)"/>
+  <text x="110" y="360" font-size="16" font-weight="650" fill="var(--ink)" text-anchor="middle">Alpha</text>
+  <text x="110" y="382" font-size="13" font-weight="450" fill="var(--muted)" text-anchor="middle">dev · HEAD</text>
+  <rect x="233" y="334" width="172" height="64" rx="12" fill="var(--surface)" stroke="var(--line)"/>
+  <text x="319" y="360" font-size="16" font-weight="650" fill="var(--ink)" text-anchor="middle">Beta</text>
+  <text x="319" y="382" font-size="13" font-weight="450" fill="var(--muted)" text-anchor="middle">vX.Y.Z-beta.N</text>
+  <rect x="442" y="334" width="172" height="64" rx="12" fill="var(--green-soft)"/>
+  <text x="528" y="360" font-size="16" font-weight="650" fill="var(--green)" text-anchor="middle">Stable</text>
+  <text x="528" y="382" font-size="13" font-weight="450" fill="var(--muted)" text-anchor="middle">vX.Y.Z</text>
+  <path d="M201 366h26M410 366h26" fill="none" stroke="var(--wire)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M223 362l4 4-4 4" fill="none" stroke="var(--wire)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M432 362l4 4-4 4" fill="none" stroke="var(--wire)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="319" y="432" font-size="15" font-weight="600" fill="var(--ink)" text-anchor="middle">Beta 验证通过后，人工将同一构建产物晋级到 Stable</text>
+  <text x="319" y="465" font-size="14" font-weight="450" fill="var(--muted)" text-anchor="middle">Tag 对应唯一提交 · 发布产物可追溯 · 修复同步回开发分支</text>
+</svg>

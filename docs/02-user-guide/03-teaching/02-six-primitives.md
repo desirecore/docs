@@ -136,12 +136,15 @@ DesireCore 的所有交互都建立在六个基本原语之上。理解它们，
 
 六个原语不是一次性的，它们构成一个持续优化的循环：
 
-```
-  教(Teach) → 演(Demonstrate)
-      ↑                ↓
-  复(Reflect)      问(Clarify)
-      ↑                ↓
-  做(Execute) ← 立(Plan)
+```mermaid
+flowchart TD
+    accTitle: 从教学到复盘的六原语循环
+    A["教（Teach）"]:::info --> B["演（Demonstrate）"]
+    B --> C["问（Clarify）"]
+    C --> D["立（Plan）"]:::special
+    D --> E["做（Execute）"]
+    E --> F["复（Reflect）"]:::accent
+    F -.-> A
 ```
 
 每一次循环，智能体都会变得更可靠。你教的规则越多、给的示例越丰富，它处理任务的能力就越强。

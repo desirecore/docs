@@ -36,12 +36,13 @@ A useful shorthand is:
 The business ontology sits between data, knowledge, and execution. It does not replace databases, ERP, CRM, document repositories, or professional systems. It gives information from those systems a consistent meaning and connects it to business action within an authorized scope.
 
 ```mermaid
-flowchart LR
-    A[Sources and live data<br/>Documents · Tables · Systems · Events] --> B[Business ontology context<br/>Objects · Links · Rules · Actions · Permissions]
-    B --> C[People + Agent teams<br/>Understand · Plan · Assign · Review]
-    C --> D[Workflows and business actions<br/>Tools · Approvals · Delivery · Write-back]
-    D --> E[Results, receipts, and feedback<br/>Evidence · Exceptions · Human input · Metrics]
-    E -. Experience return .-> B
+flowchart TD
+    accTitle: Business data, actions and feedback loop
+    A[Sources and live data<br/>Documents · Tables<br/>Systems · Events]:::info --> B[Business ontology context<br/>Objects · Links · Rules<br/>Actions · Permissions]:::accent
+    B --> C[People and agent teams<br/>Understand · Plan<br/>Assign · Review]
+    C --> D[Workflows and actions<br/>Tools · Approvals<br/>Delivery · Write-back]
+    D --> E[Results and receipts<br/>Evidence · Exceptions<br/>Human input · Metrics]:::special
+    E -. Feedback .-> B
 ```
 
 Two constraints apply throughout the loop:

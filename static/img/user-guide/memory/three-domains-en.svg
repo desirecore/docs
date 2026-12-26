@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 552 332" width="552" height="332" xml:lang="en">
+  <title>Three domains of agent memory</title>
+  <style id="diagram-theme">
+    :root { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif; }
+    :root { --paper: #f7f9fa; --ink: #192731; --muted: #506270; --surface: #ffffff; --line: #dce3e7; --green-soft: #dff5ea; --green: #087453; --blue-soft: #e4efff; --blue: #225ea6; --violet-soft: #efeaff; --violet: #6847ac; }
+    @media (prefers-color-scheme: dark) {
+      :root { --paper: #11161b; --ink: #eff5fa; --muted: #b1c0cd; --surface: #1b232a; --line: #35424d; --green-soft: #153d33; --green: #76e3b3; --blue-soft: #1b3451; --blue: #94c3ff; --violet-soft: #342c50; --violet: #c7b2ff; }
+    }
+  </style>
+  <rect width="552" height="332" fill="var(--paper)"/>
+  <text x="32" y="38" font-size="16" font-weight="650" fill="var(--ink)" text-anchor="start">Agent memory</text>
+  <text x="442" y="38" font-size="14" font-weight="550" fill="var(--muted)" text-anchor="middle">Analogy</text>
+
+  <!-- Core Memory -->
+  <rect x="18" y="56" width="516" height="78" rx="13" fill="var(--surface)" stroke="var(--line)"/>
+  <rect x="36" y="74" width="42" height="42" rx="14" fill="var(--green-soft)"/>
+  <path d="M12 2l10 5-10 5L2 7zM2 12l10 5 10-5M2 17l10 5 10-5" transform="translate(47 85) scale(0.833)" fill="none" stroke="var(--green)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="95" y="90" font-size="16" font-weight="650" fill="var(--ink)" text-anchor="start">Core Memory</text>
+  <text x="95" y="114" font-size="14" font-weight="400" fill="var(--muted)" text-anchor="start">Knowledge built into the agent</text>
+  <rect x="371" y="78" width="142" height="34" rx="10" fill="var(--green-soft)"/>
+  <text x="442" y="100" font-size="14" font-weight="600" fill="var(--green)" text-anchor="middle">Personality traits</text>
+
+  <!-- Relationship Memory -->
+  <rect x="18" y="146" width="516" height="78" rx="13" fill="var(--surface)" stroke="var(--line)"/>
+  <rect x="36" y="164" width="42" height="42" rx="14" fill="var(--blue-soft)"/>
+  <path d="M5 3h14q2 0 2 2v11q0 2-2 2H9l-6 4V5q0-2 2-2M7 8h10M7 12h5" transform="translate(47 175) scale(0.833)" fill="none" stroke="var(--blue)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="95" y="180" font-size="16" font-weight="650" fill="var(--ink)" text-anchor="start">Relationship Memory</text>
+  <text x="95" y="204" font-size="14" font-weight="400" fill="var(--muted)" text-anchor="start">Your interactions with the agent</text>
+  <rect x="371" y="168" width="142" height="34" rx="10" fill="var(--blue-soft)"/>
+  <text x="442" y="190" font-size="14" font-weight="600" fill="var(--blue)" text-anchor="middle">Private diary</text>
+
+  <!-- Shared Memory -->
+  <rect x="18" y="236" width="516" height="78" rx="13" fill="var(--surface)" stroke="var(--line)"/>
+  <rect x="36" y="254" width="42" height="42" rx="14" fill="var(--violet-soft)"/>
+  <path d="M9 4a3.5 3.5 0 1 1 0 7 3.5 3.5 0 0 1 0-7 M2 21a7 6 0 0 1 14 0 M16 4a3.5 3.5 0 0 1 0 7M18 15q4 1 4 6" transform="translate(47 265) scale(0.833)" fill="none" stroke="var(--violet)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="95" y="270" font-size="16" font-weight="650" fill="var(--ink)" text-anchor="start">Shared Memory</text>
+  <text x="95" y="294" font-size="14" font-weight="400" fill="var(--muted)" text-anchor="start">Team knowledge shared across agents</text>
+  <rect x="371" y="258" width="142" height="34" rx="10" fill="var(--violet-soft)"/>
+  <text x="442" y="280" font-size="14" font-weight="600" fill="var(--violet)" text-anchor="middle">Team handbook</text>
+</svg>

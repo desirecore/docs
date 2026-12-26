@@ -77,40 +77,9 @@ The flowchart scenario works because: logic already exists—it's just hidden in
 ⬇️ Agent processing (approx. 10 seconds)
 
 📊 Output: Return_Process.png
-    ┌─────────┐
-    │ User    │
-    │ Applies │
-    │ Return  │
-    └────┬────┘
-         ↓
-    ┌─────────┐
-    │ Customer│
-    │ Service │
-    │ Review  │
-    └────┬────┘
-         ↓
-    ◇ Review ◇───No──→ 【Return Rejected】
-         │Yes
-         ↓
-    ┌─────────┐
-    │ User    │
-    │ Ships   │
-    │ Item    │
-    └────┬────┘
-         ↓
-    ┌─────────┐
-    │ Warehouse│
-    │ Inspection│
-    └────┬────┘
-         ↓
-    ◇ Inspection ◇───No──→ 【Return Rejected】
-         │Yes
-         ↓
-    ┌─────────┐
-    │ Refund  │
-    │ Complete│
-    └─────────┘
 ```
+
+![The customer receives a refund only if both the support team and the warehouse approve the return.](/img/use-cases/return-process-en.svg)
 
 ### Scenario 2: Technical Architecture Diagram
 
@@ -124,10 +93,11 @@ The flowchart scenario works because: logic already exists—it's just hidden in
 ⬇️ Agent processing (approx. 15 seconds)
 
 📊 Output: Microservices_Architecture.draw.io
-
-
 ```
-![Microservices Architecture](./assets/microservice-architecture.png)
+
+![Nginx routes React requests to user, order, and payment services. Orders also call the other two services. All three connect to MySQL and Redis.](/img/use-cases/microservice-architecture-en.svg)
+
+[View the original screenshot (PNG)](./assets/microservice-architecture.png) · [Open the editable draw.io file](./assets/flowchart/microservice-architecture.drawio)
 
 ### Scenario 3: Extract Process from Document
 
@@ -139,23 +109,9 @@ The flowchart scenario works because: logic already exists—it's just hidden in
 ⬇️ Agent processing (approx. 30 seconds)
 
 📊 Output: Onboarding_Process_Swimlane.png
-
-    HR          │  IT Dept     │  Hiring Dept  │  New Employee
-    ────────────┼──────────────┼───────────────┼─────────────
-    Send Offer  │              │               │
-        ↓       │              │               │
-    Prepare     │              │               │ Confirm
-    Contract    │              │               │ Onboarding
-        ↓       │              │               │     ↓
-    Onboarding ─┼→ Account ────┼→ Assign ──────┼→ Report
-    Register    │   Setup      │   Workspace   │     ↓
-        ↓       │      ↓       │      ↓        │     ↓
-    Social      │  Distribute  │  Introduce    │  Onboarding
-    Insurance   │  Equipment   │  Team         │  Training
-        ↓       │              │               │     ↓
-    Archive     │              │               │  Probation
-                │              │               │  Starts
 ```
+
+![Onboarding swimlanes show how HR registration leads to IT account setup, workspace assignment, and the new hire’s arrival and training.](/img/use-cases/onboarding-swimlane-en.svg)
 
 ---
 

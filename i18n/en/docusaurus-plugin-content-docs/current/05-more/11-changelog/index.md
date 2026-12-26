@@ -251,7 +251,7 @@ The first public release of DesireCore, including the following core features:
 
 The diagram below summarizes DesireCore's branching model, release channels, and tag conventions. The overall strategy: **any branch can be tagged into Alpha/Beta, with manual promotion to Stable, while the main branch (`main`) drives stable releases**.
 
-![DesireCore Version Management Architecture](/img/changelog/version-architecture.png)
+![DesireCore Version Management Architecture](/img/changelog/version-architecture-en.svg)
 
 ### Branching & Development Flow
 

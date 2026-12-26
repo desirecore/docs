@@ -14,21 +14,6 @@ When the right-side tool workspace is expanded in chat, its header shows a **wor
 
 ![DesireCore three-column layout](/img/user-guide/interface/three-column-layout-en.svg)
 
-```
-+--------------------------------------------------------------+
-|  +------+--------------+----------------------------------+   |
-|  | Nav  | Conversation |          Chat Area               |   |
-|  | Rail |    List      |                                  |   |
-|  |      |              |  Header (Agent info + actions)   |   |
-|  | 62px |    290px     |  --------------------------------|   |
-|  |      |              |  Message List                    |   |
-|  |      |              |                                  |   |
-|  |      |              |  --------------------------------|   |
-|  |      |              |  Input Area                      |   |
-|  +------+--------------+----------------------------------+   |
-+--------------------------------------------------------------+
-```
-
 ## Three-Column Responsibilities
 
 ### Left: Navigation Rail (NavRail)

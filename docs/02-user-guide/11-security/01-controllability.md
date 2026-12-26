@@ -8,7 +8,7 @@ keywords: [可控性, 安全, 可见, 可控, 可逆, 透明]
 
 DesireCore 提供执行记录、审批规则和检查点恢复，分别对应可见、可控、可逆。下面说明各项能力的入口和边界。
 
-![三层可控性示意图：可见、可控、可逆层层递进](./img/controllability-layers.png)
+![三层可控性示意图：可见、可控、可逆层层递进](/img/concepts/three-layer-pyramid.svg)
 
 ## 第一层：可见
 

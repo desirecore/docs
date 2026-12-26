@@ -103,7 +103,7 @@ Bidding Assistant: Bidding document completeness check results:
 
 ## Multi-Agent Collaboration Flowchart
 
-![Multi-Agent Collaboration](/img/use-cases/ai-bidding-flow.svg)
+![Multi-Agent Collaboration](/img/use-cases/ai-bidding-flow-en.svg)
 
 ## Quality Control
 

@@ -60,22 +60,20 @@ The companion submits a work receipt, reviews deviations, and writes new experie
 
 ## Complete Delegation Flow
 
-```
-You initiate task → Companion creates or reads Plan
-                              ↓
-              Writes clarification items first if info is missing, then asks you
-                              ↓
-                    Natural review or revision (as needed)
-                              ↓
-                   Execute authorized steps → Specific human gate (as needed)
-                              ↓
-                          Companion reviews + delivers receipt
-                                    ↓
-                          Did it learn something new?
-                            ↓           ↓
-                           Yes          No
-                            ↓           ↓
-                      Write to memory/skill    Task complete
+```mermaid
+flowchart TD
+    accTitle: From delegating a task to reviewing the work and recording lessons
+    A["You assign a task"]:::info --> B["Your companion<br/>creates or reads<br/>a plan"]
+    B -->|Unclear| C["Lists open issues<br/>and asks you<br/>for details"]:::caution
+    B -->|Ready| D["You can review<br/>or edit the plan<br/>in chat"]
+    C --> D
+    D --> E["Your companion<br/>runs approved steps"]
+    E -->|Human gate| F["Asks you to<br/>approve the action"]:::caution
+    F -->|Approved| E
+    E -->|Done| G["Reviews work<br/>and sends<br/>a receipt"]:::accent
+    G --> H{"New lesson?"}:::special
+    H -->|Yes| I["Updates memory<br/>or skills"]
+    H -->|No| J["Task<br/>complete"]
 ```
 
 ## Two Types of Conversation Intent

@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" xml:lang="en" viewBox="0 0 644 446" width="644" height="446">
+  <title>Concept map</title>
+  <style id="diagram-theme">
+    :root { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif; }
+    :root { --paper: #f7f9fa; --solid: #087453; --white: #ffffff; --wire: #738491; --surface: #ffffff; --line: #dce3e7; --ink: #192731; --muted: #506270; --blue-soft: #e4efff; --blue: #225ea6; --green-soft: #dff5ea; --green: #087453; }
+    @media (prefers-color-scheme: dark) {
+      :root { --paper: #11161b; --solid: #087453; --white: #ffffff; --wire: #879aaa; --surface: #1b232a; --line: #35424d; --ink: #eff5fa; --muted: #b1c0cd; --blue-soft: #1b3451; --blue: #94c3ff; --green-soft: #153d33; --green: #76e3b3; }
+    }
+  </style>
+  <rect width="644" height="446" fill="var(--paper)"/>
+
+  <!-- Digital companion -->
+  <rect x="210" y="22" width="224" height="64" rx="12" fill="var(--solid)"/>
+  <text x="322" y="48" font-size="15" font-weight="650" fill="var(--white)" text-anchor="middle">Digital companion</text>
+  <text x="322" y="70" font-size="13" font-weight="450" fill="var(--white)" text-anchor="middle">The starting point</text>
+  <path d="M322 86V122M112 122V114Q112 104 122 104H522Q532 104 532 114V122" fill="none" stroke="var(--wire)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M108 118l4 4 4-4" fill="none" stroke="var(--wire)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M318 118l4 4 4-4" fill="none" stroke="var(--wire)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M528 118l4 4 4-4" fill="none" stroke="var(--wire)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Core concepts -->
+  <rect x="18" y="126" width="188" height="64" rx="12" fill="var(--surface)" stroke="var(--line)"/>
+  <text x="112" y="152" font-size="15" font-weight="650" fill="var(--ink)" text-anchor="middle">Delegation</text>
+  <text x="112" y="174" font-size="13" font-weight="450" fill="var(--muted)" text-anchor="middle">Assign work</text>
+  <rect x="228" y="126" width="188" height="64" rx="12" fill="var(--surface)" stroke="var(--line)"/>
+  <text x="322" y="152" font-size="15" font-weight="650" fill="var(--ink)" text-anchor="middle">AgentFS</text>
+  <text x="322" y="174" font-size="13" font-weight="450" fill="var(--muted)" text-anchor="middle">File system</text>
+  <rect x="438" y="126" width="188" height="64" rx="12" fill="var(--surface)" stroke="var(--line)"/>
+  <text x="532" y="152" font-size="15" font-weight="650" fill="var(--ink)" text-anchor="middle">Compute model</text>
+  <text x="532" y="174" font-size="13" font-weight="450" fill="var(--muted)" text-anchor="middle">Model access</text>
+  <path d="M112 190V234M112 200Q112 211 123 211H268Q278 211 278 221V234M322 190V234M322 201Q322 211 332 211H482Q492 211 492 221V234" fill="none" stroke="var(--wire)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M108 230l4 4 4-4" fill="none" stroke="var(--wire)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M318 230l4 4 4-4" fill="none" stroke="var(--wire)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M274 230l4 4 4-4" fill="none" stroke="var(--wire)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M488 230l4 4 4-4" fill="none" stroke="var(--wire)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Step types, receipts and self-evolution -->
+  <rect x="18" y="238" width="188" height="64" rx="12" fill="var(--blue-soft)"/>
+  <text x="112" y="264" font-size="15" font-weight="650" fill="var(--blue)" text-anchor="middle">Hardened · Flexible</text>
+  <text x="112" y="286" font-size="15" font-weight="650" fill="var(--blue)" text-anchor="middle">Human Gate</text>
+  <rect x="218" y="238" width="164" height="64" rx="12" fill="var(--surface)" stroke="var(--line)"/>
+  <text x="300" y="264" font-size="15" font-weight="650" fill="var(--ink)" text-anchor="middle">Receipts</text>
+  <text x="300" y="286" font-size="13" font-weight="450" fill="var(--muted)" text-anchor="middle">Review actions</text>
+  <rect x="404" y="238" width="176" height="64" rx="12" fill="var(--surface)" stroke="var(--line)"/>
+  <text x="492" y="264" font-size="15" font-weight="650" fill="var(--ink)" text-anchor="middle">Self-evolution</text>
+  <text x="492" y="286" font-size="13" font-weight="450" fill="var(--muted)" text-anchor="middle">Learn from feedback</text>
+  <path d="M112 302V316Q112 326 122 326H482Q492 326 492 316V302M300 302V346" fill="none" stroke="var(--wire)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M296 342l4 4 4-4" fill="none" stroke="var(--wire)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="158" y="350" width="284" height="64" rx="12" fill="var(--green-soft)"/>
+  <text x="300" y="376" font-size="15" font-weight="650" fill="var(--green)" text-anchor="middle">Three-layer control</text>
+  <text x="300" y="398" font-size="13" font-weight="450" fill="var(--muted)" text-anchor="middle">Visible · Controllable · Reversible</text>
+</svg>

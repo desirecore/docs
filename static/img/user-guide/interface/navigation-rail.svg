@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 518 592" xml:lang="zh-Hans" width="518" height="592">
+  <title>左侧导航栏</title>
+  <style id="diagram-theme">
+    :root { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif; }
+    :root { --paper: #f7f9fa; --surface: #ffffff; --line: #dce3e7; --red: #ab3944; --amber: #925109; --green: #087453; --solid: #087453; --white: #ffffff; --green-soft: #dff5ea; --muted: #506270; --wire: #738491; --ink: #192731; }
+    @media (prefers-color-scheme: dark) {
+      :root { --paper: #11161b; --surface: #1b232a; --line: #35424d; --red: #ffabb2; --amber: #ffc477; --green: #76e3b3; --solid: #087453; --white: #ffffff; --green-soft: #153d33; --muted: #b1c0cd; --wire: #879aaa; --ink: #eff5fa; }
+    }
+  </style>
+  <rect x="0" y="0" width="518" height="592" fill="var(--paper)"/>
+  <rect x="16" y="16" width="486" height="560" rx="16" fill="var(--surface)" stroke="var(--line)"/>
+  <path d="M78 16L78 576" stroke="var(--line)" stroke-width="1"/>
+  <circle cx="32" cy="42" r="4.5" fill="var(--red)"/>
+  <circle cx="47" cy="42" r="4.5" fill="var(--amber)"/>
+  <circle cx="62" cy="42" r="4.5" fill="var(--green)"/>
+  <rect x="31" y="65" width="32" height="32" rx="10" fill="var(--solid)"/>
+  <text x="47" y="88" font-size="19" font-weight="700" text-anchor="middle" fill="var(--white)">D</text>
+  <rect x="28" y="115" width="38" height="34" rx="9" fill="var(--green-soft)"/>
+  <path transform="translate(37 122) scale(0.8333)" d="M19 3H5a3 3 0 0 0-3 3v15l5-4h12a3 3 0 0 0 3-3V6a3 3 0 0 0-3-3Z" fill="none" stroke="var(--green)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+  <path transform="translate(37 164) scale(0.8333)" d="M12 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0M1 20v-1a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v1m1-16a4 4 0 0 1 0 8m2 3a5 5 0 0 1 5 5" fill="none" stroke="var(--muted)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+  <path transform="translate(37 206) scale(0.8333)" d="M2 6a2 2 0 0 1 2-2h5l3 3h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2z" fill="none" stroke="var(--muted)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+  <path transform="translate(37 248) scale(0.8333)" d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z" fill="none" stroke="var(--muted)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+  <path transform="translate(37 290) scale(0.8333)" d="M4 7h16l1 14H3zM8 10V6a4 4 0 0 1 8 0v4" fill="none" stroke="var(--muted)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+  <path transform="translate(37 410) scale(0.8333)" d="M5 10a7 7 0 0 1 14 0v4l2 4H3l2-4ZM10 21q2 2 4 0" fill="none" stroke="var(--muted)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+  <path transform="translate(37 454) scale(0.8333)" d="M2 12h5l3-9 4 18 3-9h5" fill="none" stroke="var(--muted)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+  <path transform="translate(37 498) scale(0.8333)" d="M15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0M10 2h4l.7 2.8 2 .9 2.4-1.1 2.2 3.7-2.2 2v3.4l2.2 2-2.2 3.7-2.4-1.1-2 .9L14 22h-4l-.7-2.8-2-.9-2.4 1.1-2.2-3.7 2.2-2v-3.4l-2.2-2 2.2-3.7 2.4 1.1 2-.9z" fill="none" stroke="var(--muted)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="57" cy="411" r="8" fill="var(--red)"/>
+  <text x="57" y="415" font-size="12" font-weight="650" text-anchor="middle" fill="var(--surface)">2</text>
+  <circle cx="47" cy="551" r="16" fill="var(--green-soft)"/>
+  <text x="47" y="556" font-size="15" font-weight="650" text-anchor="middle" fill="var(--green)">Y</text>
+
+  <!-- Navigation labels -->
+  <g>
+    <path d="M78 42L106 42" stroke="var(--wire)" stroke-width="1"/>
+    <circle cx="106" cy="42" r="2" fill="var(--wire)"/>
+    <text x="122" y="47" font-size="15" font-weight="600" fill="var(--ink)">窗口控制</text>
+    <text x="238" y="47" font-size="14" fill="var(--muted)">仅 macOS</text>
+    <path d="M78 81L106 81" stroke="var(--wire)" stroke-width="1"/>
+    <circle cx="106" cy="81" r="2" fill="var(--wire)"/>
+    <text x="122" y="86" font-size="15" font-weight="600" fill="var(--ink)">品牌标识</text>
+    <text x="238" y="86" font-size="14" fill="var(--muted)">DesireCore</text>
+    <path d="M122 106L480 106" stroke="var(--line)" stroke-width="1"/>
+    <path d="M122 392L480 392" stroke="var(--line)" stroke-width="1"/>
+    <path d="M78 132L106 132" stroke="var(--wire)" stroke-width="1"/>
+    <circle cx="106" cy="132" r="2" fill="var(--wire)"/>
+    <text x="122" y="137" font-size="15" font-weight="600" fill="var(--green)">对话</text>
+    <text x="238" y="137" font-size="14" fill="var(--muted)">Tab 0</text>
+    <path d="M78 174L106 174" stroke="var(--wire)" stroke-width="1"/>
+    <circle cx="106" cy="174" r="2" fill="var(--wire)"/>
+    <text x="122" y="179" font-size="15" font-weight="600" fill="var(--ink)">关系</text>
+    <text x="238" y="179" font-size="14" fill="var(--muted)">Tab 1</text>
+    <path d="M78 216L106 216" stroke="var(--wire)" stroke-width="1"/>
+    <circle cx="106" cy="216" r="2" fill="var(--wire)"/>
+    <text x="122" y="221" font-size="15" font-weight="600" fill="var(--ink)">资源</text>
+    <text x="238" y="221" font-size="14" fill="var(--muted)">Tab 2</text>
+    <path d="M78 258L106 258" stroke="var(--wire)" stroke-width="1"/>
+    <circle cx="106" cy="258" r="2" fill="var(--wire)"/>
+    <text x="122" y="263" font-size="15" font-weight="600" fill="var(--ink)">应用</text>
+    <text x="238" y="263" font-size="14" fill="var(--muted)">Tab 3</text>
+    <path d="M78 300L106 300" stroke="var(--wire)" stroke-width="1"/>
+    <circle cx="106" cy="300" r="2" fill="var(--wire)"/>
+    <text x="122" y="305" font-size="15" font-weight="600" fill="var(--ink)">市场</text>
+    <text x="238" y="305" font-size="14" fill="var(--muted)">Tab 4</text>
+    <path d="M78 350L106 350" stroke="var(--wire)" stroke-width="1"/>
+    <circle cx="106" cy="350" r="2" fill="var(--wire)"/>
+    <text x="122" y="355" font-size="15" font-weight="600" fill="var(--muted)">空白区域</text>
+    <text x="238" y="355" font-size="14" fill="var(--muted)">在桌面端拖动此处可移动窗口</text>
+    <path d="M78 420L106 420" stroke="var(--wire)" stroke-width="1"/>
+    <circle cx="106" cy="420" r="2" fill="var(--wire)"/>
+    <text x="122" y="425" font-size="15" font-weight="600" fill="var(--ink)">通知</text>
+    <text x="238" y="425" font-size="14" fill="var(--muted)">铃铛角标显示未读数量</text>
+    <path d="M78 464L106 464" stroke="var(--wire)" stroke-width="1"/>
+    <circle cx="106" cy="464" r="2" fill="var(--wire)"/>
+    <text x="122" y="469" font-size="15" font-weight="600" fill="var(--ink)">活动</text>
+    <text x="238" y="469" font-size="14" fill="var(--muted)">Tab 5</text>
+    <path d="M78 508L106 508" stroke="var(--wire)" stroke-width="1"/>
+    <circle cx="106" cy="508" r="2" fill="var(--wire)"/>
+    <text x="122" y="513" font-size="15" font-weight="600" fill="var(--ink)">设置</text>
+    <text x="238" y="513" font-size="14" fill="var(--muted)">打开设置面板</text>
+    <path d="M78 551L106 551" stroke="var(--wire)" stroke-width="1"/>
+    <circle cx="106" cy="551" r="2" fill="var(--wire)"/>
+    <text x="122" y="556" font-size="15" font-weight="600" fill="var(--ink)">头像</text>
+    <text x="238" y="556" font-size="14" fill="var(--muted)">编辑个人资料</text>
+  </g>
+</svg>
