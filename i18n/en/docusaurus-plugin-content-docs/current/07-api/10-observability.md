@@ -16,7 +16,7 @@ Deployment owners can read the following observations using their existing insta
 | Recent tool calls belonging to the current user | `GET /api/runs/recent-calls` | Complete audit history or completion of a conversation turn |
 | Recorded tokens and cost for the current user | `GET /api/runs/usage/summary` | A final provider invoice or precise local daily accounting |
 
-These requests do not submit conversations or replay tools. Their scopes, observation times and aggregation rules differ; combining them does not prove completion of one request. Follow [request reconciliation](./04-conversations-and-runs.md#request-reconciliation) to correlate submissions and terminal events.
+The three GET requests in the table do not submit conversations or replay tools. They do not read provider request or response bodies or a complete audit history; do not use them to seek data you are not authorized to access. The POST compute-preparation retry at the end is a separate recovery operation, not an observation endpoint. Their scopes, observation times and aggregation rules differ; combining them does not prove completion of one request. Follow [request reconciliation](./04-conversations-and-runs.md#request-reconciliation) to correlate submissions and terminal events.
 
 ## Upstream network health {#network-health}
 
@@ -49,7 +49,7 @@ curl --silent --show-error \
 | `affectedProviders` | Optional provider ID array used with `scope: provider` |
 | `subcategory` | Optional `dns`, `tls`, `tcp_reset`, `refused`, `unreachable`, `timeout`, `stream_interrupted` for diagnosis |
 
-A connected Socket.IO connection only proves connectivity between your client and the instance, not from the instance to the internet. Do not treat `unknown` as offline; disabled monitoring may remain `unknown`. Observations may become stale without active requests, and `online` does not establish that every provider is available.
+A connected Socket.IO connection only proves connectivity between your client and the instance, not from the instance to the internet. Do not treat `unknown` as offline; disabled monitoring may remain `unknown`. Observations may become stale without active requests, and `online` does not establish that every provider is available. Some upstream paths record network success upon receiving HTTP response headers; subsequent protocol errors or interrupted streams do not establish successful inference.
 
 ### Combining snapshots and live events
 
@@ -137,14 +137,18 @@ curl --silent --show-error --get \
 }
 ```
 
-The example shows an empty aggregate without usage records. Each `byModel` item adds `provider` and `model`, each `byDate` item adds `date`, and each `byAgent` item adds `agentId`. All carry the same six aggregate fields as `total`.
+The example shows an empty aggregate without usage records, not proof that an actual account incurred no charges. Each `byModel` item adds `provider` and `model`, each `byDate` item adds `date`, and each `byAgent` item adds `agentId`. All carry the same six aggregate fields as `total`.
 
-- `inputTokens` excludes cached input; cache reads and writes have separate fields.
-- `queryCount` counts receipt queries with usage records, not Runs, all submissions or tool calls.
-- `costUsd` is the recorded dollar cost, not a guarantee of the provider's final charge. Missing usage records do not establish zero consumption.
+- `inputTokens` excludes cached input; cache reads and writes have separate fields. Released v10.0.228 aggregates existing receipt records; missing numeric fields are treated as zero, so this alone cannot establish actual cache hits or uncached input.
+- `queryCount` counts receipt queries with usage records, not Runs, all submissions, actual provider invocations or tool calls. Historical cumulative usage receipts may also be normalized into estimated per-turn deltas; older formats or missing lines can lead to undercounting. This is not a substitute for original itemized billing evidence.
+- `costUsd` is the recorded dollar cost, not a guarantee of the provider's final charge. Missing usage records do not establish zero consumption. Failure, interruption, a missing reply, or a zero query result does not by itself establish that no cost was incurred. For reconciliation, use the actual bill from the relevant provider or official cloud account.
 - `byDate` starts with UTC date buckets. A requested time zone maps each bucket using UTC midday instead of regrouping individual events; it is unsuitable for precise local daily accounting.
-- Filtered or fallback reads may cover at most the latest 1000 current-user Runs. Cleared Runs may retain usage. This is not an unlimited invoice history.
+- When the index is unavailable or cannot satisfy the filters, `GET /api/runs/usage/summary` falls back to scanning at most the latest 1000 current-user Runs before applying filters; this differs from the latest-100-Run fallback for `GET /api/runs/recent-calls` above. Cleared Runs may retain usage. This is not an unlimited invoice history. Clearing chat, deleting receipts or compute audits, and removing remote billing records are different operations; none substitutes for the others.
 - Responses may be cached for about 30 seconds. Reads do not issue model requests, but may trigger background index rebuilding on the service.
+
+To investigate whether a model request was sent, check corresponding evidence in the local compute audit you are authorized to access (the three GET endpoints here do not return these details). Released v10.0.228 can record whether MCP instructions were prepared, submitted to the underlying transport, and the response state on supported paths. Preparation does not mean transmission; transport submission does not establish that the provider received the request or that the model read it. Response headers alone do not establish complete content. Missing responses cannot determine whether the provider received a request. Check redaction, truncation and unknown coverage separately; a limited redaction marker does not prove that all data was redacted, so do not publish raw audits on this basis.
+
+Released v10.0.228 enables local compute request and response body auditing by default, disables raw stream chunks by default, and has a default 30-day retention. Refer to the current instance’s effective settings. Disabling body collection does not delete existing audit data; expired UTC-date shards are checked during new writes. This retention policy does not delete chats, all receipts, or remote provider records. These are local audit settings for the client or the associated running instance; they do not indicate that DesireCore Cloud inference servers retain content. DesireCore Cloud commits not to persist ordinary model-inference request or response content on its servers; required billing metadata is the exception. See [Data and Privacy FAQ](../06-faq/05-data-privacy.md) and [Model Protocol Proxy](./05-model-proxy.md).
 
 ## Runnable read example {#observe-example}
 
@@ -161,7 +165,7 @@ node observe.mjs recent-calls --limit 20
 node observe.mjs usage --agent-id your-agent-id --timezone UTC
 ```
 
-The example verifies the handshake, reads one endpoint and emits `{kind, instanceId, data}`. It does not poll, retry automatically or execute work based on observations. Configuration, tool names and usage can be private business data; keep output files private. The example rejects malformed dates, time zones and numbers before connecting; service compatibility behavior remains as described in the parameter tables above.
+The example verifies the handshake, reads one endpoint and emits `{kind, instanceId, data}`. These read commands do not poll, retry automatically or execute work based on observations. Run them only for a legitimate need with applicable instance authorization, keeping actual credentials protected. Configuration, tool names and usage can be private business data; keep output files private. The example rejects malformed dates, time zones and numbers before connecting; service compatibility behavior remains as described in the parameter tables above.
 
 ## Common errors
 
@@ -190,7 +194,7 @@ curl --silent --show-error --request POST \
   "${BASE_URL}/api/compute/preparation/retry"
 ```
 
-Success is `200 {"status":"ready"}`. An in-progress preparation is awaited; concurrent requests share the same attempt, and an already-ready preparation stays ready. A previous failed attempt may start one new attempt. Readiness does not prove upstream connectivity or complete an earlier conversation.
+Success is `200 {"status":"ready"}`. An in-progress preparation is awaited; concurrent requests share the same attempt, and an already-ready preparation stays ready. A previous failed attempt may start one new attempt. Readiness establishes only this preparation step, not upstream connectivity or completion of an earlier conversation. Do not treat this POST as a read-only query or actual model test.
 
 Unexpected parameters return `400 {"error":"COMPUTE_PREPARATION_RETRY_PARAMETERS_NOT_ALLOWED"}`. Preparation failure returns `503 {"error":"SERVICE_PREPARATION_FAILED"}`. Authentication and management-source failures can return `401` or `403 renderer_origin_required`.
 
