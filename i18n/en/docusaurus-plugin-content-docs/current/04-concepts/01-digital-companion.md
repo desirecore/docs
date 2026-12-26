@@ -6,7 +6,7 @@ keywords: [Digital Companion, Digital Companion, Agent, Agent, product philosoph
 
 # Digital Companion
 
-In DesireCore, a **digital companion** is an agent that can use saved preferences and tools to work on a task. For example, ask it to draft a weekly report from your team template, flag missing figures, and wait for your corrections.
+In DesireCore, a **digital companion** is an agent that can use work preferences, call authorized tools and follow up on tasks. For example, ask it to draft a weekly report using an approved team template, flag missing figures and wait for your corrections. The following uses the released v10.0.228 as an example.
 
 ## Working with an agent
 
@@ -14,24 +14,26 @@ In DesireCore, a **digital companion** is an agent that can use saved preference
 
 Specify the audience, length, and priorities. For example, “Write for the project lead. Start with the conclusion and put schedule risks on the first page.”
 
+First clarify whether the preference is only for this task or should be reused. Long-term retention requires actual write permission. Verbal agreement does not prove a write, and saving does not guarantee the preference will actually load in every turn. Preferences specific to working with you belong in your private relationship memory, not shared knowledge for all users.
+
 ### Step 2. Give examples
 
-You start teaching it to handle specific tasks. For example:
-- "When reviewing contracts, check breach clauses first"
-- "Use formal tone when writing emails to clients"
-- "For operations involving amounts over 100,000, you must ask me for confirmation"
+Use natural language to describe how you want it to handle tasks. For example:
+- "When reviewing contracts, check breach clauses first, then have legal counsel review."
+- "Use a formal tone when drafting emails to clients; do not send them yet."
+- "Under this internal agreement, pause and ask me to confirm operations over 100,000 yuan."
 
-Review the preferences and rules that were saved. Correct any errors and test the changes on a new task.
+The amount is an illustrative internal business agreement, not a built-in DesireCore approval threshold or authorization to execute. If you explicitly request long-term retention and permit writing, verify the actual location, content and applicable scope. See [Teaching Rules](../02-user-guide/03-teaching/03-teach-rules.md).
 
 ### Step 3. Review a trial run
 
-Try a familiar example first. Compare the output with your sample, point out changes, then check the saved rules and memories.
+Try an authorized, nonsensitive sample first, without external sending, payment or similar actions. Compare the output with the example and identify changes. If you want to reuse it long-term, verify whether a later task actually retrieves and follows the saved rules; check with a different sample instead of relying on an Agent's claim to have learned it. See [How Memory Works](../02-user-guide/07-memory/01-how-memory-works.md).
 
 ## How can I limit what an agent does?
 
-Set tool permissions and approval requirements for actions such as sending mail, making payments, or deleting files. Instructions in chat alone cannot enforce those limits.
+Set tool permissions and approval requirements for actions such as sending mail, making payments, or deleting files. Specify the actual files, services and actions allowed. Chat instructions or proposal confirmation cannot replace permission settings; approval does not mean an action has been executed or succeeded.
 
-Review the receipt and actual results. Recovery depends on available checkpoints. External actions such as sending an email may be irreversible.
+Inspect actual available receipts and results, distinguishing acceptance, start, completion and failure. A receipt does not automatically prove that an external recipient received a message or that a business action succeeded; verify the actual external result where necessary. Recovery depends on the coverage evidence of available checkpoints. External actions such as sending an email may be irreversible.
 
 ## Next Steps
 
