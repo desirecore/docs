@@ -87,7 +87,7 @@ Success means the team was restored; inspect remaining issues separately. Repeat
 
 Use the **Agent Service origin and instance credential**. The instance needs a connected Workflow Service, an existing exact definition owned by the authenticated user and an authorized Board/Task. The caller neither obtains nor supplies internal service credentials.
 
-Maximum request size: **16 KiB**. Only these five fields are accepted:
+Maximum request body size: **16 KiB** (UTF-8). JSON has at most 128 value nodes and a maximum depth of 8 (root depth is 0; objects, arrays and their individual values count as nodes, while field names do not count separately). Exceeding the body size limit returns `413`; exceeding the JSON structural limits returns `400 INVALID_REQUEST`. Only these five fields are accepted:
 
 | Field | Rule |
 |---|---|
