@@ -1,18 +1,18 @@
 ---
 title: Auto-Learning and Forgetting
-description: Learn how agents automatically learn from conversations, the memory forgetting mechanism, weight system, and how to control learning behavior.
+description: Understand conversation learning, knowledge validity, retrieval priority, and background organization, and learn how to verify and control memory.
 keywords: [auto-learning, forgetting mechanism, memory weight, foresight signals, user profile]
 ---
 
 # Auto-Learning and Forgetting
 
-DesireCore's memory system doesn't just remember—it also automatically learns and appropriately forgets, just like the human brain, retaining important experiences while letting outdated details naturally fade.
+DesireCore can save valuable information as memories and use or organize them later. Conversation archiving, knowledge expiry, background organization, and user deletion are different operations, not stages through which every memory must pass.
 
 ## How Agents Automatically Learn
 
 ### Conversation Reflection
 
-Agent learning occurs during the **Reflect** phase after each conversation ends. The system automatically analyzes conversation content and identifies the following valuable information:
+An agent can write information worth retaining into memory files during a conversation. When a topic completes, the system also evaluates whether it should become knowledge automatically. This considers explicit memory requests, important tasks or decisions, preferences, and important facts; a new knowledge file is not necessarily written after every conversation. Examples of information you can explicitly ask an agent to remember include:
 
 - Preferences you express ("I prefer concise reports")
 - Important facts ("Our company has 200 employees")
@@ -21,9 +21,11 @@ Agent learning occurs during the **Reflect** phase after each conversation ends.
 - Milestone events ("Product v3.0 officially launched")
 - Lessons learned ("Last deployment failed because we didn't test the rollback script")
 
+For information you need later, say "Remember this rule" and check the memory-write receipt or actual file. An answer saying "Remembered" does not prove the file was saved. You can also explicitly ask the agent not to write this information into long-term memory; this does not delete the existing chat history.
+
 ### Foresight Signals
 
-In addition to retrospective learning, agents also capture **Foresight Signals** from conversations—events that need attention in the future:
+When a topic completes, the system can also use a model to extract **Foresight Signals**:
 
 | Signal Type | Description | Example |
 |-------------|-------------|---------|
@@ -33,68 +35,64 @@ In addition to retrospective learning, agents also capture **Foresight Signals**
 | **risk** | Risk warning | "Supplier may delay delivery" |
 | **opportunity** | Opportunity lead | "Client mentioned new cooperation intention" |
 
-When the corresponding time approaches, the agent will proactively remind you—naturally integrated into the conversation, rather than mechanically listing items.
+Foresight extraction runs in the background and can return no result if the model or parsing fails. Active signals can be included in later conversation context. The system checks due dates and expiry, but this does not mean a separate scheduled notification was created or delivered.
 
 :::tip Control Reminders
-If a foresight signal isn't important to you, you can click "Ignore" to dismiss it, and the agent won't remind you about this matter again.
+If you need a reminder at a particular time, create an explicit [scheduled task](../08-automation/03-scheduled-tasks.md) and check its actual state and trigger records. Do not rely on conversation foresight alone.
 :::
 
 ## Forgetting Mechanism
 
 ### Why Forgetting is Needed
 
-If agents remembered everything forever, problems would quickly arise:
+Distinguish information not loaded into the current round, information no longer effective, and files that were actually deleted:
 
-- **Information Overload**: Too many memories slow down retrieval and worsen results
-- **Outdated Information Interference**: Technical decisions from three months ago may have been overturned
-- **Storage Bloat**: Unlimited memory growth consumes significant space
-
-Therefore, DesireCore designed a natural forgetting mechanism that mimics the human brain.
+- **Information Overload**: The current context budget cannot include all historical information.
+- **Outdated Information Interference**: Technical decisions from three months ago may have been overturned.
+- **Misuse of Historical Knowledge**: Old information can still be useful for audit, but should not be treated as a current fact.
 
 ### Memory Lifecycle
 
-Each memory goes through the following stages:
+These are the main storage stages of **conversation topics**, not an automatic deletion chain for every knowledge memory:
 
 ```mermaid
 flowchart LR
-    accTitle: Five stages of memory
-    A["Active"]:::accent --> B["Recent"]:::info
-    B --> C["Archived"]
-    C --> E["Compressed"]
-    E --> F["Pruned"]:::caution
+    accTitle: Three storage stages for conversation topics
+    A["In progress<br/>Active"]:::accent --> B["Completed<br/>Recent"]:::info
+    B --> C["Historical archive"]
 ```
 
-| Stage | Description | What You Can See |
+| Stage | Description | What this round may use |
 |-------|-------------|------------------|
-| **Active** | Memories related to current topics | Full content |
-| **Recent** | Recently used memories | Summary visible |
-| **Archived** | Memories not used for a while | Only visible through active search |
-| **Compressed** | Already compressed memories | Only key summary retained |
-| **Pruned** | Physically deleted | Only recoverable from version history |
+| **Active** | Conversation topics in progress | Current conversation within context rules and budget |
+| **Recent** | Recently completed topics | Summaries or content loaded on demand |
+| **Archived** | Historical topics organized by time | Historical indexes and on-demand retrieval |
+
+Knowledge memories have their own validity and organization states. Archiving a conversation topic does not imply that its related knowledge files are deleted.
 
 ### When Forgetting Occurs
 
-Forgetting doesn't happen arbitrarily. The system triggers memory compression in three situations:
+Understand these situations separately:
 
-1. **Storage Over Budget** — Total memory exceeds the set limit
-2. **Memory Too Old** — A memory hasn't been referenced for a long time, and there are enough similar memories
-3. **Manual Organization** — You actively click the "Organize Memory" button
+1. **Conversation Archiving** — When automatic archiving is enabled, older topics beyond the recent-topic count limit can move to the archive. This is not physical deletion of knowledge files.
+2. **Knowledge No Longer Effective** — Validity changes, replacement by a new rule, or a conflict found during organization can affect what is retrieved now. Historical originals may still exist.
+3. **Explicit Deletion** — Confirming "Forget this memory" in the memory library deletes the corresponding knowledge file and decisions derived from it, rather than merely archiving it on expiry.
 
 ### Auto Dream memory consolidation
 
-Auto Dream groups related memories in the background. For instance, feedback on tone from several chats can become a single style preference. Check version history for details.
+Auto Dream is not a mandatory stage after conversation archiving. It refines and organizes knowledge files in the background. Feedback about writing style may become a usable preference. Review the sources and change records to check whether the result matches your intent.
 
 ```mermaid
-flowchart LR
-    accTitle: Memory lifecycle with Auto Dream
-    A["Active"]:::accent --> B["Recent"]:::info
-    B --> C["Archived"]
-    C --> D["Dream<br/>Consolidation"]:::special
-    D --> E["Compressed"]
-    E --> F["Pruned"]:::caution
+flowchart TD
+    accTitle: Knowledge organization and validity are not a deletion chain
+    A["Original knowledge files"]:::accent --> B["Refine or organize"]:::special
+    B --> C["Evaluate validity and decisions"]
+    C --> D["Current"]:::info
+    C --> E["Expired, future or superseded"]:::caution
+    C --> F["Duplicate, conflict or combined"]
 ```
 
-The Dream stage occurs between Archive and Compress: the system scans archived memories for related content, merging multiple scattered memories into a single piece of structured knowledge, preserving core semantics while significantly reducing storage.
+Organization states affect retrieval, but do not imply lossless consolidation of every detail or deletion of source files. In Settings, use "Preview changes," inspect the suggestions and their sources, and decide whether to "Apply". Review available undo operations in Changes for applied organization; undoing a batch cannot restore a deleted knowledge file.
 
 :::tip Deep Dive
 Want to understand the full mechanism of Auto Dream? Read the concept document [Auto Dream: Memory Consolidation](../../concepts/auto-dream).
@@ -102,51 +100,39 @@ Want to understand the full mechanism of Auto Dream? Read the concept document [
 
 ### Never-Forget Protection
 
-The following memories are protected and won't be automatically forgotten:
-
-- Memories you manually **Pin**
-- High-confidence objective facts
-- Relationship milestone events
-- Memories retrieved within the last 30 days (temporary protection)
-- High-severity lessons learned (automatically protected for 1 year)
+For important information, explicitly ask the agent to remember it in the long term and to store suitable entries in the designated `pinned/` directory. This gives entries a retrieval-ranking boost, but validity, access scope, and budgets still apply. It is not a guarantee of perpetual loading, indefinite preservation, or protection against deletion. For important rules, check the original file, validity, and actual retrieval.
 
 ## Memory Weights
 
-Each memory has an **importance weight** that affects its priority for retrieval and retention:
+Memory files can record type, confidence, importance, and access count. Actual knowledge retrieval first evaluates applicability, then ranks by query and path scores, within item limits and a token budget. Do not treat a memory's type as a fixed retrieval score or an automatic retention period.
 
-| Memory Type | Base Weight | Description |
-|-------------|-------------|-------------|
-| milestone | 0.9 | Milestone events are most important |
-| decision | 0.8 | Key decisions aren't easily forgotten |
-| commitment | 0.7 | Commitments and agreements need to be kept |
-| lesson | 0.7 | Lessons learned have long-term value |
-| preference | 0.6 | Preference habits continuously affect behavior |
-| fact | 0.5 | General facts may become outdated |
-
-Weights dynamically adjust over time and with usage frequency—frequently referenced memories see their weights increase, while long-unused memories see their weights decrease.
+| Factor | Actual role | How to understand it |
+|---------|---------|------|
+| Validity | Affects whether knowledge is current | Expired facts should not be treated as current evidence |
+| Organization decisions | Affect duplicate, replacement, or conflict states | Inspect the originals and sources when needed |
+| Query match | Affects candidate ranking | Search using a concrete question |
+| `pinned/` path | Gives knowledge entries a retrieval boost | Does not guarantee loading |
+| Count and budget | Limit injection in the current round | Omission from context does not mean deletion |
+| Type and importance | Describe information and inform deposit decisions | Not a fixed long- or short-term retention weight |
 
 ## User Profile
 
-On top of memory, the system also maintains a **User Profile**—a comprehensive cognition automatically extracted and evolved from all your interactions:
+The user Profile is a separate file of objective information reusable across agents for the same user, such as a stated profession, domain, or stable background. Personal preferences and collaboration details that may change should be saved within their actual applicable scope, not all in the profile.
 
-- **Explicit Information**: Profession, field, preferences you actively share
-- **Implicit Traits**: Communication style, decision patterns inferred by the system
-- **Preference Records**: Code style, document format, feedback methods
-
-The user profile automatically updates after a certain number of topics, with new interaction experiences incrementally merged into the existing profile.
+You can ask an agent to correct known facts and check the profile or memory file it wrote. Completing a certain number of topics does not prove the profile was updated. Do not treat inferred subjective feelings as objective facts.
 
 ## Controlling Learning Behavior
 
-You can control agent learning through the following methods:
+Open the agent's Working Memory view to inspect Shared or Private memories. Different operations have different scopes:
 
 | What You Want to Do | How to Operate |
 |---------------------|----------------|
-| Prevent a memory from being recorded | Click "Reject" during memory review |
-| Delete an already recorded memory | Find and delete it in memory management |
-| Protect important memories from being forgotten | Mark the memory as "Pin" |
-| Manually trigger memory organization | Click "Organize Memory" in memory management |
-| Restore memories from archive | Search archived memories and click "Restore" |
+| Avoid writing this information to long-term memory | Explicitly say not to remember it and check any memory-write result; this does not delete chats |
+| Delete a knowledge file | Expand the current memory record, choose "Forget this memory," and check the confirmation |
+| Give important memory higher retrieval priority | Explicitly ask the agent to remember it in the long term and verify the `pinned/` source file; permanent protection is not guaranteed |
+| Organize manually or control background organization | In Settings, check "Background refinement" and "Organize after writes"; use "Preview changes" for manual review |
+| Inspect old knowledge or undo organization | Use All, Files, or View by date; in Changes check the available "Undo batch" operation |
 
 :::warning Memory and Privacy
-Agents only remember information relevant to their function. You can review and delete any memory at any time. Memory data is stored on your local device and won't be uploaded to the cloud.
+Knowledge files are stored within their memory scope. Background organization sends the selected scope's knowledge files to the selected model; chat transcripts are not its input. Other conversation or summarization requests may send their relevant content to a model. Deleting a knowledge file does not erase chats, other files, or repository history, and undoing an organization batch cannot restore that file. To remove information more comprehensively, inspect these storage locations separately.
 :::
