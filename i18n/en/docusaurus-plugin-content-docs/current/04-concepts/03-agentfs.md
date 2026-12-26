@@ -1,6 +1,6 @@
 ---
 title: AgentFS Filesystem
-description: Understanding AgentFS — each agent's "home" where all capabilities, memories, and rules exist as files
+description: Understanding AgentFS — file-based agent assets, instance data roots and version boundaries
 keywords: [AgentFS, filesystem, data storage, Git, agent repository]
 ---
 
@@ -12,11 +12,9 @@ keywords: [AgentFS, filesystem, data storage, Git, agent repository]
 
 ## AgentFS is Like Each Agent's "Home"
 
-If DesireCore is like a community, then AgentFS is each agent's "home" in that community. This home contains its personal profile, work manual, skill certificates, memory logs, and archived receipts from every job.
+If DesireCore is like a community, AgentFS is the way it organizes agent and user assets as files. Each agent's "home" stores its persona, principles, standing instructions, shared memory and skill definitions. User-specific material and execution records are stored separately.
 
-You might ask: why not use a database to store all this?
-
-The answer is simple: **files are the most transparent form of data**. You can directly open files to see everything about the agent — its personality, the rules it learned, the things it remembers. No SQL queries needed, no specialized database management tools.
+For example, after cultivating a contract-review agent, you can inspect its saved review rules, instructions and notes as ordinary text. File-based assets are easy to inspect, compare and back up, but not every runtime state, credential, external service or deliverable lives in the agent repository. Actual reading, writing, invocation and sharing still depend on authorization.
 
 ## Design Inspiration
 
@@ -26,51 +24,63 @@ AgentFS's design is inspired by the Linux operating system's file structure:
 |------------------|---------|---------|
 | `/usr/share/app/` | `agents/<id>/` | Application core, shareable |
 | `/home/user/` | `users/<user_id>/` | User private data |
-| `/var/run/` | `runs/` | Runtime temporary files |
+| `/var/run/` | `runs/` | Execution records (persisted, not just disposable temporary files) |
 | `/var/cache/` | `cache/` | Rebuildable cache |
 | `/var/log/` | `logs/` | Log records |
 
 ## Overall Directory Structure
 
+The following is an illustrative structure for released v10.0.228, not a requirement that every directory or file exist. The standard DesireCore edition defaults to `~/.desirecore`; other editions and custom, development, test or hosted instances may use different roots. Use the actual data root of the running instance, not the standard edition's path for another instance.
+
 ```
-~/.desirecore/
-├── config/                     # Global configuration (your personal settings)
-│
-├── agents/                     # All agents' "homes"
-│   └── <agent_id>/
-│       ├── agent.json          # ID card: basic info and configuration
-│       ├── persona.md          # Personality profile: communication style, decision preferences
-│       ├── principles.md       # Behavioral guidelines: rules, forbidden zones, baselines
-│       ├── instructions.md     # Optional standing responsibilities, strategies, and delivery standards
-│       ├── memory/             # Memory bank: facts and experiences it remembers
-│       ├── skills/             # Skill packages: various skills it has learned
-│       ├── workflows/          # Workflows: execution plans for complex tasks
-│       ├── tools/              # Toolbox: external tools it can use
-│       ├── heartbeat/          # Heartbeat: content it actively monitors
-│       ├── resources/          # Reference materials: documents, knowledge bases
-│       ├── assets/             # Static resources: images, templates
-│       └── .git/               # Version control
-│
-├── users/                      # User-specific data
+<actual-instance-data-root>/
+├── config/                     # Instance configuration and protected credentials
+├── agents/
+│   └── <agent_id>/              # Agent asset directory
+│       ├── agent.json          # Identity and runtime configuration
+│       ├── persona.md          # Persona
+│       ├── principles.md       # Behavioral principles
+│       ├── instructions.md     # Optional standing instructions
+│       ├── memory/             # Shared agent memory
+│       ├── skills/             # Bundled or agent-scoped skills
+│       ├── workflows/          # Workflows
+│       ├── tools/              # Tool definitions
+│       ├── heartbeat/          # Heartbeat checklist
+│       ├── schedules/          # This instance's schedules
+│       ├── schedule-templates/ # Distributable schedule templates
+│       ├── resources/          # Reference material
+│       ├── assets/             # Static assets
+│       └── .git/               # After successful Git initialization
+├── users/
 │   └── <user_id>/
-│       ├── profile.md          # Your personal profile
-│       ├── preferences.md      # Your preference settings
-│       └── agents/             # Your "relationship" with each agent
+│       ├── profile.md          # User profile
+│       ├── preferences.md      # User preferences
+│       ├── privacy.md          # User privacy rules
+│       ├── prompt.md           # User global prompt
+│       └── agents/
 │           └── <agent_id>/
-│               ├── relationship.md  # Interaction records and relationship
-│               ├── memory/          # Exclusive memories with this agent
-│               └── preferences/     # Your exclusive settings for this agent
-│
-├── runs/                       # Execution records (temporary)
-├── cache/                      # Cache (rebuildable)
+│               ├── relationship.md # Relationship agreement
+│               ├── memory/      # User-agent private memory
+│               └── preferences/ # User-specific settings
+├── skills/                     # Global skills
+├── teams/                      # Team settings and shared material
+├── runs/
+│   └── <run_id>/
+│       ├── meta.json           # Conversation metadata
+│       ├── messages.jsonl       # Persisted message history
+│       └── receipts/            # Receipts and tool invocation records
+├── state/                      # Runtime and scheduling state
+├── cache/                      # Cache and indexes
 └── logs/                       # Logs
 ```
+
+**A work directory is not the AgentFS asset directory.** When you choose a project folder for a task, the actual reads and writes still depend on that work directory, granted file scope and tool permissions. Project files do not automatically enter the agent's repository just because the task was assigned to that agent.
 
 ## Core Directory Analysis
 
 ### agents/ — Agent Core
 
-This is where the agent's "soul" resides. Each agent is a Git repository containing:
+This stores the agent's definition and shared assets. Creating an agent also attempts Git initialization; if files are created but Git initialization fails, the agent may still exist and work. Check the repository's actual status before relying on version management. Common files include:
 
 | File/Directory | Purpose | Analogy |
 |----------------|---------|---------|
@@ -78,46 +88,48 @@ This is where the agent's "soul" resides. Each agent is a Git repository contain
 | `persona.md` | Personality, tone, decision preferences | Character traits |
 | `principles.md` | Behavioral guidelines, red lines, baselines | Professional ethics |
 | `instructions.md` | Optional stable responsibilities, work strategies, and delivery standards | Working agreement |
-| `memory/` | Accumulated knowledge and experience | Long-term memory |
-| `skills/` | Various learned skills | Skill certificates |
-| `tools/` | External tools it can use | Toolbox |
+| `memory/` | Agent-level shared knowledge and experience | Shared memory |
+| `skills/` | Bundled or marketplace-managed scoped skills, with different version ownership | Skill packages |
+| `tools/` | Tool definitions, not proof of installation or execution authorization | Toolbox |
 
 ### users/ — User Private Data
 
-Your personal data is stored completely independently, strictly isolated from the agent core. Even if you use the same agent, your data won't be mixed with others.
+User profiles, preferences and private memory with an individual agent are stored under user and agent ownership, separately from agent shared memory. When several people use the same agent, changes to its shared definitions and memory may affect others. Do not write private material into shared directories. Separate directories do not mean all content stays offline; for online models and connected services, see [Data and Privacy](../06-faq/05-data-privacy.md).
 
 ### runs/ — Execution Records
 
-Detailed process of each task execution, including receipts, session records, etc. This is the data source for "post-hoc auditing."
+Execution records are stored by Run under `runs/` in the actual data root. Conversation metadata, message history, receipts and tool invocation events have separate files for restoring conversations and later inspection. These are not the agent repository's commit history or ordinary temporary files that can be deleted indiscriminately; clearing them may lose history and associated evidence. `cache/runs-index/` is a derived index that can be rebuilt from remaining run records, not a substitute for those originals.
 
 ## Why Filesystem Instead of Database
 
-| Feature | Filesystem | Database |
+This compares two common ways to store agent definitions. It does not mean the product has no need for indexes or other services.
+
+| Feature | AgentFS File-Based Assets | Database Approach |
 |---------|-----------|----------|
-| **Transparency** | Open files directly to view | Requires query tools |
-| **Version Control** | Native Git support | Requires additional solution |
-| **Portability** | Copy folder to migrate | Requires export/import |
-| **Auditability** | Every modification has Git record | Requires audit logs |
-| **AI-Friendly** | AI reads/writes files directly | Requires API adaptation |
-| **Offline Available** | Local files always available | May depend on services |
+| **Transparency** | Inspect text files when authorized | Typically use query tools or an app interface |
+| **Version Control** | Compare history for files committed to Git | Requires a corresponding versioning solution |
+| **Portability** | Use export or migration and verify the copied scope | Requires an appropriate export or migration route |
+| **Auditability** | Compare recorded Git versions and inspect run receipts and audit records | Can combine change history and audit logs |
+| **AI-Friendly** | Use authorized file tools | Use authorized queries or APIs |
+| **Offline Available** | Existing local files may be readable; connected features are separate | Depends on deployment and connectivity |
 
 ## Benefits of File-Driven Architecture
 
 ### 1. Agents Can "Modify Themselves"
 
-Because everything is files, agents can directly read and write their own files to learn and evolve. For example, behavioral boundaries belong in `principles.md`, agent-specific stable responsibilities in `instructions.md`, and detailed methods in skills. Personal preferences stay in the user scope. This is much simpler than operating a database through APIs.
+An agent can update its own definitions or memories within allowed tools, scope and approvals. Behavioral boundaries belong in `principles.md`, agent-specific stable responsibilities in `instructions.md`, and detailed methods in skills. Personal preferences stay in the user scope. Editing content does not itself enlarge tool permissions.
 
 ### 2. Humans Can Easily Review
 
-All changes are file diffs. You can review the agent's every "learning outcome" like reviewing code. What was deleted, what was added — clear at a glance.
+For Git-managed files, compare recorded versions and working-tree changes. An ordinary file-tool write does not necessarily create an immediate commit. The platform can collect eligible changes according to ownership rules at applicable startup or idle-update opportunities; unknown untracked files are not automatically committed. When changes are uncommitted, conflicts exist or initialization fails, check repository status and actual files instead of treating a write receipt as a Git commit receipt.
 
 ### 3. Distributable Like Software
 
-The agent core is a Git repository — can be cloned, forked, published to marketplace. The agent you cultivated well can be shared with others.
+Agent assets can be distributed using features such as clone, fork, export or marketplace publishing, but verify each operation's scope. User-private memory, instance authorization and active schedules are not default repository publication assets. Untracked instance schedules and marketplace-managed scoped skills are excluded according to ownership rules; previously tracked content still needs review. Schedule templates are declarations that recipients enable in their own instance under their authorization. Distribution does not restore all history and connections on another device.
 
 ### 4. Natural Rollback Support
 
-Made a mistake? `git revert` and it's back. Not satisfied with recent "evolution"? Roll back to the previous version.
+If a definition change is unsuitable, check the working tree and version history, confirm a recoverable version exists for the target files and use the appropriate version operation. Version recovery, conversation checkpoints, and backup or migration are different mechanisms with different scopes. Material without recoverable history may not be restored, and messages sent or external actions already performed are not undone by a local version rollback.
 
 ## Tiered Loading
 
@@ -129,7 +141,7 @@ Persona, principles, and layered team prompts can use L0/L1/L2 to control loadin
 | **L1** | Core info + applicable scenarios | Low | Planning and decision-making |
 | **L2** | Complete content | On-demand | Actual execution |
 
-`instructions.md` uses ordinary Markdown without L0/L1/L2 parsing. When allowed, it loads in full without summarization or truncation; detailed procedures belong in skills. See the [standing instructions format](../05-more/06-file-formats.md) for content ownership and update behavior.
+`instructions.md` uses ordinary Markdown without L0/L1/L2 parsing. When allowed, it enters the corresponding context in full without summarization or truncation. New input, explicit continuation or resume reads updated standing instructions when admitted; a turn already admitted retains its original snapshot. Detailed procedures belong in skills. See the [standing instructions format](../05-more/06-file-formats.md) for content ownership and update behavior.
 
 ## Next Steps
 
