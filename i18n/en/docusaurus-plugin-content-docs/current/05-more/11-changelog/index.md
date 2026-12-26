@@ -14,6 +14,7 @@ This page records important changes in each version of DesireCore.
 
 | Version | Date | Summary |
 |---------|------|---------|
+| [v10.0.226](./v10.0.226) | 2026-12-23 | Goal progress display, independent speech recognition settings, on-demand plugin resources, and agent tools from plugins; 4 fixes and 5 improvements. |
 | [v10.0.225](./v10.0.225) | 2026-12-23 | Local and real-time speech、Working-memory consolidation and recall、Background... |
 | [v10.0.224](./v10.0.224) | 2026-12-21 | Local speech recognition and synthesis、Working-memory consolidation and tempo... |
 | [v10.0.223](./v10.0.223) | 2026-12-17 | External A2A onboarding, existing agent registration, optional native real-time voice and SIP, Beta media generation profiles |
