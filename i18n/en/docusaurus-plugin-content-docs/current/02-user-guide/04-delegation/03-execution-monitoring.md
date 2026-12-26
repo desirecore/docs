@@ -10,34 +10,38 @@ keywords: [execution, monitoring, deterministic step, adaptive step, pause, resu
 `v10.0.178+` (floating task board).
 :::
 
-After the plan is written, the agent follows your natural-language direction to continue, pause, or revise execution. You can monitor progress and intervene at any time; there is no blanket plan-approval state to operate first. For long-running work, DesireCore uses the floating task board when responsibility, blockers, cross-agent coordination, or durable progress visibility genuinely need tracking.
+Use natural language to direct the agent to continue, pause, or revise execution; an existing plan can also be adjusted as work proceeds. You can monitor progress and intervene at any time; there is no blanket plan-approval state to operate first. For long-running work, DesireCore uses the floating task board when responsibility, blockers, cross-agent coordination, or durable progress visibility genuinely need tracking.
 
 ## Real-Time Display of Execution Process
 
-When a task is executing, you will see a real-time updated progress panel:
+When the current conversation has a task list, you can see task-state updates in the chat. The contract review below illustrates how to read stage progress. **It is an illustration, not an actual UI screenshot.** Elapsed time, estimated time remaining, and the controls in the illustration are not guaranteed parts of every run.
 
-![A procurement contract review is 60% complete. The agent is analyzing clauses 12–15 and has flagged a short payment period.](/img/user-guide/delegation/execution-monitoring-en.svg)
+![Illustration of contract review stage progress](/img/user-guide/delegation/execution-monitoring-en.svg)
 
 ### Step Status Indicators
 
-| Status | Icon | Meaning |
-|--------|------|---------|
-| Pending | 🔹 | Task created but not started |
-| Waiting | ⏳ | Queued (waiting on a dependency or an earlier step to finish) |
-| In Progress | 🔄 | Currently processing |
-| Completed | ✅ | Step executed successfully |
-| Needs Confirmation | 🚪 | Human Gate, waiting for your confirmation |
-| Warning | ⚠️ | Execution successful but problem found |
-| Failed | ❌ | Execution failed |
-| Discarded | 🗑️ | Task soft-deleted (still visible in the audit log) |
+The conversation's **Tasks** panel shows task states, not a combined list of approvals, risks, and background execution states.
+
+| Status | Meaning |
+|--------|---------|
+| Backlog | Recorded but not yet open for execution |
+| To do (may be awaiting claim on the full board) | Waiting for the owner to start processing |
+| In progress | The task has entered its processing state; check its actual run |
+| Blocked | A dependency is unmet or a blocker is recorded |
+| In review | Results have been submitted and are awaiting review or acceptance |
+| Completed | The task is marked completed under its rules |
+| Failed | A failure has been recorded |
+| Canceled / Deleted | Canceled or soft-deleted; this does not mean the corresponding background run has stopped |
+
+Check Human Gate, tool approvals, and risk notices separately. These do not mean that results have been submitted or accepted.
 
 ## Task List (Transparent Progress)
 
-A task list is not a state machine for the Plan, and it does not mechanically duplicate every Plan step. The agent creates task items only when work needs explicit ownership, blocker tracking, cross-agent coordination, or durable visibility of key progress. Simple sequencing remains in the Plan file. You can still ask “where are we?” or “what’s left?” at any time.
+A task list is not a state machine for the Plan, and it does not mechanically duplicate every Plan step. The agent creates task items only when work needs explicit ownership, blocker tracking, cross-agent coordination, or durable visibility of key progress. When a plan exists, simple sequences can still be tracked in the Plan file. You can still ask “where are we?” or “what’s left?” at any time.
 
 ### What the Task List Looks Like
 
-Each task has a clear title, status, and links to related context:
+Expand the task list to see the task title, status, and assignee. Click a task or **Open full board** for details such as dependencies, acceptance criteria, and activity. The contract review below is a text example, not a field-by-field copy of the floating panel:
 
 ```
 📋 Task List (agent "Contract Review Assistant")
@@ -63,38 +67,52 @@ Each task has a clear title, status, and links to related context:
 
 ### What task states mean
 
-| State | Meaning | What you can do |
-|---|---|---|
-| Not started | Work has not begun | Check the assignee and prerequisites |
-| In progress | Work is underway | Inspect the latest update and saved outputs |
-| Blocked | Input, permission, or a prerequisite is missing | Read the reason and provide what is needed |
-| Awaiting confirmation | Output has been submitted for acceptance | Open the output, accept it, or request changes |
-| Completed | The task has completed under its rules | Check the final deliverables |
-| Failed | Execution did not finish successfully | Inspect the error and saved outputs before retrying |
+When looking at the current task on the Global Task Board, distinguish these facts before deciding what to do:
 
-The agent and task board maintain these states; they do not report every background command in real time. If updates stop, ask for progress or check Task Manager to see whether execution is still running.
+| What you see | What it confirms | What you can do |
+|---|---|---|
+| Assigned, still To do / awaiting claim | An owner is designated, but there is no claim showing the start of work | Check the assignee, prerequisites, and notification |
+| Not notified | The assignment, review, or rework notification did not reach its intended recipient | Read the reason; notify again or change the owner if permitted |
+| Run ended, not submitted | The run associated with the active claim has confirmed termination but the result has not been submitted | Check saved outputs and why the run ended. Resume in the original conversation only if it is marked resumable; otherwise use available actions to release the claim, restart, or hand over |
+| Needs a reviewer / In peer review | A reviewer must be assigned, or the task is at the peer-review stage | Check the reviewer and review records; do not infer acceptance or rejection before a review decision |
+| Awaiting your acceptance | A result is waiting for your acceptance | Open the submission, compare it with the criteria, accept it or request changes |
+| Completed | The task has completed under its rules | Check the deliverable; a self-reported completion in a conversation is not human acceptance |
+
+Task states do not report every background command in real time. When evidence of a run is missing (for example, there is no claim or its termination is unknown), don't infer success, failure, or termination from the task text or from an idle agent. If updates stop, inspect the task details and the run in Task Manager.
 
 ### Task Dependencies
 
-A task can declare "you must finish X before me". For example, "run database migration" depends on "backup complete"—if the dependency hasn't finished, the agent won't start the dependent step, preventing out-of-order execution.
+A task can declare a prerequisite, such as completing a backup before migrating a database. The task board records prerequisite waiting and checks execution conditions under the applicable task rules; verify that the prerequisite result actually meets the business requirement.
 
-Dependencies appear in the list as "depends on #X" so you can see the full task graph at a glance.
+Open a task to inspect its recorded dependencies; the Global Task Board may indicate **Waiting on predecessor**. Don't infer that a prerequisite is recorded or satisfied from the sequence described in the chat alone.
 
 ### Deviations from the Plan Reflect in the List
 
-If the agent needs to adjust steps mid-flight, it will:
+If the agent needs to adjust steps during execution, you can ask it to:
 
 1. Proactively tell you "I'm going to deviate from the original plan, because X"
 2. Incorporate your feedback through natural conversation; wait only when you explicitly require confirmation, otherwise update the relevant task items
 3. Append the deviation log to the `## Execution Notes` section at the end of the plan file
 
-This way, looking at the plan file + task list later gives you a complete reconstruction of "what actually happened".
+The plan file and task list help you review the adjustments. Check actual runs, receipts, and saved outputs to confirm what happened and whether it succeeded.
 
 ### The current conversation and the Global Task Board
 
 The conversation task list helps track current work. For work across conversations or multiple agents, open Global Task Board from the left navigation and browse by board or assignee. Board permissions determine which tasks can be viewed or changed; team members also follow assignment and review rules.
 
 Registering a task does not start execution. See [Long-running tasks](./07-long-running-tasks.md) for the full sequence.
+
+## Floating Task Board
+
+When a conversation has an available task list, the floating task board appears in the chat. In the collapsed view, you can see the number of completed tasks / total tasks and the current in-progress item. Expand to see titles, states, assignees, and high-priority markers; open the full board for dependencies, timestamps, submissions, and exception reasons.
+
+For example, 2 / 4 means that two of four recorded tasks are marked completed, not that half of the total time has elapsed. In the Global Task Board, a separately reported 2 / 4 steps is the agent's estimate of progress within a current task; only progress associated with the current execution responsibility is shown. Check the reporting time rather than treating it as acceptance or a time-remaining estimate. A confirmed ended run may show the step where it stopped; this does not automatically mean the task has failed.
+
+The panel can withdraw once all tasks are finished; the conversation entry can still open the full board to review the tasks.
+
+:::tip Difference from workflow cards
+The workflow panel shows workflow nodes and runs; the task board records the responsibility, state, and acceptance of business tasks. They do not necessarily map one-to-one.
+:::
 
 ## Deterministic Steps vs. Adaptive Steps
 
@@ -104,7 +122,7 @@ Execution steps may follow defined rules or involve AI judgment. Check the step 
 
 - **Characteristics**: Clear rules, certain results
 - **Execution Method**: Executed precisely like a program
-- **Predictability**: Execute 100 times, 100 times same result
+- **Predictability**: Results are normally reproducible when rules, input, and execution environment are the same
 - **Examples**: Check if value exceeds threshold, extract specific fields, format conversion
 
 ```
@@ -154,7 +172,7 @@ When the agent encounters problems, it takes different handling approaches based
 
 ### Automatic Retry
 
-For temporary errors like network timeouts, the agent automatically retries:
+For temporary errors such as network timeouts, a tool or agent may retry under its applicable retry policy. Not every failure is automatically retried; the count below is an example:
 
 ```
 ⚠️ Step 4 execution failed: File read timeout
@@ -192,7 +210,7 @@ Agent: "Received, I will add confidentiality period check in subsequent steps.
 
 ## Approval and Waiting in Delegated Tasks
 
-A child Agent may request approval while executing a command or tool. DesireCore displays the request and final decision in the child conversation and **mirrors both into the parent Agent conversation that started the delegation**. Notifications also prefer the parent conversation, so you do not need to switch panels just to approve the child operation.
+Execution approval decides whether an operation may proceed; task acceptance checks the deliverable. These are not the same state. A child Agent may request approval while executing a command or tool. DesireCore displays the request and final decision in the child conversation and **mirrors both into the parent Agent conversation that started the delegation**. Notifications also prefer the parent conversation, so you do not need to switch panels just to approve the child operation.
 
 | Approval mode | Waiting behavior during delegation |
 |---|---|
