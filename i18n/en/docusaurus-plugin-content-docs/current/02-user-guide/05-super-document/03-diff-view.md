@@ -1,100 +1,98 @@
 ---
 title: Diff Visualization
-description: Learn how Super Document's Diff view displays AI modifications—color coding, view modes, and navigation tips.
+description: Use Super Document's document review to inspect changes, read diff colors, and locate their source.
 keywords: [Diff View, Modification Comparison, Visualization, Change Tracking]
 ---
 
 # Diff Visualization
 
-Super Document's Diff view lets you clearly see what the Agent has modified. Every addition, deletion, and replacement is marked with colors, as intuitive as code diffs.
+Super Document's Diff view helps you understand what changed in a particular document operation, such as a revised contract amount or deadline.
+
+:::info Applicable version
+This guide describes released v10.0.228. The document editor and the independent document review workbench are separate. In-place review interactions from older versions may no longer apply.
+:::
 
 ## What is Diff View
 
-When the Agent modifies your document, Super Document doesn't directly replace the original text. Instead, it shows a comparison between before and after in Diff (difference) format. This allows you to:
+After an Agent modifies a document, its change record and before/after differences may be retained. File content may already have been written; it does not necessarily wait for your confirmation. Select **View review** at the top of the Super Document editor to open the **Document review** workbench.
 
-- Precisely see what content was changed
-- Understand the scope and impact of modifications
-- Decide item by item whether to accept
+You can:
+
+- Verify the target document path and select an actual record from **Change history**.
+- If a diff is available, inspect the added and removed lines and context; if no line-level diff is available, open the file to inspect its current content.
+- Select **Confirm this change** when you need to mark it reviewed. That records review status; it does not reapply or modify the file.
+- If you need to undo the actual modification and **Revert in the source turn** is available, go to the source turn to handle it. This is not accepting or rejecting unwritten patches directly in the document editor. Verify the actual file after returning to it.
+
+:::info While the Agent is writing
+Viewing a historical record does not establish that the current modification has finished. Wait for writing to finish and check the source record before using available revert operations. If the Agent cannot be confirmed stopped, a revert request does not mean the file was reverted.
+:::
 
 ## Color Coding Meanings
 
-Diff view uses four colors to distinguish different types of changes:
+An available line-level diff typically shows old and new lines and locating context:
 
 | Change Type | Color | Marking Method | Meaning |
 |---|---|---|---|
-| **Deletion** | Red | Red background + red vertical line on left | This content was removed |
-| **Addition** | Green | Green background + green vertical line on left | This is newly added content |
-| **Replacement** | Red + Green combo | Red first then green, gradient transition | Original content replaced with new content |
-| **Movement** | Blue | Blue background + arrow indicator | Content position has changed |
+| **Deletion** | Red | `-` prefix and red highlighting | Old content removed in the record |
+| **Addition** | Green | `+` prefix and green highlighting | New content added in the record |
+| **Replacement** | Red + green | Old line removed, new line added; text may be further highlighted | Compare before/after to understand the replacement |
+| **Context** | Normal text color | Line numbers, no addition/removal prefix | Locate adjacent unchanged text |
 
 :::tip Quick Reading Tips
-- Red parts are "old", green parts are "new"
-- If a section has both red and green, it's a replacement—red is original text, green is modified content
-- Blue arrows indicate content was moved to another location
+Red means old and green means new. Both colors appearing together do not automatically prove a replacement. Moving content may appear as a deletion and addition at different positions, not a separate blue arrow. Check line numbers, context, and the actual document.
 :::
 
-## Three View Modes
+## How to read differences {#three-view-modes}
 
-Depending on the type of modification and your reading habits, Super Document provides three view modes:
+In released v10.0.228, document review uses an independent line-level diff view, not three editor modes called Inline, Side by Side, and Unified. The headings below retain familiar reading concepts to explain how to read the diff.
 
-### Inline Mode
+### Text highlighting {#inline-mode}
 
-Deletions and additions are displayed on the same line. Suitable for small-range wording adjustments:
+For a small edit, compare the red old line and green new line. Illustrative example (not a screenshot of the actual interface):
 
-```
-The implementation cycle for this plan is [-three months-]{+six months+},
-requiring a team of [-5 people-]{+8 people+}.
-```
-
-> Mobile defaults to this mode.
-
-### Side by Side Mode
-
-Original text is shown on the left, modified content on the right. Suitable for large-scale rewrites, convenient for paragraph-by-paragraph comparison:
-
-```
-Original (Left)           |  Modified (Right)
---------------------------|---------------------------
-Project started last year,|  Project started in Q3 2025,
-progress is smooth.       |  80% of milestones completed.
+```diff
+- The implementation cycle is three months, requiring a team of 5.
++ The implementation cycle is six months, requiring a team of 8.
 ```
 
-> PC defaults to this mode.
+Word-level changes in similar lines may be highlighted further to help locate amounts, numbers, and wording.
 
-### Unified Mode
+### Comparing context {#side-by-side-mode}
 
-Only displays the final result, with changed parts highlighted. Suitable for quickly browsing overall effect:
+When a paragraph is rewritten, compare old and new lines using their line numbers and expand relevant difference blocks. Document review uses the same line-level view; long lines can scroll horizontally within the diff area. Do not assume PC defaults to a side-by-side mode or mobile defaults to inline.
 
-> This mode is also used for pre-export preview.
+### Read the document and diff separately {#unified-mode}
 
-You can switch view modes at any time in the toolbar at the top of the editor.
+The diff shows the recorded modification, not necessarily the document's final state. Use **Return to document** to inspect the complete text, and use Version History to compare committed versions. Document editing, diff review, and export previews are separate entry points.
 
 ## Navigating in Diff
 
-When the Agent makes multiple changes, you can use shortcuts to quickly jump between changes:
+When a document has multiple changes, use the actual visible controls:
 
-| Action | Shortcut | Description |
-|---|---|---|
-| Jump to next change | `]` | Cursor moves to next change |
-| Jump to previous change | `[` | Cursor moves to previous change |
+| Action | Description |
+|---|---|
+| **Change history** | Select a recorded change and check its summary and time |
+| Expand collapsed differences | The first three difference blocks initially expand; a larger diff may be collapsed as a whole |
+| Show more lines | A longer block initially shows up to 50 lines; expand it as needed |
+| **Return to document** | Return to the actual document to verify its content |
 
 :::info Change Count
-The top of the editor displays the total number of pending changes (e.g., "3/12 changes"), helping you track review progress.
+The pending-review count at the top of the document editor comes from unconfirmed document change records. Addition and deletion counts in the diff refer to the specific differences. They are not the same measures of approved or executed progress.
 :::
 
 ## Reason for Change
 
-Each change comes with a reason explanation, telling you why the Agent made this modification. A qualified reason contains three elements:
+A change record may include a summary. It does not guarantee a separate reason icon or sufficient evidence for every difference. For important changes, ask the Agent for the following details and verify them against the original sources:
 
 | Element | Meaning | Example |
 |---|---|---|
 | **Purpose** | Why the change was made | "Make expression more formal, following business document standards" |
-| **Basis** | What decision was based on | "Reference user preference: formal tone" |
+| **Basis** | What the decision was based on | "Reference user preference: formal tone" |
 | **Scope** | What was modified | "Only affects second paragraph, doesn't change overall structure" |
 
-You can click the reason icon next to the change to view the full explanation. If the reason is insufficient, this can be your basis for rejecting the change.
+A summary alone does not prove the rationale is correct or all changes have been reviewed. If the source record is incomplete, inspect the available evidence but do not confuse confirming a review with executing a revert.
 
 ## Next Steps
 
-- [Review Changes](./04-review-changes.md) — Learn how to accept, reject, and edit changes
+- [Review Changes](./04-review-changes.md) — Learn about review records and actual revert
 - [Version History](./05-version-history.md) — Learn how to manage document versions
