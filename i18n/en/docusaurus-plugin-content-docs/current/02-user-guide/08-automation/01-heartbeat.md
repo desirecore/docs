@@ -69,6 +69,8 @@ The Alert card is only the notification surface; it does not execute follow-up a
 
 Open the heartbeat settings from the agent details page.
 
+**Historical UI example (for locating settings only):** The enabled switch shown here is not the default. The Chinese label in this old screenshot means “Periodically check external data sources for changes”; the same wording may still appear in released v10.0.228, but it does not mean heartbeat can invoke external tools. Follow the capability boundary described above.
+
 ![Heartbeat settings panel](./img/heartbeat-settings.png)
 
 ### Basic Settings
@@ -112,6 +114,8 @@ The status card shows:
 - today's check count
 - OK and Alert counts for the day
 - a setup hint when `HEARTBEAT.md` has no real checklist
+
+This historical status-card example illustrates the layout only; the times, counts, and status are not evidence of a current heartbeat check or external polling.
 
 ![Heartbeat status card](./img/heartbeat-status-card.png)
 
