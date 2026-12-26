@@ -10,17 +10,17 @@ keywords: [conversation issues, message sending failure, slow replies, lost hist
 
 When message sending fails, an error prompt will appear next to the message. Common causes and solutions:
 
-1. **Network interruption** — Check the network banner in chat. If it says DesireCore is waiting for recovery or confirming task status, the original run is still retained; wait for automatic recovery instead of resending immediately
+1. **Network interruption** — Check the network banner in chat. If it says DesireCore is waiting for recovery or confirming task status, wait for the status check instead of resending immediately; this does not guarantee that the original run can resume
 2. **API service unavailable** — The model provider may be under maintenance; try again later
-3. **Token limit exceeded** — The number of Tokens in a single request exceeds the model limit; try shortening the message or clearing some context
-4. **Insufficient API Key balance** — Check your provider account balance
+3. **Token limit exceeded** — The request exceeds the model limit. First shorten the message or compact current context while keeping visible history
+4. **Insufficient balance or invalid credentials** — Follow the error message to check balance, model access, and connection settings in Compute Center or your provider account
 
 :::tip
-Failed message content is not lost. You can quickly retrieve and resend it through the input box history feature (press `Up` arrow key).
+Check the original conversation and the queued messages above the input box. A queued item that has not been dispatched is not a sent message. If the status is unknown or sending failed, first check the original run and its results, then follow the current queue controls instead of sending another copy. With an empty text input, press `Up` to preview existing user-message text in the current conversation. It cannot guarantee recovery of failed or unsent content and does not automatically restore old attachments. Check text and attachments before sending.
 :::
 
 :::warning Avoid duplicate runs
-During a network interruption, the reply may still be running on the service. DesireCore reconciles and resumes the original session after connectivity returns. Resend only after the message has explicitly entered a failed terminal state.
+During a network interruption, the reply may still be running on the service. After connectivity returns, first check whether the original session reconnects and the run resumes or explicitly fails. Do not resend while status is still being confirmed. Failure, interruption, or no response does not prove the request was never sent, the service did not process it, or tools had no effect. Even after a confirmed failure, check potentially executed actions and their results before deciding whether to retry.
 :::
 
 ## What if the local service has stopped?
@@ -37,9 +37,9 @@ Reply speed is affected by multiple factors:
 
 | Factor | Description | Optimization Suggestion |
 |------|------|---------|
-| Model selection | Flagship models have slower inference speeds | Use lightweight models for simple tasks |
+| Model selection | Latency varies with model, reasoning tier, and service load | Use a suitable lightweight model for simple tasks |
 | Message length | Long text input/output requires more processing time | Break questions into steps when necessary |
-| Context length | The longer the conversation history, the slower the processing | Regularly clear unnecessary context |
+| Context length | More context sent to the model generally means more processing | Compact when needed and keep visible history first |
 | Network latency | API server is geographically distant | Choose a Provider closer to your location |
 | Tool calls | Using tools adds extra time | If tools aren't needed, explicitly tell the Companion |
 
@@ -47,31 +47,31 @@ Reply speed is affected by multiple factors:
 
 First confirm whether the history is actually lost:
 
-1. **Check if you're in the correct Companion** — Each Companion has independent conversation history
+1. **Check the correct agent, instance, and session** — One agent can have multiple independent sessions; check your current selection and data location
 2. **Scroll up to load more** — History messages are loaded on demand; scroll up to trigger loading
 3. **Use conversation history search** — Open the conversation history panel to search for keywords
 
 If history is confirmed lost, possible causes:
 
 - Manually cleared conversation history
-- `~/.desirecore/` directory was moved or deleted
-- App version update caused data migration issues (rare)
+- The current instance’s data directory was moved, deleted, or became inaccessible
+- Data migration or instance switching may show a different set of records; keep original directories and error information rather than immediately overwriting or deleting files
 
 :::warning
-It's recommended to regularly back up the `~/.desirecore/` directory, especially before major version updates.
+Regularly back up the current instance’s data and external working files, especially before major version updates. In versions with this entry, switch to the intended instance and check Data Location under **Settings → Data & Privacy → Storage Space → Technical Details**. Locations may differ by edition, instance and deployment. For a remote instance or unknown location, do not guess paths, move or delete files. See [Data and Privacy Issues](./05-data-privacy.md).
 :::
 
 ## Context too long causing errors?
 
 When conversations accumulate large amounts of context, they may exceed the model's context window limit. Solutions:
 
-1. **Compact current context** — Use `/compact` or ask the agent to compact context while keeping visible history; check what you need to retain before clearing conversation history
-2. **Switch to a model supporting longer context** — Such as the Claude series which supports larger context windows
+1. **Compact current context** — Use `/compact` to request compaction. On success, visible history remains; a generated summary or a finished request does not establish that compaction took effect, so check the actual result. Check what you need to retain before clearing conversation history
+2. **Switch to a model supporting longer context** — Check its actual context window and availability in the model details
 3. **Streamline questions** — Avoid including too much content in a single message
 
 ## Why does the Companion seem to forget what was said before?
 
-This may be related to context window limits. When conversation content exceeds the model's context length, earlier messages are truncated. The Companion's long-term memory (Memory) system can compensate for this — important information is written to memory and automatically referenced in subsequent conversations. In addition, during long conversations the Companion can judge on its own which conclusions or key tool results matter most and mark them as exempt from cleanup, reducing this kind of sudden "forgetting" — this judgment call is made by the Companion itself, no manual action needed on your part.
+This may be related to the context actually received by the model: earlier messages may be compacted or no longer included in full. Long-term memory can preserve information that has actually been written across conversations, subject to memory scope, settings, permissions, and retrieval conditions. It does not automatically remember every sentence or guarantee that all memories are loaded each time. For an important agreement, explicitly ask the agent to remember it, inspect the memory write card, and verify in a new conversation if needed.
 
 ## How to make the Companion forget certain content?
 
@@ -81,14 +81,14 @@ If the Companion has learned incorrect rules or knowledge, you can tell it in co
 - "Undo what you just learned"
 - "Delete the memory about XX"
 
-The Companion will remove the corresponding entries from the Playbook or memory.
+This is a request to delete or undo information. Check the actual result or memory card in the relevant memory scope; if the card offers Undo, use it to revert that write. Undo may fail if the record has expired, permission is missing, or the content has changed. Deleting a memory does not erase the original conversation, other copies, or information already sent outside the instance. A textual reply alone is not proof of deletion.
 
 ## Companion didn't analyze the image after sending it?
 
 Confirm the following:
 
-1. **You used image upload rather than file reference** — File reference only passes the path, not the image content
-2. **The current model supports visual understanding** — Not all models support image input; select a multimodal model (such as GPT-4o, Claude series)
+1. **Check that the image was uploaded and sent** — A file reference may only provide a path; the current running instance must be able and authorized to read it. Check that the attachment has finished uploading and was submitted with the message. A thumbnail, path, or successful upload does not establish that the model received image pixels.
+2. **The current model supports visual understanding** — Check the model’s visual capability and actual availability; not every model supports image input. Distinguish tool-returned text, image references, direct pixels, and delegated visual analysis
 3. **Image format is correct** — Supports JPEG, PNG, WebP, GIF
 
 ## Abnormal behavior when typing Chinese?
