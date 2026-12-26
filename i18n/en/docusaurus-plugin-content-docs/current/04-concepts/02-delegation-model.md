@@ -14,61 +14,65 @@ Ask a direct question to find the payment deadline in a contract. To review seve
 
 > "When reviewing contracts, first look at payment terms and breach clauses. If the penalty exceeds 30% of the contract amount, mark it in red to alert me."
 
-Specify which agreements the rule applies to and any exceptions. Save the rule and test it on one contract.
+This is an example internal review threshold, not a universal legal conclusion. Specify which agreements it applies to and any exceptions, then ask the companion to save it in an appropriate user preference, agent rule or skill. Check what was actually saved before trying it on one contract.
 
 ### 2. Demonstrate
 
 > "Here's a contract I reviewed last time. Look at how I annotated it."
 
-You give the companion examples, counter-examples, and historical materials, letting it learn your working style through imitation and induction.
+Give the companion examples, counter-examples and historical materials to help infer your working style. Identify which materials and rules may be reused long term; a demonstration alone does not prove they were saved or that a skill changed.
 
 ### 3. Clarify
 
 > Companion: "This contract has two signing parties. Should I review them separately or treat them as related parties?"
 
-When encountering uncertainty, the companion won't guess — it will proactively ask you to fill in key information needed for the task.
+When important facts affecting scope or judgment are missing, the companion should clarify them or identify missing facts and assumptions. Do not treat an inference as a verified contract fact.
 
 ### 4. Plan
 
 > Companion: "I plan to complete this contract review in three steps: 1) Structure check 2) Clause risk analysis 3) Generate review report. If the report later needs to be sent to the other party, I will ask for confirmation immediately before sending it."
 
-The companion maintains a versioned plan in the workspace, breaks down steps, and marks risk points and the specific actions that truly require a human gate. You can review it through natural conversation or by editing the plan file—there is no Plan mode or blanket “approve plan” button.
+The released v10.0.228 requires preparing or reading a versioned Plan before execution tasks, multi-step deliverables or delegation; simple, clearly scoped read-only queries and explanations do not need a persistent Plan or Task. If required plan writes are outside current authorization, clarify and wait before beginning the work. You can review and adjust the plan through conversation or by editing the plan file; there is no Plan mode or blanket “approve plan” button. A plan records steps and constraints, not a task claim or execution authorization.
 
 ### 5. Execute
 
-Unless you explicitly ask for “plan only,” the companion proceeds within the permissions already granted. Deterministic operations run directly, judgment-heavy work remains adaptive, and high-risk actions such as sending, publishing, or deleting still pause for confirmation immediately before the action. Accepting a plan never replaces action-level permission.
+Unless you explicitly ask for “plan only,” the companion proceeds when current authorization and necessary preconditions are satisfied. For example, it reads each contract, checks clauses and produces a report for review. Whether sending, publishing, deleting or other actions need confirmation depends on actual tool permissions and the approval policy. A rejected action, scope conflict or missing precondition cannot be bypassed using the plan. Clarify and wait for authorization if scope needs to change. Accepting a plan never replaces action-level permission; approval does not prove the action succeeded.
 
 ### 6. Reflect
 
 > Companion: "Review complete. Found 3 high-risk clauses, 5 medium-risk clauses. Review report generated. Also, I noticed that this type of contract often has confidentiality period settings that are too short. I suggest adding confidentiality period checks next time."
 
-The companion submits a work receipt, reviews deviations, and writes new experiences back to the "behavior manual."
+Check the actual receipts, report and quoted clauses; confirm what was completed and what could not be completed. A lesson suggested during review does not mean a new rule has taken effect. If it should be saved, use the appropriate memory, rule or skill within current permissions, then check the change.
 
 ## Complete Delegation Flow
 
+This illustrates a contract review that involves execution. If scope or permission to write the plan is unclear, clarify and wait first. A simple read-only question does not need every step in the diagram.
+
 ```mermaid
 flowchart TD
-    accTitle: From delegating a task to reviewing the work and recording lessons
-    A["You assign a task"]:::info --> B["Your companion<br/>creates or reads<br/>a plan"]
-    B -->|Unclear| C["Lists open issues<br/>and asks you<br/>for details"]:::caution
-    B -->|Ready| D["You can review<br/>or edit the plan<br/>in chat"]
-    C --> D
-    D --> E["Your companion<br/>runs approved steps"]
-    E -->|Human gate| F["Asks you to<br/>approve the action"]:::caution
+    accTitle: Typical delegation, review and optional lesson saving
+    A["Assign task"]:::info --> B["Check task scope"]
+    B -->|Unclear| C["Clarify goal<br/>and scope"]:::caution
+    B -->|Ready| D["Prepare and<br/>review Plan"]
+    C -->|Scope clear| D
+    D --> E["Run authorized steps"]
+    E -->|Approval needed| F["Confirm action"]:::caution
     F -->|Approved| E
-    E -->|Done| G["Reviews work<br/>and sends<br/>a receipt"]:::accent
-    G --> H{"New lesson?"}:::special
-    H -->|Yes| I["Updates memory<br/>or skills"]
-    H -->|No| J["Task<br/>complete"]
+    F -->|Denied| X["Stop affected steps"]
+    E -->|Result received| G["Check receipts"]:::accent
+    G --> H{"Save lesson?"}:::special
+    H -->|Yes| I["Save and verify<br/>if authorized"]
+    H -->|No| J["Deliver result"]
+    I --> J
 ```
 
 ## Two Types of Conversation Intent
 
-In DesireCore, you don't need to manually switch "modes." The companion automatically recognizes your current intent:
+In DesireCore you do not need to manually switch modes. Teaching and delegation are two ways to understand and express a request, not independent mandatory workflows or permission levels.
 
 ### Teaching Intent
 
-When you're teaching the companion new rules, new skills, or correcting its behavior, the companion recognizes this as teaching intent. It will distill what you taught into persistent rules or skills and feedback "what was learned."
+When teaching a new rule or skill or correcting behavior, identify what applies only to this task and what should be saved long term. Saving a rule or skill is a separate persistent change; check the write scope, approval and actual saved result.
 
 Example conversations:
 - "Write all emails to me in formal tone from now on"
@@ -77,7 +81,7 @@ Example conversations:
 
 ### Delegation Intent
 
-When you're assigning tasks, the companion follows the six-primitive flow: ask, plan, execute, review.
+When assigning tasks, combine the six ways of interacting as needed rather than mechanically requiring six steps every time. In the released version, execution tasks follow the applicable Plan protocol; when progress recording is allowed, generally register one Task rather than copying every Plan step into a task. Registering progress in ordinary chat is not a runtime-bound task claim.
 
 Example conversations:
 - "Help me review this contract"
@@ -86,11 +90,11 @@ Example conversations:
 
 ## Reuse your review criteria
 
-Save recurring checks as a skill. For the next review, supply the new contract and describe any changes to the criteria. Check the receipt, sample the quoted clauses, and review approval settings for sensitive actions.
+Save recurring checks as a skill. For the next review, supply the new contract and describe any changes to the criteria. Check the receipt, sample the quoted clauses, and review approval settings for sensitive actions. Task-board responsibility, claims, review submission and completion depend on available actions and acceptance results. A helper does not claim or submit for review on someone else's behalf.
 
 ## Companions Delegate to Each Other Too
 
-Delegation is not limited to "you → companion." Companions can delegate to, message, interject into, and even interrupt one another. Permissions in those cases follow one fixed rule: **whoever acts is bound by their own ceiling** — the requested companion still acts entirely within the permissions you granted it, neither widened nor narrowed by the fact that the request came from another companion. See [Agent Permission Boundaries](./agent-permission-boundary).
+Within authorization, companions can delegate to, message, interject into or request interruption of other companions. **The recipient's permissions are a ceiling, not full permissions automatically granted by delegation**: the current scope and tool approvals also apply. A temporary Worker is additionally constrained by its parent run's tool ceiling and actual file scope; delegated context can be further narrowed. Acceptance of an asynchronous delegation means the request was accepted, not that the recipient started or finished work; wait for actual results or receipts. Interruption also does not undo external side effects that have already occurred. See [Agent Permission Boundaries](./agent-permission-boundary).
 
 ## Next Steps
 
