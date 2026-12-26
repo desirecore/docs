@@ -6,9 +6,9 @@ keywords: [system requirements, hardware, operating system, compatibility]
 
 # System Requirements
 
-The DesireCore desktop client supports macOS, Windows, and Linux. Below are the environment requirements for each platform.
+DesireCore offers desktop installers for macOS, Windows, and Linux. The [v10.0.228 official release](https://github.com/desirecore/agent-os/releases/tag/v10.0.228) lists x64 (x86_64) and ARM64 builds for all three systems. The guidance below helps you plan a computer and installation environment; an installer does not establish tested compatibility with every OS version, distribution, device, or feature.
 
-Start with 8 GB of RAM. Allow room for the download, installation, and temporary update files; app data and local models need additional space.
+If you mainly use online models for chats or document work, plan around 8 GB of RAM; this is not a measured minimum. For local models, concurrent tasks or large files, consider 16 GB or more and allow headroom for the exact model's quantization, context, and concurrency. 20 GB of free disk space is a planning guide for the desktop app only: initial installation, updates, app data, and local models may need more.
 
 ## Desktop
 
@@ -16,58 +16,60 @@ Start with 8 GB of RAM. Allow room for the download, installation, and temporary
 
 | Item | Planning baseline | Recommended |
 |------|---------|-------------|
-| OS Version | macOS 14 (Sonoma) | macOS 26 (Tahoe) or later |
-| Processor | Intel Core i5 10th Gen | Apple M1 or later |
+| OS Version | macOS 14 (Sonoma), planning reference | macOS 26 (Tahoe) or a suitable newer version |
+| Processor | Intel Core i5 10th Gen or Apple silicon (planning reference) | Apple M1 or later |
 | Architecture | x86_64 / arm64 | arm64 |
 | Memory | 8 GB | 16 GB or more |
 | Disk Space | See [storage planning](../05-more/08-system-requirements-detail.md#storage-space-analysis) | 20 GB free as a planning guide |
 
 :::info Native Apple Silicon Support
-DesireCore provides a native arm64 build for Apple Silicon (M1/M2/M3/M4/M5), offering faster performance and better power efficiency. The installer will automatically detect your chip architecture.
+DesireCore offers native ARM64 packages for Apple silicon Macs and x64 packages for Intel Macs. Check the chip in About This Mac before choosing the installer. Some features have architecture-specific restrictions: for example, the current source explicitly excludes offline portrait background removal on Intel Macs.
 :::
 
-macOS GUI automation currently runs through HostAgent. The first time you use the relevant capabilities, grant Accessibility, Screen Recording, and other permissions required by the task when macOS prompts you.
+Local GUI automation in the current macOS builds uses CUA Driver. On first use, enable local computer control and grant applicable system permissions, such as Accessibility or Screen Recording, when prompted. Authorization readiness does not establish that a desktop action has already run.
 
 ### Windows
 
 | Item | Planning baseline | Recommended |
 |------|---------|-------------|
-| OS Version | Windows 10 (64-bit) | Windows 11 |
-| Processor | Intel Core i5 10th Gen / AMD Ryzen 5 3rd Gen | Intel Core i7 13th Gen+ / AMD Ryzen 7 5th Gen+ |
+| OS Version | Windows 10 (64-bit; installer checks this lower bound) | Windows 11 |
+| Processor | x64: Intel Core i5 10th Gen / AMD Ryzen 5 3rd Gen; ARM64: corresponding architecture CPU | x64: Intel Core i7 13th Gen+ / AMD Ryzen 7 5th Gen+; assess ARM64 performance for your task |
 | Architecture | x86_64 / arm64 | x86_64 / arm64 |
 | Memory | 8 GB | 16 GB or more |
 | Disk Space | See [storage planning](../05-more/08-system-requirements-detail.md#storage-space-analysis) | 20 GB free as a planning guide |
 
 :::info Local Windows GUI automation
-The Windows installer bundles and enables CUA Driver by default, so local GUI automation does not require a separate HostAgent installation. macOS GUI automation uses HostAgent and requires applicable system permissions. See [GUI Desktop Automation](../02-user-guide/09-capabilities/05-computer-use.md).
+Current Windows and macOS builds use CUA Driver for local GUI automation, without a separate HostAgent installation for that capability. Choose the x64 or ARM64 Windows installer according to your system type; functional availability also depends on local permissions, drivers, and runtime. macOS requires the applicable system permissions. See [GUI Desktop Automation](../02-user-guide/09-capabilities/05-computer-use.md).
 :::
 
 ### Linux
 
 | Item | Planning baseline | Recommended |
 |------|---------|-------------|
-| OS Version | Ubuntu 20.04 / Fedora 36 or equivalent | Ubuntu 22.04+ / Fedora 38+ |
-| Processor | Intel Core i5 10th Gen / AMD Ryzen 5 3rd Gen | Intel Core i7 13th Gen+ / AMD Ryzen 7 5th Gen+ |
+| OS Version | Ubuntu 20.04 / Fedora 36 as planning references; verify dependencies and compatibility for other distributions | Ubuntu 22.04+ / Fedora 38+ or a version meeting comparable dependency requirements |
+| Processor | x64: Intel Core i5 10th Gen / AMD Ryzen 5 3rd Gen; ARM64: corresponding architecture CPU | x64: Intel Core i7 13th Gen+ / AMD Ryzen 7 5th Gen+; assess ARM64 performance for your task |
 | Architecture | x86_64 / arm64 | x86_64 / arm64 |
 | Memory | 8 GB | 16 GB or more |
 | Disk Space | See [storage planning](../05-more/08-system-requirements-detail.md#storage-space-analysis) | 20 GB free as a planning guide |
 
+Linux has DEB and AppImage packages. System libraries, FUSE, and OS sandbox requirements can affect installation and startup on different distributions; availability of an ARM64 package does not establish that every feature has been verified on ARM64 hardware.
+
 :::info More Versions
-Web, Android, iOS, and HarmonyOS versions are under development. See [More Versions](./02-installation/04-more-versions.md) for details.
+Availability and release channels for Web, Android, iOS, and HarmonyOS may differ. Check the official website and [More Versions](./02-installation/04-more-versions.md) for actual releases; a test build is not a stable release or proof of desktop feature parity.
 :::
 
 ## Network Requirements
 
-DesireCore requires an internet connection to access AI services. Ensure your network environment meets the following conditions:
+Whether internet access is required depends on the feature you use. Online models, account services, and tasks that download or connect to external resources need the relevant network access. Prepared local data and local inference can work offline when the necessary conditions are met.
 
-- **Access to AI provider APIs**: e.g., OpenAI (`api.openai.com`), Anthropic (`api.anthropic.com`), DeepSeek (`api.deepseek.com`), etc.
+- **Access to your selected compute service**: for example, DesireCore Cloud or a third-party API such as OpenAI (`api.openai.com`), Anthropic (`api.anthropic.com`), or DeepSeek (`api.deepseek.com`). Not every provider needs to be reachable.
 - **Access to DesireCore's update server**: e.g., `download.desirecore.net`, for receiving the latest versions and security patches
-- **Access to GitHub**: If you need to fetch marketplace Agents, Skills, or other resources from GitHub, ensure access to `github.com` and related CDN services. The system will automatically detect network conditions and provide fallback options when certain services are unavailable (e.g., using a secure CDN to access whitelisted repositories).
+- **Download Agents and skills or connect to external resources**: ensure required marketplace services, GitHub repositories, CDNs, and actual connection targets are reachable. Alternative routes depend on your version and configuration; not all network failures can be recovered automatically.
 
-**Note:** DesireCore does not include built-in AI models. It connects to third-party APIs or official cloud compute for AI capabilities. Core data remains local-first; account sign-in, credits/subscriptions, cloud model lists, and update services require access to DesireCore online services. You can still use most core workflows with your own API keys and local data.
+**Note:** DesireCore does not bundle a general-purpose chat model in the desktop installer. It can use DesireCore Cloud, services connected through your own API key, or a model that has been downloaded and confirmed to run locally (such as Ollama). Core data is local-first by default. Account sign-in, credits/subscriptions, the official cloud model list, and updates require the relevant online services. Your own API key still requires access to the configured endpoint; it does not mean offline. Assess networked tools, remote Ollama, and online resources separately.
 
 :::tip Network Issues?
-If you have difficulty accessing overseas services, consider using providers with servers in your region for lower latency.
+If you have trouble reaching a provider, consider a compute service that meets your task's data-handling requirements and is reachable from your region. Actual network access and latency depend on your connection and chosen endpoint.
 :::
 
 Once your environment meets the requirements, you can proceed to [Install DesireCore](./02-installation/index.md).
