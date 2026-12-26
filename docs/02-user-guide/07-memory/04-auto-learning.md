@@ -80,11 +80,9 @@ flowchart LR
 2. **记忆超龄** — 某条记忆长时间未被引用，且同类记忆足够多
 3. **手动整理** — 你主动点击"整理记忆"按钮
 
-### Auto Dream：无损遗忘
+### Auto Dream 记忆整合
 
-除了上述的常规遗忘流程，DesireCore 还提供了一种更智能的记忆管理方式——**Auto Dream（无损遗忘）**。
-
-Auto Dream 的灵感来自人类的"做梦"机制：在你不使用智能体的时候，系统会在后台自动将零散的记忆整合为更结构化的知识。与普通遗忘不同，Auto Dream 不会丢失语义——它是提炼和重组，而非压缩和删除。
+Auto Dream 会在后台把主题相关的记忆合并成结构化条目。例如，几次对写作语气的反馈可以整理成一条风格偏好。需要核对细节时，请查看版本历史。
 
 加入 Auto Dream 后，完整的记忆生命周期变为：
 
@@ -93,7 +91,7 @@ flowchart LR
     accTitle: 包含 Dream 阶段的记忆生命周期
     A["活跃<br/>Active"]:::accent --> B["近期<br/>Recent"]:::info
     B --> C["归档<br/>Archived"]
-    C --> D["Dream<br/>无损遗忘"]:::special
+    C --> D["Dream<br/>记忆整合"]:::special
     D --> E["压缩<br/>Compressed"]
     E --> F["清理<br/>Pruned"]:::caution
 ```
@@ -101,7 +99,7 @@ flowchart LR
 Dream 阶段发生在归档和压缩之间：系统扫描归档记忆中的关联内容，将多条零散记忆合并为一条结构化知识，保留核心语义的同时大幅减少存储。
 
 :::tip 深入了解
-想了解 Auto Dream 的完整机制？请阅读概念文档 [Auto Dream 无损遗忘](../../concepts/auto-dream)。
+想了解 Auto Dream 的完整机制？请阅读概念文档 [Auto Dream 记忆整合](../../concepts/auto-dream)。
 :::
 
 ### 永不遗忘保护

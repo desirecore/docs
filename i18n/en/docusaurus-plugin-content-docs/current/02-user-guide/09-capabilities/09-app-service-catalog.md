@@ -79,11 +79,11 @@ App associations, plugin activation, and service connections do not replace actu
 
 **Q: I installed an app but cannot find it in the catalog?**
 
-Check the Apps or Plugins tab, target device, and current connection first. Then inspect verification and registration in the original delegated task. A missing catalog or record does not prove the software is absent; do not repeat installation blindly.
+Check the Apps or Plugins tab, target device, and connected instance. If an app is missing, review the original task’s installation and registration results and check the device before reinstalling.
 
 **Q: The service shows Running but the agent says it cannot call it?**
 
-A running service does not prove that the current Agent can use it. Check the connection, available tools, and approval state. Operations requiring confirmation use the existing approval flow.
+Check the service connection, then review the current agent’s tools and approval status. Follow the prompts for any pending approvals.
 
 **Q: Why are there multiple installation records for the same app?**
 
@@ -91,7 +91,7 @@ Records are managed separately by source and target device. Check both in the de
 
 **Q: How do I update an installed app?**
 
-Request an update from the appropriate management entry. The Agent reads the current installation and maintenance materials, verifies the version and data-preservation scope, and performs the update. Recheck actual state after a failure; arbitrary software updates do not have automatic rollback guarantees.
+Request an update on the app’s management page. The agent checks the installed version, configuration, and data to retain before updating. If the update fails, check the installed version and your data. Some apps cannot roll back automatically.
 
 **Q: Will uninstalling an app delete existing data?**
 

@@ -14,7 +14,7 @@ Each Agent has independent approval preferences. Approval decides whether an ope
 
 ## Whose settings apply?
 
-Attendance is determined by the run entry and calling relationship: whether the user can participate in this run. It does not detect whether someone is physically at the screen. Foreground display does not prove an approval card is attended.
+An attended run lets you participate in approvals. The app determines this from how the task started and which process called it. It cannot detect whether you’re at the screen. Check for pending approvals before stepping away.
 
 | Scenario | Settings source | Behavior |
 |---|---|---|
@@ -49,7 +49,7 @@ All allowed operations remain subject to sensitive path protection, platform res
 | Operation | With the new outside read-only option | Approval |
 |---|---|---|
 | Read inside the workspace | Allowed | Unchanged |
-| Write or edit inside the workspace | Allowed | Existing mode still applies; writable does not mean approval-exempt |
+| Write or edit inside the workspace | Allowed | The current approval mode may still require confirmation. |
 | Read outside | Ordinary files allowed; sensitive paths remain protected | Unchanged |
 | Write outside with file tools | Denied | Allow-all, AI and human decisions cannot expand file scope |
 | Bash, PowerShell, terminals and external executors | Existing execution permissions | Command rules, approval and elevation remain unchanged |
@@ -71,7 +71,7 @@ This table describes ordinary tool and command approval. Remembered rules, comma
 | **External Tools Only** `ask-external` | Exempt internal operations under existing rules; wait for the user for external executors | Exempt internal operations under existing rules; ask AI for external executors |
 | **Allow All** `allow-all` | Exempt ordinary approval | Exempt ordinary approval, without an AI request |
 
-External executors are MCP, HTTP, and script tools, not every operation that involves the internet. Shell is an internal capability. Explicit denials, sensitive paths, execution scope, tool availability, and dedicated gates such as administrator elevation remain effective under `allow-all`.
+External executors include MCP, HTTP, and script tools. Shell counts as a built-in tool even when it accesses the internet. With `allow-all`, explicit denials, sensitive path protections, execution limits, tool availability, and administrator elevation requirements still apply.
 
 ## AI and user decisions
 

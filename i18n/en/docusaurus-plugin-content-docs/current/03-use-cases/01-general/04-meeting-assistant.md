@@ -7,17 +7,17 @@ image: /img/use-cases/covers/cover-meeting-assistant.jpg
 
 # Meeting Assistant
 
-## Real Workflow
+## Turn meeting notes into action items
 
-The real value of a meeting assistant isn't expanding a few sentences into minutes—it's completing the information loop before and after the meeting.
+Use the previous minutes to prepare an agenda. After the meeting, ask for a list of decisions, owners, and deadlines, with open questions listed separately.
 
-| Dimension | Real Situation |
+| Step | Details |
 |-----------|----------------|
-| Trigger Point | Launch coordination meeting, requirement review, project retrospective, client meeting—any meeting needing pre-meeting preparation and post-meeting tracking |
-| Existing Materials | Meeting objectives, attendee roles, topics, handwritten notes, audio transcription, decisions made during meeting |
-| Pain Point | Pre-meeting topics not organized; post-meeting decisions and to-dos mixed together; responsible persons and deadlines easily missed |
-| DesireCore Intervention | Pre-meeting: generate agenda and items to be decided; post-meeting: organize minutes, to-do list and follow-up checklist |
-| Acceptance Result | Host gets a minutes document ready to send to attendees, plus a task list that can be synced to project management tools |
+| When to use it | Launch coordination meeting, requirement review, project retrospective, client meeting—any meeting needing pre-meeting preparation and post-meeting tracking |
+| What to prepare | Meeting objectives, attendee roles, topics, handwritten notes, audio transcription, decisions made during meeting |
+| Common difficulties | Pre-meeting topics not organized; post-meeting decisions and to-dos mixed together; responsible persons and deadlines easily missed |
+| What to delegate | Pre-meeting: generate agenda and items to be decided; post-meeting: organize minutes, to-do list and follow-up checklist |
+| What to review | Host gets a minutes document ready to send to attendees, plus a task list that can be synced to project management tools |
 
 ## Complete Conversation Example
 

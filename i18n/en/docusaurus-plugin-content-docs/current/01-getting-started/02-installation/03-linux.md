@@ -40,7 +40,7 @@ Versions of UnionTech UOS, Kylin, Deepin, and openKylin can differ in package ma
    sudo apt install ./DesireCore_amd64_10.0.223.deb
    ```
 
-   APT requires administrator permission, checks dependencies, and asks for confirmation. To inspect the plan first, use `apt-get -s install ./DesireCore_amd64_10.0.223.deb`. Simulation output does not mean the package is installed.
+   APT requires administrator privileges, checks dependencies, and asks for confirmation. To preview the changes, run `apt-get -s install ./DesireCore_amd64_10.0.223.deb` first. Then run the installation command above.
 4. After installation succeeds, open **DesireCore** from the application menu. If startup fails, keep the full error and follow the checks below; do not disable the sandbox to force startup.
 
 ![Real Debian amd64 terminal checks of official v10.0.223 architecture, version, SHA-256, and AppImage filename](/img/getting-started/linux/linux-package-checks.png)
@@ -110,7 +110,7 @@ With a confirmed launcher, the desktop entry commonly lives at `~/.local/share/a
 
 ![Actual Linux AppImage startup failure due to missing libfuse.so.2; the DEB entry was inspected without system installation](/img/getting-started/linux/linux-fuse-check.png)
 
-Where FUSE mounting is unavailable, the AppImage runtime provides `--appimage-extract`. Successful extraction proves only that its contents can be read; it does not complete sandbox setup, app startup, or first-run configuration. Safe startup requirements still apply. Do not disable system policies to run a portable package.
+If your system blocks FUSE mounts, use `--appimage-extract` to unpack the AppImage. Keep system security policies in place and check the sandbox requirements before launching the app.
 
 ## Troubleshooting
 
@@ -158,4 +158,4 @@ If startup with the sandbox still fails, stop retrying and give these details to
 - **Personal data**: removing the application and deleting data are separate actions. The default directory is usually `~/.desirecore/`; custom or remote instances can differ. Back up first and confirm whether conversations, settings, and credentials are still needed. Deleting data is not a required uninstall step.
 - **System policy**: let the package manager handle DEB-managed files. Any manually added AppArmor rules should be checked and removed by an administrator using the original installation procedure.
 
-After installation, continue to [First Run](../03-first-run.md). An open window does not prove account, model, or first-run configuration has completed.
+After installation, follow [First Run](../03-first-run.md) to set up your account and model connection.

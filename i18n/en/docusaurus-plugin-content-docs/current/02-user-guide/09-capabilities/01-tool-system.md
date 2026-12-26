@@ -45,7 +45,7 @@ The agent inspects and loads tools as the task requires. You usually do not need
 2. Load the tools needed for this task.
 3. After loading succeeds, call the tools to perform the work.
 
-Finding documentation does not mean a tool is ready to call. Loading does not grant additional permission; platform and permission restrictions still apply.
+After finding the tool’s instructions, check platform support and the agent’s permissions. Loading the tool keeps existing restrictions in place.
 
 ### Layer 2: MCP Tools
 
@@ -86,7 +86,7 @@ You can configure the following:
 
 | Configuration | Description |
 |---------------|-------------|
-| Disable specific tools | Add to blacklist, agent will never use |
+| Disable specific tools | Add the tool to the denylist to block calls by the current agent. |
 | Force confirm specific tools | Must click confirm every use |
 | Set call limit | Maximum daily calls, prevent accidental consumption |
 | Restrict access paths | Only allow tools to operate specific directories |

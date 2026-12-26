@@ -1,15 +1,15 @@
 ---
 title: "DesireCore User Manual"
-description: "DesireCore Official User Manual — Learn how to use the delegation-based interactive Agent OS"
+description: Install DesireCore, connect a model, delegate tasks, and check results.
 slug: /
 keywords: [DesireCore, User Manual, AI Agent, Delegation-based Interaction, Agent OS]
 ---
 
 # DesireCore User Manual
 
-Welcome to the DesireCore User Manual! DesireCore is a delegation-based interactive Agent OS — you can teach AI agents your way of working, and they will plan, execute, and report back like capable assistants.
+Ask DesireCore to draft a document, analyze a spreadsheet, or browse a website. Describe the task in chat, follow the agent’s progress, and approve actions or pause the task when needed.
 
-Unlike traditional "Q&A" style AI assistants, DesireCore's core philosophy is: **I teach you → You plan → You execute → You report → You evolve**.
+To get started, install the app, connect a model, and send your first message. Later, you can save recurring steps as skills or [divide a task among agents](./concepts/task-orchestration). [AgentFS](./concepts/agentfs) stores their settings, memories, and skills.
 
 ---
 
@@ -20,7 +20,7 @@ Unlike traditional "Q&A" style AI assistants, DesireCore's core philosophy is: *
 
 ### 🚀 Quick Start
 
-Install in 5 minutes and send your first message.
+Install the app, connect a model, and send your first message.
 
 [Start Installation →](./getting-started/)
 
@@ -29,7 +29,7 @@ Install in 5 minutes and send your first message.
 
 ### 📖 User Guide
 
-Deep dive into every feature and how to use them.
+Find steps for chats, agents, permissions, and settings.
 
 [Browse Features →](./user-guide/)
 
@@ -38,7 +38,7 @@ Deep dive into every feature and how to use them.
 
 ### 💼 Use Cases
 
-See how DesireCore can help you in real-world scenarios.
+Try examples for reports, data analysis, and meetings.
 
 [View Scenarios →](./use-cases/)
 
@@ -78,8 +78,8 @@ Having issues? Find the most common answers here.
 
 - [Integrations and API](./07-api/index.md) — Connect external programs to an instance and configured Webhooks
 - [Configure API Key](./getting-started/configure-api-key) — The first step to connect AI services
-- [Teach Your Agent](./user-guide/teaching/delegation-interaction) — DesireCore's core capability
-- [Enterprise Business Ontology](./concepts/business-ontology) — Connect objects, rules, actions, permissions, and FDE-style AI delivery
+- [Teach Your Agent](./user-guide/teaching/delegation-interaction) — Give examples and check results
+- [Business Ontology](./concepts/business-ontology) — Define business rules and approval conditions
 - [Super Document](./user-guide/super-document/overview) — Collaborate on documents like Code Review
 - [Keyboard Shortcuts](./more/keyboard-shortcuts) — Boost your productivity
 - [Agent Marketplace](./user-guide/agents/marketplace) — Discover and install professional agents

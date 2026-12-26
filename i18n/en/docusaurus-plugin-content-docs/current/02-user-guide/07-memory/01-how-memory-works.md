@@ -45,7 +45,7 @@ For example, if you tell a legal advisor that you are a CTO at a technology comp
 
 ## Memory Scope in Manual Conversations
 
-In manual multi-conversation mode, automatically injected conversation summaries and active topics belong to the current conversation. Other conversations with the same agent, even within the same project, are not treated as the current discussion. To reference another conversation, explicitly ask the agent to recall it. The original history remains available; this scope does not delete history or isolate all long-term memory.
+In manual multi-conversation mode, automatic summaries and active topics come from the current conversation, even within a shared project. Earlier chats remain available, and some long-term memories can carry across conversations. Tell the agent which past chat to review when you need it.
 
 ## Three memory domains
 

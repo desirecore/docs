@@ -40,7 +40,7 @@ ARM64 应选择 `arm64` 包。AppImage 用户继续看[安装步骤](#安装步�
    sudo apt install ./DesireCore_amd64_10.0.223.deb
    ```
 
-   APT 需要管理员权限，会检查依赖并请求确认。如果只想先查看安装计划，可用 `apt-get -s install ./DesireCore_amd64_10.0.223.deb`；模拟输出不代表已经安装。
+   APT 需要管理员权限，会检查依赖并请求确认。想先预览安装计划，可以运行 `apt-get -s install ./DesireCore_amd64_10.0.223.deb`，确认后再执行上面的安装命令。
 4. 安装成功后，从应用菜单打开 **DesireCore**。如果启动报错，保留完整日志，按下方排查，不要通过关闭沙箱来强行启动。
 
 ![Debian amd64 终端实际核对官方 v10.0.223 包的架构、版本、SHA-256 与 AppImage 文件名，输出为英文](/img/getting-started/linux/linux-package-checks.png)
@@ -110,7 +110,7 @@ AppImage 用户应先确认终端启动保持沙箱、并正常进入首次启�
 
 ![Linux 上真实 AppImage 启动因缺少 libfuse.so.2 失败的终端输出，另核对了 DEB 启动入口但没有执行系统安装](/img/getting-started/linux/linux-fuse-check.png)
 
-在不允许挂载 FUSE 的环境中，AppImage 运行时提供 `--appimage-extract` 解包选项。解包成功只证明能读取内容，不代表沙箱、应用启动或首次配置已完成；仍须满足安全启动条件。不要为了运行便携包关闭系统策略。
+如果系统不允许通过 FUSE 挂载 AppImage，可以用 `--appimage-extract` 解包。启动前仍需满足沙箱等安全要求。请保留系统安全策略。
 
 ## 常见问题排查
 
@@ -158,4 +158,4 @@ Ubuntu 24.04 及以后的部分系统可能限制 AppImage 的用户命名空间
 - **个人数据**：移除应用与删除个人数据是两件事。默认数据目录通常为 `~/.desirecore/`，自定义或远程实例可能不同。需要删除时先备份，并确认其中的对话、配置和凭据是否仍需保留；不要把删除个人数据作为普通卸载的必选步骤。
 - **系统策略**：DEB 管理的文件交给包管理器处理；你或管理员曾手动添加的 AppArmor 规则，应由管理员按原安装方式检查和清理。
 
-安装完成后，前往[首次启动](../03-first-run.md)。看到窗口不代表账号、模型连接或首次配置都已完成。
+安装后，请按[首次启动](../03-first-run.md)指南完成账号和模型配置。

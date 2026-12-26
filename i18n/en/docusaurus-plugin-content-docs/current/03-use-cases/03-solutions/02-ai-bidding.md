@@ -7,17 +7,17 @@ image: /img/use-cases/covers/cover-ai-bidding.jpg
 
 # AI Bidding
 
-## Real Workflow
+## Coordinate a bid across teams
 
-The AI Bidding scenario applies to large projects requiring multi-person collaboration. The problem isn't being unable to write individual bid sections—it's that legal, finance, technical and business each advance in parallel, and final integration easily misses items.
+Assign requirements to legal, finance, technical, and commercial reviewers. Use one checklist to catch omissions, conflicting prices, and expired credentials before merging drafts.
 
-| Dimension | Real Situation |
+| Step | Details |
 |-----------|----------------|
-| Trigger Point | Large bidding project kick-off, requiring multi-role parallel handling of qualifications, proposals, pricing and compliance |
-| Existing Materials | Bidding document, company qualifications database, past performance, cost estimation, contract clauses, bid templates |
-| Pain Point | Complex task dependencies, version conflicts, Q&A, pricing, signatures and attachment checklists must not be missed |
-| DesireCore Intervention | Core dispatcher assigns tasks to bidding, legal, finance, data and copywriting agents, and consolidates progress |
-| Acceptance Result | Project lead sees daily progress, gaps and pending confirmations, ultimately receiving a complete bid materials package and checklist |
+| When to use it | Large bidding project kick-off, requiring multi-role parallel handling of qualifications, proposals, pricing and compliance |
+| What to prepare | Bidding document, company qualifications database, past performance, cost estimation, contract clauses, bid templates |
+| Common difficulties | Complex task dependencies, version conflicts, Q&A, pricing, signatures and attachment checklists must not be missed |
+| What to delegate | Core dispatcher assigns tasks to bidding, legal, finance, data and copywriting agents, and consolidates progress |
+| What to review | Project lead sees daily progress, gaps and pending confirmations, ultimately receiving a complete bid materials package and checklist |
 
 ## Involved Agents
 

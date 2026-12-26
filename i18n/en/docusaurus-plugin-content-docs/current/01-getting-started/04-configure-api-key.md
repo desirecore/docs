@@ -202,10 +202,10 @@ Distinguish connection status from model status:
 
 | Visible status | What it confirms |
 | --- | --- |
-| **Disabled**, key **Not configured** | A connection record may be saved without usable credentials |
-| **Configured** | The connection is configured; each model still needs its own call evidence |
-| **Credential or catalog check passed** | The corresponding credential or catalog check passed; this does not prove media-generation capability |
-| **This inference check passed** | This particular model-call check succeeded, without guaranteeing future requests |
+| **Disabled** / key **Not configured** | Add the required credentials in Connection settings and enable the connection. |
+| **Configured** | The connection settings are saved. Verify the model you plan to use separately. |
+| **Credential or catalog check passed** | The credential check or catalog lookup succeeded. Test inference or media generation separately. |
+| **This inference check passed** | The model responded successfully to this test request. |
 
 To check a specific model:
 

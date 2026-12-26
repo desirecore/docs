@@ -33,7 +33,7 @@ These examples use the actual labels on built-in tools. Do not infer every toolâ
 
 ![Built-in Bash entry showing the High Risk badge](/img/user-guide/security/risk-levels/risk-high-en.png)
 
-Interface labels are translated, while bundled tool descriptions may remain in their original language. **Enabled** means a tool is available to be discovered or used; it does not confirm that a particular operation was approved or succeeded.
+The interface uses your selected language. Bundled tool descriptions may appear in their original language. **Enabled** means the tool is available for discovery or use. Check the approval record and execution result for a particular action.
 
 ### Critical Risk in Approval Requests
 

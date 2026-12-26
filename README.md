@@ -124,6 +124,12 @@ Keep this convention and AGENTS.md consistent when updating either file.
 - Keep development branches, merge status, source configuration snapshots, internal release gates, and component migration plans out of user instructions. Never ask users to check these details.
 - Replace implementation-status caveats with an effective version, current support scope, or visible steps. Keep component names and technical details when they help with configuration, troubleshooting, permissions, or licenses.
 - Keep advice for documentation authors out of user-facing prose. Apply this approach in both languages while preserving actual limitations and authorization conditions.
+- Lead with the reader’s task, where to start, and how to recognize success. Use labels from the interface, give actionable troubleshooting steps, and explain mechanisms only when useful.
+- Answer one question per paragraph. Number sequential steps and use tables to compare states or options. Give case studies concrete inputs, a sample task, expected results, and points for human review.
+- Use precise verbs in place of jargon such as “empower,” “enablement,” and “close the loop.” Remove slogans, unverified comparisons, and unsupported promises about time, results, or reliability.
+- Explain what a status confirms and what to check next. Combine repetitive disclaimers. Keep warnings about safety, privacy, authorization, charges, data integrity, and irreversible actions near the relevant steps.
+- Distinguish product behavior from user instructions and expected agent behavior. Explain how permissions and approvals affect execution. Separate saving, validation, authorization, execution, and recovery limits. An example request is no guarantee of enforcement.
+- Write naturally in each language. Check that navigation, conditions, risks, and outcomes agree. Explain technical evidence only for troubleshooting. Omit source tags, asset manifests, internal verification steps, and editorial rationale.
 
 ### Diagrams
 

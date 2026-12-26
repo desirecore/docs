@@ -1,46 +1,22 @@
 ---
-title: Auto Dream — Lossless Forgetting
-description: Understanding the Auto Dream mechanism — how agents "dream" to consolidate memories and preserve value through compression
+title: Auto Dream memory consolidation
+description: Learn how the agent groups related memories and how to review the results.
 keywords: [Auto Dream, Lossless Forgetting, memory consolidation, memory compression, knowledge distillation]
 ---
 
-# Auto Dream — Lossless Forgetting
+# Auto Dream memory consolidation
 
-## Why Do We Need "Dreaming"
+If you ask for short sentences, fewer exclamation marks, and active verbs in different conversations, Auto Dream can combine these preferences into a single writing style entry.
 
-You may know that during deep sleep, the human brain isn't idle — it's organizing the day's experiences, weaving fragments into complete memories, discarding irrelevant details, and strengthening what truly matters. Neuroscientists call this "memory consolidation."
+## How memories are organized
 
-DesireCore's agents face a similar challenge. As your interactions accumulate, the memory library continuously grows:
-
-- **Slower retrieval** — When memories grow from hundreds to tens of thousands, finding relevant memories means sifting through more "old notes"
-- **Higher costs** — A larger memory library means more storage and compute overhead
-- **Noise interference** — A flood of trivial, scattered memories can drown out truly important information
-
-But brutally deleting old memories would discard valuable experience and patterns — the things you spent months "teaching" the agent shouldn't just vanish.
-
-**Auto Dream is the best balance between the two**: instead of deleting, it consolidates scattered memories into more refined knowledge, just like dreaming.
-
-## What is Auto Dream
-
-Auto Dream is a **memory consolidation mechanism** that runs periodically in the background. Its approach isn't simple compression or deletion — instead, it:
+Auto Dream periodically runs these steps in the background.
 
 1. Identifies thematically related scattered memories
 2. Extracts common patterns and core information
 3. Restructures multiple fragmented memories into organized knowledge
 
-For example: you have a stack of sticky notes that read "user likes short sentences," "user dislikes exclamation marks," "user prefers active voice," "user requires paragraphs under three lines." Auto Dream takes these four notes and merges them into a clear "Writing Style Guide" — no information is lost, but the form is more refined and useful.
-
-### How It Differs from Ordinary Forgetting
-
-| | Ordinary Forgetting (Compression/Cleanup) | Auto Dream (Lossless Forgetting) |
-|---|---|---|
-| **How it works** | Reduces precision or deletes directly | Extracts essence, then reorganizes |
-| **Information loss** | Lossy — details are unrecoverable | Lossless — semantics fully preserved |
-| **Trigger condition** | Storage limit / memory age | Periodic automatic trigger |
-| **Output** | Compressed summary or empty | Structured knowledge entry |
-| **Traceability** | Original text unrecoverable after compression | Original memories retained in version history |
-
-In short, ordinary forgetting is "losing things," while Auto Dream is "organizing the bookshelf" — the books are still there, just arranged more neatly.
+The new entry summarizes several memories. Check the originals in version history for exceptions or exact wording. Routine cleanup can remove expired entries, and compressed summaries may omit details.
 
 ## How Auto Dream Works
 
@@ -111,7 +87,7 @@ You could say Auto Dream is the "preprocessor" for evolution — it processes ra
 
 ## User Control
 
-Auto Dream is completely under your control. You can:
+You can adjust the following settings.
 
 | What You Want to Do | How to Do It |
 |---------------------|-------------|

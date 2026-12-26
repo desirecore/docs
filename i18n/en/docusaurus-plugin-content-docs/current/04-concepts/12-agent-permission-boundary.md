@@ -41,7 +41,7 @@ It sounds safer, but it falls apart immediately in real use:
 The other half of the rule matters just as much: **if a companion does something it shouldn't have, that is recorded against it.**
 
 - Each companion's capability boundary lives in its own configuration (tool grants, file read/write scope, risk level) -- a configuration you set yourself.
-- Every operation it performs enters **its own** receipts and audit trail. Reading one companion's receipts tells you everything it actually did; you never have to trace back "who told it to."
+- Check tool calls and results in the receipts and audit records of **the agent that performed the action**.
 - Investigation therefore has a fixed path: **first identify which companion acted, then look at why its permission configuration allowed it.**
 
 Put differently: a permission configuration is a **promise about that companion**, not a rule about who may command it. Adjusting a companion's permissions adjusts its behavioral ceiling in *every* situation -- whether the request came from you, from another companion, or from a scheduled job.
@@ -65,7 +65,7 @@ In every one of these, the acting party is bound by its own permissions.
 The rule is **not** a relaxation of limits -- it puts the limit in the right place:
 
 - **Your grants remain the only source.** Companion permissions are configured only by you. Companions cannot grant permissions to each other, nor collaborate their way around your settings.
-- **[Three-layer controllability](./three-layer-control) applies in full.** Regardless of whether a turn was started by you or by another companion, high-risk operations still hit the human gate, still produce receipts, and are still reversible.
+- **[Three layers of control](./three-layer-control)** also apply across agents. Review the acting agent’s approvals and receipts. Recovery depends on checkpoint coverage. Local rollback cannot undo external actions such as sending email.
 - **Boundaries are easier to verify.** You only need to answer "what did I grant this companion," rather than simulating "what would its permissions become if some other companion invoked it."
 
 If you don't want a companion to have a certain capability, the correct move is to **tighten that companion's own configuration** -- not to rely on other companions to gate it for you.

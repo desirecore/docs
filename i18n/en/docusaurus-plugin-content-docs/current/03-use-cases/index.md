@@ -8,9 +8,7 @@ sidebar_position: 0
 
 # Use Cases
 
-This chapter doesn't introduce DesireCore by feature buttons, but organizes by real workflows: why a task occurs, what materials users already have, where the original process gets stuck, which steps the agent takes over, and what result counts as complete.
-
-If a page just says "AI helps you write documents, analyze data, handle emails," that's not yet a real scenario. A real scenario must answer: at what work node does this happen? Where do upstream materials come from? Who receives the deliverable? Which steps are most time-consuming? Which results need human confirmation?
+Pick a task similar to yours. Each example lists what to prepare, which steps you can delegate, and what to check before sharing the result.
 
 ---
 
@@ -32,23 +30,11 @@ If a page just says "AI helps you write documents, analyze data, handle emails,"
 | Legal / Finance / Manager | Reviewing contract risks, auditing reimbursements, estimating budgets, coordinating cross-department tasks | [Legal Advisor](./02-professional/01-legal-advisor.md), [Finance Assistant](./02-professional/03-finance-assistant.md), [Enterprise Coordination](./03-solutions/03-enterprise-coordination.md) |
 | Startup Team / Admin / IP Manager | Preparing software copyright materials, organizing product descriptions, completing screenshots and manuals | [AI Copyright Registration](./03-solutions/01-ai-copyright.md) |
 
-## How to Read a Scenario
+## How can I adapt an example to my work?
 
-Each scenario follows the same workflow framework to understand:
+For a monthly report, share last month’s template and this month’s data. Ask the agent to flag missing entries. Confirm which records to include before generating the report, then check key figures and conclusions.
 
-| Dimension | What to Look For |
-|-----------|------------------|
-| Trigger Point | Why this task must be done now, e.g., regular meeting, approval, bidding deadline, monthly report cycle |
-| Existing Materials | Real inputs users bring, e.g., spreadsheets, contracts, meeting notes, templates, policies, historical projects |
-| Pain Point | Where the original process is time-consuming or error-prone, e.g., inconsistent metrics, scattered materials, multi-person coordination, format checking |
-| Intervention Method | Which steps DesireCore connects to, not replacing the entire role |
-| Acceptance Result | What's delivered at the end, who decides if it can proceed to the next step |
-
-## DesireCore Capabilities in Use Cases
-
-DesireCore isn't just a single chat assistant—it's an Agent OS that "teaches rules, breaks down tasks, enables multi-agent collaboration, solidifies workflows, ensures controllable execution, and accumulates assets." Use cases should be understood through these capabilities:
-
-| Official Capability | How It Manifests in Scenarios | Typical Pages |
+| Feature | Tasks to delegate | Examples |
 |---------------------|-------------------------------|---------------|
 | Natural Language Teaching | Teach rules, templates, terminology, policies, and styles first; subsequent tasks follow the same standards | Document Writing, Translation Assistant, Legal Advisor, Finance Assistant, Bidding Assistant |
 | Multi-Agent Collaboration | Split one task to different roles for parallel processing, then consolidate into a unified deliverable | AI Bidding, Enterprise Coordination, Data Analysis Reports |
@@ -57,7 +43,7 @@ DesireCore isn't just a single chat assistant—it's an Agent OS that "teaches r
 | Email Center | Multi-email unified inbox, categorization and summaries, draft replies, confirmation before sending important emails | Email Management |
 | Scheduled Inspection | Periodically check data sources or page changes, notify only when changes occur | Web Scraping, Data Analysis Reports |
 | Code & Desktop Automation | Read/write local files, execute commands, operate GUI, screenshot recognition, save results to real workspace | Code Assistant, AI Copyright Registration, Web Scraping |
-| Security Approval & Audit | Low-risk auto-execute, high-risk wait for confirmation, process traceable | Legal Advisor, Finance Assistant, Enterprise Coordination |
+| Approvals and audits | Review actions according to your permission and approval settings, then check the execution records | Legal Advisor, Finance Assistant, Enterprise Coordination |
 
 :::tip Usage Suggestion
 First teach your agent fixed standards, such as report templates, terminology glossaries, expense policies, code standards, or bidding qualification libraries. The more repetitive rules appear, the more worthwhile it is to consolidate them in advance—subsequent tasks will be more stable.

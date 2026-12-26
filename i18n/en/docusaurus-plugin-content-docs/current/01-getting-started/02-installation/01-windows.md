@@ -51,7 +51,13 @@ The installer bundles a portable version of Git. After first startup, DesireCore
 
 ### Python / Node.js Runtimes
 
-DesireCore prepares managed runtimes in the background on supported platforms without replacing system-wide versions. Managed Python through Hatch is not available on Windows ARM64 in v10.0.220 or v10.0.221. The source asset manifest includes native ARM64 Hatch and its distribution components starting with v10.0.222. Check the Runtime Environment page in your installed version to see whether the components are ready; bundled distribution does not mean preparation has succeeded on every computer. See [Detailed System Requirements](../../05-more/08-system-requirements-detail.md).
+DesireCore prepares supported runtimes in the background and leaves system-wide versions in place. Before using Python or Node.js, open **Explorer → Compute → Runtime Environment** to check whether the runtime is ready.
+
+:::info Effective version
+`v10.0.222+` (bundled Hatch for managed Python on Windows ARM64).
+:::
+
+Windows ARM64 releases `v10.0.220` and `v10.0.221` lack this feature. If you can’t upgrade yet, check whether Runtime Environment lists your local Python installation. See [Detailed System Requirements](../../05-more/08-system-requirements-detail.md).
 
 ### CUA Driver (GUI Automation)
 

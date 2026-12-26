@@ -51,7 +51,13 @@ keywords: [Windows, 安装, NSIS, SmartScreen]
 
 ### Python / Node.js 运行时
 
-在支持的平台上，DesireCore 会在后台准备托管运行时，不会替换系统全局版本。Windows ARM64 的 v10.0.220 和 v10.0.221 不提供 Hatch 托管 Python；从 v10.0.222 的源码资产清单起已包含原生 ARM64 Hatch 及其分发组件。请在实际安装版本的运行环境页面确认组件是否就绪；随包分发不代表每台电脑都已成功完成首次准备。详见[详细系统要求](../../05-more/08-system-requirements-detail.md)。
+DesireCore 会在后台准备支持的运行环境，保留系统全局版本。首次使用 Python 或 Node.js 前，打开 **资源管理器 → 算力 → 运行环境**，查看所需组件是否就绪。
+
+:::info 生效版本
+`v10.0.222+`（Windows ARM64 随附的 Hatch 托管 Python）。
+:::
+
+Windows ARM64 的 `v10.0.220` 和 `v10.0.221` 不提供此功能。如果暂时无法升级，请在「运行环境」中检查是否识别了本机安装的 Python。详见[详细系统要求](../../05-more/08-system-requirements-detail.md)。
 
 ### CUA Driver（GUI 自动化）
 

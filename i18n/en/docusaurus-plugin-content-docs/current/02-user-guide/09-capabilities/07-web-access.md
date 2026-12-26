@@ -14,11 +14,11 @@ Reading a public article often doesn’t require a browser. Ask the agent to ope
 |---|---|
 | “Summarize this public article” | Search or static reading is often enough. A browser does not have to open. |
 | “Open this URL” | Opens it in DesireCore’s built-in browser by default. Dynamic pages, sign-in, and interactions may need web access tools. |
-| “Open this URL in my Chrome or Edge” | Uses the external-browser path you requested. It requires an available browser and permission. If the connection is unavailable, the agent should explain why rather than present the built-in browser as the external browser you chose. |
+| “Open this URL in my Chrome or Edge” | Make sure the browser you chose is available and you’ve allowed the connection. If it fails, check the browser and its permissions. |
 
-If a site asks you to sign in, check which window the agent opened. Being signed in to your everyday Chrome profile does not mean you are signed in to the built-in browser or a dedicated external browser profile. If you need to sign in yourself or complete a human verification step, do it on the actual page.
+Sign in or complete any human verification in the window the agent opened. The built-in browser and dedicated external profiles may have separate sign-ins from your usual Chrome profile.
 
-Richer browser controls, site patterns, and bookmark lookup are loaded as needed; execution depends on the platform, actual session, and permissions. Tool availability does not prove a page was opened or an action succeeded. Manual pause and resume behavior varies by client version. The following behavior is present in the v10.0.228 tagged source; the installed version’s actual interface and tool state are authoritative.
+Advanced controls, site patterns, and bookmark lookup load on demand. Availability depends on your platform, session, and permissions.
 
 ## Capabilities
 
@@ -39,21 +39,25 @@ Richer browser controls, site patterns, and bookmark lookup are loaded as needed
 | `BrowserAct` | Navigation, clicking, typing, waiting, and screenshots |
 | `BrowserDevtools` | Inspecting or debugging network activity, cookies, site storage, console output, and performance; raw CDP calls |
 
-Both tools check permission to operate the current session and follow approval rules. A click receipt may establish only that the action was dispatched. Observe the actual page to establish whether a form was submitted, navigation completed, or a change was saved. If dispatch is unknown or the connection is lost, do not blindly repeat an action with external effects.
+Both tools require session permissions and follow approval rules. A receipt may only show that the browser received a click command. Check the page for a confirmation, a redirect, or a saved change. If the connection drops, confirm the outcome before trying again to avoid duplicate submissions.
 
 ### Letting the agent continue after manual interaction
 
-1. In versions that use this behavior, the user and agent can interact with the same built-in browser session concurrently. The default is Only when I select pause: ordinary page or pointer actions do not automatically pause the agent. When my pointer enters the page is another setting.
-2. Select Pause the agent if you need to work on the page yourself. The agent may resume on its own when the task requires the browser. To keep it waiting, explicitly say so in chat. You can also select Let the agent continue or send a continuation instruction in the same conversation. The basic BrowserResume entry point does not require the Web Access skill to be loaded first, but session and authorization checks still apply.
-3. The page may have changed in the meantime; the agent should reread the actual page and target tab rather than repeat its earlier action.
+:::info Effective version
+`v10.0.225+` (sharing control of the built-in browser and allowing the agent to resume paused actions).
+:::
 
-Resuming does not replay interrupted commands.
+With the default **Only when I select pause** setting, the agent can keep working as you move the pointer or click. To pause automatically, choose **When my pointer enters the page**.
+
+1. Select **Pause the agent** before taking over. The agent can resume on its own. To keep it waiting, say “Wait until I tell you to continue” in chat.
+2. Finish signing in or filling out the form. If you changed tabs or edited the page, tell the agent which page to use and what to do next.
+3. Select **Let the agent continue** or ask it to continue in the same chat. Session permissions still apply. Resuming skips any interrupted commands instead of replaying them.
 
 ### Handling control errors
 
 | Reported condition | What to do |
 |---|---|
-| Paused or session permission unavailable | Check session identity, pause state and permissions. Versions that use this behavior do not require exclusive takeover; legacy ownership handback still follows its authorization rules. |
+| Paused or missing session permissions | Check your session and permissions. If paused, select **Let the agent continue**. On older clients, follow any prompt to return control. |
 | Session closed or crashed | Check task progress before opening another session |
 | Browser space was deleted | The old session is invalid; select or create an available space |
 

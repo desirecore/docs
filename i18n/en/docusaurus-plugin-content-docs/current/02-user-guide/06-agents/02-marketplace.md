@@ -72,9 +72,15 @@ Technical documentation calls the marketplace catalog a metadata registry and a 
 3. Wait for download and configuration to complete, then review dependency results.
 4. Switch to the new Agent on the conversation page. If dependencies are incomplete, use the next section to install the required Skills first.
 
-:::info Where to Check Installation Results
-Agent configuration is stored in local files (AgentFS). Choose a global or Agent-specific location when installing Skills, then view them in [Skills Management](./07-skills-management.md). For marketplace apps, select a target device; the core Agent performs installation and shows progress. Confirm completion in the [App and Service Catalog](../09-capabilities/09-app-service-catalog.md), which records verified results by source and device. An app may provide services, but not every app does.
-:::
+### Where can I find what I installed?
+
+| Task | Where to look |
+|---|---|
+| Find an agent’s configuration | AgentFS stores the configuration in local files. |
+| Manage skills | Choose a global or agent-specific installation, then open [Skills Management](./07-skills-management.md). |
+| Install an app | Choose a device and follow the core agent’s progress. Check the result by source and device in the [App and Service Catalog](../09-capabilities/09-app-service-catalog.md). |
+| Configure apps or plugins | Open **Apps** and select the corresponding tab. |
+| Check a service connection | If the app offers a service, open **Resources** for connection details and diagnostics. |
 
 ### High-Risk Skill Confirmation
 

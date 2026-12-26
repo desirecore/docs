@@ -7,17 +7,17 @@ image: /img/use-cases/covers/cover-data-analysis-agent.jpg
 
 # AI-Powered Standard Data Analysis Reports
 
-## Real Workflow
+## Update a recurring report
 
-This scenario suits periodic reports. The real pain point isn't "can't analyze"—it's having to repeat data extraction, template filling, chart creation and writing the same structure of conclusions every time.
+Share the previous report, metric definitions, and current data. Ask the agent to update the charts and flag unusual changes for review.
 
-| Dimension | Real Situation |
+| Step | Details |
 |-----------|----------------|
-| Trigger Point | Sales weekly reports, operations monthly reports, financial quarterly reports, departmental business analysis—fixed-cycle reports |
-| Existing Materials | Current period data, previous report, company template, metric definitions, chart style requirements |
-| Pain Point | Multi-department data formats inconsistent, report template fixed but filling tedious, anomaly explanations easily missed |
-| DesireCore Intervention | Data analysis report agent generates department reports and summary version according to template, and highlights abnormal metrics |
-| Acceptance Result | Analyst focuses on checking anomaly explanations and management suggestions, no longer spending time on copy-paste and formatting |
+| When to use it | Sales weekly reports, operations monthly reports, financial quarterly reports, departmental business analysis—fixed-cycle reports |
+| What to prepare | Current period data, previous report, company template, metric definitions, chart style requirements |
+| Common difficulties | Multi-department data formats inconsistent, report template fixed but filling tedious, anomaly explanations easily missed |
+| What to delegate | Data analysis report agent generates department reports and summary version according to template, and highlights abnormal metrics |
+| What to review | Analyst focuses on checking anomaly explanations and management suggestions, no longer spending time on copy-paste and formatting |
 
 ---
 

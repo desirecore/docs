@@ -1,6 +1,6 @@
 ---
 title: Receipt System
-description: Understanding DesireCore's receipt mechanism — every task has a complete "work report"
+description: Check task status, tool calls, and recovery options in a receipt.
 keywords: [receipt, Receipt, audit, trace, rollback, transparency]
 ---
 
@@ -8,24 +8,17 @@ keywords: [receipt, Receipt, audit, trace, rollback, transparency]
 
 ## What is a Receipt
 
-Imagine you hand a package to a courier. From sending to signing, every step has a logistics record: pickup, transport, arrival, delivery, signing. You can check at any time where the package is, whose hands it passed through.
+A **receipt** records a task’s execution. After asking an agent to update a report, for example, check which tools it used, which files changed, and whether any steps failed.
 
-DesireCore's **Receipt** is the agent's "logistics record." Every time a companion completes a task, it generates a detailed receipt recording the entire process of that task.
+## Check the outcome
 
-## Why Receipts are Needed
+1. Read the status and errors, then open the output to verify the content.
+2. For email or publishing, check the destination before retrying to avoid duplicates.
+3. To undo changes, check the available checkpoints and what they cover. External actions may be irreversible.
 
-Delegation without receipts is like handing something to someone and then completely losing contact:
+## Information in a receipt
 
-- "What did it do?" — Don't know
-- "Why did it do this?" — Don't know
-- "Did it do it correctly?" — Don't know
-- "Can it be changed back?" — Don't know
-
-With receipts, all these questions have answers. Receipts make **delegation trustworthy**, which is why we say "without receipts, delegation cannot scale."
-
-## Information Contained in Receipts
-
-A complete receipt includes the following:
+Fields vary by task and action.
 
 ### Basic Information
 
@@ -62,23 +55,23 @@ If this task taught the companion something new, the receipt records the specifi
 
 ### Risk and Rollback
 
-Marks risk levels and provides rollback points, allowing you to quickly recover when problems occur.
+Check the risk level and any recovery options. What you can restore depends on checkpoint coverage.
 
 ## Uses of Receipts
 
-### 1. Post-hoc Auditing
+### 1. Review a contract check
 
-"How was that contract reviewed yesterday?" — Open the receipt, every operation is crystal clear.
+Compare the clauses cited in the receipt with the original contract to identify omissions.
 
-### 2. Problem Troubleshooting
+### 2. Troubleshoot a result
 
-"Why is the tone of this email off?" — Check the retrieval trail and flexible step decision process in the receipt to find the root cause.
+If an email sounds wrong, check any sources listed in the receipt and review your writing preferences.
 
-### 3. One-Click Rollback
+### 3. Restore files
 
-"Not satisfied with this modification, restore the original version." — The receipt contains precise rollback points.
+If a checkpoint is available, review the diff and confirm which local files you can restore.
 
-### 4. Efficiency Analysis
+### 4. Estimate time saved
 
 Through time data in receipts, you can quantify how much time the companion saved you:
 
@@ -93,34 +86,23 @@ Time saved: 28 minutes
 
 Receipt data accumulates over time, allowing analysis of the companion's performance trends: Is the rework rate decreasing? Is the automatic completion rate increasing? Which types of tasks still need more training?
 
-## Immutable Audit Log
+## Find a past action
 
-Once generated, receipts cannot be modified. This is like blockchain's immutability:
+Locate the task by timestamp and receipt ID. If a Git commit is linked, compare the file changes. The details available depend on which fields were recorded.
 
-- Each receipt has a unique ID and timestamp
-- Receipts are bound to Git Commits, ensuring traceability
-- All receipts are archived chronologically, forming a complete audit log
-
-This means you can backtrack to any operation at any time, viewing the complete context at that moment.
-
-## The Relationship Between Receipts and Trust
-
-The receipt system is a key mechanism for building user trust in intelligent agents:
+## What if the receipt and the result disagree?
 
 ```mermaid
 flowchart TD
-    accTitle: How receipts affect verification, trust and delegation
-    A["With receipts"]:::accent --> B["Actions are visible"]
-    B --> C["You can verify<br/>the work"]
-    C --> D["Trust grows"]
-    D --> E["You delegate<br/>more tasks"]:::accent
-    F["Without receipts"]:::caution --> G["Actions stay hidden"]
-    G --> H["You can't verify<br/>the work"]
-    H --> I["Trust stays low"]
-    I --> J["You delegate<br/>only simple tasks"]:::caution
+    accTitle: Check a task result and choose a response
+    A["Compare receipt and result"]:::accent --> B{"External action?"}
+    B -->|Yes| C["Check the destination service"]:::caution
+    B -->|No| D["Review local changes and checkpoints"]
+    C --> E["Decide on follow-up"]:::info
+    D --> F["Select what to restore"]:::info
 ```
 
-As trust builds, you can gradually放开 the companion's permissions, letting it handle increasingly complex tasks — because you know everything is receipt-documented.
+For example, if you’re unsure whether a message went out, check the Sent folder before retrying.
 
 ## Next Steps
 

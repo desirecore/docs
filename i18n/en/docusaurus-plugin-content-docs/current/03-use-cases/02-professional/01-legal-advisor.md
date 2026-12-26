@@ -7,17 +7,17 @@ image: /img/use-cases/covers/cover-legal-advisor.jpg
 
 # Legal Advisor
 
-## Real Workflow
+## Prepare a contract for legal review
 
-The core of the legal scenario is "pre-review" — the agent doesn't replace legal counsel to make final decisions. It's suited for organizing contract issues before formal legal review.
+Provide the contract and your review criteria. Ask for clause references, excerpts, and open questions so counsel can assess risks and decide what to change.
 
-| Dimension | Real Situation |
+| Step | Details |
 |-----------|----------------|
-| Trigger Point | Procurement contracts, outsourcing agreements, NDAs, and client agreements entering the approval process |
-| Existing Materials | Contract text, company review standards, historical review reports, business background, and contract value information |
-| Pain Point | Too many clauses, business owners unsure which points need legal counsel involvement, high communication costs with legal |
-| DesireCore Intervention | Legal Advisor flags risks per company standards, suggests revisions, identifies missing background info, and marks items needing legal confirmation |
-| Acceptance Result | Business owner receives a pre-review checklist, then discusses key clauses with legal counsel in a focused session |
+| When to use it | Procurement contracts, outsourcing agreements, NDAs, and client agreements entering the approval process |
+| What to prepare | Contract text, company review standards, historical review reports, business background, and contract value information |
+| Common difficulties | Too many clauses, business owners unsure which points need legal counsel involvement, high communication costs with legal |
+| What to delegate | Legal Advisor flags risks per company standards, suggests revisions, identifies missing background info, and marks items needing legal confirmation |
+| What to review | Business owner receives a pre-review checklist, then discusses key clauses with legal counsel in a focused session |
 
 ## Recommended Agent
 

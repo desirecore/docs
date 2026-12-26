@@ -7,17 +7,17 @@ image: /img/use-cases/covers/cover-translation.jpg
 
 # Translation Assistant
 
-## Real Workflow
+## Keep terminology consistent
 
-This scenario isn't about single-sentence translation—it's about delivery-oriented translation for real readers, focusing on terminology, tone and contextual consistency.
+Provide the source text, a glossary, and the intended audience. Review a sample for tone before translating the full document, then check names and numbers.
 
-| Dimension | Real Situation |
+| Step | Details |
 |-----------|----------------|
-| Trigger Point | Sending API documentation to overseas clients, replying to foreign-language emails, preparing product localization content |
-| Existing Materials | Source text, target language, reader identity, product terminology glossary, historical translation style |
-| Pain Point | Inconsistent terminology, stiff literal translations, code/API names/legal/business wording prone to errors |
-| DesireCore Intervention | Translator generates translation based on glossary, lists key terminology, style choices and ambiguous sentences |
-| Acceptance Result | User receives reviewable translation, focusing on professional terminology, client-sensitive expressions and contextual consistency |
+| When to use it | Sending API documentation to overseas clients, replying to foreign-language emails, preparing product localization content |
+| What to prepare | Source text, target language, reader identity, product terminology glossary, historical translation style |
+| Common difficulties | Inconsistent terminology, stiff literal translations, code/API names/legal/business wording prone to errors |
+| What to delegate | Translator generates translation based on glossary, lists key terminology, style choices and ambiguous sentences |
+| What to review | User receives reviewable translation, focusing on professional terminology, client-sensitive expressions and contextual consistency |
 
 ## Recommended Agent
 
@@ -51,7 +51,7 @@ Translator: 📝 New learning recorded
 You: [✓ Correct] By the way, I'll send you updated glossaries whenever they change.
 ```
 
-Once teaching is complete, the Translator has learned your glossary and style preferences. From now on, just send documents for translation—terminology will be applied automatically.
+Check a sample against your glossary and style preferences before translating the rest. When the glossary changes, share the new version and check the sample again.
 
 ## Complete Conversation Example
 

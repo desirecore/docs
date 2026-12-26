@@ -7,17 +7,17 @@ image: /img/use-cases/covers/cover-email-management.jpg
 
 # Email Management
 
-## Real Workflow
+## Triage your inbox and draft replies
 
-This scenario isn't about "letting AI send emails for you"—it's about transforming your inbox from a pile of unread messages into a manageable work queue.
+Ask the agent to sort unread messages by deadline and urgency, then draft replies. Check recipients, attachments, and commitments before sending.
 
-| Dimension | Real Situation |
+| Step | Details |
 |-----------|----------------|
-| Trigger Point | After vacation, Monday morning, before/after project launch—emails pile up |
-| Existing Materials | Email body, sender identity, historical communication context, attachments or contract context |
-| Pain Point | Important emails mixed with notifications; to-dos, deadlines and responsible people unclear |
-| DesireCore Intervention | First classify and sort, then extract summaries, to-dos and suggested replies; sensitive emails can have multiple reply versions generated |
-| Acceptance Result | User sees priority list and reply drafts, handles client, deadline and contract emails first |
+| When to use it | After vacation, Monday morning, before/after project launch—emails pile up |
+| What to prepare | Email body, sender identity, historical communication context, attachments or contract context |
+| Common difficulties | Important emails mixed with notifications; to-dos, deadlines and responsible people unclear |
+| What to delegate | First classify and sort, then extract summaries, to-dos and suggested replies; sensitive emails can have multiple reply versions generated |
+| What to review | User sees priority list and reply drafts, handles client, deadline and contract emails first |
 
 ## Complete Conversation Example
 

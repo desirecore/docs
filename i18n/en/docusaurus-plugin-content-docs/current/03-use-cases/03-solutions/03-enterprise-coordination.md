@@ -7,17 +7,17 @@ image: /img/use-cases/covers/cover-enterprise-coordination.jpg
 
 # Enterprise Service Coordination
 
-## Real Workflow
+## Coordinate a product launch
 
-Enterprise service coordination scenarios apply to cross-role, cross-material, cross-timeline tasks. The real problem isn't "no one is doing it"—it's that goal decomposition, progress synchronization and result integration costs are too high.
+Set the launch date and deliverables for each team. Ask for owners, dependencies, and deadlines, then review overdue items and pending approvals together.
 
-| Dimension | Real Situation |
+| Step | Details |
 |-----------|----------------|
-| Trigger Point | New product launches, customer complaint escalations, compliance rectification, quarterly business reviews and other cross-department tasks |
-| Existing Materials | Overall goal, deadlines, existing documents, related policies, pending decisions and involved roles |
-| Pain Point | Many subtasks, unclear dependencies, scattered responsible parties; managers constantly chase progress and consolidate results |
-| DesireCore Intervention | Core dispatcher decomposes tasks, delegates to agents, tracks blockers and centralizes items needing human decisions |
-| Acceptance Result | Manager sees unified progress, deliverables and pending decisions rather than searching for information across multiple chat groups |
+| When to use it | New product launches, customer complaint escalations, compliance rectification, quarterly business reviews and other cross-department tasks |
+| What to prepare | Overall goal, deadlines, existing documents, related policies, pending decisions and involved roles |
+| Common difficulties | Many subtasks, unclear dependencies, scattered responsible parties; managers constantly chase progress and consolidate results |
+| What to delegate | Core dispatcher decomposes tasks, delegates to agents, tracks blockers and centralizes items needing human decisions |
+| What to review | Manager sees unified progress, deliverables and pending decisions rather than searching for information across multiple chat groups |
 
 ## Involved Agents
 

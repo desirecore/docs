@@ -60,7 +60,7 @@ Browser environments require notification permission the first time desktop noti
 
 ## App Badge
 
-On supported desktop environments, DesireCore shows an unread notification badge. The badge indicates pending attention, not every background event. Silent records such as heartbeat OK do not increase interruption.
+On supported desktops, the badge shows the unread count. Open the notification center to review messages. Silent entries such as successful heartbeats skip additional alerts.
 
 ## Approval Notifications
 

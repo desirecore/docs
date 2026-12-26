@@ -98,4 +98,16 @@ Use an HTTPS endpoint you trust. Before sending the task, check three things:
 
 The statistics do not involve the user's own data. DesireCore does not read or send usernames, email addresses, account profiles, conversations, prompts, model outputs, artifacts, filenames, file contents, paths, Agent names or identifiers, or task titles for this purpose. Turning the switch off stops transmission and local product counting and deletes the local random statistics identifier and pending queue. See the [Privacy Policy](../privacy.md) and [Data & Privacy settings](../02-user-guide/10-settings/06-data-privacy.md).
 
-These two kinds of usage statistics are separate from local API Audit and optional performance and error diagnostics. To examine a particular request, open API Audit in Activity and find its record. In records with transport evidence, assembly is not submission to the provider transport; without an observed response, provider receipt remains unknown. **Recording** settings govern local body retention. Turning capture off does not prevent requests from being sent or immediately erase earlier records. Missing bodies and redacted sharing copies do not prove that nothing was sent or that all outbound content was redacted. Before sharing again, check the body and attachments for sensitive material.
+Usage statistics, local API Audit, and optional performance and error diagnostics have separate controls.
+
+## Did the provider receive my request?
+
+Open **Activity → API Audit**, find the request, and check the transmission details if available. An assembled request is ready to send. That status alone cannot confirm submission. Without a recorded response, delivery remains uncertain.
+
+## Will requests still be sent if I turn off body recording?
+
+Yes. **Recording** controls local storage. Earlier records may remain after you turn it off. A request can reach the provider even when its body is missing from the local record.
+
+## What should I check before sharing an audit record?
+
+Review the body and attachments for sensitive information. Redactions in a shared copy apply to that copy alone. They tell you nothing about which details the original request included.

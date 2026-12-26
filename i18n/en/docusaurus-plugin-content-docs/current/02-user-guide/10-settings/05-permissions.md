@@ -20,7 +20,7 @@ The entries depend on the operating system. Each description identifies the feat
 
 ## What Does N/A Mean on Linux?
 
-On Linux, this page shows **N/A** for Microphone, Camera, and Notifications. The app has no corresponding system-permission query and request flow here. **N/A does not mean access has been granted or that a device is ready to use.**
+On Linux, Microphone, Camera, and Notifications show **N/A**. Check and grant permissions in your system settings, then test the device or notification.
 
 Clicking **Request** may leave these entries at N/A without completing an operating-system authorization. Check the relevant sound, camera, or notification settings in your desktop environment, then try the feature in the app.
 

@@ -80,28 +80,24 @@ Forgetting doesn't happen arbitrarily. The system triggers memory compression in
 2. **Memory Too Old** — A memory hasn't been referenced for a long time, and there are enough similar memories
 3. **Manual Organization** — You actively click the "Organize Memory" button
 
-### Auto Dream: Lossless Forgetting
+### Auto Dream memory consolidation
 
-Beyond the regular forgetting flow, DesireCore offers a smarter memory management method—**Auto Dream (Lossless Forgetting)**.
-
-Auto Dream is inspired by the human "dreaming" mechanism: when you're not using the agent, the system automatically consolidates scattered memories into more structured knowledge in the background. Unlike regular forgetting, Auto Dream doesn't lose semantics—it refines and reorganizes rather than compresses and deletes.
+Auto Dream groups related memories in the background. For instance, feedback on tone from several chats can become a single style preference. Check version history for details.
 
 ```mermaid
 flowchart LR
     accTitle: Memory lifecycle with Auto Dream
     A["Active"]:::accent --> B["Recent"]:::info
     B --> C["Archived"]
-    C --> D["Dream<br/>Lossless"]:::special
+    C --> D["Dream<br/>Consolidation"]:::special
     D --> E["Compressed"]
     E --> F["Pruned"]:::caution
 ```
 
-With Auto Dream added, the complete memory lifecycle becomes:
-
 The Dream stage occurs between Archive and Compress: the system scans archived memories for related content, merging multiple scattered memories into a single piece of structured knowledge, preserving core semantics while significantly reducing storage.
 
 :::tip Deep Dive
-Want to understand the full mechanism of Auto Dream? Read the concept document [Auto Dream: Lossless Forgetting](../../concepts/auto-dream).
+Want to understand the full mechanism of Auto Dream? Read the concept document [Auto Dream: Memory Consolidation](../../concepts/auto-dream).
 :::
 
 ### Never-Forget Protection

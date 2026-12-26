@@ -7,17 +7,17 @@ image: /img/use-cases/covers/cover-web-scraping-agent.jpg
 
 # AI-Powered Web Data Collection
 
-## Real Workflow
+## Compare information across pages
 
-Web data collection scenarios are typically not long-running, stable large-scale scrapers, but rather temporary, low-frequency information gathering tasks where fields frequently change.
+List the pages you’re allowed to access and the fields you need. Check one sample before collecting the rest. This approach suits occasional, low-frequency requests.
 
-| Dimension | Real Situation |
+| Step | Details |
 |-----------|----------------|
-| Trigger Point | Competitor research, job posting aggregation, public company information collection, industry news gathering |
-| Existing Materials | Target URLs, field requirements, filtering criteria, historical spreadsheets or output templates |
-| Pain Point | Website structures are inconsistent, manual copying easily misses fields, developing traditional scrapers isn't cost-effective |
-| DesireCore Intervention | Web Data Collection agent browses pages, extracts fields, preserves source links and outputs tables |
-| Acceptance Result | User receives a verifiable data table, then confirms collection scope and data usage per compliance requirements |
+| When to use it | Competitor research, job posting aggregation, public company information collection, industry news gathering |
+| What to prepare | Target URLs, field requirements, filtering criteria, historical spreadsheets or output templates |
+| Common difficulties | Website structures are inconsistent, manual copying easily misses fields, developing traditional scrapers isn't cost-effective |
+| What to delegate | Web Data Collection agent browses pages, extracts fields, preserves source links and outputs tables |
+| What to review | User receives a verifiable data table, then confirms collection scope and data usage per compliance requirements |
 
 ## Recommended Agent
 

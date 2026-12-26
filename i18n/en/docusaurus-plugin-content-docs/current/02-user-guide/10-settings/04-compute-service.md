@@ -65,7 +65,7 @@ If you see “Ollama is not running. Please start Ollama first,” start the loc
 
 1. Select **Custom API**, then choose **Pay-as-you-go API** or **Token (Coding) Plan** to match the credentials your provider issued.
 2. Enter **Display Name** and **API BASE URL**. The name distinguishes this connection. Use the provider's API address rather than its website home page.
-3. You can leave **API KEY** blank and add it later in **Connection settings**. A connection saved without a key is disabled and is not ready to call a service.
+3. You can save a connection with a blank **API KEY**. It stays disabled until you add the key in **Connection settings** and enable it.
 4. Scroll down to choose the **Supported Service Types** and **API Protocol** you need, then click **Save**.
 5. Select the saved connection and open **Connection settings** to check its endpoint and API key state. Saving a connection and successfully verifying a model are separate steps.
 

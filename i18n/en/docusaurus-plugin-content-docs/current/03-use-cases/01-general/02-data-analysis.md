@@ -7,17 +7,17 @@ image: /img/use-cases/covers/cover-data-analysis.jpg
 
 # Data Analysis
 
-## Real Workflow
+## Investigate a change in sales
 
-This scenario usually happens when "data exists but explanation is missing." Users don't want a vague analysis—they want a specific business question answered.
+Share a sales table and the periods to compare. Ask for a breakdown by region and product, separating observed trends from possible causes.
 
-| Dimension | Real Situation |
+| Step | Details |
 |-----------|----------------|
-| Trigger Point | Weekly meeting, business review, abnormal metrics review, boss suddenly asks about a business fluctuation |
-| Existing Materials | CSV/Excel data, metric definitions, target values, historical comparison periods, business context |
-| Pain Point | Data cleaning, metric definitions, chart selection and anomaly attribution all pile together, very time-pressured |
-| DesireCore Intervention | Data Analyst first does data overview and definition confirmation, then generates charts, comparisons and preliminary explanations by question |
-| Acceptance Result | User gets metric tables, charts and conclusion hypotheses that support discussion, then decides which ones go into the report |
+| When to use it | Weekly meeting, business review, abnormal metrics review, boss suddenly asks about a business fluctuation |
+| What to prepare | CSV/Excel data, metric definitions, target values, historical comparison periods, business context |
+| Common difficulties | Data cleaning, metric definitions, chart selection and anomaly attribution all pile together, very time-pressured |
+| What to delegate | Data Analyst first does data overview and definition confirmation, then generates charts, comparisons and preliminary explanations by question |
+| What to review | User gets metric tables, charts and conclusion hypotheses that support discussion, then decides which ones go into the report |
 
 ## Recommended Agent
 

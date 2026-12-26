@@ -53,7 +53,13 @@ When the selected model declares controllable reasoning or thinking capability, 
 
 The default is Medium. The effective value is resolved in this order: **current conversation selection -> agent model setting -> global default**. Models without controllable reasoning fall back to Auto and the control is disabled.
 
-Deeper settings generally consume more reasoning budget, take longer, and may increase pay-as-you-go cost or subscription usage. Provider support is not uniform: on/off-only models collapse the depth choices to enabled, models without an extra-high level may fall back to High, and Off is best-effort where the upstream provider does not expose a true disable switch. Use actual output, latency, and provider billing as the final reference.
+Deeper thinking usually takes longer and may cost more or use more of your subscription allowance. Compare answer quality, response time, and provider usage after changing the setting.
+
+| Model support | What to expect |
+|---|---|
+| On/off only | Any explicit depth turns thinking on. |
+| High is the maximum | Extra high may fall back to High. |
+| Thinking cannot be fully disabled | The model may still reason when you select Off. |
 
 ## Model Unavailable Warning
 

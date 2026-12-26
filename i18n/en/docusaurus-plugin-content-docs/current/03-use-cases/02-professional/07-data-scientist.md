@@ -7,17 +7,17 @@ image: /img/use-cases/covers/cover-data-scientist.jpg
 
 # Data Scientist
 
-## Real Workflow
+## Investigate a drop in active users
 
-Data science scenarios aren't about "letting AI find insights"—they're about when teams already have data and competing hypotheses, using analysis to narrow down to verifiable directions.
+Define an active user and the time window. Compare cohorts, releases, and campaign dates, then ask for evidence and missing data for each hypothesis.
 
-| Dimension | Real Situation |
+| Step | Details |
 |-----------|----------------|
-| Trigger Point | User churn rising, conversion declining, A/B experiment results unclear, operational strategy needs review |
-| Existing Materials | Behavior logs, user profiles, channel sources, version changes, experiment groups and business hypotheses |
-| Pain Point | Reasons behind metric changes unclear; different teams have different explanations; lack unified analysis framework |
-| DesireCore Intervention | Data Analyst does funnels, segmentation, anomaly detection and predictive model first draft, organizes verifiable hypotheses |
-| Acceptance Result | Team gets prioritized recommendations, experiment suggestions and monitoring metrics, then decides product or operational actions |
+| When to use it | User churn rising, conversion declining, A/B experiment results unclear, operational strategy needs review |
+| What to prepare | Behavior logs, user profiles, channel sources, version changes, experiment groups and business hypotheses |
+| Common difficulties | Reasons behind metric changes unclear; different teams have different explanations; lack unified analysis framework |
+| What to delegate | Data Analyst does funnels, segmentation, anomaly detection and predictive model first draft, organizes verifiable hypotheses |
+| What to review | Team gets prioritized recommendations, experiment suggestions and monitoring metrics, then decides product or operational actions |
 
 ## Recommended Agent
 

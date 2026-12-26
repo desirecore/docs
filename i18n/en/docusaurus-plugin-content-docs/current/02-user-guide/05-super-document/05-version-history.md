@@ -50,7 +50,7 @@ If you're not satisfied with the current document, you can revert to any histori
 3. After confirmation, click "Revert to this version"
 
 :::warning Reverting Doesn't Lose History
-The revert operation itself is also recorded as a new version. This means you can always revert back to the state before the revert—no operation is irreversible.
+Reverting creates a new version. To recover the document as it was before the revert, select the earlier saved version in version history.
 :::
 
 Rollback at three granularities corresponds to different scenarios:

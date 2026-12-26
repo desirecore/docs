@@ -7,17 +7,17 @@ image: /img/use-cases/covers/cover-finance-assistant.jpg
 
 # Finance Assistant
 
-## Real Workflow
+## Check expenses against policy
 
-Financial scenarios truly exist in "well-defined policies but tedious manual verification" work, such as budget drafts, expense reviews, cost attribution, and report compilation.
+Provide the applicable policy and claims. Ask for exceptions by category, including missing receipts, spending above limits, and items for finance to review.
 
-| Dimension | Real Situation |
+| Step | Details |
 |-----------|----------------|
-| Trigger Point | Month-end expense review, quarterly budget preparation, expense overrun analysis, departmental cost analysis |
-| Existing Materials | Historical budgets, actual expenditures, business plans, expense policies, invoices, and approval records |
-| Pain Point | Policy details are intricate, documents are numerous, over-limit reasons and missing materials require line-by-line review |
-| DesireCore Intervention | Finance Assistant checks expenses against policies, summarizes over-limit items, missing invoices, budget variances, and adjustment suggestions |
-| Acceptance Result | Finance staff receives a budget draft or review report, then handles exceptions and approval opinions |
+| When to use it | Month-end expense review, quarterly budget preparation, expense overrun analysis, departmental cost analysis |
+| What to prepare | Historical budgets, actual expenditures, business plans, expense policies, invoices, and approval records |
+| Common difficulties | Policy details are intricate, documents are numerous, over-limit reasons and missing materials require line-by-line review |
+| What to delegate | Finance Assistant checks expenses against policies, summarizes over-limit items, missing invoices, budget variances, and adjustment suggestions |
+| What to review | Finance staff receives a budget draft or review report, then handles exceptions and approval opinions |
 
 ## Recommended Agent
 

@@ -6,7 +6,7 @@ keywords: [memory management, view memory, edit memory, delete memory, memory se
 
 # Viewing and Managing Memory
 
-Agent memory is completely transparent and controllable. You can view what the agent remembers at any time, modify inaccurate content, or delete memories that are no longer needed.
+Open memory management to review saved entries, correct inaccurate information, or delete memories you no longer need.
 
 ## Accessing Memory Management
 

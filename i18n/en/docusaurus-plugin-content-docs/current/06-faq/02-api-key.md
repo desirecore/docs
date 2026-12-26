@@ -69,7 +69,7 @@ Select the connection and check **Connection settings** and **Models** separatel
 
 | Reason | What to do |
 | --- | --- |
-| Connection disabled or key not configured | Add the credentials required by that access method. A Custom API connection can be saved as disabled without a key; saving does not make it callable |
+| Connection disabled or key not configured | A Custom API connection stays disabled with a blank key. Add the required credentials in Connection settings and enable it. |
 | Connection deleted, or selection points to an old connection | Add an authorized connection again, then select the correct provider and model |
 | Model name, protocol, or supported service does not match | Check the provider’s model catalog and capabilities. A chat-only endpoint is not automatically an image or speech service |
 | Missing permissions, exhausted quota, or retired model | Read the specific message and check authorization, usage, and available models in the provider console |
@@ -87,17 +87,17 @@ Local Ollama has a separate entry:
 
 ![Linux v10.0.224 One-click Ollama form with the loopback URL, no-key explanation, and Detect and Configure](/img/faq/api-key/faq-ollama-en.png)
 
-:::tip A local address does not prove fully offline use
-Ollama can run local models and connect to cloud models. `localhost` identifies DesireCore’s direct endpoint; it does not prove that inference, data processing, or billing stays on that machine. Leaving this form’s key blank does not prove that downstream services stay offline. For offline use, select a downloaded local model and check how Ollama is running and where the model comes from. Cloud models may still require an Ollama account, network access, and applicable allowance. See [Ollama’s official cloud model documentation](https://docs.ollama.com/cloud).
+:::tip How can I use Ollama offline?
+Choose a downloaded local model, check its source, and confirm that Ollama runs it on your device. Even with `localhost` and a blank key, Ollama can use a cloud model, send data online, and incur charges. Cloud models may require an account, internet access, and available quota. See [Ollama Cloud](https://docs.ollama.com/cloud).
 :::
 
 ## Will API calls incur charges?
 
 With your own API key, the corresponding provider bills usage. Official cloud compute uses the applicable subscription allowance or credits. Ollama cloud models follow their service’s billing rules; local models still use your device resources.
 
-- **Saving a connection** is separate from model inference.
-- **Detect and Configure** contacts the configured Ollama service and reads model information; it does not prove fully offline operation.
-- **Model verification** may make a real minimal inference request and incur charges. Read the prompt first; Verify All Models is not a free format check.
+- **Save connection** stores your settings without running inference.
+- **Detect and Configure** contacts the Ollama service you entered and reads its model information.
+- **Model verification** may run inference and incur charges. Check the cost notice before selecting **Verify All Models**.
 - Conversations and tool tasks may make several requests. Prices also depend on the model, input/output, context, media, and provider billing rules.
 
 Reference prices in the UI do not replace your bill. Check pricing, balance, and usage in the actual provider or cloud-service console, and set budgets and alerts.
@@ -114,9 +114,9 @@ After saving, check Connection settings, then open **Models** to verify a specif
 
 | Status | What it confirms |
 | --- | --- |
-| **Disabled** / key **Not configured** | A connection record may be saved, but required credentials are not ready |
-| **Configured** | Configuration is ready; this does not prove every model is callable |
-| **Credential or catalog check passed** | The relevant credential or model-catalog check passed; this does not prove inference or media-generation capability |
-| **This inference check passed** | This particular model call check succeeded; future requests may still fail |
+| **Disabled** / key **Not configured** | Add the required credentials in Connection settings and enable the connection. |
+| **Configured** | The connection settings are saved. Verify the model you plan to use separately. |
+| **Credential or catalog check passed** | The credential check or catalog lookup succeeded. Test inference or media generation separately. |
+| **This inference check passed** | The model responded successfully to this test request. |
 
 Confirm the target model, permissions, and cost before verification. Handle failures according to their specific errors. An old result does not replace a new check after a key, URL, or permission change. See [model verification](../02-user-guide/10-settings/04-compute-service.md#verification-results).

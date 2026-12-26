@@ -7,17 +7,17 @@ image: /img/use-cases/covers/cover-ai-copyright.jpg
 
 # AI Copyright Registration
 
-## Real Workflow
+## Check software copyright materials
 
-The software copyright scenario truly exists in the "functionality is ready, but application materials aren't assembled yet" stage. The problem is usually not being unable to write a description, but not knowing how to align the documentation, manual, screenshots, and code materials.
+Identify the release you’re documenting. Compare feature names and steps across the manual, screenshots, and code samples, then list missing materials.
 
-| Dimension | Real Situation |
+| Step | Details |
 |-----------|----------------|
-| Trigger Point | High-tech enterprise certification, intellectual property archiving, preparing copyright application materials after product launch |
-| Existing Materials | Software name, version number, feature descriptions, existing code, interface screenshots or prototypes |
-| Pain Point | Unfamiliar with material formats, documentation and screenshots inconsistent, confusing module naming, multiple rounds of corrections |
-| DesireCore Intervention | Copyright Writer organizes modules, generates documentation and manual drafts, completes demo screenshots and code materials |
-| Acceptance Result | Responsible person receives a verifiable material package, then checks ownership, version numbers, screenshot and code consistency |
+| When to use it | High-tech enterprise certification, intellectual property archiving, preparing copyright application materials after product launch |
+| What to prepare | Software name, version number, feature descriptions, existing code, interface screenshots or prototypes |
+| Common difficulties | Unfamiliar with material formats, documentation and screenshots inconsistent, confusing module naming, multiple rounds of corrections |
+| What to delegate | Copyright Writer organizes modules, generates documentation and manual drafts, completes demo screenshots and code materials |
+| What to review | Responsible person receives a verifiable material package, then checks ownership, version numbers, screenshot and code consistency |
 
 ## Involved Agents
 
@@ -89,7 +89,7 @@ Copyright Writer: I'll help you fix it:
 3. **Generate Documentation Identification Materials** — Generate software description or user manual; headers, software name, version number, and application information must stay consistent
 4. **Prepare Source Code Identification Materials** — Prepare consecutive pages from the beginning and end of source code per requirements; submit complete source code if less than 60 pages
 5. **Align Screenshots with Description** — Screenshots must correspond to main features in the documentation; avoid name, version, or module inconsistencies
-6. **Correction Loop** — If corrections are requested, preserve the original submission, modify against correction comments item by item, avoid changing one thing and breaking others
+6. **Address requested corrections** — If corrections are requested, preserve the original submission, modify against correction comments item by item, avoid changing one thing and breaking others
 
 ## Final Deliverable
 

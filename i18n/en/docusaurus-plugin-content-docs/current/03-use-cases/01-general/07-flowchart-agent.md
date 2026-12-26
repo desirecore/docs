@@ -7,17 +7,17 @@ image: /img/use-cases/covers/cover-flowchart-agent.jpg
 
 # AI-Powered Automatic Flowchart Generation
 
-## Real Workflow
+## Map a process
 
-The flowchart scenario works because: logic already exists—it's just hidden in text, meeting discussions or code, causing different roles to have inconsistent understanding.
+Share a procedure, meeting notes, or relevant code. Confirm the starting point, decisions, and exceptions before generating the diagram.
 
-| Dimension | Real Situation |
+| Step | Details |
 |-----------|----------------|
-| Trigger Point | PRD review, SOP creation, technical proposal review, API integration alignment |
-| Existing Materials | Verbal processes, PRD paragraphs, SOP documents, API specifications, code call chains |
-| Pain Point | Branches, exception paths and role boundaries unclear; manual drawing consumes lots of time |
-| DesireCore Intervention | First extract process structure, then generate flowcharts, swimlane diagrams, sequence diagrams or architecture diagrams, and adjust based on feedback |
-| Acceptance Result | Team gets a diagram usable for review and discussion, focusing on logic review rather than dragging nodes |
+| When to use it | PRD review, SOP creation, technical proposal review, API integration alignment |
+| What to prepare | Verbal processes, PRD paragraphs, SOP documents, API specifications, code call chains |
+| Common difficulties | Branches, exception paths and role boundaries unclear; manual drawing consumes lots of time |
+| What to delegate | First extract process structure, then generate flowcharts, swimlane diagrams, sequence diagrams or architecture diagrams, and adjust based on feedback |
+| What to review | Team gets a diagram usable for review and discussion, focusing on logic review rather than dragging nodes |
 
 ---
 

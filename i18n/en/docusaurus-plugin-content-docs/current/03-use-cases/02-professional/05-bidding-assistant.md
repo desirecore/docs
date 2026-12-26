@@ -7,17 +7,17 @@ image: /img/use-cases/covers/cover-bidding-assistant.jpg
 
 # Bidding Assistant
 
-## Real Workflow
+## Check a bid for missing documents
 
-The core of bidding scenarios isn't "writing bid documents"—it's managing a set of materials, qualifications, pricing and format requirements around a deadline.
+Give the agent the tender and deadline. Ask it to match qualification, pricing, and formatting requirements to supporting documents and owners, then flag gaps.
 
-| Dimension | Real Situation |
+| Step | Details |
 |-----------|----------------|
-| Trigger Point | After receiving tender documents, need to complete qualification assessment, proposal writing and material submission before deadline |
-| Existing Materials | Tender documents, company qualifications, track record, personnel certificates, bid templates, pricing worksheets |
-| Pain Point | Qualification gaps discovered too late; scoring criteria not fully analyzed; signatures, stamps and attachment lists easily missed |
-| DesireCore Intervention | Bidding Assistant extracts timeline, qualification requirements and scoring criteria, matches qualifications and track record, generates checklists |
-| Acceptance Result | Bid lead gets qualification self-review, bid framework and pre-submission checklist, then coordinates commercial, technical and finance to proceed |
+| When to use it | After receiving tender documents, need to complete qualification assessment, proposal writing and material submission before deadline |
+| What to prepare | Tender documents, company qualifications, track record, personnel certificates, bid templates, pricing worksheets |
+| Common difficulties | Qualification gaps discovered too late; scoring criteria not fully analyzed; signatures, stamps and attachment lists easily missed |
+| What to delegate | Bidding Assistant extracts timeline, qualification requirements and scoring criteria, matches qualifications and track record, generates checklists |
+| What to review | Bid lead gets qualification self-review, bid framework and pre-submission checklist, then coordinates commercial, technical and finance to proceed |
 
 ## Recommended Agent
 

@@ -36,7 +36,7 @@ Changing the interface language does not automatically translate text you have e
 
 - **Cannot find “简体中文” to switch back?** Choose **Simplified Chinese** in the English menu. The **语言 / Language** label remains bilingual.
 - **The interface is English but dictation still expects Chinese?** Check **Dictation language** separately. It does not follow the interface selection.
-- **Recording still does not start after changing the language?** Check microphone permission and speech-service availability. Selecting a language neither grants microphone access nor tests the speech-service connection.
+- **Still unable to record after changing the language?** Check microphone access in system settings, then confirm the speech service is reachable.
 - **Some original text remains in English mode?** User content, proper names, and bilingual labels can keep their original text. Switching languages does not translate that content. Report the specific location and a screenshot if an action label is translated incorrectly.
 
 ## Related pages

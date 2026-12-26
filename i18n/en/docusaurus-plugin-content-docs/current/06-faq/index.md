@@ -33,7 +33,7 @@ DesireCore supports multiple model providers, including OpenAI, Anthropic (Claud
 
 ### What is the purpose of Receipts?
 
-Receipts record the complete evidence chain of each Companion execution and are the core embodiment of DesireCore's auditability. Through receipts, you can: see what the Companion specifically did, understand the reasoning process, and verify operation results.
+Open the receipt to review recorded steps, tool calls, and results. Check edited files directly. For sent or published content, verify the outcome in the destination service.
 
 ## Browse by Category
 

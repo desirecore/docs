@@ -97,7 +97,7 @@ Evolution doesn't mean losing control. In DesireCore:
 
 1. **You decide what the companion can learn** — You can define the scope of evolution
 2. **You review what the companion learned** — All changes require your approval (or post-hoc review)
-3. **You can undo at any time** — Unsatisfactory "learning outcomes" can be rolled back with one click
+3. **Review version history**. If a change causes problems, compare the differences and restore an available earlier version.
 4. **You can see the evolution history** — When the companion learned what, all recorded
 
 The purpose of evolution is to make the companion **increasingly like what you want**, not to turn it into an uncontrollable "free will entity."

@@ -1,17 +1,15 @@
 ---
 title: "DesireCore 用户手册"
-description: "DesireCore 官方用户手册 — 了解如何使用委派式交互的 Agent 操作系统"
+description: 安装 DesireCore，连接模型，学习如何委派任务和检查结果。
 slug: /
 keywords: [DesireCore, 用户手册, AI 智能体, 委派式交互, Agent OS]
 ---
 
 # DesireCore 用户手册
 
-欢迎来到 DesireCore 用户手册！DesireCore 是一个开放的 Agent OS（智能体操作系统），支持多 Agent 协作，帮助你快速打造能干活的数字员工超级团队。
+你可以让 DesireCore 起草文档、分析表格或浏览网页。把任务和要求发到对话里，就能查看智能体的进度，在需要时确认操作或暂停任务。
 
-它基于独创的 [AgentFS 文件系统](./concepts/agentfs) 将智能体的配置、记忆、技能统一文件化管理，通过 [智能任务编排引擎](./concepts/task-orchestration) 自动解析你的意图并分配给最合适的智能体执行。系统支持复杂任务拆解、多智能体并行协作、全程状态追踪与超时自动提醒，并具备能力自动匹配、安全边界管控、变更可审计可追溯等企业级特性。
-
-不同于传统的"你问我答"式 AI 助手，DesireCore 的核心理念是：**我教你 → 你规划 → 你执行 → 你汇报 → 你进化**。DesireCore 的目标是让行业专家训练 Agent 的门槛降到最低，让每个人都能用上专业的 Agent 团队。
+第一次使用？先安装客户端，连接模型，再试着发一条消息。熟悉基本操作后，可以把常用步骤保存为技能，或让多个智能体[分工完成任务](./concepts/task-orchestration)。智能体的配置、记忆和技能由 [AgentFS](./concepts/agentfs) 管理。
 
 ---
 
@@ -22,7 +20,7 @@ keywords: [DesireCore, 用户手册, AI 智能体, 委派式交互, Agent OS]
 
 ### 🚀 快速上手
 
-5 分钟安装并发出你的第一条消息。
+安装客户端、连接模型并发出第一条消息。
 
 [开始安装 →](./getting-started/)
 
@@ -31,7 +29,7 @@ keywords: [DesireCore, 用户手册, AI 智能体, 委派式交互, Agent OS]
 
 ### 📖 功能指南
 
-深入了解每一项功能的使用方法。
+查找对话、智能体、权限和设置的操作步骤。
 
 [浏览功能 →](./user-guide/)
 
@@ -40,7 +38,7 @@ keywords: [DesireCore, 用户手册, AI 智能体, 委派式交互, Agent OS]
 
 ### 💼 应用场景
 
-看看 DesireCore 如何在真实场景中帮到你。
+参考报告写作、数据分析和会议整理示例。
 
 [查看场景 →](./use-cases/)
 
@@ -80,9 +78,9 @@ keywords: [DesireCore, 用户手册, AI 智能体, 委派式交互, Agent OS]
 
 - [集成与 API](./07-api/index.md) — 外部程序接入实例与已配置的 Webhook
 - [配置 API Key](./getting-started/configure-api-key) — 连接 AI 服务的第一步
-- [教会智能体](./user-guide/teaching/delegation-interaction) — DesireCore 最核心的能力
-- [智能任务编排](./concepts/task-orchestration) — 自动拆解任务、匹配最佳智能体
-- [企业业务本体](./concepts/business-ontology) — 连接对象、规则、动作、权限与 FDE 式 AI 落地
+- [教会智能体](./user-guide/teaching/delegation-interaction) — 用示例说明要求并检查结果
+- [智能任务编排](./concepts/task-orchestration) — 拆分任务并安排智能体分工
+- [企业业务本体](./concepts/business-ontology) — 设置业务规则和审批条件
 - [GUI 桌面自动化](./user-guide/capabilities/computer-use) — 让智能体操控电脑和手机
 - [超级文书](./user-guide/super-document/overview) — 像 Code Review 一样协作写文档
 - [快捷键速查](./more/keyboard-shortcuts) — 提升操作效率

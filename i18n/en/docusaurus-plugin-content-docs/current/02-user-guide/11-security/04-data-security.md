@@ -41,10 +41,21 @@ flowchart LR
 A request can also include system instructions, attachments, file excerpts, or tool results. Your own API key authenticates the request to the endpoint you configured. Remote connections and third-party integrations may send the data they need to carry out the operation. Each third-party service handles the data it receives under its own policies. See the [Privacy Policy](../../privacy.md).
 
 :::tip Want to check where a request went?
-Open API Audit in Activity and find the call. Records with transport evidence (such as MCP instruction outbound evidence) distinguish assembly, submission to the provider transport, and an observed response. Assembly alone does not establish actual submission; without an observed response, provider receipt remains unknown. For unobserved transports or older records, do not infer submission from a preview. Whether request and response bodies are retained depends on the capture settings for that call; missing bodies do not prove that nothing was sent, and a redacted sharing copy does not prove that all outbound content was redacted.
+Open **Activity → API Audit** and find the call. When transmission details are available, for example for MCP tool descriptions, check which stage the request reached.
 
-The code defaults under API Audit **Recording** are request and response bodies on, raw stream chunks off, and 30 days of retention (including the current UTC day); check the effective settings in the UI, as deployment configuration may lock some switches. Turning a capture option off changes what is recorded going forward; it does not immediately delete existing records or prevent requests from being sent. Shortening retention is not an immediate erase either: the audit store checks UTC date shards and attempts to clean up expired data on subsequent successful writes.
+- **Assembled** means the request was prepared. A preview or an older record without transmission details cannot confirm delivery.
+- **Submitted** means the request reached the provider’s transport interface. Without a recorded response, the provider’s receipt remains uncertain.
+- **Response observed** means a reply arrived. Read it to check the outcome.
+
+Body recording depends on the settings at the time of the call. A request may have been sent even if its body is missing. Redactions in a shared copy apply only to that copy. Check the body and attachments before sharing.
 :::
+
+### How do I change what API Audit saves?
+
+Open **API Audit → Recording**. By default, the app records request and response bodies, skips raw streaming chunks, and keeps records for 30 days including the current UTC day. Check the settings shown there, as your administrator may lock some options.
+
+Turning off capture affects future records only. Requests can still go out and earlier records remain. After you shorten retention, the app attempts to remove expired records by UTC date on subsequent successful writes.
+
 
 ## Data Encryption
 

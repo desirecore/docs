@@ -16,13 +16,13 @@ In DesireCore, account details manage your name and online account, while the lo
 
 ![English Account settings in Guest Mode, with a login entry and no name editor](/img/user-guide/settings/user-profile/profile-guest-en.png)
 
-Guest Mode does not mean your local data is missing. You do not need to register to view local conversations. Account details, subscriptions, credit, and your local profile serve different purposes.
+Guests can read local conversations without registering. The sections below explain how account details, subscriptions, credits, and local profiles differ.
 
 ## Name and Avatar After Signing In
 
 In **Settings → Account**, find **Name** in the profile area and click **Edit name**. Enter a new name and click **Save**, or **Cancel** to discard the edit. A name must not be empty and can contain up to 20 characters. Saving an online account name requires a connection. If an error appears, keep the page open, check connectivity, and retry; text in the input is not proof that it was saved.
 
-The current account settings page has no avatar upload entry. The account name, displayed avatar, and local profile are separate; seeing an avatar does not confirm that cloud account details have synced.
+Avatar uploads are unavailable in Account settings. Your account name, displayed avatar, and local profile are managed separately. Check your cloud profile directly to confirm synchronization.
 
 ## Guest Mode and Login
 

@@ -1,24 +1,24 @@
 ---
-title: Enterprise Business Ontology and AI Deployment
+title: Defining agent rules with a business ontology
 description: Learn how a business ontology unifies objects, relationships, rules, actions, and permissions with AgentFS, Skills, Workflows, multi-agent teams, and governance
 keywords: [enterprise ontology, business ontology, ontology-driven AI, FDE, knowledge graph, RAG, AI deployment]
 sidebar_position: 13
 last-reviewed: 2026-08-23
 ---
 
-# Enterprise Business Ontology and AI Deployment
+# Defining agent rules with a business ontology
 
-The central problem in enterprise AI is usually not that the model lacks a particular term. It lacks a stable business context: which object is being handled, what state it is in, which rules apply, which actions are available, and when a person must take responsibility.
+Which contract revision should an agent review? Who can approve edits? Which fields can change after signing? The answers determine which actions the agent can take.
 
-An **Enterprise Business Ontology** organizes objects, relationships, rules, actions, and permissions into a shared model so people and agents can understand, judge, and collaborate against the same operational world.
+An **enterprise business ontology** describes objects such as contracts and customers, their relationships, the rules that apply to them, and the permissions each action requires. Teams and agents can use these definitions together.
 
-:::info Capability boundary
-This page describes an **ontology-driven implementation method**. DesireCore uses AgentFS, memory and knowledge graphs, Skills, Workflows, multi-agent teams, Hooks / Policies, approvals, and receipts to carry the related assets and execution. It does not describe these capabilities as a separate, closed “ontology engine.” Data connections, automated actions, and enterprise governance depend on the current release, authorized scope, and formal solution design.
+:::info Requirements
+Use knowledge graphs, skills, workflows, and approvals to apply these rules. Available integrations and automated actions depend on supported features, project configuration, and permissions.
 :::
 
-## An ontology is not a glossary
+## How to define business rules
 
-A glossary explains what a term means. An operational business ontology for AI must answer four kinds of questions:
+Choose one task and answer these questions with the people responsible for it.
 
 | Element | Question | Example |
 |---|---|---|
@@ -31,13 +31,13 @@ A useful shorthand is:
 
 > Semantics enables understanding, logic enables judgment, actions enable execution, and permissions plus evidence enable trust.
 
-## The loop from data to action
+## How agents use business data to take action
 
 The business ontology sits between data, knowledge, and execution. It does not replace databases, ERP, CRM, document repositories, or professional systems. It gives information from those systems a consistent meaning and connects it to business action within an authorized scope.
 
 ```mermaid
 flowchart TD
-    accTitle: Business data, actions and feedback loop
+    accTitle: From business data to actions and feedback
     A[Sources and live data<br/>Documents · Tables<br/>Systems · Events]:::info --> B[Business ontology context<br/>Objects · Links · Rules<br/>Actions · Permissions]:::accent
     B --> C[People and agent teams<br/>Understand · Plan<br/>Assign · Review]
     C --> D[Workflows and actions<br/>Tools · Approvals<br/>Delivery · Write-back]
@@ -45,14 +45,14 @@ flowchart TD
     E -. Feedback .-> B
 ```
 
-Two constraints apply throughout the loop:
+Check two things before starting.
 
 1. **The ontology must remain connected to real sources.** Object state, rules, and evidence need to trace to specific data, document revisions, or systems of record.
 2. **Actions remain governed.** Understanding an object does not grant permission to modify it. Execution still follows tool grants, file scopes, policy, Human Gates, and audit.
 
 ## Ontology, knowledge graphs, and RAG
 
-These capabilities work well together, but they are not interchangeable.
+Choose a tool for the question at hand, or combine them as needed.
 
 | Capability | Core question | Typical output | Boundary when used alone |
 |---|---|---|---|
@@ -68,9 +68,9 @@ In combination:
 - the business ontology supplies stable meaning, rules, and action boundaries;
 - agents plan, collaborate, and execute toward a goal.
 
-## How DesireCore capabilities support the method
+## Set up business rules in DesireCore
 
-DesireCore does not require ontology assets to be placed in another opaque system. They can live in existing, inspectable capabilities.
+Use the following features to store rules, assign work, and review results.
 
 | DesireCore capability | Role in an ontology implementation | Inspectable asset or evidence |
 |---|---|---|
@@ -86,9 +86,9 @@ DesireCore does not require ontology assets to be placed in another opaque syste
 Files, memory, Skills, and Workflows can organize business context and connect information, rules, and execution steps. If your project needs a dedicated data model, editor, or query interface, specify those requirements in the project plan and check that your chosen tools provide them.
 :::
 
-## FDE-style delivery: start with a minimum viable ontology
+## Test one workflow with your team
 
-An FDE (Forward Deployed Engineer) approach works at the operational edge with domain experts to model, integrate, and validate. It does not begin by building a complete ontology for the entire enterprise. It starts with one valuable business chain.
+A forward deployed engineer (FDE) can work with staff to choose one task, such as checking bid qualifications. List the documents and reviewers together, then test the rules on a real example.
 
 ### 1. Work at the operational edge
 
@@ -110,9 +110,9 @@ An FDE (Forward Deployed Engineer) approach works at the operational edge with d
 
 **Stage output:** object dictionary, relationship map, rule inventory, action and policy table.
 
-### 3. Assemble the agent work loop
+### 3. Configure the agent workflow
 
-**Core question:** How does shared meaning enter real execution?
+At which step does the agent consult each rule? When should it ask for approval?
 
 - Organize sources, rules, and role boundaries in AgentFS;
 - carry judgment and steps through Skills, decision trees, and Workflows;
@@ -166,7 +166,7 @@ An FDE (Forward Deployed Engineer) approach works at the operational edge with d
 
 ## Governance and acceptance checklist
 
-Production acceptance should not only evaluate whether the model “sounds right.” It should cover at least four evidence classes.
+Before launch, run sample tasks and check the following four areas.
 
 ### Semantics and evidence
 
@@ -200,7 +200,7 @@ A knowledge base supplies material. It does not necessarily define object state,
 
 ### “The larger the ontology, the better”
 
-A large model that has not been validated in live work becomes stale easily. A more reliable approach builds a minimum ontology around one outcome, closes the feedback loop, and then expands.
+Start with one goal. For example, test whether the rules flag expired credentials in past bids. Review missed cases and false alarms before adding more document types.
 
 ### “Once we have an ontology, agents can decide everything automatically”
 

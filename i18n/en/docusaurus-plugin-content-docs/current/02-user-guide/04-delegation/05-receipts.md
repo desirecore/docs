@@ -137,14 +137,14 @@ Focus on the following aspects:
 
 ## Rolling Back Through Receipts
 
-If you're unsatisfied with execution results, you can roll back based on receipts. DesireCore supports multiple granularity rollbacks:
+Find the step in the receipt, then open [Checkpoints](../02-conversations/10-rewind-checkpoints.md) to review what you can restore. Local recovery cannot reverse sent emails, payments, or publications. Follow up in the relevant service.
 
-| Rollback Level | Meaning | Applicable Scenario |
-|----------------|---------|---------------------|
-| **Single-step rollback** | Undo result of a specific step | Result of a specific step is wrong, other steps are fine |
-| **Round rollback** | Undo all operations of the most recent conversation round | Unsatisfied with entire task result |
-| **Session rollback** | Restore to state at session start | All operations in the session need to be redone |
-| **Version rollback** | Restore to any historical version | Need to return to an earlier state |
+| What to restore | What to check first |
+|---|---|
+| A single change | The file diff and recovery options for that step |
+| The most recent turn | The checkpoint before that turn and the files it covers |
+| A session | Whether a checkpoint exists for the start of the session |
+| An earlier version | Whether version history contains the version you need |
 
 ```
 You: "Roll back the result of step 4 of this contract review."

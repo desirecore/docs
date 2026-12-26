@@ -7,17 +7,17 @@ image: /img/use-cases/covers/cover-real-estate.jpg
 
 # Real Estate Advisor
 
-## Real Workflow
+## Compare homes by budget and commute
 
-Real estate scenarios truly exist in the "too much information but unclear decision dimensions" stage. Users need not a single recommendation, but a clear view of the trade-offs.
+Share your down payment budget, commute limit, and shortlist. Compare costs and trade-offs, and take unverified details to the viewing as questions.
 
-| Dimension | Real Situation |
+| Step | Details |
 |-----------|----------------|
-| Trigger Point | Multiple properties entering shortlist, need to compare for self-use, commute, school district, budget, and risks |
-| Existing Materials | Budget, family plans, workplace location, property listings, mortgage terms, public transaction data |
-| Pain Point | Agent information is one-sided; monthly payments, taxes, amenities, policies, and long-term needs are all mixed together |
-| DesireCore Intervention | Real Estate Advisor organizes comparison tables, estimates monthly payments, lists items to verify, and outlines trade-offs for different choices |
-| Acceptance Result | User gets a viewing and decision checklist — bringing questions to verify on-site rather than just accepting recommendations |
+| When to use it | Multiple properties entering shortlist, need to compare for self-use, commute, school district, budget, and risks |
+| What to prepare | Budget, family plans, workplace location, property listings, mortgage terms, public transaction data |
+| Common difficulties | Agent information is one-sided; monthly payments, taxes, amenities, policies, and long-term needs are all mixed together |
+| What to delegate | Real Estate Advisor organizes comparison tables, estimates monthly payments, lists items to verify, and outlines trade-offs for different choices |
+| What to review | User gets a viewing and decision checklist — bringing questions to verify on-site rather than just accepting recommendations |
 
 ## Recommended Agent
 

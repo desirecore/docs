@@ -50,7 +50,7 @@ The **Update Channel** menu contains:
 
 ![English Update Channel menu showing Stable, Beta, and Alpha](/img/user-guide/settings/about/about-channel-en.png)
 
-Returning to Stable changes the update source; it does not mean a downgrade has completed. Checking, downloading, and installing require connectivity and an available package. Back up important work before switching channels.
+Switching back to Stable changes the update source and leaves the installed version in place. Updates require internet access and an available package. Back up work devices before switching.
 
 ## Legal Documents and Third-Party Notices
 

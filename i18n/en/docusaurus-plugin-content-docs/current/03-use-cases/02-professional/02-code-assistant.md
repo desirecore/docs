@@ -7,17 +7,17 @@ image: /img/use-cases/covers/cover-code-assistant.jpg
 
 # Code Assistant
 
-## Real Workflow
+## Change a feature in an existing project
 
-The focus of coding scenarios is not "describe one sentence and let AI build the entire project" — it's about translating clear requirements into changes that fit the existing codebase's structure, standards, and tests.
+Describe the expected behavior, relevant files, and acceptance criteria. Ask the agent to check project conventions, propose changes, run tests, and report failures.
 
-| Dimension | Real Situation |
+| Step | Details |
 |-----------|----------------|
-| Trigger Point | New business modules, bug fixes, test coverage, migration scripts, internal tool development |
-| Existing Materials | Requirements spec, existing code, team standards, API contracts, database schema, test commands |
-| Pain Point | Code must follow existing architecture, edge cases need tests, changes must not break existing logic |
-| DesireCore Intervention | Code Assistant reads context and standards first, then proposes design, writes code, adds tests, and runs verification |
-| Acceptance Result | Engineer receives reviewable diffs, test results, and design decisions that need human confirmation |
+| When to use it | New business modules, bug fixes, test coverage, migration scripts, internal tool development |
+| What to prepare | Requirements spec, existing code, team standards, API contracts, database schema, test commands |
+| Common difficulties | Code must follow existing architecture, edge cases need tests, changes must not break existing logic |
+| What to delegate | Code Assistant reads context and standards first, then proposes design, writes code, adds tests, and runs verification |
+| What to review | Engineer receives reviewable diffs, test results, and design decisions that need human confirmation |
 
 ## Recommended Agent
 
@@ -174,7 +174,7 @@ Code Assistant: Generated:
 2. **Read Existing Context** — Have the Code Assistant review directory structure, adjacent modules, test patterns, and team standards first
 3. **Design Before Coding** — Confirm database tables, API contracts, service boundaries, error handling, and compatibility plans before writing code
 4. **Implement in Small Steps** — Split into model, service, router, tests as reviewable small changes
-5. **Run Verification Loop** — Execute tests, lint, build, or local startup; preserve failure logs and fix history
+5. **Run tests and fix failures** — Execute tests, lint, build, or local startup; preserve failure logs and fix history
 
 ## Final Deliverable
 

@@ -26,7 +26,7 @@ A core interaction action beyond the Six Primitives, where users delegate specif
 ## B
 
 ### Business Ontology
-A method for organizing enterprise objects, relationships, rules, actions, and permissions into shared business context so people and agents can judge and execute against the same governed meaning. DesireCore carries the related assets through AgentFS, memory and knowledge graphs, Skills, Workflows, multi-agent teams, Policies, and receipts. See [Enterprise Business Ontology and AI Deployment](../04-concepts/13-business-ontology.md).
+A shared definition of business objects, their relationships, rules, and permissions. For example, it can specify which contract fields may change after signing and who approves edits. See [Business Ontology](../04-concepts/13-business-ontology.md).
 
 ### BYOK (Bring Your Own Key)
 "Bring Your Own Key" mode. Users use their own AI provider API keys; DesireCore does not act as an intermediary, and fees are settled directly between the provider and the user.
@@ -73,7 +73,7 @@ One of the Six Primitives. The agent acts from the current Plan within the allow
 ## F
 
 ### FDE (Forward Deployed Engineer)
-A delivery role that works at the operational edge with domain experts to identify decisions, model a minimum viable ontology, connect data and tools, and iterate through business tests and operational evidence. FDE is a delivery role and method, not a standalone DesireCore product module.
+An engineer who works with domain experts to define decision rules, connect data and tools, and test workflows on real tasks.
 
 ### Feedback
 User evaluation and correction of agent execution results. Positive feedback reinforces behavior; negative feedback triggers adjustment—an important signal for agent evolution.
@@ -136,7 +136,7 @@ One of the Six Primitives. The agent submits receipts, reviews deviations, write
 Records of interaction history and personalized information between users and agents. Stored in `users/<user_id>/agents/<agent_id>/memory/`.
 
 ### Reversible
-The third layer of Three-Layer Controllability. Any operation can be undone or rolled back, including step-by-step rollback, turn-based rollback, and whole-session rollback.
+The third layer of control. Restore conversations and local files covered by a checkpoint or return to a saved version. Handle external actions such as sent mail and payments in the relevant service.
 
 ## S
 
@@ -181,7 +181,7 @@ Text-to-Speech, the technology for converting text to voice.
 ## V
 
 ### Visible
-The first layer of Three-Layer Controllability. All agent behavior is completely transparent to users, including real-time status, decision processes, modification content, and tool calls.
+The first layer of control. Check task status, file changes, and tool calls. Available details depend on the action and recording settings.
 
 ## W
 

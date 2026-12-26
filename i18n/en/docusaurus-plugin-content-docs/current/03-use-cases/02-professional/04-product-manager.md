@@ -7,17 +7,17 @@ image: /img/use-cases/covers/cover-product-manager.jpg
 
 # Product Manager
 
-## Real Workflow
+## Prepare for a product review
 
-The Product Manager scenario is not "AI deciding product direction for you" — it's about organizing scattered requirements, progress, and risks into materials that the team can review and execute on.
+Combine feedback and the current schedule into a requirements list. Ask the agent to flag duplicates, dependencies, and risks so your team can set priorities.
 
-| Dimension | Real Situation |
+| Step | Details |
 |-----------|----------------|
-| Trigger Point | PRD review, Sprint planning meeting, pre-standup progress summary, launch coordination |
-| Existing Materials | Requirements background, user feedback, PRD template, task lists, development progress, and blockers |
-| Pain Point | User stories unclear, acceptance criteria vague, multiple projects competing for resources, risks discovered too late |
-| DesireCore Intervention | Product Manager agent generates PRD drafts, breaks down acceptance criteria, summarizes progress, and flags resource conflicts |
-| Acceptance Result | PM receives review-ready documents and risk lists, then confirms priorities, scheduling, and trade-offs |
+| When to use it | PRD review, Sprint planning meeting, pre-standup progress summary, launch coordination |
+| What to prepare | Requirements background, user feedback, PRD template, task lists, development progress, and blockers |
+| Common difficulties | User stories unclear, acceptance criteria vague, multiple projects competing for resources, risks discovered too late |
+| What to delegate | Product Manager agent generates PRD drafts, breaks down acceptance criteria, summarizes progress, and flags resource conflicts |
+| What to review | PM receives review-ready documents and risk lists, then confirms priorities, scheduling, and trade-offs |
 
 ## Recommended Agent
 

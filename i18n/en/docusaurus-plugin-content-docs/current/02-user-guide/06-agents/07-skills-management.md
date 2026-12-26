@@ -90,7 +90,7 @@ A skill is instruction and resources; it does not bypass tool permissions. Runti
 | Medium | Uses network access, writes files, or connects external services | Web research, report generation, API calls |
 | High | May modify the system, run commands, send external messages, or handle sensitive data | Command execution, bulk file edits, mail sending, publishing |
 
-High-risk actions still follow tool approvals, permission settings, and human gates. Installing or enabling a skill does not approve every operation inside it; when a skill triggers sensitive tools, DesireCore applies the corresponding tool and approval policy.
+Sensitive actions still follow tool permissions, approval policies, and human gates after you enable a skill. Review the proposed action and its scope when asked to confirm.
 
 ## Skill Metadata
 

@@ -15,8 +15,8 @@ keywords: [naming, Desire, Core, brand, philosophy]
 "Desire" refers to **the user's intent and wishes**, which is the core focus of the product:
 
 - The product's core philosophy is to transform the user's **intent, standards, boundaries, and preferences** into reusable behavioral norms
-- The pain point of current AI is "intent fragmentation" — user experience and preferences cannot be沉淀, so AI remains just a "temporary worker without memory"
-- What DesireCore does is "continuously沉淀 the intent, rules, and examples from conversations into the Agent's behavioral norms"
+- For recurring tasks, people want to reuse the instructions and preferences they have already shared.
+- For example, recurring writing preferences from chat can become agent rules.
 
 **Desire represents what the user wants — not just immediate requests, but long-term will and expectations.**
 
@@ -27,7 +27,7 @@ keywords: [naming, Desire, Core, brand, philosophy]
 "Core" has two layers of meaning:
 
 1. **Operating System Level**: DesireCore is positioned as an "Agent OS (Delegated Interaction Agent Operating System)", the core runtime system for Agents
-2. **沉淀 Level**: It is the "core沉淀 layer" of user intent — condensing scattered conversations into the Agent's core assets
+2. **Reuse**. Turn instructions from several conversations into reusable rules.
 
 ### Five Types of Core Assets
 
@@ -48,7 +48,7 @@ keywords: [naming, Desire, Core, brand, philosophy]
 | Perspective | Meaning |
 |------|------|
 | User Perspective | Turn your "wishes" into the Agent's "core" — teach the Agent what you want |
-| System Perspective | The core engine of the Agent OS, driving the intent → planning → execution → receipt loop |
+| System perspective | The Agent OS engine interprets requests, plans and runs tasks, and produces receipts. |
 | Relationship Perspective | The Agent's "heart" (Core) carries the understanding and commitment to the user's will (Desire) |
 
 ---
@@ -63,7 +63,7 @@ keywords: [naming, Desire, Core, brand, philosophy]
 
 - **Cultivate**: You are not giving commands to a tool, but injecting your will (Desire) into the Agent's core (Core)
 - **Host**: The Agent's Core carries your Desire, enabling autonomous planning and execution within boundaries
-- **Govern**: Core is versionable, auditable, and rollbackable, ensuring controllable沉淀 of will
+- **Govern**. Use version history to inspect, compare, and restore saved settings.
 
 ### Interaction Paradigm Upgrade
 
@@ -71,7 +71,7 @@ keywords: [naming, Desire, Core, brand, philosophy]
 |----------|----------------|
 | Human asks, AI answers | Human teaches AI to do things |
 | Give instructions to tools | Cultivate AI Agents |
-| One-time consumption of Prompt | Will沉淀 into long-term norms |
+| Instructions for the current request | Saved rules for recurring work |
 | Interaction | Delegation |
 
 ---

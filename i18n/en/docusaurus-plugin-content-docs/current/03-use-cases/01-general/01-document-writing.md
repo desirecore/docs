@@ -7,17 +7,17 @@ image: /img/use-cases/covers/cover-document-writing.jpg
 
 # Document Writing
 
-## Real Workflow
+## Turn notes into a report
 
-This scenario doesn't work by "letting AI write a report from scratch"—it requires the user to already have a batch of scattered but real materials that need to be organized into deliverable documents.
+Share the minutes, key figures, and intended audience. Review an outline first, then ask for a draft that flags unsupported conclusions.
 
-| Dimension | Real Situation |
+| Step | Details |
 |-----------|----------------|
-| Trigger Point | Project review, client report, quarterly summary, proposal review requiring formal materials |
-| Existing Materials | Project background, key data, meeting minutes, chat conclusions, existing PPTs or spreadsheets |
-| Pain Point | Information scattered, structure undecided, tone and audience unclear, repeated format changes time-consuming |
-| DesireCore Intervention | AI Copywriter first organizes outline, then generates drafts by chapter; data or charts can be delegated to Data Analyst when needed |
-| Acceptance Result | Person in charge receives a reviewable document draft, then supplements facts, sets conclusions, adjusts tone |
+| When to use it | Project review, client report, quarterly summary, proposal review requiring formal materials |
+| What to prepare | Project background, key data, meeting minutes, chat conclusions, existing PPTs or spreadsheets |
+| Common difficulties | Information scattered, structure undecided, tone and audience unclear, repeated format changes time-consuming |
+| What to delegate | AI Copywriter first organizes outline, then generates drafts by chapter; data or charts can be delegated to Data Analyst when needed |
+| What to review | Person in charge receives a reviewable document draft, then supplements facts, sets conclusions, adjusts tone |
 
 ## Recommended Agent
 

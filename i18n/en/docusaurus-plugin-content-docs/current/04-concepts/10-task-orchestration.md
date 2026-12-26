@@ -1,33 +1,21 @@
 ---
 title: Intelligent Task Orchestration
-description: Understand DesireCore's intelligent task orchestration engine — how it automatically parses intent, decomposes tasks, and matches the best agents.
+description: Learn how agents divide, sequence, and assign tasks when preparing a client proposal.
 keywords: [Task Orchestration, Intent Recognition, SOP, Workflow, Task Decomposition, Intelligent Scheduling]
 ---
 
 # Intelligent Task Orchestration
 
-## Your "Project Manager"
+For a client proposal, market research and competitor analysis can run in parallel. Drafting the proposal depends on both. **Task orchestration** breaks the work into subtasks, sequences them, and assigns them to agents with relevant skills.
 
-In a real team, you usually don't assign work to each person individually — there's a project manager. When a request comes in, the project manager breaks it into subtasks, figures out who's best suited for what, sequences the work, tracks progress, and finally delivers the consolidated result back to you.
+## Describe the task
 
-DesireCore's **intelligent task orchestration engine** is your "project manager". When you raise a complex request, you don't need to figure out which agent should do what — the orchestration engine handles the entire process from "a one-sentence request" to "multiple agents collaboratively delivering results".
-
-You focus on stating the need; the engine handles breaking down work, dispatching it, tracking it, and collecting it.
-
-## What the Orchestration Engine Does
-
-The orchestration engine works in three core steps: **intent recognition → task decomposition → capability matching**. These three steps interlock and complete automatically the moment you make a request.
-
-### Intent Recognition
-
-The first thing the orchestration engine does with everything you say is judge: "What kind of thing does this person want me to do?"
-
-Different intents flow through different processing channels. The engine distinguishes three core intent types:
+Specify the deliverable, available sources, and any steps that must finish first. Here are three common requests.
 
 | What you say | Recognized as | Handling |
 |---|---|---|
 | "From now on, use a formal tone in emails" | Teaching | Write to rules, no orchestration needed |
-| "Help me write a weekly report" | Single-task delegation | Assign directly to the best-suited agent |
+| “Write a weekly report” | Single task | Assign it to an agent with writing skills. |
 | "Help me prepare next week's client proposal — needs market analysis, competitor comparison, and the proposal write-up" | Complex orchestration | Decompose into subtasks, assign to multiple agents |
 
 The first two are relatively simple: teaching flows through the teaching channel, and single tasks are delegated directly to the most appropriate agent. The orchestration engine truly shines in the third case — when a request needs multiple steps, multiple capabilities, or even multiple agents working together.
@@ -111,9 +99,9 @@ A good project manager doesn't hand off work and walk away. The orchestration en
 | Subtask fails | Automatically attempt to reassign to another capability-matched agent |
 | All subtasks complete | Consolidate receipts and deliver together |
 
-You can check overall progress at any time: which subtasks are done, which are in progress, and which are still queued. When all subtasks finish, the orchestration engine consolidates everyone's output and delivers a complete receipt — you see the final result, not scattered fragments.
+Check which subtasks are complete, running, or queued. Once they finish, open the combined receipt to review the results.
 
-If a subtask hits trouble midway (say, an agent is taking too long), the engine doesn't let the whole chain stall. It notifies you with options: you can wait, or have it reassigned to another agent. Critical tasks won't collapse just because one link had a hiccup.
+If a subtask times out, check the notification. You can wait or reassign it to another agent. Review completed actions before reassigning to avoid duplicating work.
 
 After the whole process finishes, the consolidated receipt the engine produces includes not just the final result but also each subtask's execution time, executor, and step-type statistics — giving you a complete picture of the orchestration at a glance. Accumulated over time, this data also helps you find links that can be further optimized, making the next orchestration faster and more stable.
 

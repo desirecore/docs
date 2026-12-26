@@ -48,7 +48,7 @@ Some agents can call `CompactSession` themselves when they detect a long-running
 - **`/new`**: Breaks the context connection with earlier content. Use it when the next topic is unrelated to the previous discussion.
 - **`/compact`**: Keeps a summary of earlier content. Use it when you are continuing the same task but the conversation has become too long.
 
-If you are unsure, prefer `/compact`: it preserves the task context in a summary.
+To continue the same task, try `/compact` first. Check the summary for key figures, file paths, and unfinished work before proceeding.
 :::
 
 :::tip Memory Is Unaffected by Compaction
