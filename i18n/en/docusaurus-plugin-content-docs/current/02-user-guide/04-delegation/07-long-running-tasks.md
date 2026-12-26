@@ -64,9 +64,15 @@ You can ask the agent to carry out these steps in the conversation:
 | Execute | Ask the assignee to start this task | Execution records, status updates, and outputs show progress |
 | Review | Who should accept the finished work | Inspect the submitted output before completing the task |
 
-Registration does not start execution. Before the assignee executes, the system checks permission and whether this execution is linked to the task. Ordinary conversations can still add descriptions and comments.
+Registration alone does not start execution. When the interface offers a notification option for a new assignment, reassignment, handoff, or reviewer assignment, the agent is notified to start or review by default. Clear the option to submit the responsibility change without sending this notification. Before the assignee executes, the system checks permission and whether this execution is linked to the task. Ordinary conversations can still add descriptions and comments.
+
+Notification delivery does not mean the work has started. The same agent may have other tasks ahead of it, and dispatch may be prevented by missing permissions. Check the notification outcome on the task card or in its details, then check the corresponding execution record. Do not create a duplicate just because no output has appeared yet.
 
 If a state update is rejected, ask the agent to read the reason and check the assignee and linked execution before proceeding.
+
+If a stage result falls short, choose **Request changes** during review and describe what needs fixing. When the assignee is an agent, the option to notify that agent to start the rework is selected by default. Clear the option if you only want to return the submission without starting another round. The option is absent when there is no assignee or the assignee is a person; an assignee returning its own submission also does not notify itself.
+
+After returning the submission, check whether the task card or details say the owner is being notified, was notified, was not notified, or could not be notified. If notification fails, read the reason before choosing **Notify again**. For example, rework requested by a reviewing agent may be blocked by a permission check before it starts. Successful notification can still leave the task queued. Check the new execution record, revised output, and renewed review before considering rework complete. A new round may also consume additional compute.
 
 ### Reading the Global Task Board
 
@@ -95,7 +101,7 @@ For long-running work, check In progress, Blocked, and Needs review most often:
 | Task Manager | Live Agent Runs, background commands, terminals, and internal hosts | “What is still running?” |
 | Terminal panel | Complete output and interaction for one terminal | Detailed logs or further input |
 
-Changing a Global Task Board item to Canceled or Failed updates the business record. It does not guarantee that the related command or Agent Run has stopped. To terminate execution, open Task Manager and use Stop on the corresponding entry. Use Force stop only when the program does not respond; unsaved output may be lost.
+Changing a Global Task Board item to Canceled or Failed updates the business record. It does not guarantee that the related command or Agent Run has stopped. To terminate execution, open Task Manager and use Stop on the corresponding entry. Use Force stop only when the program does not respond; unsaved output may be lost. After requesting a stop, check the latest status in Task Manager and confirm the relevant run or process has actually ended. Check the external service separately for any external job.
 
 ## What to include in the task
 
@@ -213,7 +219,7 @@ DesireCore also cannot infer what “one completed stage” means in your busine
 
 ### Why has a registered task not started?
 
-Registration adds work to the board. Check its assignee, then ask the agent to have that assignee start the task. If a state update is rejected, inspect the reason, permission, and linked execution. See [From registration to acceptance](#from-registration-to-acceptance).
+Registration adds work to the board. Check the assignee and notification outcome first. If notification was delivered but work has not started, check whether it is queued or was prevented from starting. If the agent could not be notified, follow the reason shown or notify it again instead of creating a duplicate. If a state update is rejected, inspect the reason, permission, and linked execution. See [From registration to acceptance](#from-registration-to-acceptance).
 
 ### Will the task stop after five minutes?
 
