@@ -54,7 +54,7 @@ Automatic and manual multi-session modes organize their lists differently. For m
 2. Create a conversation from the Project row, or choose a project with the project picker. Choose to work outside a project if no project is needed.
 3. Send the first message to save the empty draft as a conversation.
 
-Conversations support renaming, pinning, moving to a project, and archiving. To bring one back, open the archived conversation list and choose **Restore**. Display conversations by project or in one list, sorted by creation time, recent updates, or manual order.
+Conversations support renaming, pinning, moving to a project, and archiving. On desktop, right-click a conversation to open its menu; pin and archive buttons appear at the end of the row when available. On the web, use the **Chat actions** button at the end of the row instead of relying on a right-click. To bring one back, open **Archived Sessions** and choose **Restore**. Display conversations by project or in one list, sorted by creation time, recent updates, or manual order.
 
 ### Set the Project Working Directory
 
@@ -77,29 +77,48 @@ In `v10.0.220`, both options are off by default. As of `v10.0.221`, only the des
 
 ### Manage Projects and Delete Conversations
 
-Open the Project row menu to edit or pin a project, show its preferred directory in the system file manager, archive its chats, or remove the project.
+Open the Project row menu (right-click on desktop, or use the project menu button at the end of the row on the web) to edit or pin a project, show its preferred directory in the system file manager, archive its chats, or remove the project.
 
 | Action | Result |
 |---|---|
 | Archive a conversation | Restore it from the archived conversation list |
 | Remove a project | Its directories and conversations remain; affected conversations need an updated binding before using directory capabilities |
-| Delete a conversation bound to a worktree | Choose whether to preserve or remove the worktree; a chat backup is optional |
+| Delete one conversation | Permanently removes that conversation's records. **Back up chat history** is preselected. If a worktree is bound, choose whether to keep or remove it; confirm carefully before discarding uncommitted changes |
 
 ## Clear Chat History
 
-If you want to clear all conversation records with a Companion:
+Check the scope first. In **manual multi-session mode**, clearing history from the chat header deletes only the selected conversation; other manual conversations with that Agent are unaffected. The app then switches to another conversation or creates a new one, and can carry over your unsent draft. In **automatic conversation mode**, this action targets the current Agent's conversation history. It is unavailable for attached remote Agents.
 
-1. Click the "More" button (three dots icon) in the chat header
-2. Select "Clear Chat History" from the popup menu
-3. After confirmation, all historical messages with that Companion will be cleared
+1. Select the intended conversation or Agent, then click **More** (the three-dot icon) in the chat header.
+2. Choose **Clear Chat History**.
+3. **Back up chat history** is preselected in the confirmation dialog. It saves a ZIP in the local backup directory before deleting; backups are not automatically cleaned up.
+4. If prompted about a bound worktree, prefer keeping it. Remove it or explicitly discard changes only when you no longer need them. Wait for the result; closing the dialog does not cancel a request already sent.
 
 :::warning
-Clearing chat history is irreversible. Historical messages cannot be recovered after clearing, but knowledge the Companion has learned (Playbook) is not affected.
+Clearing history cannot be undone directly; a backup ZIP is not automatic recovery. Clearing chat history is not a way to erase all Agent data and long-term memory. Do not assume that learned knowledge (Playbook) or other resources were erased.
 :::
+
+## Context Management
+
+:::info Effective version
+`v10.0.178+` (context management and checkpoint recovery).
+:::
+
+For everyday context management, use a less destructive option instead of clearing your history:
+
+| Action | Purpose | Keeps visible history |
+|---|---|---|
+| `/new` | Starts a new context boundary, useful when changing topics | Yes |
+| `/compact` | Summarizes older context, useful for long tasks | Yes |
+| Automatic compaction | Organizes context as its limit approaches | Yes |
+| Rewind | Returns to a checkpoint before a user message | Keeps the old branch |
+| Clear Chat History | Deletes the current conversation in manual mode, or the current Companion's conversation history in automatic mode | No |
+
+See [Context Control](./09-context-control.md) and [Rewind and Checkpoints](./10-rewind-checkpoints.md).
 
 ## Delete an Agent and Its Conversations
 
-If you want to completely delete a Companion and its conversation:
+If you no longer need a Companion and want to remove it from the list:
 
 1. Click the "More" button in the chat header
 2. Select "Delete Agent"
