@@ -6,69 +6,77 @@ keywords: [delegation, collaboration, team, task, receipt, delegate, agent commu
 
 # Delegation and Collaboration Issues
 
+The following describes the released v10.0.228 desktop and built-in tool behavior. Use the tool names available to the current Agent; historical records may retain earlier names.
+
 ## What's the difference between delegation and direct conversation?
 
 | Comparison | Direct Conversation | Delegation |
 |------------|-------------------|------------|
-| Interaction | You chat with an Agent in real-time | One Agent passes a task to another |
-| Context | You manually provide background | Delegator automatically passes task description and context |
-| Use case | Simple Q&A, instant feedback | Complex tasks, specialized expertise, multi-step work |
-| Result | Real-time streaming output | Returns result on completion (sync) or async report |
+| Interaction | You interact directly with the current Agent | An Agent assigns work to another Agent, temporary Worker or subtask |
+| Context | Uses the current conversation, available memory, and background you supply | Passes work and necessary context; selects new or continued work, not an automatic copy of all history |
+| Use case | Questions, conversation, and complex work | Independent sub-tasks, other capabilities or parallel work |
+| Result | Check the current conversation responses and execution records | Sync waits for a result; async first returns acceptance, then check the later report |
 
-Simply put: direct conversation is "you chatting with an Agent," delegation is "having one Agent ask another for help."
+Delegation does not require creating a team first, and not every task has to go to another persistent Agent. Use `Delegate` to initiate new delegation. Normal synchronous and asynchronous cross-Agent delegation requires explicitly choosing new work or continuing existing work context. Temporary Workers and persistent Agents are different execution modes. See [Cross-Agent Collaboration](../02-user-guide/04-delegation/06-cross-agent.md).
 
 ## How do I check delegation progress?
 
-1. **Synchronous delegation**: The delegator waits for the result. You'll see a "Delegating to XXX..." indicator in the conversation, and the result appears directly when complete
-2. **Asynchronous delegation**: The task runs in the background; you'll receive a notification upon completion. View the full execution via Receipts
-3. **InspectRuns**: The delegator can use the InspectRuns tool to view sub-task execution history and summaries
+1. **Synchronous delegation**: Check delegation status and returned results in the initiating conversation. Synchronous waiting has its own limit; a timeout can leave the child running in the background or waiting for approval.
+2. **Asynchronous delegation**: First check the returned message ID (`correlation_id`). Acceptance is not a start or a completion, and a child run ID may not exist at acceptance time. Results later return to the delegator's inbox or corresponding conversation. Do not treat a background child run as a new conversation you can open and continue from the user's sidebar.
+3. **InspectRuns**: Ask the delegator to use `InspectRuns(action="list")` for child runs delegated by the current conversation, then query `history` or `summary` with the actual `runId`. A retained temporary Worker record may be identified by `parentRunId` and `workerId`; pass the former as `runId` and also provide the latter for history. If inspecting only a member's latest run, confirm it is actually the delegation in question.
+
+Before intervening, check the run state and actual report using [Execution Monitoring](../02-user-guide/04-delegation/03-execution-monitoring.md). Do not infer execution completion from a task board or a notification alone.
 
 ## How do I cancel a running delegation?
 
-- **Synchronous delegation**: Click the "Stop" button in the conversation; this interrupts both the current Agent and its delegated sub-tasks
-- **Asynchronous delegation**: The delegator can use the Delegate tool's `terminate` action with the run_id or correlation_id to stop the background sub-task
-- **Note**: Already-completed steps are not undone; cancellation only affects subsequent execution
+- **Delegation still waiting synchronously**: Click Stop in the current conversation. When the user explicitly stops this turn, the system attempts to propagate that stop to the corresponding synchronous child. If it reports that child stopping is unconfirmed, check the run records. A wait timeout, internal interruption, or already-detached child is not equivalent to this explicit user stop.
+- **Background delegation**: Ask the delegator to stop the corresponding child run. With authority over that run, the released control tool is `ControlAgentRun` (built-in ID `DelegateControl`), with `action="terminate"` and exactly one of `runId`, `correlation_id`, or `session_id` from the async report or timeout notice. Do not use the old control action on `Delegate` or the retired `run_id` parameter. The stoppable session may not yet exist, may have already ended, or may be outside your authority. Check the final state.
+- **Note**: Requesting a stop, confirming it stopped, and an external operation having completed are different facts. Stopping does not undo sent requests, saved data or other external effects. Canceling a task-board item does not establish that a background run has stopped. Check the original run and actual outputs before retrying.
 
 ## How do team members communicate?
 
-Agents in a DesireCore team can communicate through:
+DesireCore supports several collaboration approaches:
 
 | Method | Tool | Use Case |
 |--------|------|----------|
-| Delegate task | Delegate | Need the other to execute a complete workflow |
-| Send message | SendMessage | Lightweight notifications, questions, reports |
-| Shared files | Working directory | Exchange file artifacts via shared directory |
+| Delegate task | Delegate | Ask another participant to execute a defined subtask |
+| Send message | SendAgentMessage (built-in ID SendMessage) | Lightweight notifications, questions, requests or reports |
+| Shared files | Authorized working directory | Exchange artifacts that participants can actually access |
 
-The supervisor (team lead) coordinates task assignment and progress tracking.
+Messaging uses `deliver_only` (delivery only), `request_async` (asynchronous request, default), or `request_wait` (wait for a response in the current call). Delivery does not mean the other Agent processed the message. Shared directories and file references are useful only if the recipient is authorized to access them.
+
+The supervisor (team lead) can coordinate team work. The recipient's own permissions and this invocation's authorized scope still limit actual tools, data and approvals; belonging to a team does not automatically grant access. See [Agent Permission Boundary](../04-concepts/12-agent-permission-boundary.md).
 
 ## Where do I view Receipts?
 
-Receipts record the complete evidence chain of each Agent execution. Viewing methods:
+Receipts are evidence recorded by supported tools or runs, not a complete evidence chain for every action. To view them:
 
-1. Receipts are automatically generated in the conversation after an Agent completes operations
-2. Receipts include: list of executed operations, tool call records, and final results
-3. After async delegation completes, the report message includes a runId for tracing the full execution
+1. From the corresponding delegation card, available run-record entry or result report, check evidence actually recorded for this delegation.
+2. Inspect available execution records for tool calls, status, results, timing and related artifacts; contents depend on what was recorded and your permissions.
+3. If an async report includes a child `runId`, use that exact reference; a retained temporary Worker record uses parent run and Worker references. Acceptance message ID, successful tool receipt, completed task and external service actually receiving the request are distinct facts.
+
+A missing receipt alone does not prove that a task did not execute. Cross-check the run state, artifacts and external results using [Execution Receipts](../02-user-guide/04-delegation/05-receipts.md).
 
 ## What if delegation fails or times out?
 
 Common causes and solutions:
 
-1. **Target Agent offline** --- Check if the target Agent is in idle status
-2. **Unclear task description** --- Provide more specific task descriptions and necessary context
-3. **Timeout** --- Complex tasks may need more time; async delegation is not limited by conversation timeout
-4. **Insufficient permissions** --- The target Agent may lack tools or skills needed for the task
+1. **Target unavailable or cannot accept** — Verify the actual Agent identity, team relationship and message admission. Busy is not offline; idle status alone does not establish execution capability.
+2. **Task description or context mismatch** — Specify the goal, necessary materials, expected artifact and existing work context. Distinguish starting new work from continuing it; do not guess that the previous task has stopped.
+3. **Wait timeout or interruption** — Synchronous timeout may only end the wait while the child continues in the background. Async delegation can also fail, be interrupted or wait for approval. Inspect the original child run and actual report first. When a failure receipt explicitly supports resuming, ask the delegator to continue the original failed delegation with `ControlAgentRun(action="resume", runId=...)`. Otherwise follow the receipt's guidance rather than blindly starting again.
+4. **Missing permissions or capabilities** — Check the recipient's tools, capabilities, admission and approval requirements. Command authority is not execution permission; do not change Agents to bypass approval.
 
 :::tip
-If delegation frequently fails, try breaking complex tasks into smaller sub-tasks and delegating them separately for higher success rates.
+Split independent work into smaller delegated tasks with clear artifacts and acceptance conditions. For dependent tasks, wait for necessary prerequisite results first. Splitting work does not guarantee success.
 :::
 
 ## How do I create a team for multi-Agent collaboration?
 
-1. Ensure all needed Agents are already created (using ManageAgent)
-2. Use ManageTeam to create a team, specifying the supervisor and members
-3. The supervisor assigns tasks to members via Delegate
-4. Members report results back to the supervisor upon completion
+1. Confirm the needed Agents already exist. Use the available Agent management entry or `ManageAgent` to create missing Agents.
+2. Have an authorized Agent use `ManageTeam(action="create")` to create a team, specifying the supervisor and members. This tool creates an ephemeral team; the caller is the default supervisor if not specified, and the core Agent cannot be made a team supervisor.
+3. Check the returned team ID, supervisor, members and working directory mode; define task responsibility and permitted actions. Creating the team does not assign, claim, or execute its tasks.
+4. The coordinator can use delegation, messages and task management as needed, then wait for actual artifacts or receipts. When using the task board, verify real claim, submission and acceptance states.
 
 :::warning
-ManageTeam does not automatically create missing members. All Agents must exist before creating the team.
+ManageTeam does not automatically create missing members. All Agents must already exist before creating the team; success does not establish that every member has the necessary tools or data permissions.
 :::
