@@ -13,7 +13,7 @@ Which contract revision should an agent review? Who can approve edits? Which fie
 An **enterprise business ontology** describes objects such as contracts and customers, their relationships, the rules that apply to them, and the permissions each action requires. Teams and agents can use these definitions together.
 
 :::info Requirements
-Use knowledge graphs, skills, workflows, and approvals to apply these rules. Available integrations and automated actions depend on supported features, project configuration, and permissions.
+Use knowledge graphs, skills, workflows, and approvals to apply these rules. This is an implementation approach, not a claim that every ontology object, data interface, or rule is automatically configured and effective when DesireCore is installed. Available integrations and automated actions depend on supported features, project configuration, and permissions.
 :::
 
 ## How to define business rules
@@ -45,9 +45,11 @@ flowchart TD
     E -. Feedback .-> B
 ```
 
+Feedback in the diagram means verified feedback can inform a later improvement; it does not mean the ontology is automatically updated after each run. In the released v10.0.228, long-term memory must actually be written within authorized scope. After updating a rule, check its saved location, revision, and scope, then confirm in the next test whether it is actually loaded and followed.
+
 Check two things before starting.
 
-1. **The ontology must remain connected to real sources.** Object state, rules, and evidence need to trace to specific data, document revisions, or systems of record.
+1. **The ontology must remain connected to real sources.** Object state, rules, and evidence need to trace to specific data, document revisions, or systems of record. Retrieved material is not necessarily verified fact. Distinguish original business evidence, confirmed applicable rules, and model-proposed judgments. Flag missing or conflicting evidence explicitly rather than letting the model fill it in.
 2. **Actions remain governed.** Understanding an object does not grant permission to modify it. Execution still follows tool grants, file scopes, policy, Human Gates, and audit.
 
 ## Ontology, knowledge graphs, and RAG
@@ -78,9 +80,9 @@ Use the following features to store rules, assign work, and review results.
 | Memory and knowledge graphs | Connect terminology, object relationships, corrections, and task experience | Memory entries, scopes, links, sources |
 | Skills / Decision Trees | Carry expert rules, examples, judgment paths, and acceptance criteria | `SKILL.md`, scripts, rules, test material |
 | Workflow | Combine deterministic steps, agent judgment, tools, and exception handling | Node configuration, traces, retries, replay |
-| Multi-Agent Runtime | Let research, execution, and review roles share meaning and divide work | Delegation, member output, merge and review results |
+| Multi-Agent Runtime | Let research, execution, and review roles use shared meaning within their respective authorized scope and divide work | Delegation, member output, merge and review results |
 | Hook / Policy / Human Gate | Constrain high-risk action and system write-back | Policy decisions, approvals, denial, temporary grants |
-| [Receipt System](./receipt-system) | Record which information, rules, and actions were used | Inputs, outputs, tool calls, evidence, exceptions |
+| [Receipt System](./receipt-system) | Check information, rules, and actions used in the task against actual available records | Inputs, outputs, tool calls, evidence, exceptions; verify external results separately |
 
 :::info Confirm the capabilities your project needs
 Files, memory, Skills, and Workflows can organize business context and connect information, rules, and execution steps. If your project needs a dedicated data model, editor, or query interface, specify those requirements in the project plan and check that your chosen tools provide them.
@@ -128,7 +130,7 @@ At which step does the agent consult each rule? When should it ask for approval?
 - Use real test sets, boundary cases, and failure categories;
 - check object recognition, rule decisions, delivery quality, and reviewer variance;
 - observe policy decisions, human takeover, cost, latency, and business results;
-- update ontology assets through replay, receipts, and version comparison.
+- review and update ontology assets using available replay records, receipts, and version comparisons; a receipt does not automatically prove external business success.
 
 **Stage output:** acceptance report, evaluation baseline, operations dashboard, iteration plan.
 
@@ -143,6 +145,8 @@ At which step does the agent consult each rule? When should it ask for approval?
 | Rules | Coverage, qualification fit, format, prohibited claims |
 | Actions | Decompose, match evidence, draft in parallel, review risk, deliver Word |
 | Human boundary | Commitments, pricing, qualifications, and the final submission require accountable human confirmation |
+
+When tender documents specify mandatory qualifications, check each requirement against valid original evidence. Flag missing or unverifiable evidence for review and explicitly identify confirmed noncompliance; other scoring items cannot make up for mandatory qualifications. This is a modeling example, not an actual eligibility determination.
 
 ### Engineering drawing review
 
@@ -188,7 +192,7 @@ Before launch, run sample tasks and check the following four areas.
 
 ### Operations and improvement
 
-- [ ] Every run preserves receipts, exceptions, and human takeover
+- [ ] Check the receipts, exceptions, and human takeover records actually available for the task; record missing evidence and external-result verification status
 - [ ] Pass rate, failure rate, cost, latency, and business outcomes are monitored
 - [ ] Ontology, Skill, and Workflow changes are controlled through versions and evaluation
 
