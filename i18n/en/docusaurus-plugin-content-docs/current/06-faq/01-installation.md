@@ -50,42 +50,38 @@ Always use the official installer and keep system protection enabled. If securit
 
 ## White screen after startup?
 
-White screens are usually caused by renderer process loading failures. Try the following steps:
+A white screen does not necessarily mean data is corrupted. The app interface may have failed to load. Start with these checks:
 
-1. **Completely close and restart** — Ensure the process has fully exited (check system tray/task manager)
-2. **Clear cache** — Delete the application cache directory:
-   - macOS: `~/Library/Application Support/desirecore/Cache`
-   - Windows: `%APPDATA%/desirecore/Cache`
-   - Linux: `~/.config/desirecore/Cache`
-3. **Check GPU acceleration** — DesireCore uses GPU acceleration for glass material rendering. If your graphics driver is outdated, try updating it
-4. **Disable hardware acceleration** — If issues persist after driver update, try starting with the `--disable-gpu` parameter
+1. **Quit completely and reopen**: Confirm the app and this instance have exited. Do not stop other instances that are still working.
+2. **Preserve diagnostic evidence first**: If Startup help is displayed, follow the available action to retry opening or export diagnostic logs. If Settings is accessible, use **Settings → About → Troubleshooting → Export diagnostics bundle**. The ZIP is saved locally. Review its contents before sharing it with support, and retain any warning about unavailable or truncated sources.
+3. **Check the OS and graphics driver**: If the problem began after an OS or graphics-driver change, record the versions before and after. Do not delete the entire app data directory or modify another instance's cache to troubleshoot a white screen.
 
 ## Stuck on loading screen at startup?
 
-If the app stays on the loading screen, possible causes and solutions:
+If the loading screen persists, first review the message in Startup help. The app may be retrying a connection in the background; this is not proof of data corruption.
 
-- **Agent service startup failed** — Check if the `~/.desirecore/` directory has write permissions
-- **Port occupied** — DesireCore's Agent service needs to use local ports. Check if other programs are occupying the same ports
-- **Data file corruption** — Try renaming the `~/.desirecore/` directory as a backup (e.g., `~/.desirecore.bak/`), then restart the application
+- **Local service has not started or cannot connect**: Use the retry or restart action shown on screen. If using a separate instance, check that it is the intended instance. For a remote connection, first confirm that the remote service is reachable rather than assuming local data is corrupted.
+- **Permissions, disk space, or port conflicts**: When there is a specific error, check whether the current instance's data directory is writable, whether there is enough disk space, or ask support to identify the conflicting port. Do not terminate other processes indiscriminately.
+- **Suspected data corruption**: Preserve the diagnostic ZIP, edition, version, affected instance, and error. Back up important data and ask support to identify the specific affected file. Renaming the entire data directory is not a general recovery procedure.
+
+The standard DesireCore edition defaults to `~/.desirecore/` when its data root has not been redirected. Other editions and separate or custom instances may use different data roots. Interface caches may also differ between instances. Confirm the actual location first; see [Data Locations](../05-more/07-data-locations.md).
 
 ## How to update to the latest version?
 
-DesireCore supports automatic updates, checking every 5 minutes after startup:
+The packaged desktop client checks for updates periodically while it runs, with a default check interval of five minutes. Discovering a new version does not mean it has started downloading or installing. Check for updates manually in **Settings → About**.
 
-1. When a new version is detected, the system automatically downloads the update from the fastest source
-2. On Windows, select **Exit App and Upgrade Automatically** after the download. The main app closes and a separate upgrade-progress window opens; wait for it to finish, then launch the new version from that window
-3. On other platforms, follow the displayed restart or installation flow. Selecting **Later** temporarily suppresses repeated reminders
+1. Choose to download when prompted. If **Auto-update this channel** is enabled, the app can download in the background and prompt you to restart or install as appropriate for the platform.
+2. On Windows, select **Quit & Auto-Upgrade** after the download. The main app closes and a separate upgrade-progress window opens; wait for it to finish, then launch the new version from that window.
+3. On other platforms, follow the displayed restart or installation flow. Selecting **Later** temporarily suppresses repeated reminders.
 
-While the Windows upgrade-progress window is running, do not start DesireCore again or terminate update-related processes. If it fails, preserve the displayed error and use the window action to open the installation directory for troubleshooting.
+While the Windows upgrade-progress window is running, do not start DesireCore again or terminate update-related processes. If it fails, preserve the displayed error and use the window action to open the installation directory for troubleshooting. If other instances are reported as running, starting, or closing, follow the prompt and update from the main instance. Do not try to update a shared installation from a separate instance.
 
-You can also manually check for updates on the "Settings > About" page.
+**Update channels**: The desktop Settings offers Stable (default), Beta, and Alpha. Alpha builds are extremely unstable and may cause data loss, crashes, failure to launch, or require reinstallation. Consider switching only after backing up important data and if you can accept these risks. See [About & Updates](../02-user-guide/10-settings/08-about.md#update-channels) for details.
 
-**Update channels**: DesireCore offers **Stable** and **Beta** channels. Stable is used by default. You can switch to Beta in "Settings > About > Update Channel" to get early access to new features. See [About & Updates](../02-user-guide/10-settings/08-about.md#update-channels) for details.
+If automatic update fails, use the official distribution channel for the current edition to obtain an installer for your platform, architecture, and update channel. Verify the installer identity, signature, and version before following its installation prompts. Do not overwrite the current app with a package for a different edition.
 
-If automatic update fails, you can manually download the latest installation package from the official website and install over the existing version.
-
-:::tip
-Updating will not affect your data. All Companion data is stored in the `~/.desirecore/` directory, independent of the application.
+:::tip Back up before updating
+Normal upgrades are designed to preserve user data, but this is not a guarantee against data loss. Back up important data before updating, especially when switching to Alpha, downgrading, or recovering from a failed update. Confirm the actual data root of your current instance rather than assuming all data is in `~/.desirecore/`.
 :::
 
 ## AppImage won't start on Linux?
@@ -107,5 +103,5 @@ If it still will not start, run the verified AppImage from a terminal and read t
 ## How to completely uninstall?
 
 1. Delete the application itself (same uninstall method as other apps)
-2. To also delete all data, remove the `~/.desirecore/` directory
+2. Uninstalling the app is not the same as clearing local instance or remote service data. If you genuinely need to clear local data, first back up and confirm the edition, instance, and actual data location; then follow the applicable uninstall or data-cleanup instructions. Avoid deleting an entire generic directory or data belonging to another instance.
 3. If you used a sign-in managed by OAuth, a CLI, or a subscription tool, sign out and clear that external credential according to the tool's instructions (optional)
