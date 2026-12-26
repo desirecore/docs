@@ -9,7 +9,7 @@ image: /img/use-cases/covers/cover-document-writing.jpg
 
 ## Turn notes into a report
 
-Share the minutes, key figures, and intended audience. Review an outline first, then ask for a draft that flags unsupported conclusions.
+Share the minutes, key figures, and intended audience. Review an outline first, then ask for a draft that distinguishes supplied facts from claims awaiting evidence, and leaves placeholders for missing details.
 
 | Step | Details |
 |-----------|----------------|
@@ -24,6 +24,8 @@ Share the minutes, key figures, and intended audience. Review an outline first, 
 **AI Copywriter** — Suitable for reports, proposals, announcements, marketing copy and other text tasks; generates drafts according to your specified audience, tone and template.
 
 ## Complete Conversation Example
+
+This is a fictional project example. “40% performance improvement” and “two weeks early” are statements supplied by the example user, not results independently measured by the system. Their definitions, acceptance records, and module details still need verification.
 
 ```
 You: I need to write a Q4 project summary report. The project is "Customer Management System Upgrade",
@@ -56,23 +58,30 @@ AI Copywriter: Okay, let me help you plan the structure of this report. Based on
 You: The outline looks good. Please help me expand the "Completed Work" section,
     the three modules are User Management, Order System, and Data Reports.
 
-AI Copywriter: Okay, here is the draft for the "Completed Work" section:
+AI Copywriter: Here is a reviewable draft of the "Completed Work" section:
 
         II. Completed Work
 
         2.1 User Management Module Refactoring
-        This refactoring migrated the user management module from monolithic architecture to microservices architecture.
-        Main improvements include:
-        - User query interface response time reduced from 800ms to 200ms
-        - Supports paginated retrieval for million-level user data
-        - Added user tag system for refined operations
-        ...
+        The user management module was refactored this quarter.
+        [To add: specific changes, before/after metrics and acceptance records]
 
-        Should I continue with the other modules?
+        2.2 Order System Refactoring
+        [To add: scope of changes and acceptance findings]
 
-You: Well written, but make the tone more formal and add specific data metrics.
+        2.3 Data Reports Refactoring
+        [To add: delivery scope and acceptance findings]
 
-AI Copywriter: Adjusted to a more formal business style and added quantitative metrics...
+        Overall results supplied by you: "40% performance improvement,
+        delivered two weeks early" (definition and acceptance records pending).
+        I won't assign an overall figure to a single module or invent the technical approach.
+        Please provide test reports and change lists for the three modules.
+
+You: Make the tone more formal. Keep the placeholders until I have the test report.
+
+AI Copywriter: I've organized the draft in a formal reporting style and retained
+        the pending facts. Review the changes first, then verify the figures,
+        comparison baseline, acceptance records and related sections against the report.
 ```
 
 ## Key Steps
@@ -80,18 +89,18 @@ AI Copywriter: Adjusted to a more formal business style and added quantitative m
 1. **Define Deliverable Audience** — First clarify who the document is for: client, boss, review committee, archiving system; different audiences mean different structure and tone
 2. **Organize Fact Package** — List project scope, deliverables, timeline, budget, key data, outstanding issues and lessons learned
 3. **Review Structure Before Writing** — Confirm chapters cover background, completed work, result comparison, issues and next steps before expanding each section
-4. **Complete Evidence Chain** — For each conclusion, add data, screenshots, links or sources to avoid just having nice words
-5. **Generate Versions by Use Case** — The same materials can generate formal reports, summary briefs, email versions or archive versions
+4. **Complete Evidence Chain** — For each conclusion, add data, screenshots, links or sources; leave unverified claims pending instead of guessing
+5. **Review, Save, and Derive Versions** — Inspect each change in the actual document, resolve key evidence gaps, confirm the final text, then save and check the actual file. Derive formal reports, summaries, email or archive versions from verified facts
 
 ## Final Deliverable
 
-A complete, well-structured document draft with traceable factual basis, chapter logic and reusable versions. You can continue having the AI Copywriter supplement data, adjust tone, compress length or create presentation versions.
+A well-structured, reviewable draft with verified factual evidence, explicitly pending items, and clear sections. You can ask the AI Copywriter to incorporate new evidence, adjust the tone, shorten the draft, or prepare a presentation version. Check the actual saved or exported file before delivery.
 
 ## DesireCore Capabilities Used
 
-- **Super Document**: View AI modifications in Diff format, accept, reject or continue editing each change individually
-- **Natural Language Teaching**: Teach report templates, word prohibitions, writing styles to the AI Copywriter for future reuse
-- **Multi-Agent Collaboration**: Data, charts, legal clauses etc. can be delegated to corresponding agents first, then integrated by AI Copywriter
+- **Super Document**: Open the document that was actually written and view its diffs and review history. Confirming review only records that you saw a change. If necessary, use the available review controls or continue editing to adjust or undo changes, then confirm the final text, save and check the actual file
+- **Natural Language Teaching**: Teach report templates, prohibited wording, and writing style to AI Copywriter; verify what was saved and is available for future reuse
+- **Multi-Agent Collaboration**: Delegate data, charts, legal clauses and other topics to appropriate agents; confirm the actual outputs and evidence before AI Copywriter integrates them
 
 :::tip Best Practices
 - Provide background information, data, timeline and key people in your first communication; minimize having the agent fill in assumptions
