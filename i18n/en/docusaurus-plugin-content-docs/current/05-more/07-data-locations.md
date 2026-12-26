@@ -13,7 +13,7 @@ When using online compute or third-party connections, data needed to perform an 
 <details>
 <summary>Historical data flow illustration</summary>
 
-This diagram illustrates data flow in a standard local installation and the former default paths. It does not establish that all data stays locally or apply to every remote device or edition. Check the actual connected device and its data location as described below.
+This diagram illustrates data flow in a standard local installation and the former default paths. It does not establish that all data stays locally or apply to every remote device or edition. Check the actual connected device and its data location as described below. The diagram’s “Caches can be rebuilt” label does not apply to all caches; do not assume temporary conversations or compute audit records are recoverable.
 
 ![DesireCore Data Storage Flow Diagram](/img/more/data-flow-diagram-en.svg)
 
