@@ -1,39 +1,39 @@
 ---
 title: Getting Started
-description: Install, configure, and have your first conversation with DesireCore in 5 minutes — start your AI companion journey.
+description: Get started with DesireCore step by step, from installation and first launch to connecting a model and having your first conversation.
 keywords: [getting started, quickstart, installation, configuration, DesireCore]
 sidebar_position: 0
 ---
 
 # Getting Started
 
-Welcome to DesireCore! This guide will walk you through the entire process from installation to your first conversation in **5 minutes**.
+Welcome to DesireCore! This guide walks you through installation, preparing an available model, and starting your first conversation. Actual time depends on download speed, your device, and the compute connection.
 
 :::tip What is DesireCore?
-DesireCore is a "delegation-based interactive Agent OS" — you can train your AI companion like mentoring an apprentice, making it understand you better over time and helping you accomplish all kinds of tasks.
+DesireCore is a "delegation-based interactive Agent OS" — you can train your AI companion like mentoring an apprentice, helping it learn your working style through tasks, feedback, and confirmed learning.
 :::
 
 ## Quick Track
 
-Follow these steps to start your first conversation with your AI companion:
+Check each step: first launch the app, confirm a model is available, and finally check whether you receive an actual response. The original diagram below illustrates the process; its times are examples, not a promise of completion time.
 
 ![Quickstart flow: Check requirements → Install → First launch → Connect a model → First conversation](/img/getting-started/quickstart-flow-en.svg)
 
-| Step | Content | Estimated Time |
+| Step | Content | How to confirm completion |
 |------|---------|----------------|
-| **1** | [Check system requirements](./01-system-requirements.md) | 10 seconds |
-| **2** | [Install DesireCore](./02-installation/index.md) | 1–2 minutes |
-| **3** | [First run](./03-first-run.md) | 10 seconds |
-| **4** | [Connect a model](./04-configure-api-key.md): sign in for official cloud compute or configure your own API key | Varies by option |
-| **5** | [First conversation](./05-first-conversation.md) | 10 seconds |
-| **6** | [What's next](./06-whats-next.md) | 5 minutes |
+| **1** | [Check system requirements](./01-system-requirements.md) | Confirm system and processor architecture meet requirements |
+| **2** | [Install DesireCore](./02-installation/index.md) | Install the version for your system and architecture |
+| **3** | [First run](./03-first-run.md) | The app starts and its interface is ready to use |
+| **4** | [Connect a model](./04-configure-api-key.md): three common connection options are official cloud compute, your own API Key, and local Ollama | Confirm the model is available through your chosen option; local Ollama detection needs no API Key; start the service and prepare the required model first. If using its cloud models, also check sign-in, network access, and quota |
+| **5** | [First conversation](./05-first-conversation.md) | Send a simple message and actually receive a complete response |
+| **6** | [What's next](./06-whats-next.md) | Explore as needed after your first successful conversation |
 
-After completing these steps, you can start exploring more of DesireCore's features. Already have a model ready? Go straight to [First Conversation](./05-first-conversation.md).
+A model appearing in the list, a saved API Key, or a detected local service does not prove a reply has succeeded. Confirm the chosen connection and model are available, then send a simple message without personal information using [First Conversation](./05-first-conversation.md). If you see an error or do not receive a complete response, check the connection before reinstalling the app. If you already have an available model, start here.
 
 ## If You Get Stuck
 
 - Having installation issues? Check the installation guide for your platform
-- Don't know how to get an API Key? The [Configure API Key](./04-configure-api-key.md) page has detailed step-by-step instructions
+- Not sure how to connect a model? The [Configure API Key](./04-configure-api-key.md) page has detailed step-by-step instructions
 - Other questions? Head to the [FAQ](../06-faq/index.md) to see if your question has been answered
 
 Ready? Let's start by [checking the system requirements](./01-system-requirements.md).
