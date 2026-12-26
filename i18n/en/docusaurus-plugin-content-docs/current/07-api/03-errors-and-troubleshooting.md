@@ -10,12 +10,14 @@ keywords: [API, errors, troubleshooting, Webhook, 401, 403, 503]
 
 When a call fails, check its HTTP status, `Content-Type`, and response body first. Instance authentication, startup status, Webhook handling, and reverse proxies use different error formats. Preserve the actual response instead of assuming that every error has the same `code` field.
 
+First identify where the failure occurred: connection or authentication failed, the request was explicitly rejected, the outcome after possible acceptance is unknown, execution was interrupted, or a tool was not approved. No response does not mean the service never received the request. For operations with side effects, such as data writes or message delivery, check existing records and the actual business state before deciding whether to retry.
+
 ## Connection Failures or HTML Responses
 
 | Symptom | What to check and do |
 |---|---|
 | DNS failure, connection refused, or timeout | Confirm the public HTTPS address and actual port; check the instance process, network, and reverse proxy |
-| TLS certificate verification failure | Check the domain and certificate trust chain; the calling environment must trust local test certificates |
+| TLS certificate verification failure | Check the domain and certificate trust chain; the calling environment must trust local test certificates. Do not bypass the error by disabling TLS certificate verification |
 | `200` with an HTML body | Check the address and path. Request `${BASE_URL}/api/client-handshake` and confirm that the JSON `service` is `desirecore-agent-service` |
 | HTML from `/health` on the public address | The default standalone deployment does not expose `/health` as an external API; use the authenticated handshake |
 | `404` from an ordinary API request | Check the method, path, and deployment's supported scope; use the public address and avoid connecting to another internal listener |
@@ -92,13 +94,15 @@ After a timeout or lost connection, the sender may not know whether the service 
 
 ## Collect Troubleshooting Information
 
-When requesting help, record the request time, HTTP method and path, status, response type, redacted body, the handshake's `serverVersion` and `instanceId`, and whether the issue appeared after updating a token. Remove instance tokens, Webhook secrets, provider API keys, and business data before sharing log excerpts.
+When requesting help, record the request time, HTTP method and path, status, response type, redacted body, the handshake's `serverVersion` and `instanceId`, and whether the issue appeared after updating a token. Before sharing log excerpts, remove instance tokens, Webhook secrets, provider API keys, cookies, signed download links, and unnecessary business or personal data. Do not share complete request headers, bodies, configuration files, or log bundles directly. Check what you actually share even if diagnostic information is labeled redacted.
 
 ## Webhook configuration conflicts and permissions
 
 Configuration management requires instance owner access and `capabilities.webhookManagement: true` in the handshake. Management requests use the instance token; trigger requests use the Webhook secret. Follow the [configuration steps](./02-agent-webhook.md).
 
 `409 webhook_configuration_changed` means the Agent's permissions or other configuration changed during setup. Reload available tools and existing events, review permissions, and save again. `400 webhook_tool_unavailable` means a tool ID is absent or ambiguous; select from the latest management GET's `availableTools`. `409 webhook_configuration_invalid` requires the administrator to repair malformed existing configuration.
+
+Execution permission and approval are different. A tool outside the effective permission scope, an explicit user denial, an approval timeout, an unavailable approval service or channel, and an interrupted run should be handled according to the reported reason. If a tool result explicitly says the operation was not executed, do not record it as success; this does not establish that other operations in the same run never occurred. If fresh approval is needed, return to the source conversation for the user to review the current request. Do not reuse old approval or loosen permissions just to resolve an error.
 
 ## Conversations, proxy and workflow troubleshooting
 
@@ -113,6 +117,10 @@ A per-Run message's `offset` is a byte position, whereas the pagination request'
 ## A connected client cannot reach upstream services
 
 A connected Socket.IO client does not establish that the instance can reach a model provider. Read [upstream network health](./10-observability.md#network-health) and inspect `reason`, `since` and provider scope. `unknown` is not offline, and a historical `online` does not prove the current request succeeded. Recent calls and usage are observations, not instructions to replay work.
+
+For model calls, formal v10.0.228 can distinguish local admission failures, connection or request transport failures, provider error responses, and interrupted response streams when sufficient failure evidence is available. When evidence is incomplete, keep the outcome unknown rather than inferring from a timeout or dropped stream that the provider never received the request. Even partial streaming output does not establish that the full result arrived; failure also does not establish zero usage.
+
+For rate limits, distinguish congestion in the instance's local concurrency queue from a provider rate-limit response. If the provider supplies valid wait guidance, such as `Retry-After`, wait as directed. A local queue timeout is not proof that the provider is offline and is not a reason to repeatedly submit new business requests. Check the current connection, actual request status, and provider bill; an error is not evidence of a zero charge.
 
 
 ## TaskBoard and object-storage reads
