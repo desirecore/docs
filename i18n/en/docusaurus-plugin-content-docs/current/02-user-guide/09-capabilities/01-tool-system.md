@@ -23,7 +23,7 @@ When you tell an agent "help me check the content of this document," the agent w
 3. Call the tool to execute the operation
 4. Tell you the result in natural language
 
-Throughout this process, you don't need to care which tool the agent used - it will automatically select the appropriate tool to complete the task.
+You normally do not need to select a tool manually. When the task ends, check what the agent actually read and what the tool returned. If the tool was unavailable, failed, or the agent only proposed a plan, a written reply is not proof of completion.
 
 ## Three-Layer Capability System
 
@@ -33,32 +33,34 @@ DesireCore's tool system is divided into three layers, from inner to outer, with
 
 ### Layer 1: Built-in Tools
 
-Basic capabilities built into DesireCore, ready to use out of the box without additional configuration. They include file read/write, directory browsing, content search, command execution, web fetching, user questions, agent collaboration, workflows, and scheduling.
+DesireCore includes file read/write, directory browsing, content search, command execution, web fetching, PDF reading, user questions, agent collaboration, workflows, scheduling, document export, media generation, and task management. Actual availability depends on the platform, runtime, required resources, and permissions.
 
-Whether a tool enters the agent context depends on the current platform, permissions, and runtime environment. For example, PowerShell is only registered on Windows; when a tool is unavailable, its capability declaration is not injected into the agent context.
+For example, PowerShell is a Windows command tool. A tool may be unavailable in the current environment or not yet loaded for this turn. Check the tool catalog and its current status.
+
+Some advanced tools require an enabled skill and on-demand loading. For example, try static fetching for a public article before preparing browser controls for forms and bookmarks. See [Web Access](./web-access). Installed skills do not make every associated tool immediately callable.
 
 ### Preparing tools when needed
 
 The agent inspects and loads tools as the task requires. You usually do not need to do this manually.
 
-1. Inspect the purpose and parameters of authorized tools.
-2. Load the tools needed for this task.
-3. After loading succeeds, call the tools to perform the work.
+1. The agent can use `ToolCatalog` to inspect tools and parameters authorized for the current turn. With `load=false`, it only inspects; if omitted, it may automatically load a single exact MCP match.
+2. When loading is needed, use `LoadTools` with exact names and check declaration status. The tool can be invoked once it appears in the current callable declarations.
+3. Check the actual result after invocation. Finding instructions, loading declarations, and successful execution are distinct steps; loading does not increase permissions.
 
-After finding the tool’s instructions, check platform support and the agent’s permissions. Loading the tool keeps existing restrictions in place.
+If a tool is not found, check its name, the current agent's tool scope, skill state, and runtime. `notFound` does not prove the tool is uninstalled globally or unavailable in another session; delegated agents have their own tool permissions.
 
 ### Layer 2: MCP Tools
 
-Connect to external services through MCP (Model Context Protocol). MCP is an open standard that lets agents securely access third-party services like GitHub, file systems, databases, and Slack.
+Connect to external services such as GitHub, file systems, databases, and Slack, or extend local capabilities through MCP (Model Context Protocol). After adding a connection, inspect its status. If prompted for OAuth or other authentication, authorize as needed, then verify tool discovery, permissions, and actual invocation. MCP is an open connection standard; it neither guarantees trust in service content nor grants additional execution authority.
 
-You can add different MCP servers as needed, greatly expanding the agent's capability range.
+For example, if a GitHub service is connected but the agent cannot find a repository tool, check the authenticated account, tool permissions, and current declarations. Installation or connection status is not proof that a repository operation completed.
 
 ### Layer 3: Custom Tools
 
 When built-in tools and MCP can't meet your needs, you can create custom tools for agents:
 
 - **HTTP Tools** - Call your own API services
-- **Script Tools** - Execute local scripts (run in sandbox environment)
+- **Script Tools** - Run a configured local script or executable. Even governed file snapshot input/output is not an OS sandbox; check the script source, execution permissions, inputs and outputs, and what it may modify.
 
 ## Tool Security System
 
@@ -78,29 +80,25 @@ External actions such as sending messages cannot be undone through local restora
 
 ### Permission Hierarchy
 
-Tool actual availability is determined by three layers of policies:
+The diagram illustrates permission layers conceptually. Actual tool availability also depends on the platform, user capability, the agent's tool scope, runtime, current session or skill restrictions, and whether the tool is loaded. For example, the background heartbeat entry point declares only its result tool `HeartbeatRespond`, not the full chat tool set.
 
-![Available tools are the intersection of global, user, and session permissions](/img/user-guide/capabilities/permission-layers-en.svg)
+![Conceptual relationship between global, user, and session permissions](/img/user-guide/capabilities/permission-layers-en.svg)
 
 You can configure the following:
 
 | Configuration | Description |
 |---------------|-------------|
-| Disable specific tools | Add the tool to the denylist to block calls by the current agent. |
-| Force confirm specific tools | Must click confirm every use |
-| Set call limit | Maximum daily calls, prevent accidental consumption |
-| Restrict access paths | Only allow tools to operate specific directories |
+| Agent tool scope | Use allowlists or denylists to restrict tools; matching tool families or MCP services may also be restricted |
+| Session or skill restrictions | Narrow the current execution scope; loading a tool does not lift restrictions |
+| Approval mode | The actual operation and current approval mode determine whether confirmation is needed |
+| File and network security | Check paths, access scope, and connection targets separately; loading alone does not authorize them |
 
-An agent's `agent.json` can also restrict tool scope for that single agent through `tool_permissions.allowed` or `tool_permissions.denied`.
+If you manually configure `tool_permissions.allowed` or `tool_permissions.denied` in an agent's `agent.json`, note that `allowed: []` sets no additional allowlist restriction; denylists still apply. To explicitly disable all tools, use `allowed: ["none"]`. Request- and skill-level allowlists have stricter rules. Initial MCP OAuth may expose a dedicated authentication tool, but it cannot bypass deny-all, denylists, or actual authorization.
 
 ### Usage Records
 
-Every tool call has complete records, where you can view:
-
-- Call time and parameters
-- Execution results
-- Statistics by tool type and time period
+Inspect recorded tool operations in Activity and the relevant execution details, including call time, parameters, results, and errors. Displayed information may be limited by capture settings, redaction, source, or version; full bodies are not guaranteed for every operation. To establish whether a network request was submitted or a response observed, check the interface audit evidence in [Data Security](../11-security/04-data-security.md). A tool description or model reply alone is not proof of a successful call.
 
 :::tip Smart Expansion
-When an agent finds it lacks tools needed to complete a task, it will proactively request expansion from you, explaining what tool is needed, why, and what the risks are. Only after your confirmation will the agent gain new capabilities.
+When a tool is missing, first check the agent's current tool scope, relevant skills, and MCP connection status. If a new capability is needed, check its source, permissions, and risks, then follow the prompts to connect or authorize it. Verify the actual tool call and result before considering the task complete.
 :::
