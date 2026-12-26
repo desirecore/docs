@@ -26,7 +26,7 @@ Use IDs returned by the API, encoding each URL path segment separately. Board re
 
 ## Data and policy versions {#taskboard-versions}
 
-Response `schemaVersion: 3`, `meta.policy.version`, Board `revision` and Task `version` describe different facts. Current new boards use V5 policies; existing boards retain their saved policy until explicitly upgraded. Policy numbers are not client effective versions. Read the actual policy/capability and current actor action projection instead of selecting actions from a version number alone. A disabled action can report prerequisites such as a required task plan (`taskPlanRequired`); the read DTO does not add a public `TaskItem.plan` field or grant execution authority.
+Response `schemaVersion: 3`, `meta.policy.version`, Board `revision` and Task `version` describe different facts. Current new boards use V5 policies; existing boards retain their saved policy until explicitly upgraded. Policy numbers are not client effective versions. Read the actual policy/capability and current actor action projection instead of selecting actions from a version number alone. In formal v10.0.228, a disabled action can report prerequisites such as a required task plan (`taskPlanRequired`); the read DTO does not add a public `TaskItem.plan` field or grant execution authority.
 
 ## Board list and details {#boards}
 
@@ -42,6 +42,8 @@ No query parameters or request body. Returns `{schemaVersion: 3, generatedAt, bo
 | `archiveAction` | Current user's action snapshot: `enabled`, `archived`, `expectedBoardRevision`, and possibly a `reason` when unavailable |
 
 The list can include archived boards. `openCount: 0` does not mean the board is absent or all historical tasks were deleted. `scope.type` can be `user`, `team`, `agent` or `session`. Aggregate reads omit team boards after access is revoked.
+
+The list can also return `unreadableBoardCount`. When present, some board data could not be read completely during this aggregate read. It reports only the count, not the affected board IDs. Even with `200`, the result is incomplete and cannot establish that a particular board or task does not exist.
 
 ```bash
 curl --silent --show-error \
@@ -63,7 +65,7 @@ No query parameters or request body. An existing board returns `{schemaVersion: 
 
 - `tasks` excludes deleted tasks and can include archived tasks. `comments` contains their current comment projections. Redacted bodies become `[redacted]`, without original body revisions, attachments or Mention content.
 - `availableActions` contains `{taskRef, actions}` entries calculated for the current actor. Reading this snapshot grants no authority; later actions must be authorized again. Do not infer actions solely from status, assignee or `ownerUserId`.
-- `allDone` means no unarchived, undeleted task remains open. It can be `true` for an empty board and does not prove any external work succeeded.
+- `allDone` means no unarchived, undeleted task remains open. Depending on the actual board policy, `failed` or `canceled` can also be terminal states; an empty board can return `true`. This is not a success rate or proof that any external work succeeded. To verify delivery, separately inspect the task status, acceptance record, and actual delivery evidence you are authorized to read.
 - `resourceBindings`, `runRefs`, `receiptRefs` and deep links are references, not credentials for related resources. A child task in `fanOutDispatches` does not prove its Agent Run has started.
 - `claim.token` is omitted unless the current actor owns that claim. The query endpoint always omits it. Treat read results as private business data.
 
@@ -123,7 +125,9 @@ Arrays reject duplicate values. An empty result can be:
 }
 ```
 
-Each actual item contains `board`, `task`, `commentCount`, `deepLink`, `availableActions` and `archiveAction`. `deepLink.route` is an in-app route, not an API path. `totalCount` and `statusCounts` cover all matching results rather than only the current page. Optional `indexGeneration` is diagnostic metadata, not a Board revision or authorization proof.
+Each actual item contains `board`, `task`, `commentCount`, `deepLink`, `availableActions` and `archiveAction`. `deepLink.route` is an in-app route, not an API path. `totalCount` and `statusCounts` cover the readable matching tasks for this query, rather than only the current page. Optional `indexGeneration` is diagnostic metadata, not a Board revision or authorization proof.
+
+If the response includes `unreadableBoardCount`, explicitly mark the query as incomplete. Some boards may have been skipped, or current board data may be readable while the history needed to calculate available actions is not. In the latter case, task items may still appear with an empty `availableActions` array. Preserve the count; an empty list, `totalCount: 0`, or an empty action array is not complete evidence that a task does not exist or has no available actions. When a complete result is required, have the administrator investigate the read failure before querying again from the first page.
 
 ### Pagination
 
@@ -207,11 +211,11 @@ Body limit: 4 KiB. Provide at least `runId` or `sessionId`; no other properties 
 {"runId": "your-run-id", "sessionId": "your-current-session-id"}
 ```
 
-Prefer the Run ID. The service uses saved session ownership to find sessions belonging to the same Run, so rebuilding a session does not make its board appear lost:
+Prefer the Run ID. Formal v10.0.228 uses persisted session ownership and verified ordinary continuation lineage to find sessions of the same Run and of its ancestor Runs when identity, conversation, team, and work-context continuity are verified. A matching topic or name alone does not authorize reading sibling Runs, other identities, or boards outside the permitted scope. Selection follows this order:
 
 1. Exactly one visible board for the current Session wins, even if archived.
 2. Multiple boards for the current Session produce no default.
-3. When the current Session has no board, select the most recently updated unarchived board from another Session of the same Run.
+3. When the current Session has no board, select the most recently updated unarchived board from the other eligible sessions described above.
 
 `sessionId` only affects current-session priority; that priority is ignored when the service proves it belongs to another Run. With only `sessionId`, the service can resolve its Run. If saved ownership cannot be read, selection may use only the current Session. A caller cannot supply a session list to expand visibility.
 
@@ -234,7 +238,7 @@ node taskboards.mjs activity --board-id your-board-id --task-id your-task-id --p
 node taskboards.mjs resolve --run-id your-run-id
 ```
 
-After verifying the handshake, the example emits `{kind, instanceId, data}`. `query` and `activity` follow continuations and retain original page envelopes in `data.pages`, up to 100 pages by default; adjust with `--max-pages`. Conflicts or invalid pagination emit no partial result and require a fresh first-page read. The example does not automatically retry, deduplicate related service summaries or execute task actions. Output can contain task content and business references; store it securely.
+After verifying the handshake, the example emits `{kind, instanceId, data}`. `query` and `activity` follow continuations and retain original page envelopes in `data.pages`, up to 100 pages by default; adjust with `--max-pages`. Conflicts or invalid pagination emit no partial result and require a fresh first-page read. The example does not automatically retry, deduplicate related service summaries or execute task actions. Output can contain task content and business references; store it securely. When a successfully read page includes `unreadableBoardCount`, the example retains the original response. Check every page; a successful script exit is not proof of completeness.
 
 ## Error handling
 
