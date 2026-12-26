@@ -9,7 +9,7 @@ image: /img/use-cases/covers/cover-legal-advisor.jpg
 
 ## Prepare a contract for legal review
 
-Provide the contract and your review criteria. Ask for clause references, excerpts, and open questions so counsel can assess risks and decide what to change.
+Provide the authorized contract and internal review criteria. Ask for clause references, excerpts and open questions so counsel can assess risks and decide what to change. This is an assisted pre-review example, not a promise of speed or a legal conclusion.
 
 | Step | Details |
 |-----------|----------------|
@@ -25,125 +25,134 @@ Provide the contract and your review criteria. Ask for clause references, excerp
 
 ## Teaching First: Teaching the Agent Your Review Standards
 
-> It's recommended to first teach the agent your company's contract review standards, red-line clauses, and report format. It will then apply the same rules consistently for every pre-review.
+> Provide your company's internal review standards, red-line clauses and report format, specifying whether they apply to this turn or should be reused later. Internal rules do not replace legal verification and human approval.
 
 ### Teach Rules
 
 ```
-You: Let me teach you our company's standards for reviewing procurement contracts:
-     1. Payment terms: Must be "payment within 30 days after acceptance", advance payment no more than 30% (mandatory)
-     2. Liquidated damages: No more than 20% of total contract value (mandatory)
-     3. Contract duration: No longer than 3 years (mandatory)
-     4. Intellectual property: Custom development deliverables belong to Party A (mandatory)
-     5. Report format: Summary table first, then risk list, then overall rating (preference)
+You: These are our internal procurement contract pre-review agreements for this example only:
+     1. Advance payment no more than 30%; corresponding balance within 30 days
+        after final acceptance. Business and legal must confirm any intermediate
+        payment milestone and percentage separately.
+     2. Liquidated damages no more than 20% of total contract value.
+     3. Contract duration no longer than 3 years.
+     4. The company seeks agreed ownership of custom-development deliverables' IP by Party A.
+     5. Report format: summary table, risk list, then overall rating.
+     Do not treat these figures or ownership requirements as law.
+     Do not save long-term memory.
 
-Legal Advisor: 📝 New learning recorded
-               Type: Rule (Procurement contract review standards)
-               Level: Mandatory × 4, Preference × 1
-
-               My understanding:
-               When reviewing procurement contracts, mandatory checks include
-               payment terms (≤30% advance + payment within 30 days after
-               acceptance), liquidated damages (≤20%), duration (≤3 years),
-               and IP (custom deliverables belong to Party A). Reports follow
-               the "summary table → risk list → overall rating" format.
-
-               [✓ Correct]  [✎ Modify]  [✗ Undo]
-
-You: [✓ Correct]
+Legal Advisor (mock response):
+    I understand these as internal pre-review criteria for this task,
+    not universal legal standards or actual approval permissions.
+    Distinguish internal-policy deviations, missing facts and legal issues to verify.
+    Mark the original clause location, basis and matters requiring business/legal confirmation.
 ```
+
+The percentages, duration and IP strategy are fictional company agreements, not legal rules or automatically enforced rule levels in DesireCore.
 
 ### Provide Examples
 
 ```
-You: Here's a previous review report. Follow this format from now on.
-     [Paste review report example]
+You: Here is a sanitized review report example. Use this format for this task.
+     [Paste an authorized review report example]
 
-Legal Advisor: 📝 New learning recorded
-               Type: Example (Review report format)
-               Summary table has 6 columns (Clause / Current / Standard /
-               Risk Level / Suggestion / Basis), risk items labeled
-               [High/Medium/Low], ending with a "Recommend signing /
-               Do not recommend signing" conclusion.
-
-               [✓ Correct]  [✎ Modify]  [✗ Undo]
-
-You: [✓ Correct]
+Legal Advisor (mock response):
+    The summary can use six columns: clause / current text / standard /
+    risk level / suggestion / basis.
+    Use the criteria agreed for this task; distinguish internal standards,
+    verified legal sources and sources still to check.
+    List issues for human review at the end, not signing approval.
 ```
 
-Once teaching is complete, the Legal Advisor has learned your company's contract review standards. From now on, just send the contract over directly.
+These examples are not actual learning receipts. To reuse internal rules or report formats later, specify the applicable party, storage scope and authorization; save only when writing is permitted, then verify the actual location, content and loading in a new task. Keep project contracts, reports and negotiation material in authorized working directories; do not put customer, personal or commercial secrets into cross-user shared memory. See [Teaching Rules](../../02-user-guide/03-teaching/03-teach-rules.md) and [Giving Examples](../../02-user-guide/03-teaching/04-demonstrate.md).
 
 ## Complete Conversation Example
 
+The contract and pre-review findings below are fictional illustrations. Verify the actual contract version, jurisdiction, contracting entities, roles and complete attachments first. Uploading a file or seeing a file reference does not prove the full text was read; omitted material is not verified. If legal provisions are cited, actually check the official text, issuing authority, provision and effective status, and do not present unverified provisions as legal authorities.
+
 ```
-You: Please help me review this supplier contract. It needs to be signed tomorrow.
-    [Paste contract content]
+You: Pre-review this supplier contract and list internal deviations and matters for legal review.
+     [Provide authorized contract content]
 
-Legal Advisor: Let me do a contract pre-review. Analyzing clauses...
+Legal Advisor (mock response):
+    These findings are based only on the example extract; they do not establish
+    facts about clauses not provided.
 
-        Review Summary
+    Review Summary (illustrative)
+    Contract entities: verify against signing records
+    Payment terms: deviation from internal agreements
+    Liability for breach: insufficient material, to verify
+    Dispute resolution: legal review pending
 
-        Contract Subject: Clear and explicit
-        Payment Terms: Risk present
-        Liability for Breach: Basically reasonable
-        Dispute Resolution: Suggest modification
+    Key Items
+    1. Payment terms -- Internal risk example
+       Issue: The 50% example advance exceeds the company's 30% internal criterion;
+              no intermediate payment milestone is defined.
+       Suggestion: Draft an installment option for business and legal review.
+       Basis: Internal company agreement for this task only. No verified legal
+              provision has been cited; 30% is not presented as a legal cap.
 
-        Key Items to Note
+    2. Dispute resolution -- Legal review pending
+       Issue: The example refers to arbitration without specifying an institution.
+       Suggestion: Ask legal counsel to verify applicable law, the dispute
+                   resolution method and the proposed clause.
+       Do not declare the clause valid or invalid on this basis alone.
 
-        1. Payment Terms -- Medium Risk
-           Issue: Advance payment ratio too high (50%), no milestone nodes specified
-           Suggestion: Change to 30% advance + 40% progress payment + 30% acceptance payment
-           Basis: Relevant provisions of Civil Code Contract Section
+    3. Intellectual property -- Legal review pending
+       Issue: The example does not expressly allocate rights in custom-development deliverables.
+       Suggestion: Prepare a negotiation draft based on the business agreement;
+                   ask counsel to check right types, pre-existing rights,
+                   licenses and delivery terms.
+       Party A ownership is an illustrative internal strategy, not automatic legal ownership.
 
-        2. Dispute Resolution -- Low Risk
-           Issue: Arbitration agreed but arbitration institution not specified
-           Suggestion: Clearly specify the name of the arbitration commission
+    Overall Assessment
+    These three issues are only findings from this illustrative pre-review,
+    not a complete assessment or signing decision.
+    The full contract, official legal sources and revised draft require authorized human review.
 
-        3. Intellectual Property -- Attention needed
-           Issue: Intellectual property ownership of custom development deliverables not specified
-           Suggestion: Add agreement "Custom deliverables belong to Party A"
+You: Draft an alternative payment clause. Do not modify the original or send it to the counterparty.
 
-        Overall Assessment
-        Contract is basically usable, suggest modifying the above 3 items before signing.
-        Need me to generate a modification suggestion draft?
+Legal Advisor (mock response):
+    Alternative payment-clause draft (not applied or sent)
+    Illustrative original: "Party A shall pay 50% of the total contract price
+                          as advance payment within 5 working days after signing..."
 
-You: Help me generate a modification suggestion draft, focusing on the payment terms.
+    Proposed milestones (illustration):
+      (1) 30% advance payment within 5 working days after signing;
+      (2) 40% within 5 working days after system deployment and mid-term acceptance;
+      (3) Remaining 30% within 10 working days after final acceptance.
+    The shares total 100%. Item (2) is a separate intermediate-payment arrangement
+    requiring confirmation, not an approved variation.
+    Check the actual payment and acceptance conditions, invoice, breach and
+    connected contract clauses before human review.
 
-Legal Advisor: Generated modification suggestion draft.
-        Payment Terms Modification Suggestion:
-        Original: "Party A shall pay 50% of the total contract price
-              as advance payment within 5 working days after contract signing..."
-        Modified to: "Party A shall pay in installments according to the following nodes:
-              (1) 30% as advance payment within 5 working days after contract signing;
-              (2) 40% within 5 working days after Party B completes system deployment
-                  and passes mid-term acceptance;
-              (3) Remaining 30% within 10 working days after final project acceptance."
-        ...
-
-        📋 Receipt Summary
-        Rules applied: Payment terms standard · Liquidated damages cap · IP ownership
-        All from your teaching (3 days ago) ✓
+    Evidence checklist (illustration, not actual product receipt)
+    Original clause location / contract version / internal agreement /
+    legal-source verification status / open items.
+    Identify unverified material; do not claim actual citation or approval.
 ```
+
+Consult [Execution Receipts](../../02-user-guide/04-delegation/05-receipts.md) and [Audit Trail](../../02-user-guide/11-security/03-audit-trail.md) where actual recording and permissions allow, and check the originals. A recorded request, review output or draft does not establish a lawyer's formal conclusion, an applied contract change or signing.
 
 ## Key Steps
 
 1. **Confirm Contract Background** — First clarify contract type, value, counterparty, business purpose, and clauses you're most concerned about
-2. **Apply Company Red Lines** — Check payment, breach, duration, IP, confidentiality, and dispute resolution clauses against your company standards
+2. **Apply Company Red Lines** — Check payment, breach, duration, IP, confidentiality, and dispute resolution clauses against current verified company criteria, distinguishing internal rules from verified official legal sources
 3. **Generate Risk Matrix** — For each issue, annotate clause location, risk level, business impact, suggested revision, and whether legal counsel confirmation is needed
-4. **Output Negotiation Text** — Generate ready-to-use replacement language for high-risk clauses
+4. **Output Negotiation Text** — Draft alternative language for high-risk clauses, checking related clauses and approvals before external communication
 5. **Prepare Legal Consultation List** — Separately list issues that AI cannot judge and require additional business or legal background
 
 ## Final Deliverable
 
-A contract pre-review report containing risk points, risk levels, suggested revision text, and a checklist of items requiring legal counsel confirmation.
+A contract pre-review report with evidence-backed risk points, ratings under agreed criteria, draft revisions, legal sources needing verification and a checklist requiring legal counsel confirmation. Do not treat it as formal legal advice or signing approval.
 
 :::warning Disclaimer
-The Legal Advisor agent provides supplementary analysis and does not constitute formal legal advice. For major contracts, litigation, equity transactions, labor disputes, and similar matters, final review should be conducted by a licensed attorney or in-house legal counsel.
+The Legal Advisor agent provides supplementary analysis and does not constitute formal legal advice. For major contracts, litigation, equity transactions, labor disputes, and similar matters, final review should be conducted by a licensed attorney or in-house legal counsel. Actual external correspondence, original-contract edits and signing require separate permission and approval checks.
 :::
 
 :::tip Best Practices
 - When uploading contracts, also specify which clauses you're most concerned about (e.g., payment method, liability for breach), and the agent will focus on analyzing these sections
-- If it involves specific industries (such as construction, IT outsourcing), tell the agent the industry background and applicable region so it can organize risks based on more relevant rules
+- If it involves specific industries (such as construction, IT outsourcing), tell the agent the industry background and applicable region to help check legal sources under the applicable conditions and organize risks for review
 - You can have the Legal Advisor collaborate with the Finance Assistant — one reviewing clauses and the other calculating costs — for a comprehensive contract evaluation
 - When batch-reviewing contracts, first unify the review standards, then have the Legal Advisor output risk lists against the same criteria
 - The most important thing in contract pre-review is not "pointing out many issues" but distinguishing which must be changed, which can be negotiated, and which only need business awareness
