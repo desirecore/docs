@@ -106,4 +106,6 @@ If static fetching is sufficient, the agent does not open a browser.
 
 :::tip Automatic Fallback
 WebSearch first tries declared server-side search for the current model (P0), then configured independent search APIs (P2), then server-side search on other eligible declared models (P1), and finally an isolated browser-control subagent (P3). A successful earlier tier or a provider configured to stop on failure may end the search early. Cache hits, missing configuration, the remaining budget, or cancellation can also affect which tiers actually run; other models may incur usage charges. Check the actual search receipt for the source, fallback outcome, and status. Tool availability or an attempted search does not prove results were obtained.
+
+Independent search APIs (P2) may also incur separate charges, such as per-call charges. If an official cloud search source configured to stop on failure fails or is cancelled during its request, the receipt warns that the request may already have been charged, advises against retrying the search with identical or rephrased parameters, and stops further fallback. This does not mean every failed request was charged. Check the provider’s usage records where available; a displayed unit price is not proof of an actual debit.
 :::
