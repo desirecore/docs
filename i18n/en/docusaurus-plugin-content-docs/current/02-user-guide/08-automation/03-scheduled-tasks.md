@@ -6,20 +6,20 @@ keywords: [scheduled task, scheduling, automation, timed reminder, periodic task
 
 # Scheduled Tasks
 
-Scheduled tasks let an agent run a clear instruction later or on a repeating schedule. They are useful for reminders, periodic summaries, recurring checks, automated reports, and other repeatable work that should run independently in the background.
+Scheduled tasks run a clear instruction or a registered script later or on a repeating schedule. They are useful for reminders, periodic summaries, recurring checks, automated reports, and other repeatable work that should run independently in the background.
 
 Scheduled tasks are different from heartbeat monitoring and short waits:
 
 | Capability | Best For | Execution Model |
 |------------|----------|-----------------|
-| Scheduled task | Run a clear prompt at a time | Background trigger starts a new run |
+| Scheduled task | Run a prompt or script at a time | Independent agent run or direct script execution |
 | Heartbeat monitoring | Inspect whether something needs attention | OK stays quiet; Alert notifies |
 | Sleep | Wait briefly and continue the current task chain | Continues in the current conversation |
 
-Use scheduled tasks for "generate a report every day at 9 AM." Use [Heartbeat Monitoring](./01-heartbeat.md) for "check every 30 minutes whether important mail arrived, but stay quiet when nothing changed." Use `Sleep` when the agent should wait a few seconds and continue the same task.
+Use scheduled tasks for "generate a report every day at 9 AM" or "check email every 30 minutes." Use [Heartbeat Monitoring](./01-heartbeat.md) for lightweight checks of existing state that do not need additional tools. Use `Sleep` when the agent should wait a few seconds and continue the same task.
 
 :::info Current context is not carried forward
-`CreateSchedule` returns immediately after creating the task. When the time arrives, DesireCore starts a new run and sends the prompt. The scheduled run does not inherit temporary context from the current conversation, so the prompt should be self-contained.
+The create action of `ManageSchedule` registers an asynchronous schedule. A promise alone is not creation: check the creation receipt, schedule ID, rule, and next trigger time. A query opens an independent agent run and should not depend on temporary context in the current conversation. A script action does not start an LLM.
 :::
 
 ## Creation Methods
@@ -42,7 +42,7 @@ You: Confirm.
 Agent: The schedule has been created. It will run automatically at the scheduled time.
 ```
 
-You do not need to memorize Cron or Duration syntax. The agent recognizes time-related intent in natural language and calls `CreateSchedule`.
+You do not need to memorize Cron or Duration syntax. The agent recognizes time-related intent in natural language and calls the create action of `ManageSchedule`. Creating, editing, or triggering a schedule follows the current approval rules.
 
 Common trigger phrases include:
 
@@ -51,7 +51,7 @@ Common trigger phrases include:
 - Specific dates, exact times, or Cron-like periods
 
 :::info Conversation is mainly for creation
-Conversation creation is best for new tasks. To change an existing task, pause or delete it in the Automation panel and create a replacement. Advanced users can also update the schedule API or the `schedules/*.json` file. A normal chat is not guaranteed to locate and modify an old schedule reliably.
+You can change an existing task directly: select it in the Automation panel, click **Edit**, review the target and changes, and save. You can also ask the agent to list schedules, confirm the schedule ID, and use the ManageSchedule update action. Ordinary edits do not implicitly pause, resume, or expand the original authorization. Resource-bound or other restricted schedules may expose only some editable fields.
 :::
 
 ### Create From The Automation Panel
@@ -62,11 +62,11 @@ Open the **Automation** panel from Explorer or an agent detail view, then click 
 2. Enter a **schedule name** and optional **description**.
 3. Choose a **trigger type**: interval, Cron expression, exact time, or delay.
 4. Fill the trigger value, such as `PT1H`, `0 9 * * 1-5`, or `2026-05-04T15:00:00+08:00`.
-5. Optionally set a **timezone**, such as `Asia/Shanghai`.
-6. Enter the **prompt** that will be sent to the agent.
-7. Optionally add **tags** for grouping and filtering.
+5. For Cron, optionally set a **timezone**, such as `Asia/Shanghai`; for an exact time, use an ISO timestamp with its offset.
+6. Choose a prompt action or **Run script**. Enter the full prompt, or select an existing bundle or register a local entry file and dependencies.
+7. Set **result reporting** and tags as needed, then confirm and save.
 
-The form is better than chat when you need precise Cron, timezone, or tag control. The regular Automation panel creation path primarily creates a `query` action, which sends a prompt to the target agent. Configure heartbeat monitoring from [Heartbeat Monitoring](./01-heartbeat.md) instead.
+The form is useful when you need precise Cron, timezone, action, or result-reporting control. Configure heartbeat monitoring from [Heartbeat Monitoring](./01-heartbeat.md) instead.
 
 ### Create From Templates
 
@@ -115,21 +115,24 @@ The AgentFS schedule definition can also represent advanced fields such as `star
 
 ## Action
 
-A normal scheduled task sends a prompt to the target agent. The agent handles it like a new task message, and the result appears in the relevant conversation, notification, or execution record.
+A normal scheduled task can run a prompt or a registered script.
 
 | Action Type | Current Use | Notes |
 |-------------|-------------|-------|
-| `query` | Normal scheduled task | Sends a prompt to the target agent for reminders, summaries, reports, and independent checks |
+| `query` | Agent work | Opens an independent agent run to understand the prompt, use tools, or generate reports |
+| `script` | Direct script execution | Runs a registered Node.js or Python bundle without starting an LLM or fabricating an agent run |
 | `heartbeat` | Low-level compatibility or specialized path | The schedule schema still keeps this action type; the recommended path is to manage heartbeat through heartbeat settings and `HEARTBEAT.md`, not to treat a normal scheduled task as a heartbeat substitute |
 
-Write enough context into the prompt:
+For a script, choose an immutable registered bundle, runtime, and authorized working directory, or register the local entry file and dependencies. Select **Freeze and review script** before saving. Registration does not execute the script; changing source files, runtime, or working directory requires registration and review again. Scripts run with current host permissions, without an operating-system sandbox. Review the actual code, data scope, arguments, timeout, and authorized working directory. Enable structured JSON results for change-based reporting; if disabled, settlement is based on exit code only.
+
+Write enough context into a query prompt:
 
 ```text
 Summarize GitHub notifications, important mail, and calendar conflicts added before 08:00 today.
 If there is nothing that needs my action, return a short conclusion.
 ```
 
-Scheduled tasks are best for independent work. When the work depends on temporary state in the current conversation, keep it in the current conversation or use `Sleep` for a short wait.
+Scheduled tasks are best for independent work. When the work depends on temporary state in the current conversation, keep it in the current conversation or use `Sleep` for a short wait. A creation receipt only proves registration. Check execution history for the actual trigger and this run’s success, failure, or skip. ManageSchedule latest_result reads the most recent submitted script receipt, including quiet runs; no receipt does not prove execution.
 
 ## Typical Scenarios
 
@@ -147,7 +150,7 @@ At the scheduled time, the agent can inspect calendar events, organize todos, re
 Check GitHub notifications and email every 30 minutes, then summarize new items that need my attention.
 ```
 
-A scheduled task runs the prompt every time it fires and produces a result. If you want "stay quiet when nothing changed, notify only when something needs attention," use [Heartbeat Monitoring](./01-heartbeat.md), because heartbeat has explicit OK / Alert semantics.
+A schedule fires according to its rule; individual runs may fail. Use a query or suitable script for checks involving email, websites, or other tools, and configure result-reporting conditions rather than relying on a prompt promise to stay quiet.
 
 ### Delayed Reminder
 
@@ -208,7 +211,7 @@ Click a task in the list to view its full details:
 | Basic info | Agent avatar, task name, current status, enable/pause toggle, schedule ID |
 | Description | Purpose text entered when the task was created |
 | Schedule config | Trigger type, readable rule, raw Cron or Interval value, timezone, missed-fire policy |
-| Trigger target | Action type and prompt content |
+| Trigger target | Action type, prompt or script details, and configured result-reporting conditions |
 | Run stats | Next trigger, last trigger, total run count, missed count |
 | Execution history | Recent fire records with pagination |
 | Tags | Labels for grouping |
@@ -267,7 +270,7 @@ Finer lifecycle control is available through files or the API:
 
 ## Timezones
 
-The scheduler supports IANA timezones. You can set `Asia/Shanghai`, `America/New_York`, or another timezone on a task, and Cron or exact-time calculations will respect it.
+Cron supports IANA timezones, such as `Asia/Shanghai` or `America/New_York`, and uses local wall-clock time. The regular form uses the offset in the ISO timestamp for an exact-time trigger, not a separate timezone field.
 
 If no timezone is set, DesireCore uses the operating system timezone. For cross-timezone work, write the timezone explicitly in the prompt or form so "9 AM" is not interpreted differently on another machine.
 
@@ -304,15 +307,16 @@ If execution fails, DesireCore records the error. A periodic schedule keeps its 
 
 ## Scheduling And Notifications
 
-A normal scheduled task runs through this flow:
+Treat **running the task, the owning agent processing its result, and extra user delivery** as separate steps:
 
-1. The scheduler fires the task at the planned time.
-2. The executor emits a `query` action.
-3. The target agent receives the prompt and starts a new run.
-4. The result appears in the relevant conversation, notification, or execution record.
-5. State changes are synced to the interface through the realtime channel.
+1. When due, a query opens an independent agent run, while a script directly runs its registered bundle.
+2. The execution result is recorded. If result reporting is configured, choose events such as completed, failed, changed, attention, or recovered.
+3. The owning agent has three processing modes: inbox only (no immediate processing run), background processing (independently process the result), or report in a conversation (process the result in a selected existing conversation). The third mode handles the result; it does not move the original scheduled execution into the foreground. A busy conversation queues the result durably without interrupting a human turn. An unavailable target holds the result for that target, rather than rerouting it to another chat or background. Switching windows does not change the binding.
+4. Extra user delivery conditions and channel (notification or message) are configured separately. Selecting no events for a channel disables reporting in that channel; authorized foreground reporting and replies still appear in the selected chat even if extra user delivery is disabled.
 
-Notification behavior depends on the task result and the agent output. For strict "do not disturb unless something changed" behavior, use heartbeat monitoring instead of writing a normal scheduled task as a quiet polling loop.
+A query without explicit result reporting retains its legacy delivery. A new script defaults to background processing by its owning agent on failure or attention, with no extra user delivery. For change detection, select specific structured result fields such as `/data/status`. The first successful result establishes a baseline by default, not a change; failures do not overwrite the successful baseline.
+
+For example, sample a status every 30 minutes and notify the user only if it changes: enable structured result comparison, select the relevant field, and choose Changed under extra user delivery; also select Failed if needed. Set the owning agent’s conditions and processing mode separately if it should handle results. Check execution records: no notification proves neither absence of execution nor success.
 
 ## File Location
 
