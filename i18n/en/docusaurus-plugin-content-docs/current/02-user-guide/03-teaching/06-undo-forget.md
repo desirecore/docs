@@ -1,153 +1,99 @@
 ---
 title: Undo and Forget
-description: Learn how to undo the agent's recent learning, make it forget specific rules, and how to reset it to its initial state.
-keywords: [undo, forget, reset, rollback, Undo, Forget]
+description: Learn to undo a memory write, forget a specific memory, and safely revise teaching content that no longer applies.
+keywords: [undo, forget, memory, reset, rollback, Undo, Forget]
 ---
 
 # Undo and Forget
 
-People make mistakes, and teaching is no exception. Maybe you taught a rule that wasn't quite right, or the agent misunderstood. DesireCore provides a comprehensive "regret" mechanism, allowing you to safely correct teaching content.
+If you taught the wrong rule or saved the wrong preference, first identify where it was actually stored. Memories, the agent's behavioral rules, user profile and chat history are not the same thing. Changing one does not automatically change the others.
 
 ## Undoing Recent Operations
 
 ### Undo in Learning Feedback Card
 
-This is the simplest way. When the agent has just learned something, there's an "Undo" button on the feedback card—just click it:
+When a Created memory or Updated memory card appears in the conversation, expand it to inspect the path, content and changes. Make sure it is the write you want to correct, then choose "Undo this memory" if the action is available on that card.
 
-```
-You: [Click ✗ Undo]
-Agent: "Undone. This content will not affect my future behavior."
-```
+- Undo a new memory: delete the memory file created by that write.
+- Undo a memory update: restore the file's contents from before that write. If the file has already been deleted, it is not recreated.
+- Undo applies only to that card's write. An expired record, insufficient permission or subsequent file changes may prevent undo. Inspect the current file instead of forcing an overwrite.
+
+Check that the card says "Undone"; if needed, open the memory file or refresh the memory panel to verify. Avoid letting the agent continue editing the same memory file at the same time.
+
+:::warning Undoing a memory does not erase history
+The original words and write record remain in the conversation history. The system attempts to inform the agent of the undo in the next turn, but a turn already generating may still use the old context. If an incorrect memory affects important work, stop the relevant work first, correct it and check subsequent behavior. Do not treat "Undone" as proof that past actions were reversed or a guarantee that the content will never be referenced again.
+:::
 
 ### Undo in Conversation
 
-If you've already confirmed the learning but later found it wrong, you can undo directly in conversation:
+If the card has no undo action, or the problem is a behavioral rule rather than a memory, ask the agent to locate the content first. For example:
 
 ```
-You: "Undo that rule about penalty fees you just learned."
-Agent: "Are you sure you want to undo the following content?
-
-        Rule: When reviewing contracts, penalty exceeding 20% is marked as high risk
-        Learning time: 10 minutes ago
-        Source: This conversation
-
-        Confirm undo?"
-
-You: "Confirm."
-Agent: "Undone."
+Undo the penalty rule you just learned. First find the actual file,
+show its current contents and the proposed revision, and wait
+for my confirmation before saving. Keep other rules and the
+original contract unchanged.
 ```
+
+Check the specific location, change scope and actual save result. Sending that message or receiving a verbal confirmation does not mean the system has undone a memory write.
 
 ## Making the Agent Forget Specific Rules
 
-To delete a rule taught earlier:
+When the content is stored in Working Memory, you can manage the selected memory in the memory panel:
 
-```
-You: "Forget that rule about 'emails must CC the manager' you learned before."
+1. Open Working Memory in the agent panel and choose the correct Shared or Private scope.
+2. Search for the content or filename under Current or All. Expand the record and check the actual path, contents and validity dates. The historical time view is for inspecting earlier states; choose Now before making changes.
+3. If you intend to delete the entire corresponding knowledge file, select "Forget this memory", read the prompt, and select "Delete file".
+4. Check that deletion succeeded and refresh to verify. If memories have changed or the operation fails, examine the current content again before deciding; do not assume the old preview proves deletion.
 
-Agent: "Found this rule:
+Forgetting targets the selected actual source and revision: the system records an exclusion, removes related organization results, and deletes the file after checking the source revision. If the file also contains rules you still need, edit only the relevant content instead of deleting the whole file.
 
-        Rule: Must CC manager when sending external emails
-        Level: Mandatory
-        Learning time: 2 weeks ago
-        Source: March 1 conversation
-
-        Confirm you want to forget this rule?"
-
-You: "Confirm."
-Agent: "Forgotten. I will no longer automatically CC the manager when sending emails in the future."
-```
-
-:::warning Forgetting is Permanent
-Unlike undoing, forgetting permanently deletes the rule. If you need it again later, you'll have to re-teach it. Please confirm this is really what you want before confirming forget.
+:::warning Forgetting has a defined deletion scope
+A knowledge file deleted by this action cannot be restored by Undo batch. Chats, other files and repository history remain. Backups, synchronized copies and external service data are not automatically deleted either. If the same rule exists elsewhere, the agent may still use it. Forgetting is not a complete and permanent erasure of all data.
 :::
 
 ### Batch Viewing and Managing Rules
 
-If you want to systematically clean up the agent's rule library:
+Ask the agent to list candidate content and its actual locations before making changes, rather than deleting items by a vague subject. For example:
 
 ```
-You: "List all rules about emails."
-
-Agent: "Found 4 rules about emails:
-
-        1. [Mandatory] External emails use formal tone
-           Learning time: 1 month ago | Status: Active
-
-        2. [Recommended] Email length controlled within 300 words
-           Learning time: 3 weeks ago | Status: Active
-
-        3. [Preference] Use 'Sincerely' at end of emails
-           Learning time: 2 weeks ago | Status: Active
-
-        4. [Mandatory] Need confirmation before sending emails to clients
-           Learning time: 1 week ago | Status: Active
-
-        What operation do you want to perform on which rule?"
-
-You: "Delete rule 3, change rule 2's word limit to 500 words."
-
-Agent: "Confirm the following operations:
-        - Forget rule 3: Use 'Sincerely' at end of emails
-        - Modify rule 2: Email length from 300 words to 500 words
-
-        Confirm?"
+Find rules and memories about email wording, and list their sources,
+saved locations and current contents.
+Propose changing only the email length limit to 500 words.
+Keep pre-send confirmation and all other rules.
+Show me the changes and wait for confirmation before editing.
 ```
 
-## Resetting Agent to Initial State
+Review each actual file or memory item and check the result. Do not treat the number of items in an automatically generated list as proof of complete deletion.
 
-:::danger This is Irreversible
-Resetting will clear all the agent's learning content (rules, examples, preferences), restoring it to the state when first installed. Please confirm you really need to start from scratch before proceeding.
+## Check the scope before resetting {#resetting-agent-to-initial-state}
+
+:::danger Do not treat reset as erasing all learning
+Reset to upstream is an agent repository operation for an agent with a corresponding remote repository, not a universal way to clear learning, chats or personal data. It can discard local commits or staged changes, and content such as purely untracked files may remain. Check the upstream source, actual changes, backups and configuration you need to keep before proceeding.
 :::
 
-If you want the agent to "start from zero":
+If you want to cultivate a different agent, consider creating a new one and verify which user profile, shared memories, skills and other resources it will reference. Creating an agent does not delete original memories or isolate every shared resource. Do not rely on a message like "Reset all your learning content" or a fixed confirmation phrase to guarantee a return to the initially installed state.
 
-```
-You: "Reset all your learning content."
+### Revise only one business domain {#partial-reset}
 
-Agent: "⚠️ This will clear all content I have learned:
-        - 42 rules
-        - 15 examples
-        - 8 preference settings
+For a particular business domain, first list the actual sources of its rules, examples and memories. Then revise or forget the items that no longer apply, preserving files still needed for other domains. Check actual writes, deletions, denied permissions and unknown results. Do not assume the entire domain has been cleared.
 
-        After reset, I will return to initial state, and all previous teaching
-        content will be lost.
-
-        Please enter 'confirm reset' to continue."
-
-You: "Confirm reset."
-
-Agent: "Reset complete. All learning content has been cleared.
-        You can start teaching me again."
-```
-
-### Partial Reset
-
-You can also reset knowledge in a specific domain only:
-
-```
-You: "Only reset rules about contract review, keep everything else."
-
-Agent: "Will reset the following content:
-        - Contract review related rules: 12
-        - Contract review related examples: 5
-
-        Knowledge in other domains will be kept. Confirm?"
-```
+Under Changes in Working Memory, Undo batch is also available when applicable. It only targets the latest active organization batch; it does not restore a forgotten knowledge file or undo all the agent's learning.
 
 ## Operation Comparison Table
 
-| Operation | Scope | Recoverable | Applicable Scenario |
-|-----------|-------|-------------|---------------------|
-| **Undo** | Most recent learning | Yes (just re-teach) | Just taught and found it wrong |
-| **Forget** | Specific rule | No (need to re-teach) | Delete outdated or wrong rules |
-| **Modify** | Specific rule | Yes (has version record) | Adjust details of existing rules |
-| **Partial Reset** | All knowledge in a domain | No | Completely redo teaching in a domain |
-| **Full Reset** | All learning content | No | Start cultivating agent from zero |
+| Operation | Scope | What to Check |
+|-----------|-------|---------------|
+| Card undo | One memory file write associated with the card | Valid undo record and permission; inspect conflicts first |
+| Forget | Selected knowledge file and related organization results | Undo batch cannot restore the file; other history remains |
+| Modify | Specified rule, memory or other file | Verify actual source and save; a recoverable version is not guaranteed |
+| Undo batch | Latest active organization batch | Does not restore forgotten source files |
+| Reset to upstream | Eligible agent repository | May discard local changes; not full data erasure |
 
-:::tip Use Version History
-In agent settings, you can view the change history of rules. Every modification is recorded, and you can compare different versions and restore to previous versions when necessary. This is much safer than full reset.
+:::tip Use actual version records
+For content in an agent repository with version history, inspect the versions and target files first, then choose an appropriate restoration method if necessary. Files, memories and chat history have different history scopes; do not assume every learning operation can be recovered through the same version history.
 :::
 
 :::info Finished Learning the Teaching Section?
-Congratulations on mastering all the techniques for teaching an agent! Next, learn how to delegate tasks to your agent. Go to [Delegating Tasks](../04-delegation/01-giving-tasks.md) to start learning.
+Go to [Delegating Tasks](../04-delegation/01-giving-tasks.md) to learn how to assign work to the agent.
 :::
