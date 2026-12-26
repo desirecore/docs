@@ -17,13 +17,17 @@ Type directly in the input box at the bottom of the chat interface to send messa
 - Press `Enter` to send message (default shortcut, can be modified in settings)
 - Press `Shift + Enter` for a new line
 
+If the agent is currently waiting for an answer, sending text from the input box may answer that question rather than start a new ordinary turn. The question-answer flow does not accept images, file references, or MCP resource attachments. Check the question's status and provide files separately in an ordinary message if needed.
+
 :::tip Custom Shortcuts
 Send and newline shortcuts can be customized in "Settings > Keyboard Shortcuts". For example, you can change send to `Ctrl + Enter` and set `Enter` for newline.
 :::
 
 ### Quick History Recall
 
-Similar to terminal history commands, press the `Up` arrow key in the input box to quickly recall messages you previously sent. Press the `Down` arrow key to move forward to more recent messages, until you return to the current input draft.
+When the text input is empty, press the `Up` arrow key to preview available historical user-message text in the current conversation. Continue with `Up` for older messages and `Down` for newer ones; moving past the newest returns you to an empty input box. Adjacent identical text is previewed only once. Previewing does not send a message or automatically restore the old message's attachments.
+
+When the input contains an ordinary text draft, arrow keys edit text and move the cursor rather than replacing your draft with history. Editing a history preview (including inserting a newline) turns it into an ordinary draft and exits history browsing. If an upgrade has left you with an original and edited draft and you see **Switch drafts**, use that button to switch between the two texts. Check the current text and attachments before sending.
 
 ## Image Upload
 
@@ -33,15 +37,17 @@ You can send images to your Digital Companion in the following ways:
 2. **Paste Image** — Directly use `Ctrl/Cmd + V` in the input box to paste images from the clipboard
 3. **Drag and Drop Image** — Drag image files into the input box area
 
-Uploaded images are displayed as thumbnails above the input box. You can:
+Images being prepared appear as thumbnails above the input box. You can:
 
 - Click the thumbnail to view a larger preview
 - Hover over the thumbnail and click the close button in the upper right corner to remove the image
 - View upload progress and compressed file size before sending
 - When editing a sent user message, remove existing images or add new ones
 
+Wait for image uploads to finish before sending. Uploads in progress block sending, and failed uploads are not included as ready attachments. Check errors, remove or re-add the images you need, and do not treat a thumbnail as proof of successful sending. If the selected model does not support image understanding, switch to a vision-capable model.
+
 :::info Supported Image Formats
-Common image formats are supported, including JPEG, PNG, WebP, GIF, etc. Images are sent to the AI model in Base64 encoding for visual understanding.
+Supported image formats are JPEG, PNG, WebP, and GIF. Images are prepared, compressed, and uploaded as attachments in the composer first. Sending image content for vision requires a vision-capable model. The final transport format can vary by model API. A thumbnail or successful upload does not establish that the image content has been submitted to the model.
 :::
 
 ## Screenshot
@@ -57,7 +63,7 @@ Even if you are not on the chat page (such as on the settings page), after takin
 Click the "+" button on the left side of the input box to open the system file picker to reference files or folders:
 
 - **Select File** — The file path is displayed as a tag above the input box, and the Digital Companion can see which local files you have referenced
-- **Select Folder** — The folder is added as a Working Directory, and the Digital Companion can operate files within that directory
+- **Select Folder** — The folder can be referenced as a Working Directory. Actual read and write access still depend on the current instance and file permissions.
 
 File reference tags support hovering to view the full path, and can also be removed by clicking the close button.
 
@@ -73,7 +79,7 @@ For a sent **text + document references** message, hover over the message and se
 DesireCore resends the message with the edited text and authoritative document-reference list. Canceling keeps the original message and references unchanged. This control is available for messages that already contained document references; use the input area to add references to a new message.
 
 :::warning Difference Between File Reference and Image Upload
-"File Reference" only tells the Digital Companion the path of the file you referenced, and the Digital Companion will read it itself. "Image Upload" actually reads the image content and sends it to the AI model. If you want the AI to analyze an image, please use image upload instead of file reference.
+A file reference associates a path with a message so that the agent may attempt to read it as needed. The path must be accessible to the running instance, and access remains subject to permissions; a remote instance may not see files on your computer. Image Upload prepares an image attachment for a vision-capable model. Attachment preparation, submitting the request, and the model receiving its content are separate steps. For visual analysis, prefer Image Upload and review the content and permissions.
 :::
 
 ### Dragging into the Chat Area
@@ -82,7 +88,9 @@ When you drag local files or folders over the chat area, it becomes highlighted.
 
 - Images are added as image attachments
 - Other files are added as file references
-- Folders are added as Working Directories
+- Folders are added as Working Directory references
+
+If the current connection cannot access a local file path, follow the prompt and use a file accessible to the current instance. A reference tag does not establish that the file was read.
 
 ## Switching Working Directories
 
@@ -123,12 +131,14 @@ After typing `/skill:`, the list of skills available to the current Digital Comp
 
 | Command | Purpose |
 |---------|---------|
-| `/new` | Start a new conversation, isolated from the current context |
-| `/compact` | Manually compact the current conversation history to free up context space |
-| `/steer` | Inject a guiding message while the Companion is thinking (without interrupting generation) |
+| `/new` | Start a new context boundary while keeping visible chat history |
+| `/compact` | Compact the current model context to free up context space while retaining visible history |
+| `/steer` | Give a running agent a direction update without restarting the task |
 | `/help` | View the full list of available commands |
 
 If you want the agent to write a Plan without executing, say so naturally—for example, “Write the Plan first; do not execute yet.” Plans are versioned files in the working directory and do not require a mode or special command. See [Plan Files and Natural Collaboration](../04-delegation/02-plan-confirmation.md).
+
+`/steer` only takes effect while the agent is running. It cannot carry incompatible attachments such as images, file references, or MCP resources. If the interface blocks the submission, follow the prompt to handle the attachments, or send the materials in an ordinary message after the task ends.
 
 ## Shortcut Quick Reference
 
