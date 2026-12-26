@@ -1,61 +1,43 @@
 ---
-title: Plan Confirmation
-description: Learn how the agent creates execution plans, what information is included, how to review and modify them, and how to require the agent to "think before acting".
-keywords: [plan, confirmation, review, steps, execution plan, Plan Mode, force plan]
+title: Plan Files and Natural Collaboration
+description: Learn when a plan is needed, how to ask for confirmation first, and how to review and save plans.
+keywords: [plan, confirmation, review, steps, execution plan]
 ---
 
-# Plan Confirmation
+# Plan Files and Natural Collaboration
 
-When you assign a task, the agent won't start executing immediately—it will first create a plan and wait for your review and confirmation before proceeding.
+A plan organizes complex work; it is not a fixed chat mode. Ask the agent to explain its approach first, or explicitly wait for your confirmation before acting. Simple questions do not necessarily need a plan file.
 
 ## Why Plan Confirmation is Needed
 
-In reality, you wouldn't let a new colleague start working immediately either. Good practice is: first have them explain what they plan to do, and only let them proceed when you think it's okay.
-
-The benefits are:
-- **Discover misunderstandings**: The agent may have misunderstood your intent
-- **Fill gaps**: The agent may have missed an important step
-- **Adjust strategy**: You may have a better execution approach
-- **Set boundaries**: Mark in advance which steps need your confirmation
+Before important work, review the goal, steps, constraints and checks. This helps catch misunderstandings, fill gaps and agree on boundaries. For example, before reviewing a procurement contract, agree on the rules, preserve the original and save the report as a draft.
 
 ## When Does the Agent Automatically Make a Plan
 
-The agent **judges automatically** when to make a plan first and when it can act directly. The criteria are:
+| Task characteristic | Approach |
+|---|---|
+| Simple, clearly scoped read-only queries or explanations that fit in one answer | Usually answer directly; the number of reads alone does not decide |
+| File edits, tests or calculations, operations changing external state, complex deliverables, work across turns or delegation | Prepare or read the applicable plan under the planning protocol before starting |
+| Permission does not allow saving a required plan | Explain the conflict and ask for permission; "just do it" does not bypass the restriction |
 
-| Task characteristic | Agent behavior |
-|--------------------|----------------|
-| Modifying 3+ files, or anticipating 5+ tool calls | Plan first |
-| Includes **irreversible operations** (delete files, publish a release, migrate data, send email to external parties, etc.) | Plan first |
-| You explicitly say "make a plan first" / "think it through" / "list the steps" | Plan first |
-| The agent itself is uncertain how to proceed | Plan first |
-| Single-file small edits | Act directly |
-| Pure queries / explanations / reads | Answer directly |
-| You explicitly say "just do it" / "no plan needed" | Act directly |
-
-This works like an experienced colleague—they don't run plans by you for small things, but always check before big or ambiguous ones.
-
-:::tip Want the agent to plan every time?
-See "Asking the Agent to Always Plan First" below—you can **force** the agent to plan for any task in this session, regardless of size.
-:::
+For task-board work using the v10.0.228 planning protocol, performing the work and changing the task also requires a valid plan matching the current task identity. Viewing a task is not the same as doing its work; a different task's plan cannot automatically be reused. Task-board rules may differ across versions; check the actual task state and permission prompts.
 
 ## What the Plan Contains
 
-The plan created by the agent typically includes the following information:
-
 ![Execution Plan](/img/user-guide/delegation/plan-confirmation-en.svg)
 
-The full plan is a structured Markdown document, automatically saved at **`.desirecore/plans/<plan-id>/PLAN.md`** in the current working directory (e.g. `.desirecore/plans/plan-review-contract/PLAN.md`). Even if you close the conversation, the file stays there for later review or version control. Each plan revision creates an immutable historical version under the `revisions/` subdirectory.
+The illustration explains the parts of a plan; it does not depict a dedicated current Plan Mode or fixed approval interface. Plans typically describe goals, constraints, steps, risks, deliverables and verification.
 
 ### Plan File Structure
 
-Each plan is a standard Markdown file using **YAML frontmatter + body** format:
+This is an example for an ordinary agent workspace. Saving a plan must respect the actual allowed working directory and permissions.
 
 ```yaml
 ---
 schema: 1
 id: plan-review-contract
 title: Review procurement contract
-revision: 1
+revision: "000001"
 parent_revision: null
 created_at: 2026-07-27T10:00:00+08:00
 updated_at: 2026-07-27T10:00:00+08:00
@@ -86,172 +68,101 @@ Review the attached procurement contract, identifying legal and commercial risks
 - No overlooked high-risk clauses
 ```
 
-**Required frontmatter fields**:
+**Frontmatter fields**:
 
 | Field | Description |
-|-------|-------------|
+|---|---|
 | `schema` | Always `1` |
-| `id` | Plan unique identifier (kebab-case) |
+| `id` | Plan identifier |
 | `title` | Plan title |
-| `revision` | Current version number (starting from 1) |
-| `parent_revision` | Previous version number (`null` for the first version) |
+| `revision` | Six-digit revision, initially `"000001"` |
+| `parent_revision` | Previous revision (`null` for the first revision) |
 | `created_at` | Creation time (ISO 8601) |
 | `updated_at` | Last update time |
-| `workdir` | Absolute path of the working directory |
-| `plan_path` | Absolute path of the plan file itself |
+| `workdir` | Absolute working directory |
+| `plan_path` | Absolute path of the plan file |
 | `scope` | Scope (`agent` or `team`) |
-| `related_workdirs` | List of related working directories |
+| `related_workdirs` | Related working directories |
 
-The **body** is free-form Markdown, typically containing `## Goal`, `## Constraints`, `## Steps`, `## Verification` sections, organized flexibly according to the task.
+Team plans also require the correct team identity. For task-bound plans in v10.0.228, the initial revision records the actual `task_ref.board_id` and `task_ref.task_id`; do not guess or rebind them. The body is free-form Markdown without mandatory step labels.
 
 ### Step Type Explanation
 
-| Icon | Type | Meaning |
-|------|------|---------|
-| ⚙️ | **Deterministic Step** | Steps with clear rules and certain results, executed like a program |
-| 🧠 | **Adaptive Step** | Steps requiring AI understanding and judgment, results may vary by situation |
-| 🚪 | **Human Gate** | Pause when executing to this step, waiting for your confirmation (steps marked `confirm: yes` in the plan) |
+| Description in the plan | What it means |
+|---|---|
+| Follow a rule | Specify the input, rule and verification |
+| Requires judgment | Identify what the agent needs to analyze |
+| Requires human confirmation | Wait for explicit permission before the relevant action |
 
-:::info Risk level decides confirmation automatically
-Each step carries a `risk: low | med | high` tag. **High-risk steps are automatically set as "human gates"** — this is the agent's discipline to avoid irreversible actions when you aren't watching.
-:::
+Risk notes are reminders and agreements; they do not automatically turn plan text into tool approvals. Actual actions still follow the approval mode, tool permissions and file access rules.
 
-## Asking the Agent to Always Plan First
+## Asking the Agent to Plan First {#asking-the-agent-to-always-plan-first}
 
-If you want the agent to **plan every time** (even for simple tasks), there are three ways to **force Plan Mode** on. Once enabled, every task in this session goes through "plan → approval → execute" until you turn it off, or until a plan is approved and auto-exits.
+If you want to confirm the approach before work starts on this request, use ordinary conversation or the send menu. There is no need to switch a global mode.
 
-### Method 1: Click the 📋 button
+### Method 1: Use the options for this message {#method-1-click-the--button}
 
-There is a 📋 Plan button on the right side of the chat header. Click it to toggle. When enabled, you'll see clear visual cues:
+Open the menu beside the send button and select "Confirm plan before execution". It applies only to this message: give a brief approach, wait for explicit confirmation, and do not edit files or perform actions with external effects beforehand.
 
-- The button is highlighted (purple background)
-- The input box border turns purple
-- The placeholder reads "Plan Mode is on: the agent will draft a plan before executing"
+### Method 2: Ask in ordinary language {#method-2-keyboard-shortcut-shift--tab}
 
-### Method 2: Keyboard shortcut `Shift + Tab`
+For example: "Give me a brief plan first and wait for my explicit confirmation before executing. Do not edit files or take actions with external effects before that."
 
-Press `Shift + Tab` on the main interface (when the cursor isn't in the input box). Equivalent to clicking the 📋 button. This matches Claude Code's habit.
+### Method 3: Keep using the conversation {#method-3-slash-command-plan}
 
-### Method 3: Slash command `/plan`
+In versions using the file-based planning protocol, `/plan`, `Shift + Tab` and the old purple Plan Mode are not entry points to rely on. Use the send option or natural language above.
 
-Type `/plan` in the input box and submit:
+### One-time confirmation versus default judgment {#forced-mode-vs-auto-judgment}
 
-- Send `/plan` alone → enable Plan Mode without sending any message
-- Send `/plan refactor the user module` → enable Plan Mode + submit "refactor the user module" as the task
-
-:::tip All three entry points do the same thing
-Pick whichever fits your habit. After the plan is approved (or rejected), forced mode **auto-disables**—you'll see a toast "✓ Plan approved, executing". No need to turn it off manually.
-:::
-
-### Forced Mode vs Auto-Judgment
-
-| Scenario | Without forced mode (default) | With forced mode |
-|----------|------------------------------|------------------|
-| You ask "1+1=?" | Direct answer: 2 | Still goes through the (very simple) plan flow |
-| You say "add a comment to this line" | Single-file edit, act directly | Still plans first |
-| You say "refactor the whole auth module" | Auto-triggers plan | Auto-triggers plan (same result) |
-
-Forced mode is useful when:
-
-- You're letting the agent change a critical system and want full control
-- You just taught the agent new rules and want to confirm it actually internalized them
-- You're about to delegate a series of tasks and want to see plans for each one
-
-Otherwise, letting the agent decide on its own is more efficient.
+| Scenario | Recommendation |
+|---|---|
+| Ask a simple question | Ask directly |
+| Want to review important work first | Use this message's send option or explicitly request confirmation |
+| Already authorized complex work without extra review | The agent should still obey required plan-saving and execution permissions |
 
 ## How to Review the Plan
 
-When reviewing the plan, focus on the following points:
-
 ### 1. Are Steps Complete?
 
-See if any important steps are missing. For example, if you taught "imported equipment must have Chinese instruction manual clause checked," is this step included in the plan?
+Check that your goal, important rules and final acceptance are covered.
 
 ### 2. Are Step Types Reasonable?
 
-- Steps with clear rules should be "deterministic"
-- Steps requiring understanding and judgment should be "adaptive"
-- High-risk operations should have "human gates"
+Distinguish work with clear rules, work requiring analysis, and decisions that need your input.
 
 ### 3. Are Risk Warnings in Place?
 
-The agent will proactively mark possible risks. If you think there are other risks, you can add them.
+Identify actions that may affect original files, external services, costs or other irreversible outcomes. Do not rely on risk labels as automatic authorization.
 
 ### 4. Human Gate Settings
 
-Confirm which steps need your intermediate confirmation. Too many will affect efficiency, too few may pose risks.
+State which actual operations must wait for your confirmation. Confirming the plan neither authorizes every tool operation nor means that an operation has been performed.
 
 ### 5. Is the Critical Files List Reasonable?
 
-The "Critical Files" section should match what you expect to be touched. If files you didn't intend to modify show up, raise it.
+Check the directories that can be read or written, which files may be modified and which must remain unchanged.
 
-## Three Approval Options
+## How to respond to a plan {#three-approval-options}
 
-When the agent finishes the plan, it asks you a structured question with three choices:
-
-| Option | Meaning |
-|--------|---------|
-| **Approve and execute** | Execute the current plan; forced mode auto-disables |
-| **Needs revision** | You describe what to change; the agent rewrites the plan and asks again |
-| **Reject** | Task terminated; forced mode auto-disables |
+Say "proceed with this plan", "revise these points first", or "pause; do not execute". You do not need to wait for a fixed three-button approval card. Actual operation approval still follows permissions.
 
 ## Modifying the Plan
 
-If the plan needs adjustment, you can simply say:
-
-```
-You: "The plan is basically fine, but make two changes:
-    1. Change step 4 to deterministic step—the rules for checking imported equipment clauses were already
-       taught before, just check according to the rules
-    2. Add a step between step 5 and step 6: save the report as a
-       draft first, don't send it directly"
-```
-
-The agent will update the plan file and show it to you again for confirmation:
-
-```
-Agent: "Plan updated. Changes as follows:
-
-        Step 4: 🧠 [Adaptive] → ⚙️ [Deterministic] Check imported equipment clauses according to existing rules
-        New Step 6: ⚙️ [Deterministic] Save review report draft
-
-        Plan file updated at .desirecore/plans/plan-review-contract/PLAN.md
-        Confirm execution according to updated plan?"
-```
+For example: "Check imported equipment clauses against the existing rules; save the report as a draft, do not send it." The agent should update the matching plan. If persistence is needed, check whether the files were actually saved; an in-memory plan or partial save is not success. If files conflict, permission is denied or the save outcome is uncertain, inspect the current state first rather than overwrite history or rely on an unconfirmed version.
 
 ## Quick Confirmation
 
-For simple tasks or tasks you're already familiar with, you can skip detailed review:
-
-```
-You: "The plan is fine, start directly."
-```
-
-Or for low-risk routine tasks, you can inform the agent in advance that plan confirmation isn't needed:
-
-```
-You: "Help me review this contract, no need to confirm the plan with me, just follow the previous process."
-```
-
-:::warning Recommended to Confirm Plan for First-Time Execution of New Task Types
-Even if you trust the agent, it's recommended to take a look at the plan when executing a new type of task for the first time. After confirming it truly understands your requirements, you can confidently skip it next time.
-:::
+For familiar work, say "No extra plan review is needed; follow our existing agreement." This does not waive the planning protocol, tool approvals or other authorization requirements.
 
 ## Where Plan Files Live
 
-Each agent's plan files live in **its own working directory** under the `.desirecore/plans/` subdirectory—this is intentional:
+In versions using the file-based planning protocol, the usual location is `.desirecore/plans/<plan-id>/PLAN.md` under the actual allowed working directory, with the initial history file at `revisions/000001.md`. Revisions are appended under the protocol; the latest PLAN.md and the corresponding history revision should have matching content. The two files are not written as one atomic operation.
 
-- **Reviewable**: Plans are plain Markdown files; you can open them in any editor and diff versions
-- **Auto-versioned**: Each revision creates an immutable historical version (`revisions/`); PLAN.md always holds the latest
-- **Version-controllable**: If the working directory is a git repo, plans become the team's "decision log"
-- **Tied to the project**: Switch machines or check out a fresh copy of the repo to see all historical plans
-
-Different agents **cannot see each other's plans**—switching to another agent shows you its own plan library, no confusion.
-
-:::info Don't want plans cluttering the directory?
-Add `.desirecore/plans/` to `.gitignore` to keep them local only and out of version control.
-:::
+- Open and compare the ordinary Markdown files; do not store sensitive information in plans.
+- Team plans must use the actual authorized team directory and the designated agent as writer. Other agents' access depends on permissions, not simply which agent is selected.
+- You and your team decide whether to use Git. Saving a plan does not automatically commit, push or migrate old plans.
+- Valid task identity, claiming, status and acceptance are still determined by actual task-board tool results. Plan text does not perform these operations.
 
 :::info Next Step
-After confirming the plan, the agent begins execution. Go to [Execution Monitoring](./03-execution-monitoring.md) to see how the agent uses a **task list** to make every step's progress transparent to you.
+Go to [Execution Monitoring](./03-execution-monitoring.md) to see records of work actually starting, stopping and completing.
 :::
