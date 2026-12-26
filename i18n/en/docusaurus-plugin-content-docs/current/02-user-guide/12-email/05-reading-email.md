@@ -6,144 +6,134 @@ keywords: [read email, search email, conversation mode, batch operations, quick 
 
 # Reading and Managing Email
 
-Click an account card on the Accounts Home page to enter that account's email view. This is your primary interface for day-to-day email management.
+Click an account card on Accounts Home to enter that account's email view. The following describes the released v10.0.228 desktop behavior. Read-only archives and normally connected accounts have different available actions. Check the current account and folder first; search results from one account are not the contents of all mailboxes.
 
 ## Page Overview
 
-![Email view — message mode](/img/user-guide/email/email-view-messages.png)
+At the top are the account and action area, followed by the folders and browsing mode. The main area contains the list and preview. This chapter uses text directions for these entries rather than showing real mailbox contents in example screenshots.
 
 ### Top Bar
 
-- **Back** — Return to Accounts Home (unread counts refresh automatically)
-- **Search bar** — Real-time email search (press `/` to focus)
-- **Sync status** — Shows "Syncing" (blue pulse), "Sync failed" (red), or last sync time
-- **Sync** — Trigger an immediate email sync
-- **Compose** — Open the compose dialog
+- **Back** — Returns to Accounts Home and triggers an account-list refresh.
+- **Search bar** — Filters local mail within the current folder as you type; complete bodies and older messages may not yet be synchronized.
+- **Sync status** — The Sync button indicates loading or synchronization; progress and errors are shown separately. Check the actual result.
+- **Sync** — Requests synchronization and refreshes the current folder; wait for the result. Read-only archives do not offer this action.
+- **Compose** — Opens the composer for this account; read-only archives have no send entry.
 
 ### Folder Tabs
 
-Below the top bar are horizontally arranged folder tabs (Inbox, Sent, Drafts, Trash). Click to switch folders; the email list updates automatically. The active tab is highlighted with a gradient and shows an unread-count badge.
+The action area is followed by Inbox, Sent, Drafts, Archive, Spam, and Trash. Changing folders clears the selected message or conversation and loads the selected folder. The active tab is highlighted; the Inbox unread badge is calculated from currently loaded messages, not an exact unread count for the entire server mailbox.
 
 ### View Mode Toggle
 
-To the right of the folder tabs, you can switch between two browsing modes:
+For normally connected accounts, two browsing modes are available beside the folder tabs:
 
-- **Message mode** (default) — Each email displayed individually
-- **Conversation mode** — Emails grouped by thread; replies in the same subject are aggregated into a conversation
+- **Message mode** (default) — Each email is displayed individually.
+- **Conversation mode** — Groups messages in the current list by thread or conversation ID; a matching subject alone does not guarantee the same group.
+
+Read-only archives remain in Message mode and have no mode switch.
 
 ### Two-Column Layout
 
-The area below is split into left and right columns: the left column (280–320 px wide) holds the email/conversation list, and the right column (adaptive width) is the preview panel.
+In a wide view, a 320px message or conversation list appears on the left and the adaptive preview panel on the right. When the mail-view container is narrower than 900px, only the list or preview is displayed at a time. Close the preview to return to the list.
 
 ## Message Mode
 
 ### Email List (Left Column)
 
-![Email list item with quick actions](/img/user-guide/email/email-list-hover.png)
+Each message item shows an unread indicator, sender, subject, summary and time. Unread text is bold and the selected item has a colored vertical bar on the left.
 
-Each email appears as a list item showing an unread indicator, sender, subject, preview text, and timestamp. Unread subjects are bolded; the selected email has a blue vertical bar on the left.
-
-The email list supports **virtual scrolling** for smooth performance even with large mailboxes. More emails load automatically as you scroll down.
+The message list uses virtual scrolling; outside search mode, scrolling down can load more mail. Search mode does not automatically scroll to load indefinitely; see Keyword Search below.
 
 #### Quick Actions
 
-Hovering over an email reveals quick-action buttons on the right:
+In the normal account's message list, hover over a message to see the available quick actions on the right:
 
 | Button | Function |
 |--------|----------|
 | Read/Unread | Toggle read status |
-| Archive | Archive the email |
-| Delete | Delete the email |
+| Archive | No independent Archive quick action in the current single-account list |
+| Delete | Request deletion of the message |
 
-All actions use **optimistic updates**—the UI reflects changes immediately; if the API call fails, the change is rolled back automatically.
+The current single-account list does not connect an independent Archive quick action; the Archive folder tab is not an archive command. Read/unread and delete actions update the list first and attempt rollback on API failure. A visible change is not server confirmation; after deletion fails or times out, check the provider's actual state before retrying.
 
 #### Batch Operations
 
-Hovering over the unread dot on the left side of an email turns it into a checkbox. After checking one or more emails, a batch-action bar appears at the top of the list:
+Hover over a message to see its selection control on the left; checking an item opens the batch-action bar above the list. A connected account supports deselecting or selecting all currently loaded, filtered list entries (not the entire server folder), marking them read or unread and deleting them. In supported folders, batch Mark as spam is also available.
 
-![Batch action bar](/img/user-guide/email/batch-actions.png)
-
-Supports select-all/deselect-all, bulk mark-as-read, mark-as-unread, and delete.
+A batch may succeed only in part. A local rollback or error does not undo already successful server operations. Check actual results rather than blindly retrying the entire batch. Read-only archives have no batch modification entry.
 
 ### Email Preview (Right Column)
 
-When an email is selected, the right column displays its full content.
-
-![Email preview panel](/img/user-guide/email/email-preview.png)
+Selecting a message displays its available summary while requesting details; the summary may remain if the detail request fails. A preview is not proof that the complete body and attachments were retrieved. Opening an unread message in a normal account attempts to mark it read; read-only archives do not do this.
 
 #### Top Toolbar
 
-Provides Close, Reply, Reply All, Forward, label/category management, Archive, and Delete actions.
+The preview toolbar provides Close, Reply, Reply All (where applicable), Forward, labels/categories depending on the account, and spam actions for eligible messages. The current single-account preview toolbar has no separate Archive or Delete button; use the actual available Delete action in the message list. Read-only archives have no modification, send or forward entry.
 
 #### Email Headers
 
-Shows sender avatar and name, email address, To, Cc, timestamp, message size, priority, and existing labels.
+The preview shows sender name or address, an avatar initial, To, Cc if present and receipt time, plus estimated size, non-normal priority and attachment indicator. Existing labels appear in applicable normal accounts; a recipient's displayed name is not necessarily a full email address.
 
 #### Email Body
 
-HTML emails render as rich text; plain-text emails display in a monospaced font.
+HTML messages are sanitized and rendered inside a sandboxed iframe; scripts in the email do not execute. Plain text preserves line breaks. Normal HTML messages can load remote images and open links; that does not establish that a sender or attachment is trustworthy.
+
+Junk HTML mail blocks remote images and external links by default. Only after checking the source should you consider Show images and enable links to unblock the current body. Displaying the contents does not move the email back to Inbox. Plain-text junk mail still displays a banner, but does not have the HTML image-unblock step.
 
 #### Attachments
 
-If attachments are present, file names, sizes, and download buttons are displayed.
+Once details return attachment metadata, a normal account can show file names and sizes. Images and PDFs can attempt preview; clicking other files downloads them. When multiple attachments are present, Download All can package them into a ZIP. Preview or download may fetch the attachment again and can fail; do not assume that the file is saved before it arrives. Read-only archives do not expose attachment-list actions here. Do not open attachments from untrusted sources.
 
 #### Quick Reply
 
-The bottom of the preview panel provides a quick-reply area that avoids opening the full compose dialog. You can toggle between "Reply" and "Reply All" modes.
-
-![Quick reply](/img/user-guide/email/quick-reply.png)
+Reply and Reply All (where applicable) use the inline editor below the preview. The toolbar reply buttons also expand it instead of opening a full compose dialog. Verify the reply recipients before sending. Quick Reply does not persist a draft. See Composing and Replying below.
 
 :::tip No Selection State
-When no email is selected, the right column shows an empty-state prompt: "Select an email — click an email in the left list to view details."
+In the wide view, the preview asks you to select a message from the list when none is selected. The narrow view shows the list first.
 :::
 
 ## Conversation Mode
 
-Switching to conversation mode aggregates emails in the same thread into a conversation.
-
-![Email view — conversation mode](/img/user-guide/email/email-view-conversations.png)
+For normal accounts, Conversation mode groups currently loaded and filtered messages by thread ID, not by their subject alone or with a guarantee that the entire server-side thread was fetched.
 
 ### Conversation List (Left Column)
 
-Each conversation displays the subject, participant list, message count, unread count, and latest message time.
+Each conversation displays its latest message's subject, participants in the loaded mail, message count, unread count and latest time. The list and counts change with the loaded scope or active filters.
 
 ### Conversation Detail (Right Column)
 
-When a conversation is selected, the right column expands to show all emails in the thread, each presented as a collapsible card:
+Selecting a conversation displays its currently grouped messages as collapsible cards, from oldest to newest:
 
-- Click the email header to expand/collapse
-- Expanding automatically marks that email as read
-- Quick reply is available at the bottom of the conversation
+- Click an individual header to expand or collapse its message. A summary body attempts to fetch complete details when expanded; collapsed cards do not proactively fetch the full body.
+- Expanding an individual unread message attempts to mark that message read. Expand All changes expansion state, not a confirmed read operation for every message.
+- Quick Reply at the bottom uses the latest message in the conversation as the source; check the recipients before sending.
 
 ## Search and Filtering
 
 ### Keyword Search
 
-Enter keywords in the top search bar; the email list filters in real time, matching subject, body, and sender information.
+Typing in the search bar filters the current folder using locally synchronized, loaded subject, body preview, available body, or sender name/address without case sensitivity. In this release, automatic local-cache scanning is capped at 2,000 messages. This is not a server-wide full-text search or proof that all messages and their full bodies are synchronized. If there is no match, check the displayed search scope and use Load older email from server when available, then review the results.
 
 | Shortcut | Function |
 |----------|----------|
-| `/` | Focus the search bar |
-| `Enter` | Trigger search |
-| `Esc` | Clear search |
+| `/` | Focus the search field outside inputs and text areas |
+| `Enter` | Submit a nonempty keyword |
+| `Esc` | Clear existing text or blur the empty input |
 
 ### Advanced Filters
 
-Click the filter icon next to the search bar to expand the advanced-filter panel:
-
-![Advanced filter panel](/img/user-guide/email/advanced-filter.png)
-
-Supports combined filtering by sender, date range, attachments, read status, and more.
+Click the filter button beside the search bar to open the panel. Enter the sender and date range, select attachments or unread conditions, then Apply. Sender matching uses name or address and the date range uses receipt time. Keywords and applied filters work together. Clearing text alone does not clear advanced filters; reset the filters and clear the keyword to return to the unfiltered list.
 
 ## Authorization Failure Handling
 
-If the current account's OAuth authorization has expired, a prominent banner floats at the top of the page. Click "Re-authorize" to open the re-authorization dialog; access is restored once completed.
+If synchronization encounters an authorization failure, a banner appears near the toolbar. Normal Gmail and Outlook accounts can choose Re-authorize, confirm the original account in the provider's interface, wait for the app to confirm authorization and then attempt fetching mail. Authorization success is not the same as successful synchronization; check errors or timeouts.
 
-![Authorization expired banner](/img/user-guide/email/auth-expired.png)
+IMAP does not support this OAuth reauthorization dialog flow. First verify the existing account's login settings, and do not delete an account or local mail merely to dismiss an error.
 
 ## Action Feedback
 
-After any email action, a toast notification appears in the bottom-right corner (e.g., "Marked as read" or "Delete failed, please retry") and disappears automatically after 4 seconds.
+Operations may show progress, success or errors. The list-action toast in this chapter disappears after about three seconds by default and can be closed manually. Temporary messages or optimistic list changes are not proof that all server operations completed. For batch, offline and uncertain results, check individual messages and provider feedback.
 
 ## Next Steps
 
