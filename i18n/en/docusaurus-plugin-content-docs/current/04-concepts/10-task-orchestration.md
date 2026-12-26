@@ -6,7 +6,7 @@ keywords: [Task Orchestration, Intent Recognition, SOP, Workflow, Task Decomposi
 
 # Intelligent Task Orchestration
 
-For a client proposal, market research and competitor analysis can run in parallel. Drafting the proposal depends on both. **Task orchestration** breaks the work into subtasks, sequences them, and assigns them to agents with relevant skills.
+For a client proposal, market research and competitor analysis can run in parallel. Drafting the proposal depends on both. **Task orchestration** means dividing work into subtasks, sequencing them, and involving agents with relevant skills when needed. Actual execution depends on the task, delegation, or workflow mechanism you use; not every complex request automatically creates a multi-agent flow.
 
 ## Describe the task
 
@@ -14,55 +14,49 @@ Specify the deliverable, available sources, and any steps that must finish first
 
 | What you say | Recognized as | Handling |
 |---|---|---|
-| "From now on, use a formal tone in emails" | Teaching | Write to rules, no orchestration needed |
-| “Write a weekly report” | Single task | Assign it to an agent with writing skills. |
-| "Help me prepare next week's client proposal — needs market analysis, competitor comparison, and the proposal write-up" | Complex orchestration | Decompose into subtasks, assign to multiple agents |
+| "From now on, use a formal tone in emails" | Teaching | Confirm the content scope, then save a standing preference or rule |
+| “Write a weekly report” | Single task | Handle in the current agent or delegate if needed |
+| "Help me prepare next week's client proposal — needs market analysis, competitor comparison, and the proposal write-up" | Multi-step task | Divide as needed; choose an actual execution mechanism |
 
-The first two are relatively simple: teaching flows through the teaching channel, and single tasks are delegated directly to the most appropriate agent. The orchestration engine truly shines in the third case — when a request needs multiple steps, multiple capabilities, or even multiple agents working together.
+These are possible approaches, not a promise of fixed automatic classification or assignment. You can specify the target agent, expected deliverable, and steps that must await human confirmation.
 
 ### Task Decomposition
 
-Faced with a complex request, the orchestration engine thinks like a seasoned project manager, splitting the big task into independently executable subtasks.
+For a complex request, an agent can first make a plan and break work into smaller subtasks that are easier to execute and verify.
 
-Take "help me prepare next week's client proposal" as an example. The engine reasons like this:
+Take "help me prepare next week's client proposal" as an example. One possible decomposition is:
 
 1. **Decompose subtasks**: market trend analysis, competitor data collection, competitor strengths/weaknesses comparison, proposal framework, proposal write-up, final formatting
 2. **Analyze dependencies**: competitor comparison depends on the results of competitor data collection; the proposal write-up depends on conclusions from market analysis and competitor comparison
 3. **Determine execution order**: market analysis and competitor data collection can run **in parallel** (they don't depend on each other); competitor comparison must wait for data collection to finish (**serial**); the proposal write-up waits for all upstream analyses to complete
 
-This automatic parallel/serial judgment minimizes total elapsed time — anything that can run simultaneously never has to queue.
+Parallel work means prerequisites allow simultaneous execution; it does not guarantee an immediate start. To record explicit dependencies on a task board, create prerequisite tasks first and set dependencies when creating the downstream task. Claiming a task still checks whether prerequisites are complete. A completed prerequisite does not mean the downstream task has started; check actual delegation, permissions, and execution status.
 
-### Automatic Capability Matching
+### Choosing suitable agents {#automatic-capability-matching}
 
-Subtasks are decomposed; now the question is "who does what". The orchestration engine evaluates each agent on several dimensions:
+Once subtasks are defined, the current agent can suggest executors based on their roles, skills, and required permissions. You can also specify or check the targets. Delegating to other agents requires explicit targets; a temporary Worker can handle an independent subtask but is not another standing agent. Skill tags or historical performance do not establish a globally optimal assignment.
 
-- **Skill tags**: What is this agent good at? Does it have a market analysis skill pack?
-- **Historical performance**: How well has it done on similar tasks in the past? Is the rework rate high?
-- **Current load**: Is it currently busy with other tasks?
+Continuing the client proposal, this is an example division of work, not a guaranteed system assignment:
 
-The engine combines these factors and automatically matches the best executor for each subtask. You don't need to remember every agent's capabilities — the engine knows better than you who fits what.
-
-Continuing the client proposal example:
-
-| Subtask | Matched agent | Why |
+| Subtask | Example executor | Why |
 |---|---|---|
 | Market trend analysis | Market Research Assistant | Has data retrieval and industry analysis skills |
-| Competitor data collection | Market Research Assistant | Same as above, runs in parallel with the previous task |
+| Competitor data collection | Market Research Assistant | Same as above; can run in parallel when capacity permits |
 | Competitor strengths/weaknesses | Business Analyst | Specializes in structured comparison and SWOT analysis |
-| Proposal write-up | Copywriting Expert | High writing quality, low historical rework rate |
+| Proposal write-up | Copywriting Expert | Skilled at organizing material and drafting proposals |
 | Final formatting | Document Assistant | Expert in format conventions and visual layout |
 
-If an agent is currently handling other tasks, the engine automatically picks the second-best option rather than letting subtasks wait idle.
+If a target agent is busy, concurrent capacity is full, or approval is pending, work may queue or be blocked. The system does not guarantee that it automatically selects another agent. Reassignment depends on task-board permissions and work already performed; claiming, handoff, and review are distinct actions.
 
 ## Two Execution Modes
 
-The orchestration engine supports two fundamentally different execution modes, suited to different scenarios.
+These are two ways to organize work. They use different execution mechanisms, not two settings that one engine switches automatically.
 
 ### Hardened Mode: SOP and Workflow
 
 Picture a factory assembly line: what each station does, which tools are used, how long each step takes — it's all written in the operations manual. No matter who works today, the process is identical.
 
-Hardened mode is that kind of "assembly line". You (or your team) predefine every step's operation, and the orchestration engine executes strictly according to the preset flow. Each step can be designated as a [hardened step, flexible step, or human gate](./step-types) to ensure the process is both efficient and controllable.
+Hardened work is like that kind of assembly line. An SOP can document the procedure as a skill or instructions. When you need platform-governed structured execution, use a Workflow and check its definition, nodes, and execution revision. Workflow supports nodes such as code, model, agent, and human gates; a human gate can block until a real human responds. See [hardened step, flexible step, or human gate](./step-types). A natural-language SOP is not itself a platform-enforced workflow.
 
 **When to use**:
 - Business processes with high compliance requirements that need auditability
@@ -75,7 +69,7 @@ The biggest strength of hardened mode is being **predictable, auditable, and rep
 
 But not every task can have its flowchart drawn in advance. When you say "help me research what our competitors have been up to lately", even you may not know how many steps it'll take or which data sources are involved.
 
-In flexible mode, the orchestration engine lets agents dynamically plan execution paths based on the current context. It might first search public information, discover that a competitor just released a new product, and then add a "product analysis" subtask — all decided dynamically during execution.
+In flexible work, agents can dynamically plan execution paths based on the current context. It might first search public information, discover that a competitor just released a new product, and then add a "product analysis" subtask — all decided dynamically during execution.
 
 **When to use**:
 - Exploratory and research-oriented tasks
@@ -85,25 +79,22 @@ In flexible mode, the orchestration engine lets agents dynamically plan executio
 The biggest strength of flexible mode is being **adaptive and able to handle uncertainty**.
 
 :::tip The two modes can be mixed
-Within a single orchestration task, some subtasks can use hardened mode (e.g., data collection) while others use flexible mode (e.g., creative writing). The orchestration engine automatically picks the appropriate mode based on each subtask's characteristics.
+You can combine a defined workflow and an agent’s dynamic planning, for example by gathering data using explicit nodes and then asking an agent to draft content. Specify where a fixed definition applies and where dynamic adjustments are allowed. Do not assume the system automatically chooses a workflow revision or execution mechanism.
 :::
 
 ## End-to-End Status Tracking
 
-A good project manager doesn't hand off work and walk away. The orchestration engine tracks the status of every subtask throughout and responds automatically when things go wrong:
+Check actual status in the task board, delegation records, or Workflow run. These records offer different levels of execution evidence, not a guarantee that every problem is automatically recovered:
 
 | Situation | System behavior |
 |---|---|
-| Subtask completes normally | Update progress, trigger downstream tasks |
-| Subtask times out | Notify you automatically; choose to wait or reassign |
-| Subtask fails | Automatically attempt to reassign to another capability-matched agent |
-| All subtasks complete | Consolidate receipts and deliver together |
+| Subtask completes | Verify the deliverable and completion state; if acceptance is required, wait for review approval. Arrange eligible downstream work once prerequisites are complete |
+| Queued or blocked | Check capacity, target availability, dependencies, permissions, or waiting for user input; address the blocking condition |
+| Wait times out | A wait timeout does not necessarily mean execution failed or was cancelled. Check the original run before deciding to wait, resume, or delegate again |
+| Subtask fails | Check the reason and effects already produced; use available resume, reopen, or reassign actions as appropriate |
+| All deliverables are ready | Verify the deliverables and associated receipts individually; summarize them from the initiating agent when needed |
 
-Check which subtasks are complete, running, or queued. Once they finish, open the combined receipt to review the results.
-
-If a subtask times out, check the notification. You can wait or reassign it to another agent. Review completed actions before reassigning to avoid duplicating work.
-
-After the whole process finishes, the consolidated receipt the engine produces includes not just the final result but also each subtask's execution time, executor, and step-type statistics — giving you a complete picture of the orchestration at a glance. Accumulated over time, this data also helps you find links that can be further optimized, making the next orchestration faster and more stable.
+For example, fan-out delegation to several agents can produce a batch receipt, but distinguish accepted, completed, and failed outcomes: acceptance does not mean delivery. For ordinary task boards, independent delegation, and Workflow, review the relevant records and artifacts separately rather than assuming a single complete combined receipt always exists. Before running work again, check whether the original run is still active, whether prerequisite results are valid, and what effects prior actions already produced to avoid duplicate execution.
 
 ## Next Steps
 
