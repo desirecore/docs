@@ -26,7 +26,7 @@ keywords: [API, TaskBoard, 任务看板, 活动记录, 分页]
 
 ## 数据与策略版本 {#taskboard-versions}
 
-响应的 `schemaVersion: 3`、`meta.policy.version`、Board `revision` 和 Task `version` 各有不同含义。当前新板默认使用 V5 策略，已有板继续保留保存的策略，需显式升级才改变。策略编号不是客户端生效版本。读取实际策略、能力和当前 actor 的动作投影，不只按版本号猜测可用动作。不可用动作可能涉及需要任务计划（`taskPlanRequired`）等前置条件；读取 DTO 没有因此新增公开的 `TaskItem.plan` 字段，也不授予执行权限。
+响应的 `schemaVersion: 3`、`meta.policy.version`、Board `revision` 和 Task `version` 各有不同含义。当前新板默认使用 V5 策略，已有板继续保留保存的策略，需显式升级才改变。策略编号不是客户端生效版本。读取实际策略、能力和当前 actor 的动作投影，不只按版本号猜测可用动作。正式 v10.0.228 的不可用动作可能涉及需要任务计划（`taskPlanRequired`）等前置条件；读取 DTO 没有因此新增公开的 `TaskItem.plan` 字段，也不授予执行权限。
 
 ## 看板列表和详情 {#boards}
 
@@ -42,6 +42,8 @@ keywords: [API, TaskBoard, 任务看板, 活动记录, 分页]
 | `archiveAction` | 当前用户的归档动作快照，包含 `enabled`、`archived`、`expectedBoardRevision`，不可用时可能有 `reason` |
 
 列表可包含已归档看板；不要把 `openCount: 0` 当作看板不存在或所有历史任务都已删除。`scope.type` 可以是 `user`、`team`、`agent` 或 `session`。团队失去访问权限后，聚合列表会省略相应看板。
+
+列表还可能返回 `unreadableBoardCount`。出现该字段表示本次聚合读取有看板的数据无法完整读取；它只提供数量，不提供这些看板的 ID。即使返回 `200`，结果也不完整，不能据此判断某个看板或任务不存在。
 
 ```bash
 curl --silent --show-error \
@@ -63,7 +65,7 @@ curl --silent --show-error \
 
 - `tasks` 不包含已删除任务，可以包含已归档任务。`comments` 是这些任务的当前评论投影；已撤回的正文显示为 `[redacted]`，不再附带原正文历史、附件或 Mention 内容。
 - `availableActions` 按 `{taskRef, actions}` 列出当前 actor 的动作。读取此快照不授予执行权限；后续操作仍需重新鉴权。不要仅按任务状态、负责人或 `ownerUserId` 猜测动作。
-- `allDone` 表示没有未归档、未删除的开放任务；空看板也可能为 `true`，不证明任何一项外部工作已成功。
+- `allDone` 表示没有未归档、未删除的开放任务。按看板实际策略，失败（`failed`）或取消（`canceled`）也可能属于终态；空看板也可能为 `true`。它不是成功完成率，不证明任何一项外部工作已成功。需要核实交付时，单独查看任务状态、验收记录和有权读取的实际交付证据。
 - `resourceBindings`、`runRefs`、`receiptRefs` 和深链是关联信息，不是读取关联资源的凭据。`fanOutDispatches` 的已创建子任务也不等于对应 Agent Run 已经启动。
 - 不属于当前 claim actor 的 `claim.token` 会省略；查询接口始终省略该 token。不要把这些读取结果作为可共享的公开数据。
 
@@ -123,7 +125,9 @@ curl --silent --show-error \
 }
 ```
 
-实际每条 `items` 包含 `board`、`task`、`commentCount`、`deepLink`、`availableActions`、`archiveAction`。`deepLink.route` 是应用内地址，不是 API 路径。`totalCount` 和 `statusCounts` 统计全部筛选命中项，不只统计当前页。可选 `indexGeneration` 仅供诊断，不是 Board revision 或授权证明。
+实际每条 `items` 包含 `board`、`task`、`commentCount`、`deepLink`、`availableActions`、`archiveAction`。`deepLink.route` 是应用内地址，不是 API 路径。`totalCount` 和 `statusCounts` 统计本次可读取且筛选命中的任务，不只统计当前页。可选 `indexGeneration` 仅供诊断，不是 Board revision 或授权证明。
+
+如果响应包含 `unreadableBoardCount`，应明确标记查询结果不完整。某些看板可能被跳过；也可能只读取到当前看板数据、无法取得计算可用动作所需的历史。后者可能仍返回任务条目，但相应 `availableActions` 为空数组。保留这个数量，不要把空列表、`totalCount: 0` 或空动作数组当成任务不存在或没有可执行动作的完整证明。需要完整结果时，联系管理员排查读取异常后再从首屏查询。
 
 ### 正确翻页
 
@@ -207,11 +211,11 @@ curl --silent --show-error --get \
 {"runId": "your-run-id", "sessionId": "your-current-session-id"}
 ```
 
-优先使用 Run ID。服务端按已保存的会话归属解析同一 Run 的各代 Session，避免会话重建后误认为看板丢失：
+优先使用 Run ID。正式 v10.0.228 会依据服务端保存的会话归属与已核实的普通续聊谱系，查找同一 Run 的各代 Session，以及符合身份、话题、团队和工作上下文连续条件的续聊祖先 Run 的 Session。不会仅因话题或名称相同而查看兄弟 Run、其他身份或跨权限范围的看板。选择顺序如下：
 
 1. 当前 Session 恰有一个可见看板时，选择它；它可以是已归档看板。
 2. 当前 Session 有多个看板时，不选择默认看板。
-3. 当前 Session 没有看板时，选择同一 Run 其他 Session 中未归档、最近更新的一块。
+3. 当前 Session 没有看板时，从上述其他符合条件的 Session 中选择未归档、最近更新的一块。
 
 `sessionId` 只影响当前 Session 优先级；服务端确认其属于另一个 Run 时会忽略这项优先级。只提供 `sessionId` 时，可反查所属 Run；会话归属不可读时可能仅按当前 Session 选择。请求不能自报 Session 列表扩大范围。
 
@@ -234,7 +238,7 @@ node taskboards.mjs activity --board-id your-board-id --task-id your-task-id --p
 node taskboards.mjs resolve --run-id your-run-id
 ```
 
-示例验证握手后输出 `{kind, instanceId, data}`。`query` 和 `activity` 自动续读，保留每页原始信封在 `data.pages`，默认最多 100 页，可用 `--max-pages` 调整；查询冲突或分页异常时不输出半份结果，提示从首屏重读。它不自动重试、不去重关联服务摘要，也不执行任何任务动作。输出可能包含任务正文和业务关联信息，请妥善保管。
+示例验证握手后输出 `{kind, instanceId, data}`。`query` 和 `activity` 自动续读，保留每页原始信封在 `data.pages`，默认最多 100 页，可用 `--max-pages` 调整；查询冲突或分页异常时不输出半份结果，提示从首屏重读。它不自动重试、不去重关联服务摘要，也不执行任何任务动作。输出可能包含任务正文和业务关联信息，请妥善保管。读取成功的页若含 `unreadableBoardCount`，脚本仍保留原始响应；调用方应检查每页，不能因脚本成功退出就宣称数据完整。
 
 ## 错误处理
 
