@@ -6,49 +6,60 @@ keywords: [email sync, offline mode, incremental sync, polling]
 
 # Sync and Offline
 
-DesireCore stores email data locally and keeps it consistent with the email server through background synchronization. Even without a network connection, you can still view previously synced emails and perform operations.
+DesireCore updates email copies on the current device through background synchronization, but it is not a complete mailbox mirror. Offline, you can read cached content; bodies or attachments not yet downloaded may be unavailable. Remote operations such as sending or deleting email require a connection to the mail service and confirmation of the actual outcome.
 
 ## Sync Mechanism
 
 ### Automatic Sync
 
-After adding an account, DesireCore automatically starts background polling to check for new emails periodically.
+When the mail service is enabled, the account can connect, and automatic sync is on, polling runs at the configured account interval. The default interval for new accounts is **5 minutes**, which you can adjust in account settings.
+
+Initial background polling establishes a baseline. It does not mean all historical messages have been downloaded, nor are historical messages obtained during initialization all treated as new mail for notifications and rules.
+
+<details>
+<summary>Historical sync flow illustration</summary>
+
+This diagram illustrates polling; its “Every 30 s by default” is obsolete. The current default is 5 minutes; check the account setting for the actual interval. The historical message count and notification flow shown do not guarantee success or full mailbox coverage for every operation.
 
 ![Sync flow](/img/user-guide/email/sync-flow-en.svg)
 
+</details>
+
 ### Incremental Sync
 
-To save bandwidth and improve efficiency, DesireCore uses incremental sync—only fetching changes since the last sync:
+DesireCore queries incrementally according to the provider's capabilities; in some cases, it rebuilds the baseline or falls back to regular polling:
 
 | Account type | Incremental method | Description |
 |-------------|-------------------|-------------|
-| Gmail | History API | Tracks changes via `historyId`; fetches only new and modified emails |
-| Outlook | Delta API | Uses `deltaLink` for incremental queries; highly efficient |
-| IMAP | UID tracking | Records the last synced UID and fetches only newer emails |
+| Gmail | History API | Uses `historyId` to find added messages. An expired cursor is reinitialized, without guaranteeing all intervening historical changes are recovered |
+| Outlook | Delta API | Attempts updates or deletions through `deltaLink`; falls back to regular polling when unsupported |
+| IMAP | UID tracking | Uses the Inbox UID cursor and UIDVALIDITY; rebuilds the baseline if the UID generation changes and retries missing UIDs for a limited number of rounds |
 
 ### Manual Sync
 
-Click the **Sync** button in the email view's top bar to trigger an immediate sync. The **Sync All** button in the Unified Inbox triggers sync for all accounts simultaneously.
+Refresh in a single-account view requests that account and reloads the current folder. **Sync All** in the Unified Inbox requests remotely supported Gmail, Outlook, and IMAP accounts in parallel, fetching up to 50 messages from the current folder per account, then reloading the local list. Read-only archives do not sync remotely.
+
+If some accounts fail, check those accounts individually. One sync does not establish that the entire history of every account or folder has been recovered.
 
 ### Sync Status
 
-The top bar displays real-time sync status:
+The interface reports synchronization status and feedback:
 
-- **Syncing** — Blue pulse animation
-- **Sync failed** — Red indicator
-- **Completed** — Shows last sync time, e.g., "5 minutes ago"
+- **Syncing** — A request or refresh is in progress, not completed
+- **Sync failed** — Check the error, network, account connection, and authorization
+- **Sync finished** — The last-sync time field may be set when background polling starts; a time such as “5 minutes ago” alone does not establish remote success or complete message downloads
 
 ## Local Storage
 
-Synced emails are stored with the following structure:
+Mail data is normally stored under `mail/` in the current device's actual data root. A standard local installation may use `~/.desirecore/mail/`, but other instances, editions, or standalone deployments may differ. This is an illustration of the structure, not a manual deletion guide:
 
 ```
-~/.desirecore/mail/
+mail/
 ├── gmail/
-│   └── user@gmail.com/
+│   └── user@example.com/
 │       ├── meta.json       # Account info, sync state
-│       ├── index.json      # Email index (for fast search and listing)
-│       └── messages/       # Full content of each email
+│       ├── index.json      # Email index
+│       └── messages/       # Saved message records
 ├── outlook/
 │   └── ...
 └── imap/
@@ -56,44 +67,47 @@ Synced emails are stored with the following structure:
 ```
 
 - **Index files** store lightweight email metadata for list display and search
-- **Message files** store full email body and attachment data
-- All sensitive information (tokens, passwords) is encrypted with AES-256-GCM
+- **Message files** store saved message content and attachment-related information; not all attachments are necessarily downloaded
+- The credential field in account `meta.json` files is encrypted. Bodies, indexes, and attachment information still need protection; do not assume all mail files or sensitive information are encrypted
 
 ## Offline Operations
 
-When you perform email actions without a network connection, DesireCore does not throw an error—the action is placed in an **offline queue** and executed automatically when the network is restored.
+**Offline, prioritize reading cached mail and saving drafts; do not wait for mail to send automatically.** The offline queue API currently supports only local label association changes, not remote mailbox operations. The ordinary mail interface should not be treated as a guarantee that every operation is automatically queued or replayed when connectivity returns.
 
 ### Supported Offline-Queued Operations
 
-| Operation | Description |
+The table describes offline queue API support, not offline enqueueing controls for every operation in the ordinary interface.
+
+| Operation | Offline Queue Behavior |
 |-----------|-------------|
-| Mark read/unread | Synced to server when back online |
-| Delete email | Deletion executed on server when back online |
-| Move to folder | Move performed when back online |
-| Add/remove labels | Label changes synced when back online |
-| Send email | Sent automatically when back online |
-| Archive | Archive executed when back online |
+| Mark read/unread | Remote offline queuing not supported |
+| Delete email | Remote offline queuing not supported |
+| Move to folder | Remote offline queuing not supported |
+| Add/remove labels | Supports local label association changes to stored messages; no remote synchronization |
+| Send email | Offline queuing not supported; save the draft and confirm before sending after reconnection |
+| Archive | Remote offline queuing not supported |
 
 ### Queue Processing
 
-The offline operation queue follows these rules:
+The offline queue API can process local label operations in storage order. If you use it through an integration, note:
 
-- Operations execute automatically in order when the network is restored
-- Each operation is retried up to 3 times
-- Operations that still fail are marked as "Failed"; you can view the failure reason and manually retry or delete
+- Only valid local label operations are currently accepted; remote operations are explicitly rejected (HTTP 501)
+- Only successful local label changes whose dequeue results have been persisted count as locally processed. The remote processed count is always 0; this is not a receipt for sending, deleting, or syncing mail
+- Historical unsupported operations retain their failure reasons and are skipped after reaching the three-failure limit, rather than removed as successes. Queue handling is serialized within the same service process; this does not guarantee cross-process replay or automatic processing upon reconnection
+- Clearing failed records or the queue does not establish remote completion or replace checking a send outcome
 
 :::info Optimistic Updates
-Even while offline, the state you see in DesireCore updates immediately (e.g., marking an email as read instantly changes the UI). If the subsequent server sync fails, the state is rolled back.
+Some actions may update the interface first and revert the local display on failure. This is neither remote execution success nor proof of a remote transaction rollback. If a send outcome is unknown, first check Sent and the mail service's feedback, then decide whether to retry to avoid duplicate sends.
 :::
 
 ## Sync Settings
 
-You can configure sync options individually for each account:
+In email account settings, you can configure each account:
 
 | Setting | Description |
 |---------|-------------|
-| **Sync interval** | Time between automatic polling cycles (in minutes); set to 0 to disable auto-sync |
-| **New mail notification** | Whether to push notifications when new emails arrive |
+| **Sync interval** | Default 5 minutes; disabling automatic sync still allows manual refresh |
+| **New mail notification** | Account settings determine whether to push new email notifications; a notification alone is not proof that all mail has synchronized |
 
 ## Next Steps
 
