@@ -6,11 +6,13 @@ keywords: [layout, three-column layout, interface structure, NavRail, conversati
 
 # Main Interface Layout
 
-DesireCore uses a **single-window three-column layout**, where all functions are completed within one window without switching between multiple windows.
+In DesireCore v10.0.228, the main window starts with the left function navigation, conversation list, and chat area. Expand the workspace for files, terminals, and other tools. Some conversations can also use a separate window; the actual layout depends on the task and available space.
 
-When the right-side tool workspace is expanded in chat, its header shows a **workspace tab strip**. Each tab opens a file, terminal, web page, or review. You can switch between, create, and close resource tabs. These differ from the left-side navigation tabs such as Chat, Resources, and Apps: navigation switches feature areas, while workspace tabs switch resources within the current conversation.
+When the right-side tool workspace is expanded in chat, its header shows a **workspace tab strip**. Resource tabs can refer to a file, terminal, web page, or review. You can switch between, create, and close resource tabs. These differ from the left-side navigation tabs such as Chat, Resources, and Apps: navigation switches feature areas, while workspace tabs switch resources within the current conversation.
 
 ## Layout Diagram
+
+The original diagram illustrates the basic layout without an expanded tool workspace, not an actual screenshot of the current release. Its 62px and 290px labels and sample conversation are older examples; see the current defaults and entry points below.
 
 ![DesireCore three-column layout](/img/user-guide/interface/three-column-layout-en.svg)
 
@@ -18,28 +20,28 @@ When the right-side tool workspace is expanded in chat, its header shows a **wor
 
 ### Left: Navigation Rail (NavRail)
 
-Fixed width of **62px**, this is the entry point for all application functions. From top to bottom, it displays the Logo, function navigation buttons, and bottom toolbar area. See [Navigation Rail](./02-navigation-rail.md) for details.
+In formal v10.0.228, the navigation rail has a default style width of **52px** and switches between application features. From top to bottom, the rail includes the account area, primary navigation and pinned apps, and bottom tools. See [Navigation Rail](./02-navigation-rail.md) for details.
 
 ### Middle: Content List Area
 
-Default width **290px**, displays different content based on the current function module:
+With the tool workspace closed, the conversation list has a default width of **244px**. Dragging, user preferences, and available window space can change it. Other modules have their own content layouts:
 
-| Navigation Tab | Middle Column Content |
+| Feature entry | Main content |
 |----------|--------------|
 | Chat | Conversation list (grouped by Agent) |
-| Relationships | Agent/Contact relationship graph |
+| Agent Society (built-in app) | Agent and contact relationships, no longer a fixed Relationships navigation tab |
 | Resources | Resource manager |
 | Apps | Apps & Plugins workspace, with peer tabs for installed apps and plugins |
 | Marketplace | Agent/Skill marketplace |
-| Activity | Activity record timeline |
+| Operations Center | View runs, activity, and related information |
 
-When you are in the "Chat" tab, this area displays your conversation list with all Agents.
+In Chat, this area displays the currently visible Agents and conversations; the actual entries depend on the edition and configuration.
 
 ### Right: Main Content Area
 
 Occupies the remaining space (**flex-1 adaptive**), this is your main workspace. In chat mode, this is the chat area; when switching to other tabs, it displays the full interface for the corresponding function.
 
-In chat mode, the expanded tool workspace appears in a panel beside the chat area, with resource tabs in the panel header. Opening a file, terminal, web page, or review adds its tab. Select a tab to switch resources. Closing a tab follows the close behavior for that resource type, including unsaved or running content. Workspace tabs are restored with the conversation so you can return to registered resources when you reopen it.
+In chat mode, the expanded tool workspace can sit beside the chat area or use a compact layout when space is limited. Resource tabs appear in the workspace header. Opening a file, terminal, web page, or review adds its tab. Select a tab to switch resources. Closing a tab follows the close behavior for that resource type, including unsaved or running content. Saved resource tabs can reappear when you reopen the conversation. A tab reference does not prove that the previous terminal, web page, or file editing state has been restored. If a resource is unavailable, reopen or restore it according to the actual message; temporary side chats do not automatically restore after restart.
 
 ## File Workspace
 
@@ -59,21 +61,21 @@ After an application restart, a terminal may reconnect with output missing from 
 
 ## Responsive Behavior
 
-DesireCore automatically adjusts the layout based on window size:
+DesireCore adjusts the layout based on the actual content width, current tool, and layout preferences:
 
-- **Navigation Rail** always maintains 62px width
-- **Conversation List** can be collapsed when the window is narrow
-- **Chat Area** adapts to the remaining width
-- Minimum window size is **960 x 640 pixels**
-- Chat header enters compact mode when window width is below 640px, with some buttons moved to the "More" menu
+- **Navigation Rail** has a default style width of 52px in formal v10.0.228.
+- **Conversation List** can be resized by dragging and may collapse to a narrow rail when space is limited.
+- **Chat and tool workspace** can switch between side-by-side, focused, or compact layouts.
+- If space is limited, collapse the tool workspace, enlarge the window, or switch to the resource you need.
+- In formal v10.0.228, the **chat header’s own width** triggers compact mode below 480px, moving some buttons into the “More” menu. This is not the full window width.
 
 :::info Flip View
-In the chat interface, clicking the "Immersive Interaction" button in the header flips to the Digital Avatar interface, which is an independent 3D interaction view. The flip animation takes about 1 second, and the background color changes accordingly. See [Digital Avatar Interface](./05-digital-avatar.md) for details.
+In supported conversations, use “Immersive Interaction” in the header (or “More” in compact mode) to enter the current conversation’s immersive interface. Whether a 3D avatar appears depends on the edition and actual loading status; use “Back” at the top to return to chat. See [Digital Avatar Interface](./05-digital-avatar.md) for details.
 :::
 
 ## Design Style
 
-DesireCore's interface adopts the **Liquid Glass** design language. You will notice the following visual characteristics:
+DesireCore's interface adopts the **Liquid Glass** design language. These design characteristics are illustrative; actual appearance depends on theme and interface state:
 
 - **Semi-transparent glass material**: Panels and cards have Gaussian blur effects, with background colors subtly visible
 - **Fine borders**: 0.5px thin divider lines between panels
