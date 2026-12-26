@@ -6,74 +6,74 @@ keywords: [AI model, model selection, Provider, API Key, model switching, defaul
 
 # Selecting AI Models
 
-DesireCore supports connecting to multiple AI model providers (Providers), and you can switch models at any time during a conversation. Different models have different characteristics in capability, speed, and cost, and choosing the right model can give you a better experience.
+DesireCore supports connecting to multiple AI model providers (Providers), and you can choose automatic or fixed model selection for subsequent requests during a conversation. Different models have different characteristics in capability, speed, and cost, and choosing the right model can give you a better experience.
 
 ## Model Selector
 
-The model selector is located in the action button group in the chat header area, displayed as a layers overlay icon.
+In an agent's conversation, find the button in the message composer that displays a model name or **Automatic selection** (combined with thinking depth). A narrow layout may show only a model icon. Select this button to open the model picker.
 
-**Icon Color Meanings:**
-
-| Color | Meaning |
-|------|------|
-| Gray | Using default model, no manual override |
-| Green | Model manually selected, and the model is available |
-| Orange | Model manually selected, but the model is currently unavailable (provider disabled/removed, etc.) |
-
-Click the icon to open the model selection dropdown panel.
+- **Automatic selection** means the system will determine a suitable model when you send a message, rather than having already selected a specific model.
+- When a specific model is shown, also check the compute source to distinguish identically named models on different connections.
+- An orange notice can indicate that a previously selected model is unavailable or that catalog loading failed. If the catalog is being prepared or read, wait or follow the retry prompt.
 
 ## Selecting a Model
 
-Models in the dropdown panel are displayed grouped by provider (Provider):
+1. **Automatic selection** — Let the system select a model suited to the request from allowed compute sources. Open **Automatic selection settings** beside the option to select and reorder sources for the current agent and save. Changing only those settings does not change fixed mode to automatic selection.
+2. **Specific model** — Search by name or filter by **Compute source** and **Model vendor**. Confirm both the model name and connection source. If the explicitly specified source or model becomes unavailable, fixed selection does not silently switch to another source or model.
 
-1. **Use Default** — Top option, restores the system default model (no manual specification)
-2. **Provider Groups** — Each provider name lists the models available from that provider
-
-Each model entry displays:
-
-- Model display name
-- Service type label (such as chat, completion)
-- Price information (if available)
-
-Click any model to switch the model used for the current conversation. Selected status is indicated by a green dot.
+Entries display names, compute sources, and some capability labels, with a dot marking the selected item. Hover over an entry to see model information, context window, and any pricing information available. Prices, credit ratios, and capability details depend on the source and the information shown; they do not establish that a request was performed or a charge confirmed.
 
 :::tip Scope
-Model selection is a **session-level** temporary override that does not affect other conversations or global default settings. It reverts to default after closing the conversation.
+Model selection in ordinary agent conversations is saved to the **current agent's** model configuration, not reset when the window closes. Other conversations and future conversations with the same agent can be affected. This does not change the global app default. Switching applies to subsequent requests, not to a request already sent. If an attached agent is managed by a different instance, follow that instance's configuration and available controls.
 :::
 
 ## Thinking Depth
 
-When the selected model declares controllable reasoning or thinking capability, the input area shows **Thinking depth**:
+With a fixed model that declares controllable thinking capability, the model picker offers **Thinking depth**. The available levels depend on the model and connection protocol:
 
 | Option | Behavior | Good for |
 |--------|----------|----------|
-| **Auto** | Sends no explicit thinking parameter and follows the model or provider default | When you do not know the model's best setting |
+| **Auto (model default)** | Sends no explicit thinking parameter and follows the model or provider default | When you do not know the model's best setting |
 | **Off** | Attempts to send the provider-specific disable setting | Simple questions and latency-sensitive work |
-| **Minimal / Low / Medium / High / Extra high** | Explicitly enables thinking at a relative depth | Tasks ranging from routine analysis to difficult reasoning, code, and long-running work |
+| **Fastest / Fast / Balanced / Deep / Deepest / Extreme** | Explicitly enables thinking at a relative depth | Tasks ranging from routine analysis to difficult reasoning, code, and long-running work |
 
-The default is Medium. The effective value is resolved in this order: **current conversation selection -> agent model setting -> global default**. Models without controllable reasoning fall back to Auto and the control is disabled.
+The system's global default is Balanced. The effective value is resolved in the order **current conversation selection → agent model setting → global default**, subject to the levels the model actually supports. In ordinary conversations, selecting thinking depth also saves the agent's default thinking level for future topics to inherit. Automatic selection assigns thinking automatically; controls are unavailable where controllable thinking is not supported.
 
 Deeper thinking usually takes longer and may cost more or use more of your subscription allowance. Compare answer quality, response time, and provider usage after changing the setting.
 
 | Model support | What to expect |
 |---|---|
-| On/off only | Any explicit depth turns thinking on. |
-| High is the maximum | Extra high may fall back to High. |
-| Thinking cannot be fully disabled | The model may still reason when you select Off. |
+| Only some levels supported | Only supported selections are shown or accepted; an incompatible earlier selection falls back to a supported level or Auto. |
+| Thinking mandatory | An explicit Off level is not offered. |
+
+## Capabilities and Availability
+
+The model picker filters models according to capabilities and the current scenario:
+
+- The list is filtered by enabled connections, model catalogs, and declared capabilities. Models known to have failed verification, been retired, or be unsupported by the current client may be absent from the selectable list.
+- Dedicated image generation, video generation, and text-to-speech models cannot be used for chat merely because they generate media; some generative-media entries may appear but remain disabled.
+- Vision-capable models are suited to image understanding. Scanned PDFs also require the content to be readable or convertible; a vision label does not guarantee direct reading of every PDF. A thumbnail, model selection, and the model actually receiving an image are different stages.
+- A listed model, saved connection, or available status does not establish that the model is downloaded locally, that the account has permission at this moment, that every feature works, or that the current call succeeded. Check compute availability and its evidence as needed. Availability checks and real requests may incur charges.
 
 ## Model Unavailable Warning
 
-If a previously selected model is unavailable for the following reasons, an orange warning bar appears at the top of the dropdown panel:
+If a previously selected model is unavailable for the following reasons, the interface may show an orange warning:
 
 - **Provider Disabled** — The model's Provider is turned off in settings
 - **Provider Removed** — The Provider has been deleted from the configuration
 - **Model Removed** — The model has been removed from the Provider's available list
 
-When a warning appears, it is recommended to reselect an available model or click "Use Default" to restore default settings.
+Expired login, exhausted quota, certificate errors, or missing capabilities can also block use. Check the corresponding source, then follow the prompts to sign in again, refresh the catalog, check availability, or choose a suitable model. You can also explicitly switch to **Automatic selection**.
+
+If the model availability notice explicitly says that this request was not sent, this particular request was rejected at local admission before being sent to the model service. This does not establish that earlier requests were unsent, unreceived, or uncharged. Upstream errors and missing responses require their own execution evidence. After fixing a quota or certificate problem, check that model's availability in the compute center or choose another model.
 
 ## API Key Not Configured
 
-If a Provider has not configured an API Key, an orange prompt is displayed in the dropdown panel. Models from that Provider are still listed, but may not function properly. Go to "Settings > Compute Services" to configure the corresponding API Key.
+If a connection that requires an API key lacks valid credentials, open **Settings > Compute Services** and configure and check it according to that source's requirements. Connections may use API keys, account sign-in, or a local service without a key; not every source needs a manually entered key.
+
+After signing in and successfully synchronizing your account, DesireCore Cloud compute appears in the resource panel without manually entering its API key. Actual usage follows the account, model, and service pricing rules. Displayed prices and relative consumption ratios are references; use the corresponding usage and billing records for actual cost.
+
+For a model running in Ollama on this machine, confirm that Ollama is running locally, the model is downloaded, and the endpoint is reachable. Ollama and custom connections can also point to remote hosts; the provider name alone does not establish local inference. If material strictly must stay on-device, prefer a verified fixed local model and endpoint, check the scope of automatic selection sources, and separately confirm that online tools and other compute calls will not send the material to external services.
 
 ## Configuring Default Model
 
@@ -81,22 +81,24 @@ To modify the globally default model:
 
 1. Open "Settings" (gear icon in lower left)
 2. Go to "Compute Services" or through the "Compute" entry in the resource manager
-3. Set the default model for each service type in "AI Services > Default Mapping"
+3. Set the default model for each service type in "AI Services > Default Mapping". This is the global fallback; it does not override an agent's explicit fixed model or automatic selection policy.
 
 :::info Local First
-DesireCore stores model configuration and API keys locally; key values reside in `~/.desirecore/config/secrets.json`. When you run a request through that provider, its key is sent to the provider as authentication. Protect the OS account, disk, and backups; see [Compute Service Configuration](../10-settings/04-compute-service.md#api-key-security) for the complete boundary.
+Manually entered API keys are managed by the running instance, using configuration and credential storage beneath its actual data root. Different editions and connected instances do not necessarily use the same fixed path. When the connection is used, the relevant credentials authenticate the service. Do not paste keys into chat or public screenshots. Protect the instance account, disk, and backups; see [Compute Service Configuration](../10-settings/04-compute-service.md#api-key-security) for the complete boundary.
 :::
 
 ## Model Selection Recommendations for Common Scenarios
 
 | Scenario | Recommended Choice | Reason |
 |------|---------|------|
-| Daily Chat | Mid-scale models | Fast response, low cost |
-| Complex Reasoning / Long Text Analysis | Flagship models (e.g., Claude Opus, GPT-4o) | Strong reasoning ability |
-| Code Assistance | Code-optimized models (e.g., Claude Sonnet, DeepSeek Coder) | Outstanding programming ability |
-| Quick Q&A | Lightweight models (e.g., Haiku, GPT-4o-mini) | Fast, suitable for simple tasks |
+| Daily Chat | Chat model with suitable response time and pricing | Meet daily needs first; compare actual usage and speed |
+| Complex Reasoning / Long Text Analysis | Model with suitable reasoning support and context window | Verify important conclusions and source details |
+| Code Assistance | Model suited to code tasks that supports tool calls | Check actual tool execution and generated results |
+| Quick Q&A | Lightweight or lower-overhead model | Adjust for more complex tasks |
+| Image Understanding | Vision-capable model | Confirm actual image submission, not just a thumbnail |
 
 ## Next Steps
 
 - Learn about [Chat History](./05-chat-history.md) functionality
 - Check [Managing Conversations](./06-managing-conversations.md) to understand conversation organization
+- See [Compute Service Configuration](../10-settings/04-compute-service.md) for cloud compute, API keys, and model validation
