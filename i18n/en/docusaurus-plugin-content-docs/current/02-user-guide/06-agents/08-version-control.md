@@ -6,116 +6,99 @@ keywords: [Version Control, Git, Version History, Rollback, Publish, Share]
 
 # Version Control
 
-Each Agent in DesireCore is a Git repository. Every modification you make to the Agent - whether adjusting persona, teaching it new knowledge, or installing skills - is recorded as a Git commit. This means you can track complete modification history and return to any state at any time.
+DesireCore can use Git to manage an Agent package’s configuration, skills, and other files. You can review committed changes, compare versions, and record new versions when needed. A saved file, a local Git commit, remote synchronization, and a released version are separate states. Not every modification has Git history, and not all content can be recovered through Git.
 
 ## Git Version Management for Agents
 
 ### What Gets Recorded
 
-The following operations automatically generate commits:
+When the Agent package has a Git repository, supported writes attempt to create commits. These are examples of changes and illustrative commit messages; check the actual records:
 
 | Operation | Commit Message Example |
 |---|---|
 | Modify Persona | "Update persona.md: Adjust response style to concise mode" |
 | Add Principles | "Update principles.md: Add sensitive operation confirmation rule" |
-| Write memory after conversation teaching | "Add memory: User project uses React 18" |
+| Write general memory in the Agent package | "Add business knowledge: Project terminology" |
 | Install/Remove skills | "Install skill: contract-review v1.2.0" |
-| Upload resource files | "Add resource: Company Contract Template.docx" |
+| Write and commit an Agent package resource | "Add resource: Company Contract Template.docx" |
 
 ### What Doesn't Get Recorded
 
-- Conversation content itself (conversation is temporary "working memory")
-- Runtime artifacts (`runs/` directory)
-- Cache data (`cache/` directory)
+- The current user’s private preferences, relationship memory, and user-scoped workspace are not part of Agent package Git history
+- Conversation records and runtime artifacts (such as the `runs/` directory) have their own storage and lifecycles, not Agent package Git versioning
+- Cache data (`cache/` directory), ignored files, and uncommitted content are not recorded versions
+
+Personal information written directly into Agent-package files can be committed and shared. Do not assume the system automatically identifies and excludes it based on its content.
 
 ## Viewing Modification History
 
-1. Enter the Agent details page
-2. Click the "Versions" tab
-3. View the commit list arranged in reverse chronological order
+There are two different entry points:
 
-Each commit record displays:
+1. Open **Publish / API** at the top of the Agent conversation. When a remote repository is connected, the panel shows recent commit summaries, times, local and remote release versions, and sync status. It loads only the latest five commits, not the complete Git log.
+2. Open **Resources** → **Agents**, select the target Agent, and choose a Markdown file. If a remote repository is configured and the file is not a virtual preference or private-memory path, **Version History** displays this file’s commit times, summaries, and version differences. This is not a history panel for the entire Agent.
 
-- **Commit Message**: Describes what this modification did
-- **Time**: When the modification occurred
-- **Changed Files**: Which files were modified
-- **Diff Preview**: Click to expand and view specific changes
+If you need the full repository history, review pushed records in the code repository you are authorized to access, or check the local Git repository on the service instance actually running the Agent. These may not be synchronized.
 
 ## Rolling Back to Historical Versions
 
-If the Agent's behavior has issues, you can roll back to a previous stable version.
+First identify which file, skill, or memory is involved. Restoring an older file, resetting the whole Git working tree, and undoing private user data are separate operations.
 
 ### Rollback Steps
 
-1. Find the target version in version history
-2. Click "Preview" to view the Agent state at that version
-3. After confirmation, click "Revert to this version"
-4. The system creates a new commit to record the rollback operation
+1. Compare versions in the target file’s history panel and identify what actually needs restoring. The Agent resource details history panel supports viewing and comparing, not one-click rollback of the entire Agent.
+2. An eligible document in SuperDoc may offer version restoration. Selecting a historical version first loads its content into the editor. Check the document and current content, then explicitly save to write the file. Loading a version does not mean the file is restored.
+3. After saving, check the file and local commit records. If synchronization is needed, check the remote state separately.
+4. If you need to reset the entire Agent to a confirmed upstream version, back up uncommitted content first and review the available reset action and confirmation. Do not treat it as an arbitrary historical-commit rollback.
 
 ### Common Rollback Scenarios
 
 | Scenario | Description |
 |---|---|
-| **Persona Drift** | Found Agent behavior deviated from expectations, return to last stable persona configuration |
-| **Incorrect Teaching** | Accidentally taught wrong knowledge, undo that memory write |
-| **Skill Conflict** | Newly installed skill caused issues, roll back to pre-installation state |
-| **Failed Experiment** | Tried new principle configuration with poor results, restore original state |
+| **Persona Drift** | Compare and restore the affected persona configuration; save and check with new input |
+| **Incorrect Teaching** | Identify whether the change is in package memory or private user memory, then use the appropriate edit or undo action |
+| **Skill Conflict** | Check skill status, version, and dependencies in skill management; one file’s history does not prove the entire skill was restored |
+| **Failed Experiment** | Compare principles and restore the necessary content without blindly resetting the entire Agent |
 
-:::tip Rollback is Safe
-The rollback operation itself is also a commit; no historical records are lost. You can always return to the state before the rollback.
+:::tip Check the scope before restoring
+Resetting to upstream can discard local-only commits, changes to tracked files, and newly staged content. The system attempts to create a backup reference for the previous HEAD, but this does not back up all uncommitted files. Purely untracked files are not all erased by this operation either. Arbitrary history and private data are not guaranteed recoverable. Verify the target, backup, and actual result before continuing.
 :::
 
 ## Publishing and Sharing Agents
 
 When your Agent is well-tuned, you can share it with others.
 
-### Publishing to Marketplace
+### Publishing to a code repository {#publishing-to-marketplace}
 
-1. Click "Publish" on the Agent details page
-2. Fill in publication information:
-   - Version number
-   - Changelog
-   - Category and tags
-   - Repository visibility
-3. Submit for review
-4. After approval, listed on the marketplace
+1. Open **Publish / API** at the top of the conversation. When connecting code hosting for the first time, choose an authorized connection, repository name, and visibility; confirm creating or connecting the repository and pushing. A private repository is a safer starting choice.
+2. With a remote configured, check local/remote release versions and sync state. Open the release wizard if local changes and release eligibility allow it.
+3. Check the proposed next version (normally 0.1.0 for the first release, then a patch increment from the last tag) and the commits to release. Fill in the changelog and confirm.
+4. The system attempts to record the version, changelog, and Git tag, then push the branch and tag. If it reports local-only completion or push failure, check whether the remote branch and tag actually exist rather than releasing again blindly.
 
-The publishing panel shows the local version, remote version, and commits since the last publication. The core Agent `desirecore` cannot be published from the client, so its publishing controls are disabled.
+This is a code repository release, not proof that marketplace review was submitted or a listing is live. System-managed built-in Agents are versioned by their upstream repositories and have client release restrictions.
 
 ### Publication Content
 
-Publication **only includes Agent core domain** content:
+A code repository release pushes commits and tags from the Agent package Git repository; it is not a new archive built from a fixed file list. It may include configuration, persona, principles, standing instructions, general memory, skills, tools, and resources. User-scoped data, runtime logs, and caches are normally stored outside that repository and do not migrate just because the Agent repository is pushed.
 
-- `agent.json` - Entry configuration
-- `persona.md` - Persona
-- `principles.md` - Principles
-- `memory/` - General memories
-- `skills/` - Skill packs
-- `tools/` - Tool registration
-
-**Does not include** content:
-
-- User data (`users/`)
-- Runtime logs
-- Cache data
-
-Review the selected export or publication scope before sharing, especially if you have added personal information to the Agent configuration or general memories.
+If personal information, confidential material, or credentials were committed to package files, deleting a current file does not prove the historical commits are cleared. Before sharing, check the actual repository, branch, history, and visibility. A local ZIP export and a code repository release have different scopes.
 
 ### Local Export
 
 If you just want to backup or migrate, you can export the Agent as a zip file:
 
-1. Click "Export" on the Agent details page
-2. Select export scope
-3. Download the zip file
+1. Select **Export Agent** from the **More** menu in the Agent conversation.
+2. Review the scanned categories and select what needs migrating. An export can include user-scoped private memory, preferences, conversation records, and workspace files; external working directories require separate selection. Do not assume selecting package-related categories has automatically removed all private data.
+3. Verify the ZIP was actually saved and check any notices about unreadable or skipped files before sharing or migrating it.
 
-During export, you can select content by category, such as Agents, skills, memory, and workspaces. The exported file can be imported and used on another device, and public Agent repositories can also be imported by public URL.
+A ZIP export normally excludes the `.git/` repository history; it is not a full Git-history backup. After importing on another device, check categories, versions, and authorization. Importing a public repository by URL is a different path from importing a ZIP.
 
 ## Synchronization and Conflicts
 
 Agents installed from the marketplace or a remote repository can check for updates. Marketplace-installed Agents whose content comes from a publisher repository target the currently approved catalog revision. If **Updates are paused**, address the source or client version issue shown before retrying.
 
-When an update is available, DesireCore compares the local Git state. An unchanged local copy can update directly; non-conflicting edits can merge with a recorded commit. Changes to the same file require conflict resolution. Review the conflicting files, compare the local and remote versions, and choose to keep local, use remote, edit manually, or keep both. Completing resolution records the merge. See [Clone and Sync](./09-clone-and-sync.md) for the workflow.
+When an update is available, DesireCore checks the local Git state. An unchanged copy can update directly when conditions allow. With uncommitted changes or a diverged history, review the risk and confirm whether to save local changes and merge. A pull or push can still fail. Editing the same file does not always create a Git conflict.
+
+For actual conflicts, compare local and remote versions and choose supported actions: keep local, use remote, or edit manually. **Keep Both** is available for some Markdown or text files; it combines both sides into a custom merge draft, not a second file. Confirm the content before applying it. Review deletion or binary-file limitations, and verify that the whole merge and any subsequent synchronization actually finish. One resolved or staged file does not prove the merge is complete. If an operation fails, retain the existing state and follow the prompt to continue or abort. See [Clone and Sync](./09-clone-and-sync.md) for the workflow.
 
 ## Next Steps
 
