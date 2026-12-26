@@ -1,12 +1,14 @@
 ---
 title: Built-in Tools Overview
-description: Complete list of DesireCore built-in tools, including purpose, usage scenarios, and risk levels.
+description: Reference for common DesireCore built-in tools, purposes, usage scenarios, and risk levels.
 keywords: [built-in tools, tool list, file operations, search, command execution, web fetch]
 ---
 
 # Built-in Tools Overview
 
-Built-in tools ship with DesireCore and require no extra installation. Agents see only tools that are actually available in the current platform, permission policy, runtime environment, and task context.
+Built-in tools ship with DesireCore without installing each tool separately, but some capabilities still require relevant skills, services, platform support, and authorization. Agents see only the tools available in the current platform, permission policy, runtime environment, and task context.
+
+This reference describes common tools in released v10.0.228. The table’s risk and confirmation fields describe tool or action rules, not a guarantee that every call shows a confirmation dialog. Actual approval depends on the permissions, approval mode, and operation. Some tool families are declared as a single model-facing tool with an action parameter; registered member names remain relevant for permissions and audit. Use current declarations instead of copying old names.
 
 ## File Operations
 
@@ -84,7 +86,7 @@ Lists files and subdirectories, with optional recursion.
 
 ### ToolSearch - Search Available Tools
 
-Searches deferred tools and external capabilities that may be loaded on demand.
+This heading retains the old documentation link. The current discovery interface is ToolCatalog and named loading uses LoadTools.
 
 | Attribute | Value |
 |-----------|-------|
@@ -92,7 +94,7 @@ Searches deferred tools and external capabilities that may be loaded on demand.
 | Requires Confirmation | No |
 | Typical Use Cases | Find GitHub, browser debugging, or documentation lookup tools |
 
-`ToolSearch` inspects authorized tool documentation without changing current declarations. An undeclared tool must be loaded with `DiscoverTools` before it can be called from the next model request using the actual declaration.
+`ToolCatalog(query="…", load=false)` only inspects tools and documentation authorized in this session. Omitting load can automatically load a unique exact MCP tool match. Use `LoadTools(names=["ExactToolName"])` for named loading and call only when tools appear in current declarations. Old DiscoverTools search parameters are retired. Finding, loading, and executing a tool are separate, and loading does not expand permissions.
 
 ## Command Execution
 
@@ -140,8 +142,8 @@ Waits from 0.1 to 300 seconds, then continues the same task chain. It does not o
 | Requires Confirmation | No |
 | Typical Use Cases | Wait for builds, poll deployment status, rate-limit requests |
 
-:::tip Sleep vs. CreateSchedule
-Use `Sleep` for a short wait before continuing the current task. Use `CreateSchedule` for independent background reminders, reports, and recurring tasks.
+:::tip Sleep vs. ManageSchedule
+Use `Sleep` for a short wait before continuing the current task. Use `ManageSchedule(action="create")` to register background reminders, reports, and recurring tasks. Execution depends on the schedule type; successful registration does not mean it has run.
 :::
 
 ## Network
@@ -190,7 +192,7 @@ Delegates work to another agent, a team, or a preset such as Explore. Supports s
 
 ### SendMessage - Agent-to-Agent Message
 
-Sends a message to another agent with context, intent, and waiting behavior.
+Sends a message to another agent with context, intent, and delivery mode: request asynchronously, wait for a response, or deliver without waking. Delivery does not prove the other agent has read or completed the work. Use Delegate for a complete task.
 
 | Attribute | Value |
 |-----------|-------|
@@ -200,7 +202,7 @@ Sends a message to another agent with context, intent, and waiting behavior.
 
 ### SendUserMessage - Send Message to User
 
-Sends a Markdown message to you, optionally with file attachments and proactive status.
+The current model-facing declaration is SendAudienceMessage. It delivers messages and attachments to the actual audience of the run: an ordinary user chat or handoff delivers to the user; parent-governed delegation, worker, and subtask outputs go to the delegator for review instead. Check the receipt for actual audience and attachment warnings. Delivery does not prove the recipient read it.
 
 | Attribute | Value |
 |-----------|-------|
@@ -306,7 +308,7 @@ Loads and executes an installed skill pack. Skills may declare tools, trigger be
 
 ### CreateSchedule - Create Scheduled Task
 
-Creates a background scheduled task using a specific time, delay, interval, or cron rule.
+The current creation interface is ManageSchedule(action="create"); this heading retains the old documentation link. It supports specific times, delays, intervals, and cron rules. A verbal promise alone does not register a schedule: check the creation receipt and actual status.
 
 | Attribute | Value |
 |-----------|-------|
@@ -316,15 +318,15 @@ Creates a background scheduled task using a specific time, delay, interval, or c
 
 ## Task Board Tools
 
-`TaskBoardCreate` creates a board from an authorized team conversation. `TaskCreate` registers a task; it does not automatically start execution or make the current conversation its executor. `TaskList` and `TaskGet` show tasks and actions currently allowed by the server. `TaskUpdate` and `TaskResponsibility` manage task content, state, assignment, ownership, and review under permission checks.
+`TaskBoardCreate` creates a board from an authorized team conversation. `TaskCreate` registers a task; it does not automatically start execution or make the current conversation its executor. The model-facing TaskRead family exposes query members such as TaskList and TaskGet via board_detail and get; use query for filtered pagination or boards to discover boards. `TaskUpdate` and `TaskResponsibility` manage task content, state, assignment, ownership, and review under permission checks.
 
-To delegate a board task, assign an executor and ask the agent to start execution linked to that task. Registration alone does not authorize state changes. See [Long-running tasks](../04-delegation/07-long-running-tasks.md).
+Registration alone does not start execution or authorize state changes. Check the actual notification, claim and execution records instead of inferring work from the assignment. See [Long-running tasks](../04-delegation/07-long-running-tasks.md).
 
 ## MCP Resources
 
 ### McpListResources / McpReadResource
 
-Lists or reads resources exposed by MCP servers.
+Lists or reads resources exposed by MCP servers. The model-facing McpResources family uses list_resources/read_resource for the registered members; reading a resource is not calling an external MCP tool.
 
 | Attribute | Value |
 |-----------|-------|
@@ -333,7 +335,7 @@ Lists or reads resources exposed by MCP servers.
 
 ### McpListPrompts / McpGetPrompt
 
-Lists or expands prompt templates provided by MCP servers.
+Lists or expands prompt templates provided by MCP servers through `McpResources(action="list_prompts")` or `McpResources(action="get_prompt")`. Expanded text does not demonstrate actual execution of the actions it describes.
 
 | Attribute | Value |
 |-----------|-------|
@@ -344,12 +346,19 @@ Lists or expands prompt templates provided by MCP servers.
 
 ### WorkflowCreate / WorkflowValidate / WorkflowTest / WorkflowRun / WorkflowView
 
-Creates, validates, tests, runs, and opens workflow DSL files. Workflows can orchestrate triggers, code, LLM nodes, agents, and human gates.
+The model-facing WorkflowDefinition family exposes create, validate, simulate and request_view. Workflows can orchestrate triggers, code, LLM nodes, agents, and human gates.
+
+- create validates and saves an immutable revision without overwriting an existing definition. The exact_ref identifies the fixed version for WorkflowRun.
+- validate checks YAML, schema, graph, and references without running the workflow.
+- simulate uses mock values in topological order to check node data references; it does not call an LLM or execute node code. Simulation success is not real execution success. The old test action is retired.
+- request_view requests read-only presentation of the existing DSL canvas; a successful tool result does not prove the client has opened it. The old view action is retired.
+
+WorkflowRun starts a new run every time, even with the same exact_ref. It returns node status and output for that run. A wait timeout stops waiting and returns runId; it does not cancel the workflow. Query real status by runId instead of starting a duplicate.
 
 | Attribute | Value |
 |-----------|-------|
 | Risk Level | Low to Medium |
-| Requires Confirmation | No by default |
+| Requires Confirmation | Create and Run require approval; validation, simulation and read-only view are read-only actions |
 | Typical Use Cases | Build reusable automations, validate workflows, run structured processes |
 
 ## Terminal Control
@@ -440,12 +449,12 @@ Calls the local Mail Service REST API for account listing, email send/receive/se
 
 ### ManageSchedule - Manage Scheduled Tasks
 
-Creates and manages scheduled tasks with delay, timer, interval, and cron triggers. See [Schedule](../08-automation/03-scheduled-tasks.md).
+Creates and manages the current agent’s own schedules. A query schedule starts an independent Agent Run to execute its prompt when due, and its results are handled according to the configured reporting policy; a script schedule runs a frozen Node/Python package without an LLM. Scripts run with host permissions, not in an operating-system sandbox; registration reviews code and scope. Check get or latest_result for actual status and the latest submitted script receipt; absence of a receipt does not prove execution. Updating does not implicitly pause, resume, or enlarge the original authorization ceiling. See [Schedule](../08-automation/03-scheduled-tasks.md).
 
 | Attribute | Value |
 |-----------|-------|
 | Risk Level | Medium |
-| Requires Confirmation | Yes |
+| Requires Confirmation | Read-only inspection; create, update, delete, pause, resume and run-once use action approval |
 
 ### RefreshAgentFS - Refresh Agent State
 
