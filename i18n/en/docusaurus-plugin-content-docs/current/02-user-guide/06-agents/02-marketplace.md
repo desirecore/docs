@@ -70,13 +70,13 @@ Technical documentation calls the marketplace catalog a metadata registry and a 
 1. Search or browse items, open the Agent or team details, and review its purpose, source, and version.
 2. Select **Install** and confirm the requested options.
 3. Wait for download and configuration to complete, then review dependency results.
-4. Switch to the new Agent on the conversation page. If dependencies are incomplete, use the next section to install the required Skills first.
+4. Switch to the new Agent on the conversation page. If dependencies are incomplete, use the next section to install the required Skills first. Test actual tools, connections and output with a nonsensitive example. Download, installation, environment readiness, and actual execution are separate states.
 
 ### Where can I find what I installed?
 
 | Task | Where to look |
 |---|---|
-| Find an agent’s configuration | AgentFS stores the configuration in local files. |
+| Find an agent’s configuration | AgentFS stores configuration files in the currently connected instance. |
 | Manage skills | Choose a global or agent-specific installation, then open [Skills Management](./07-skills-management.md). |
 | Install an app | Choose a device and follow the core agent’s progress. Check the result by source and device in the [App and Service Catalog](../09-capabilities/09-app-service-catalog.md). |
 | Configure apps or plugins | Open **Apps** and select the corresponding tab. |
@@ -84,7 +84,7 @@ Technical documentation calls the marketplace catalog a metadata registry and a 
 
 ### High-Risk Skill Confirmation
 
-If the Agent contains high-risk skills (such as file writing, command execution), a security confirmation dialog will pop up during installation, informing you of the sensitive operations involved. You need to explicitly confirm before continuing installation.
+A risk level in Marketplace details explains usage boundaries; it is not a fixed approval rule or a guarantee that all high-risk items show the same installation confirmation dialog. Even an item marked low risk may write files, access the network or handle data. Before installing, review its full instructions, source, dependencies and potential data flows. Verify installation, authorization, and actual execution separately; operations during execution still follow the current authorization and approval policies.
 
 ### Dependency Check
 
@@ -119,15 +119,15 @@ The acquisition panel shows download, checkout, verification, extraction, and in
 
 ## Importing Agents
 
-Besides installing from the marketplace, you can import Agents from local files or public locations:
+Instead of Marketplace installation, choose **Import Agent** or **Import from URL** from the **+** menu in the conversation list:
 
 | Method | Description |
 |--------|-------------|
-| Folder import | Select a local AgentFS folder |
-| ZIP import | Select a packaged Agent archive |
-| Public URL import | Enter a public repository or reachable Agent address |
+| Folder import | For a new import, a desktop client with access to host paths can select an AgentFS folder |
+| ZIP import | Select an Agent archive and review the preview and available import contents |
+| URL import | Enter a reachable Git repository address; select a connection and name when needed |
 
-During import, DesireCore checks `agent.json`, repository structure, and agent ID. If a local Agent already uses the same UUID or path, the interface prompts you to overwrite, skip, or keep the existing content.
+DesireCore checks `agent.json` and the import structure. For a name conflict on ZIP or folder import, use the available rename, overwrite or cancel options rather than assuming automatic overwrite. Overwrite may replace Agent content; importing an update over an Agent associated with existing conversations may also clear its conversation history after attempting a backup; check the actual backup/clear result. Review the actual effects and back up before confirming. URL import attempts a Fork or Clone depending on the repository and connection; an arbitrary web page is not an Agent repository.
 
 Installed apps and plugins share the **Apps** entry and use peer tabs for opening applications or configuring platform contributions. Service connections and runtime diagnostics remain in Resources. See [Apps, Plugins, and Services](../capabilities/app-service-catalog).
 
@@ -135,11 +135,13 @@ Installed apps and plugins share the **Apps** entry and use peer tabs for openin
 
 ### Updating
 
-The system automatically detects available updates for installed Agents:
+Marketplace cards hint at available updates. For centralized checking, open **Marketplace → Installed → Check for updates**:
 
-- Automatic check at startup
-- An icon badge on the marketplace card indicates an available update, with an **Update** action
-- Click the "Update" button to view the changelog before confirming the update
+1. Review the Updates available, Needs review and Installed groups, and filter by type or keyword. If the connected service version does not support the full list, upgrade the service before checking all installed items; an incomplete list does not mean there are no updates.
+2. For one item, select **Update** or **View / Resolve**. Follow the item’s guidance for local edits, source, missing installation records or client version requirements; not every update prompts for confirmation.
+3. In the Updates available group of a complete list, choose **Update all**. Skills and digital employees eligible for direct updates are queued; teams and MCP services are reviewed first. Check team changes and any required data directories in the confirmation screen. Services whose required folder is not selected are skipped for this batch.
+4. The queue processes items one at a time. One failure does not stop the remaining items. **Stop** prevents not-yet-started items from starting; it does not undo work underway or completed, and services already dispatched to the core agent can continue updating in its conversation.
+5. Review the summary: updated, dispatched to the core agent, needs attention, failed and not started are distinct outcomes. A dispatched service is not a completed update; check approval and execution results in its conversation, then select **Check for updates** to verify installed state. A team update with incomplete member updates or an Agent update with incomplete dependencies also needs follow-up.
 
 :::info When You Have Local Edits
 Updates check local changes. Review any differences or conflicts shown before choosing to keep local content, use the remote version, or merge manually. For important configurations, first review history or export a backup using [Version Control](./08-version-control.md).
@@ -155,10 +157,10 @@ If the catalog is unavailable, acquisition is blocked, or version validation fai
 
 ### Uninstalling
 
-1. Find the installed Agent in the marketplace and open **More actions**
-2. Select "Uninstall"
-3. Choose whether to keep configuration files
-4. Confirm to complete uninstallation
+1. Find the installed Agent under the correct Marketplace source, open **More actions**, and select **Uninstall**.
+2. Review the actual uninstall mode in the confirmation dialog. The released v10.0.228 service supports archive-based uninstall: the Agent and current user’s data move into the connected instance’s archive, retaining local commits, uncommitted changes, `.env`, and conversation history. Worktrees and branches are retained and unbound. This is not a checkbox to keep configuration files at your discretion.
+3. If associated apps are listed, review whether to uninstall them too. Restoring the Agent will not undo associated app uninstallation. After confirmation, wait for the archive receipt; if the receipt is incomplete, inspect the archive rather than assume success. Active runs or changed installation ownership can prevent uninstall; system-managed Agents cannot be uninstalled from the marketplace.
+4. Open **Settings → Data & Privacy → Archive** to view, restore or permanently delete the record. Archived content still occupies disk space and is excluded from subsequent ordinary backups. After restoration, review team memberships, schedules, authorization and worktrees. On a connected service without archive-based marketplace uninstall, the dialog instead warns that the directory will be deleted and cannot be restored; local changes or credential-bearing files may require additional confirmation. Back up before deciding.
 
 ## Next Steps
 
