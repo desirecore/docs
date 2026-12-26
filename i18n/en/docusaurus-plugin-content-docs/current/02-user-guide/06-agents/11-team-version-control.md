@@ -6,98 +6,102 @@ keywords: [team version, FAQ, troubleshooting, conflicts, member version, permis
 
 # Team Version Management FAQ
 
-This page collects common questions about team version management. For the full operation guide, see [Team Version Management](./10-team-version-management.md).
+This page describes released v10.0.228. For the full operation guide, see [Team Version Management](./10-team-version-management.md).
 
 ## Connection & Push
 
 ### Push fails with "rejected - non-fast-forward"
 
-The remote has commits your local copy does not. Pull first, then push:
+Usually the remote branch has commits missing locally, or the branches have diverged. Do not immediately force-push:
 
-1. Click **Pull**
-2. Wait for the merge to complete (most cases merge automatically)
-3. Click **Push** again
+1. Confirm the connection, remote branch and current local branch, and protect local changes you need to keep.
+2. Click **Pull** and check the actual merge result. Conflict handling that favors the remote may overwrite conflicting local changes; also check member alignment and approval states.
+3. Push again only after checking the final content, roster and backup. If conflicts remain or the outcome is unknown, resolve that first rather than repeatedly retrying.
 
 ### Connecting a remote shows "authentication failed"
 
-- Check whether your OAuth session has expired: go to **Settings → Connected Accounts** and re-authorize GitHub/Gitee
-- If you use a PAT (personal access token), confirm it has not expired and has `repo` scope
-- For private repositories, make sure the token has read/write access to that specific repository
+- In **Connect Team Remote**, check the actual account connection, HTTPS URL and connection status. Private repositories generally cannot use anonymous access.
+- Check whether authentication for the corresponding code repository account has expired, and reauthorize using a method supported by that account.
+- Confirm the account has the necessary read/write permissions for the target repository and branch. Permissions vary by platform; a single token scope name is not sufficient evidence. Do not paste tokens into team chats, shared files, or screenshots.
 
 ### Push succeeds but the remote shows no changes
 
-- Verify the target branch is correct (default is `main`; some repositories use `master`)
-- Refresh the remote web page — there may be a cache delay
+- Check the configured effective remote, current branch and push result, then verify the actual commit on the corresponding remote branch rather than merely refreshing the default branch page.
+- Uncommitted worktree content is not uploaded; a successful branch push does not mean a version tag has been published.
+- If a team release reports local-only success or an unknown remote outcome, retain its tag and commit, check the remote branch and tag, and resolve the same version rather than immediately creating a new one.
 
 ## Members & Versions
 
 ### Installing a team shows "cannot install: missing remote address"
 
-The member agent is local-only (not pushed to any Git repository). You need to:
+The member declaration may specify a local source, or the member's Git source may be missing a URL. First open the team's settings and check individual member installation results and specific errors:
 
-- Ask the team publisher to push the member to the marketplace or a Git remote
-- Or create a local agent with the same configuration as a substitute
+- For remote installation, ask the team maintainer to provide an authorized accessible source and corresponding version, and update the member declaration and lock record.
+- You can also explicitly replace it with an appropriate local member in a team you are authorized to manage, checking the roster and source; merely creating an Agent with the same name does not automatically fix the missing member.
+- If the installation outcome is unknown, use **Check installation status** first. An installed team does not mean its supervisor and all members are ready.
 
 ### Team member version shows "diverged"
 
-You have locally modified that member agent's configuration (persona, skills, etc.), creating a difference from the team's locked version.
+An observed member version differs from the team's lock record. This alone does not establish that local manual edits caused the difference.
 
-- **No impact on usage**: the local version works as usual
-- **Not overwritten**: upgrading the team will not forcefully overwrite your changes
-- **To sync**: manually push your changes from the member agent's version control, then upgrade the team
+- **Check actual status**: inspect the member's current commit, locked version, source, integrity and approval state. Already present does not mean ready to run.
+- **Retain the local version**: team installation or upgrade does not use the lock to forcibly roll back or upgrade existing members. Check source adoption and source conflicts separately.
+- **To sync**: address Agent Sync and local changes in the member's own version management first, then check **Resolve Members** results and actual lock records in the team. Do not push unknown changes directly.
 
 ### After changing the team leader, is the old leader's config still there?
 
-Yes. Changing the leader only updates the organizational relationship; it does not affect any member's configuration, memory, or skills. The leader change is recorded in version history.
+A normal supervisor change does not delete the old supervisor's Agent repository. It normally moves that Agent into the regular members and removes the new supervisor from the regular member list. If the original supervisor is unavailable during archive restoration or the original ID no longer denotes that supervisor, the old membership may not be retained. A commit is attempted; check the roster, shared work directory and approvals afterward.
 
 ## Conflict Resolution
 
 ### Pulling shows a conflict file list
 
-This usually happens when two people modified the same team-shared resource (e.g., a shared skill or rule file).
+Pull attempts a normal merge first. Under eligible conditions a recovery merge may favor the remote, and the system attempts to create a backup tag. The table gives actions based on the actual outcome, not four fixed buttons in the Team Version History panel.
 
-| Strategy | When to use |
+| Actual situation | What to do |
 |----------|-------------|
-| **Keep Local** | Your changes are newer or more complete |
-| **Use Remote** | The other person's changes are what you want |
-| **Manual Edit** | You need to merge changes from both sides |
-| **Keep Both** | When unsure, keep both and clean up later |
+| **Before pulling** | Protect local files, commits and staged changes you need to keep |
+| **Conflict resolved automatically** | Check overwritten files and available backup tags. Conflicting local changes may already have been overwritten; do not assume lossless merging |
+| **Merge aborted or conflicts remain** | Preserve the current state and both versions, inspect the message and resolve conflicts before retrying; do not push unchecked content |
+| **Pull succeeded** | Still check the final roster, rules and member installation results, and handle any actual approval requirements |
 
 ### Two members each added a new agent — will it conflict?
 
-Usually not. The member list merge strategy is **union** — if A added carol and B added dave, the merged team has both carol and dave. A true conflict only occurs when both modify the same record (e.g., both remove the same person).
+Possibly. The roster does not have a fixed union merge strategy. If A added carol and B added dave, changes may still conflict in the same roster file; handling that favors the remote can discard one side's change. Check the final roster and available backup after pulling, add any needed members, and push only once checked.
 
 ## Publishing & Installation
 
 ### Publishing shows "member is missing a remote source"
 
-The team contains a local-only agent. Before publishing:
+First distinguish a distributability notice from an actual publication failure:
 
-1. Check each member's source (local / Git / marketplace / built-in)
-2. Push local-only members to Git or publish them to the marketplace
-3. Re-publish the team
+1. In Team Version History, check each member's declaration (local / Git / marketplace / built-in) and lock record.
+2. For members that need remote distribution but lack a source, provide a valid source, recipients' access and corresponding version, then check resolution results again.
+3. Distributability does not guarantee every member can be installed. If a local version was created but remote publishing failed, check the existing tag and commit first instead of immediately creating a new one.
 
 ### After installing from a link, is there still a connection to the original author?
 
-No. The system automatically disconnects from the original remote during installation. You get a completely independent copy (similar to a Git fork); subsequent changes do not affect the original author.
+Successful direct installation from a repository removes the team repository's original origin binding. To sync later, configure an authorized remote yourself. The team repository is independent, but existing local members may still be referenced; source records are not continuous sync. Check the receipt, member status, and rules and roster approvals before use.
 
 ### Can I publish an installed team to the marketplace?
 
-Yes. As long as all members have remote sources, you can publish just like the original creator. Using a different team name is recommended to avoid confusion.
+You can maintain an independent team repository within your authorization, but Git publication is not marketplace listing. Before publishing, check the original content's license, member sources and access rights, and exclude data you are not permitted to share. Marketplace inclusion, availability and the specific version depend on actual catalog status. Remote sources or a new team name do not automatically confer redistribution rights or mean the team is listed.
 
 ## Dissolve & Recovery
 
 ### Will dissolving a team lose data?
 
-No. Dissolving is **archiving**, not deleting:
+Normal disband moves the team directory into a local archive rather than permanently deleting it. Note:
 
-- The team directory is moved to an archive area and fully preserved on disk
-- Version history, shared resources, and the member list are all retained
-- Member agents themselves are unaffected — they simply no longer belong to that team
+- Recording the Git commit, archive tag and archive manifest may fail; check actual archive receipts and warnings after disband.
+- The default team workspace is archived with the team directory, but members' own repositories and a bound external work directory are not copies in that team archive.
+- Archives are kept on the current instance and excluded from subsequent ordinary backups; Undo cannot be relied on to recover permanently deleted archives.
 
 ### How do I restore a dissolved team?
 
-Move the team directory from the archive area back to the active directory. The system will re-recognize the version history and member relationships.
+Choose **Undo** in the successful disband notification, or go to **Settings → Data & Privacy → Archive**, select the team archive, inspect its details and restore it. If the original ID is occupied, provide a new name as indicated; if the original supervisor is unavailable, specify an available replacement.
+
+After restoration, check the actual team ID, missing members, supervisor, child-team relationships, shared work directory, approvals and warnings. Do not treat unrecovered data as restored, or overwrite existing data by manually moving the team directory.
 
 ## Related Pages
 
