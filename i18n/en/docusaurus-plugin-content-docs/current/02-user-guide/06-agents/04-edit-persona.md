@@ -10,7 +10,7 @@ keywords: [Persona, Role Positioning, Personality Traits, Agent Configuration]
 `v10.0.179+` (standing instructions in `instructions.md`).
 :::
 
-Persona defines "who" the Agent is—its tone, style, professional domain, and behavior. This is not a character description, but an **executable behavioral specification**.
+Persona tells the Agent which role to take and how to reach and express conclusions. It guides the model rather than enforcing permissions. Writing "legal specialist" or "cautious" does not grant expertise or tool permissions, or guarantee that every response follows the guidance.
 
 ## What is Persona
 
@@ -20,10 +20,10 @@ Persona is saved in the `persona.md` file in the Agent directory. It tells the A
 |---|---|---|
 | **Response Strategy** | How to answer questions | "Give conclusion first, then reasons; less formalities" |
 | **Tone Style** | What tone to use | "Professional but not rigid, concise but not perfunctory" |
-| **Forbidden Zones** | What not to do | "Don't use template clichés, don't avoid giving conclusions" |
+| **Expression Habits** | Which phrases to avoid | "Don't use template clichés, don't avoid giving conclusions" |
 | **Uncertainty Handling** | What to do when unsure | "Explain uncertainty and provide verification path" |
 
-`persona.md` is part of the **Agent prompt layer**. At runtime, DesireCore also combines the current user's global prompt and prompts from every team the Agent belongs to. Open **Explorer -> Prompt Center** to edit these sources together and preview the result. See [Prompt Center and Content Ownership](./12-prompt-center.md).
+`persona.md` is part of the **Agent prompt layer**. At runtime, DesireCore also combines global prompts and applicable, approved team rules according to their actual scope. Open **Explorer -> Prompt Center** to edit these sources together and preview the result. See [Prompt Center and Content Ownership](./12-prompt-center.md).
 
 :::info Persona, Principles, and Standing Instructions
 **Persona** defines role and expression style. **Principles** defines boundaries, prohibited actions, and priorities. Optional **`instructions.md`** stores agent-specific stable responsibilities, default work strategies, and delivery standards. Keep user preferences, team conventions, and project rules in their own scopes, and detailed methods in skills. See [File Format Reference](../../05-more/06-file-formats.md).
@@ -31,7 +31,7 @@ Persona is saved in the `persona.md` file in the Agent directory. It tells the A
 
 ## Editing Name, Avatar, Description
 
-On the Agent details page, you can modify basic information:
+Open **Resources → Agents**, select the Agent and make sure it belongs to the service instance you intend to edit. In the details view, select `agent.json` from the file tree, click Edit, open Basic information, and click Save after editing. Name and description are fields in this configuration file, not the Persona text. You can also manage the image directly by clicking the avatar at the top of the details view.
 
 ### Name
 
@@ -41,8 +41,9 @@ The display name of the Agent. Choose a concise and clear name for easy identifi
 
 The visual identifier of the Agent. You can:
 
-- Use a text avatar (a Chinese character or emoji)
-- Upload a custom image
+- Set the display character and color under Basic information; when unset, the first character of the name and an automatically assigned color are used.
+- Click the avatar at the top of the details view to upload a custom image, or remove an existing image.
+- For Agents that support avatar regeneration, choose the regeneration option in the avatar menu. Generation is a separate job from saving Persona or changing a name: wait for its result and check any image-model charges under your actual setup.
 
 ### Description
 
@@ -53,11 +54,11 @@ A one-sentence introduction to the Agent's purpose. A good description helps you
 
 ## Role Positioning and Personality Traits
 
-In the Persona editor, you can configure the Agent's role and personality:
+Open Persona in Prompt Center to edit the Agent's role and personality. The conversation side panel shows a summary, not a separate trait permission or editing panel.
 
 ### Role Positioning
 
-Role positioning determines the Agent's professional direction. For example:
+Role positioning guides the Agent's professional direction. A structured Persona normally uses L0 for a one-line summary and the `### Role` subsection in L1 for the specific role. Adapt these examples to your work:
 
 - **Legal Advisor**: Focus on legal domain, rigorous wording, emphasizes risk warnings
 - **Technical Assistant**: Focus on programming and technology, good at providing code examples
@@ -65,9 +66,9 @@ Role positioning determines the Agent's professional direction. For example:
 
 ### Personality Traits
 
-Personality traits affect the Agent's interaction style. You can add multiple tags to the Agent:
+Traits guide the Agent's interaction style. List core traits in the L1 `### Personality` subsection, and write specific expression preferences in `### Communication Style`. The conversation side panel's Core Traits summarizes information from Persona and Principles (up to 8 items); it is not a complete list of rules. Examples to write:
 
-| Trait | Effect |
+| Trait | Intended behavior |
 |---|---|
 | Rigorous | Answers emphasize accuracy, will mark uncertain areas |
 | Concise | Answers are brief and to the point, no nonsense |
@@ -77,13 +78,18 @@ Personality traits affect the Agent's interaction style. You can add multiple ta
 
 ## Editing the File
 
-In Prompt Center, expand the Agent and choose **Persona** to edit the complete `persona.md` Markdown file. When it uses exact `## L0`, `## L1`, and `## L2` headings, L0 and L1 are injected by default while L2 remains available for on-demand detail. Without recognized layer headings, the complete file is injected as one persona section.
+1. Open Resources → Prompt Center, select Persona beneath the intended Agent, and edit the complete `persona.md` Markdown file.
+2. Use the exact `## L0`, `## L1`, and `## L2` layer headings. Write a one-line summary in L0, routine role and expression guidance in L1 (use third-level headings for subsections), and detailed references that are only needed in specific situations in L2. The runtime normally injects L0 and L1 and reads L2 on demand or loads relevant parts conditionally. Without recognized layer headings, the entire Persona text may be injected, taking up more context.
+3. Click Save, wait for the write confirmation, and address any subsequent format validation notices. A successful save is not the same as validation passing. New input entered while a save is in progress may remain unsaved, so check the draft before switching nodes.
+4. Open the Agent's Prompt Preview to inspect the combined global, team, Agent, and system sections. Preview is not evidence of a request sent to a model. To verify behavior, use a test message without sensitive content and look up the corresponding model request in Interface Audit as described in [Audit Trail](../11-security/03-audit-trail.md). Available request details depend on logging settings and actual execution; do not infer transmission from a preview or missing body.
 
-After saving, open the Agent's prompt preview to inspect the combined global, team, Agent, and system sections. Preview is useful for finding duplication and conflicts. A live request may add conversation, tool, and runtime context, so use the request summary in Interface Audit as the final reference when diagnosing actual execution.
+On-demand L2 reads can obtain the saved new version and the catalog updates on the next execution turn; other standing content follows its existing runtime lifecycle. Saving does not rewrite a model request in progress or previously sent messages.
 
 ## Greeting Settings
 
-The greeting is the Agent's first sentence at the start of a new conversation. A good greeting should:
+A greeting is the opening message that the system displays when it initializes a new greeting, without requiring a model to generate it. In the intended Agent's conversation side panel, click Edit greeting, enter text, check the preview, and click Save. You can also edit the greeting field in the configuration file.
+
+Restore default clears the custom value. After saving, new greetings use the actual default: the Agent's valid reference greeting when available, otherwise the system's default text. Greetings already recorded in history and existing real conversations are not replaced by the new setting. Do not clear useful history just to see a new greeting. A good greeting should:
 
 - Be short and natural, not overly formal
 - Let the user know what this Agent can do
@@ -98,9 +104,9 @@ You can also directly teach the Agent to adjust its style in conversation:
 
 > "Keep replies concise in the future, no more than three paragraphs."
 
-> "Stop using 'First... Second... Finally'套路."
+> "Stop using the same 'First... Second... Finally' formula."
 
-The Agent will record your preferences and apply them in subsequent conversations.
+Treat this as a conversation instruction first. If you want a lasting change, explicitly ask the Agent to save it in the appropriate user preference or Persona file, then inspect that file or the actual receipt. A promise in a conversation does not prove persistence or modification of the Agent itself.
 :::
 
 ## Next Steps
