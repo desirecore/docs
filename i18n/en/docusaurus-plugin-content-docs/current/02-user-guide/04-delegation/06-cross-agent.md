@@ -21,7 +21,7 @@ Some tasks are too complex for one agent to handle. In these cases, multiple age
 
 ### Method 1: You Actively Arrange
 
-You can directly specify which agents participate:
+Open a conversation with the coordinating agent. In one message, name the participants, their order, their deliverables, and the files they may use. Say which work depends on earlier results and which can run independently. For example:
 
 ```
 You: "Have the legal advisor review this contract first, then hand the results to the document assistant,
@@ -30,7 +30,7 @@ You: "Have the legal advisor review this contract first, then hand the results t
 
 ### Method 2: Agent Automatically Identifies
 
-When the agent finds it needs other expertise during task execution, it proactively suggests collaboration:
+When an agent needs other expertise during execution, it can delegate or suggest collaboration first. If approval is required, use the relevant confirmation control. The following is a dialogue example, not a fixed prompt shown for every delegation:
 
 ```
 Agent (Legal Advisor): "I have completed the legal review of the contract, but found that the contract
@@ -43,7 +43,7 @@ Agent (Legal Advisor): "I have completed the legal review of the contract, but f
 
 ## Information Transfer in Collaboration
 
-When multiple agents collaborate, information transfers between them in an orderly manner:
+The contract-review diagram illustrates how information can be handed off. It is a conceptual diagram, not an application screenshot.
 
 ![How a contract review passes from the legal advisor to the trade advisor and the document assistant](/img/user-guide/delegation/cross-agent-flow-en.svg)
 
@@ -59,20 +59,22 @@ Structured task handoffs can include the following information:
 | **Constraints** | Rules or requirements to follow |
 | **Context** | Relevant background information |
 
-For lighter-weight collaboration subtasks, the delegating agent also decides on its own how much background the collaborator actually needs. If the work is something like confirming a conclusion or checking a number—things that don't require reviewing the full history—it can have the collaborator skip the full memory retrieval and carry only the information required to finish that specific task. This lets the collaborator respond faster and use fewer resources. This judgment is made by the agent based on how substantial the task is; it isn't something you configure manually, and you'll only notice it as a note like "background information trimmed" in the collaboration receipt or process log.
+The coordinating agent can pass only the necessary background and, for delegation to persistent agents, further restrict memory and context. Some restrictions require confirmation; they cannot broaden existing permissions. A temporary Worker instead uses its own lightweight execution context and does not automatically receive the parent conversation's full chat history, persona, and memory. Actual resource savings depend on real calls, not on the choice of collaboration method alone.
+
+When participants need to reuse the same plan, provide its exact file path, revision, and each participant's permitted scope. Have the coordinator maintain it; other participants read within their authorized scope and suggest revisions instead of overwriting the same file concurrently. A plan or file reference grants no read or write permission.
 
 ### Checking delegation progress
 
-Expand a delegation card to inspect each participant's state.
+Expand the delegation card in chat to inspect the strategy, targets, and currently available status. When an execution record is available, use View conversation to open it; multiple targets have their own record links.
 
 | Card label | Meaning |
 |---|---|
 | Sequential delegation | Work progresses in order |
 | Parallel delegation | Work can proceed concurrently; results may arrive at different times |
 
-The label describes the delegation strategy. Participant states and execution records show whether work has started or finished. After reopening a conversation, inspect those records to avoid duplicating a task that is still running.
+The label describes the delegation strategy. Synchronous delegation waits for results; asynchronous delegation returns after acceptance, and results subsequently arrive in the delegator's inbox or corresponding conversation. **Acceptance is not proof of startup or completion**. Moving to the background after a wait timeout is not itself failure or completion. After reopening a conversation, check the participant's actual record, live or background status, and final report before repeating work.
 
-To delegate board work, register the task, assign its owner, then ask that owner to execute it. Creating a task or sending a message alone does not start execution. See [Long-running tasks](./07-long-running-tasks.md).
+To delegate board work, register the task, assign its owner, and actually start delegation bound to that task. Creating it, assigning an owner, or merely delivering a notification does not mean execution has started. For assigned work, check claim, submission for review, and acceptance. See [Long-running tasks](./07-long-running-tasks.md).
 
 ## Letting one agent update another agent's configuration
 
@@ -90,17 +92,17 @@ Sensitive paths such as `.env`, `.ssh`, credential files, and Git internals rema
 
 ## Monitoring Collaboration Progress
 
-When multiple agents collaborate, you can see the overall progress panel:
+This is a conceptual progress diagram, not a fixed overall percentage panel in the current application. Use delegation cards and the environment status at the top right of chat for actual progress:
 
 ![A contract review is 75% complete. The legal advisor has finished, the trade advisor is working, and the document assistant is waiting.](/img/user-guide/delegation/cross-agent-progress-en.svg)
 
 ### View Detailed Progress of Each Agent
 
-Click on an agent to view its detailed execution status, same as the single-agent execution monitoring interface.
+Open the environment status at the top right of chat. Distinguish Delegated Agents (other persistent agents) from Sub-agents (temporary Workers and same-identity subtasks). Select an entry when its record is available. Their records differ: Workers are recorded under the originating run; delegated persistent agents and same-identity subtasks have independent execution records, not ordinary user sidebar topics that you can directly resume. Background tasks are also available from the status rail.
 
 ### Intervening in Collaboration Process
 
-You can intervene at any time during collaboration:
+Tell the coordinating agent which task, goal, or scope needs to change. It must locate the specific run and select an appropriate control. An interjection reaches an active turn only when command permission and the target's message admission allow it; an ordinary message may be handled after the turn. Interrupting does not undo effects already produced. This is an example of changing scope, not proof the target has already received it:
 
 ```
 You: "The trade advisor's analysis doesn't need to be too detailed, just confirm whether
@@ -109,7 +111,31 @@ You: "The trade advisor's analysis doesn't need to be too detailed, just confirm
 Trade Advisor: "Received, I will focus on reviewing export control related clauses."
 ```
 
+## Temporary Workers and Persistent Teams
+
+“Swarm” and “team” describe collaboration approaches, not a required mode switch.
+
+| | Temporary Worker | Persistent agent in a configured team |
+|---|---|---|
+| **Best for** | Lightweight search or verification within the current assignment | Repeated specialist work |
+| **Identity and records** | No independent persistent role; records belong to the originating run | Configured identities and separate delegated execution records |
+| **Permissions** | Tools stay within the effective parent tool pool at delegation; files remain subject to parent and working-directory limits; in 10.0.228, if the parent has no explicit read-directory or read-file limit, a temporary Worker defaults to the current working directory (cwd) | Applicable individual tool permissions, delegation boundaries, and approvals |
+
+A persistent team member can also use temporary Workers; this does not create a new team member with new permissions. A same-identity subtask can inherit the full context, unlike an independent persistent agent.
+
+## Visual Orchestration
+
+Describe task dependencies and independent work in the conversation. Use delegation cards, plans, and task boards to inspect dependencies and actual states. These are not a unified drag-and-drop editor for running delegations. Change the workflow through the conversation or the appropriate task-management entry; the Decision Tree Workbench's graph and table views are separate views of a decision definition.
+
+## Reviewing and Debugging
+
+Open the relevant execution record in a delegation card or environment status to inspect retained messages, tool calls, results, and recorded times. You can also ask the coordinating agent to inspect this specific delegation (the built-in InspectRuns supports lists, histories, and summaries). For active participants, distinguish instructions received during the active turn from messages handled after it.
+
+An execution record is retained evidence, not a rerun, and does not guarantee reconstruction of every participant's context, exact decision points, or elapsed time. State when the relevant record is unavailable or has been cleared.
+
 ## Graph and Table Views in the Decision Tree Workbench
+
+The workbench displays and maintains business decision definitions; it does not make arbitrary multi-agent delegation automatically support fallback or drag-and-drop changes to running branches.
 
 In the Decision Tree Workbench, use the view selector to switch between Tree, Board, Graph, and Table. Graph displays the nodes, conditional edges, and branch topology in the decision definition. Table lists the properties of variables, input questions, nodes, and edges without requiring a canvas layout. Selecting an entity in either view selects its definition for inspection in the properties area. Graph and Table are for browsing and selection; edit and save the decision definition in the workbench’s structure or properties areas.
 
@@ -125,7 +151,7 @@ After a submission timeout, inspect the saved result before retrying. An unconfi
 
 ## Collaboration Receipts
 
-After collaboration tasks complete, a comprehensive receipt is generated, containing contributions from all participating agents:
+The coordinator can summarize actual delegation receipts, participant contributions, failures, and blocked states. Request a summary like this example if helpful. It is not a guaranteed automatically generated format, and its quantities and durations are illustrative, not measured:
 
 ```
 │  📋 Collaboration Receipt                               │
@@ -146,8 +172,8 @@ After collaboration tasks complete, a comprehensive receipt is generated, contai
 │     - Report generated: 1 (2.3KB)                     │
 │     - Time: 2 minutes                                 │
 │                                                        │
-│  Total time: 6.5 minutes                              │
-│  If executed sequentially (non-collaboration): ~8 minutes │
+│  Sum of recorded durations: 6.5 minutes                              │
+│  Delivery: review report; risk findings need human review │
 ```
 
 :::tip Choose Appropriate Collaboration Methods
