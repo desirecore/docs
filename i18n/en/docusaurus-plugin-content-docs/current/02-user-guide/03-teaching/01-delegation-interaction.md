@@ -6,11 +6,11 @@ keywords: [delegation interaction, delegation, apprenticeship, AI interaction, D
 
 # What is Delegation Interaction
 
-When you delegate a task, describe the result, the materials the agent may use, and the actions you want to review. For example, try this request for a preliminary contract review.
+When you delegate a task, describe the result, materials the Agent may use, acceptance criteria and actions requiring your confirmation. This explanation follows the released v10.0.228 behavior, using a fictional preliminary contract-review example.
 
-> Check the purchase agreement against the attached checklist. List clause numbers, excerpts, and questions for legal review. Show me the plan first. Leave the original unchanged and do not send email.
+> First propose a preliminary review plan based on the authorized checklist, explaining how to verify clause numbers, excerpts and issues for legal counsel. Wait for my confirmation before beginning. Leave the original unchanged and do not send email.
 
-For recurring reviews, save the steps as a skill and try it on another contract to check whether the rules fit.
+For recurring reviews under the same internal criteria, organize reusable steps as a skill when saving is permitted, then verify with a new nonsensitive sample. An attachment reference does not establish that the complete material has been read; flag unverified content.
 
 ## Three Key Features of Delegation Interaction
 
@@ -18,21 +18,23 @@ For recurring reviews, save the steps as a skill and try it on another contract 
 
 You can teach the agent "how to do things" in natural language. No coding required, no dragging and dropping flowcharts. Just like talking to a colleague, tell it your experience, standards, and preferences.
 
-> "When reviewing contracts, first look at the penalty clauses. If the penalty exceeds 30% of the contract amount, mark it as high risk."
+> "For this fictional company's internal preliminary review, check the breach clauses first. If liquidated damages exceed 30% of the contract value, flag them for focused human review. This percentage is an internal agreement, not a legal standard."
 
-Once you’ve saved this rule, test it on examples with different penalty percentages.
+Specify whether the rule applies only now or should be reused. Verbal agreement does not prove it was saved. For long-term retention, write only within the permitted scope and verify the actual file location, content, scope and loading in a later task, then test samples with different percentages. See [Teaching Rules](./03-teach-rules.md) and [Giving Examples](./04-demonstrate.md).
 
 ### 2. Delegable
 
-Once taught, you can delegate tasks to the agent. It first creates or updates a plan in the workspace, lets you review and revise it through natural conversation, and then executes within the permissions you allow.
+You can delegate work without teaching rules first each time. In the released v10.0.228, a small, clear read-only query or explanation that fits one response does not require a persistent plan. Complex deliverables, file changes, testing or computation, multi-turn work, actions affecting external state, and delegation require preparing or reading the applicable plan in an authorized working directory under the plan protocol. Work bound to a taskboard task also requires checking the actual task identity and plan admission. If required plan writing is restricted and no suitable plan can be reused, state the conflict, wait for clarification and do not bypass the restriction.
 
-> "Help me review this procurement contract."
+> "Within the permitted working directory, pre-review this procurement contract against the confirmed internal checklist. List the original clause locations, sources still to verify and a draft. Do not change the original."
 
-Say “Plan only” to review the plan first. Otherwise, the agent can proceed with authorized steps. Check tool permissions and approval settings before delegating sensitive actions.
+If you only want a proposal, say “Give me the proposal only and wait for my confirmation before executing; no file changes or external side effects before confirmation.” If saving a plan file is allowed, specify that scope too. Confirming a proposal grants no extra permission; actual tool permissions, file access and approval settings still apply. See [Plan Files and Natural Collaboration](../04-delegation/02-plan-confirmation.md) and [Tool and Command Approval Modes](../11-security/05-ai-approval.md).
+
+Responsibility, claims, status and acceptance in the taskboard are recorded by the actual task service, not determined by plan text. Acceptance of a delegation does not mean it has been executed or completed; use [Execution Monitoring](../04-delegation/03-execution-monitoring.md) to check actual status, blockers, deliverables and review results. Plan protocols may vary across versions; follow the actual released version and interface indications.
 
 ### 3. Auditable
 
-Check the receipt for tool calls, results, and errors. Compare clause references and excerpts with the original contract. If anything is wrong, identify the clause and ask for another review. For file changes, check which files the checkpoint covers before restoring them.
+Inspect the available [Execution Receipts](../04-delegation/05-receipts.md) and [Audit Trail](../11-security/03-audit-trail.md), distinguishing a request, actual execution, results and failures. A recorded request or proposal does not prove recipient delivery or business success. Within authorization, verify clause numbers and excerpts against the original contract and mark missing evidence. If anything is wrong, identify the clause and request re-review; assisted pre-review is not formal legal advice. For file changes, check actual file coverage and operations that may not be reversible in [Rewind and Checkpoints](../02-conversations/10-rewind-checkpoints.md) before deciding to restore.
 
 :::info Next Step
 Ready to start? Go to the [Six Primitives Complete Guide](./02-six-primitives.md) to learn how to interact with your agent.
