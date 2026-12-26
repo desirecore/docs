@@ -6,279 +6,208 @@ keywords: [providers, Provider, AI models, API, OpenAI, Claude, DeepSeek]
 
 # Supported AI Providers
 
-DesireCore updates its provider and model catalog automatically. Available models depend on your client version, provider connection, and account permissions. Supported services include chat, reasoning, tool use, vision, embeddings, voice, image generation, video generation, and other types.
+The provider catalog in formal `v10.0.228` supports preset-data updates. The client version, running instance, whether a connection is enabled, credentials, and model-admission conditions affect what is actually available. The links below retain the original provider categories. **This is not a complete list of currently available models, a price sheet, or a live compatibility test.** A catalog name does not establish access for your account or support for every service type.
 
-To find models such as GPT-6.1 Sol, Claude Sonnet 5.5, or Claude Opus 5.5, open **Settings → Compute Service**, connect and enable the relevant provider, then check its model list. For GPT-6.1 Sol through a gateway, choose a gateway that supports Responses API.
+**How to find a suitable model**
 
-The model and price tables below are configuration examples, not a complete current catalog or live quotes. Select models from the application's current list and consult the provider's current pricing for actual charges.
+1. Open **Settings → Compute Service → AI Services**. Check the running instance, then select a provider connection. Ordinary APIs, subscriptions such as Coding Plans, account-managed connections, and DesireCore Cloud can have different authorization and billing arrangements. Do not reuse keys across unrelated accounts or endpoints.
+2. Review the connection's display name, Base URL, API format, account permissions, and service types. For a custom API, use the trusted endpoint for that account; do not infer the protocol from a model name. Some models require Responses API, others Chat Completions or Messages, and media can use another endpoint.
+3. In the current connection's **Models** list, select the model you need. Check chat, reasoning, tools, vision, embedding, speech, or media capabilities, context length, and availability. For example, if you look for GPT-6.1 Sol, Claude Sonnet 5.5, or Claude Opus 5.5, use the model ID and protocol under the current connection; these names are not availability promises. If it is unavailable or requires a client update, follow the displayed reason. A successful catalog refresh is not successful inference; identically named models can use different connections.
+4. Saving configuration is not a model invocation. Verify an individual model as needed; credential or catalog verification is different from a successful test invocation. Verification may incur fees, so avoid repeated bulk tests just to diagnose catalog issues. In a conversation, select a model under the intended connection; automatic selection remains constrained by allowed sources and capability requirements.
+
+See [Compute Service Configuration](../02-user-guide/10-settings/04-compute-service.md) and [AI Model Selection](../02-user-guide/02-conversations/04-model-selection.md).
+
+**How to read prices and usage**
+
+Check the billing method for the actual connection, not an identically named model under another connection. Bring-your-own API prices and settlement depend on the provider account, API, and current terms. Subscriptions can have usage and expiry limits. DesireCore Cloud uses applicable subscription quotas or credits, not the currency and prices of a separately configured API.
+
+- Chat requests can count input, output, caching, and other usage separately. Media and search services may charge by invocation, duration, character, or other units. Do not compare unlike units directly.
+- Displayed prices are reference information from configuration or the catalog; they do not replace the actual bill. Missing prices or failed verification do not establish a zero charge.
+- A conversation or Agent task may involve several model and tool requests. Review connection verification, catalog checks, and inference usage separately. When a quota, account, or connection error appears, check the actual error rather than blindly retrying.
+
+:::tip Generation models
+Services such as `image_gen`, `video_gen`, `music_gen`, `tts`, and `asr` are selected according to actual capabilities and default mappings, then invoked by the relevant tool or feature. Do not assume a media model is an ordinary chat model.
+:::
+
+The following familiar entries are represented in the source-managed catalog for formal v10.0.228 (which may include historical, restricted, or disabled entries). This is not a live provider directory. Check the platform for its current regions, subscription, API, model IDs, and pricing.
+
+The Base URLs and API formats below are bundled ordinary-API preset examples from formal v10.0.228, not a live endpoint list. Follow the current application connection settings and official provider documentation. A model under the same connection can override its default format. Do not mix ordinary API endpoints with subscription or account-managed credentials.
 
 ## International Providers
 
 ### OpenAI
 
 | Info | Details |
-|------|---------|
-| **Endpoint** | `https://api.openai.com/v1` |
-| **API Format** | Chat Completions / Responses, as configured for each model |
-| **Pricing Currency** | USD |
-| **API Key** | [platform.openai.com](https://platform.openai.com/api-keys) |
-
-| Model | Type | Context | Max Output | Input Price | Output Price | Features |
-|-------|------|---------|------------|-------------|--------------|----------|
-| GPT-5.2 | Chat | 400K | 128K | $1.75 | $14 | Coding and agent workflows |
-| GPT-5.2 Pro | Chat | 400K | 128K | $21 | $168 | Pro model |
-| GPT-5.1 | Chat | 400K | 128K | $1.25 | $10 | GPT-5 series |
-| GPT-5 | Chat | 400K | 128K | $1.25 | $10 | General-purpose model |
-| GPT-5-mini | Chat | 128K | 32K | $0.25 | $2 | Daily chat |
-| GPT-5-nano | Fast | 128K | 16K | $0.02 | $0.08 | Fast response |
-| GPT-4.1 | Chat | 1M | 32K | $2 | $8 | Million context |
-| GPT-4.1 mini | Chat | 1M | 32K | $0.40 | $1.60 | 1M context |
-| GPT-4.1 nano | Fast | 1M | 32K | $0.10 | $0.40 | Nano series |
-| o3 | Reasoning | 200K | 100K | $2 | $8 | Deep reasoning |
-| o3-pro | Reasoning | 200K | 100K | $20 | $80 | Advanced reasoning |
-| o3-mini | Reasoning | 128K | 100K | $1.10 | $4.40 | Reasoning model |
-| o4-mini | Reasoning | 200K | 100K | $1.10 | $4.40 | Reasoning + Vision |
-| GPT-4o | Vision | 128K | 16K | $2.50 | $10 | Multimodal |
-| GPT-4o mini | Vision | 128K | 16K | $0.15 | $0.60 | Vision and chat |
-| DALL-E 3 | Image Gen | - | - | - | - | Text-to-image |
-| TTS-1 / TTS-1-HD | Voice Synth | - | - | - | - | Standard/HD voice synthesis |
-| Whisper | Speech Recog | - | - | - | - | Universal speech recognition |
-| GPT-4o Realtime | Omni | 128K | - | - | - | Real-time voice + text + vision |
-
-> Price unit: USD / million tokens
+|---|---|
+| Source-catalog access reference | OpenAI API; separate Codex Plan connection |
+| Ordinary API preset example | `https://api.openai.com/v1` / OpenAI Chat Completions |
+| Official entry | [platform.openai.com](https://platform.openai.com/api-keys) |
+| Before configuring | Check whether the selected model requires Chat Completions or Responses. Codex Plan credentials and quotas are not interchangeable with ordinary API access. |
 
 ### Anthropic
 
 | Info | Details |
-|------|---------|
-| **Endpoint** | `https://api.anthropic.com` |
-| **API Format** | Anthropic Messages |
-| **Pricing Currency** | USD |
-| **API Key** | [console.anthropic.com](https://console.anthropic.com/) |
-
-| Model | Type | Context | Max Output | Input Price | Output Price | Features |
-|-------|------|---------|------------|-------------|--------------|----------|
-| Claude Opus 4.6 | Chat | 200K | 32K | $5 | $25 | Opus example model |
-| Claude Opus 4.5 | Chat | 200K | 32K | $5 | $25 | Opus series |
-| Claude Sonnet 4.5 | Chat | 200K | 64K | $3 | $15 | Sonnet series |
-| Claude Sonnet 4 | Chat | 200K | 64K | $3 | $15 | Sonnet series |
-| Claude Sonnet 4.5 CU | Computer Use | 200K | 64K | $3 | $15 | Computer Use model |
+|---|---|
+| Source-catalog access reference | Anthropic API; separate Claude Plan connection |
+| Ordinary API preset example | `https://api.anthropic.com` / Anthropic Messages |
+| Official entry | [console.anthropic.com](https://console.anthropic.com/) |
+| Before configuring | Check Messages protocol, models available to the selected account, and tool support. Do not treat Claude Plan as an ordinary API key. |
 
 ### Google
 
 | Info | Details |
-|------|---------|
-| **Endpoint** | `https://generativelanguage.googleapis.com/v1beta` |
-| **Pricing Currency** | USD |
-| **API Key** | [aistudio.google.com](https://aistudio.google.com/) |
-
-| Model | Type | Context | Max Output | Input Price | Output Price | Features |
-|-------|------|---------|------------|-------------|--------------|----------|
-| Gemini 2.5 Pro | Chat | 1M | 64K | $1.25 | $10 | 1M context |
-| Gemini 2.5 Flash | Chat | 1M | 64K | $0.30 | $2.50 | 1M context |
-| Text Embedding 005 | Embedding | - | - | $0.10 | - | Text embedding |
+|---|---|
+| Source-catalog access reference | Google API |
+| Ordinary API preset example | `https://generativelanguage.googleapis.com/v1beta` / Google Generative AI |
+| Official entry | [aistudio.google.com](https://aistudio.google.com/) |
+| Before configuring | Check the supported protocol and actual model capability; distinguish chat from embedding. |
 
 ### Mistral AI
 
 | Info | Details |
-|------|---------|
-| **Endpoint** | `https://api.mistral.ai/v1` |
-| **Pricing Currency** | USD |
-| **API Key** | [console.mistral.ai](https://console.mistral.ai/) |
-
-| Model | Type | Context | Input Price | Output Price | Features |
-|-------|------|---------|-------------|--------------|----------|
-| Mistral Large 3 | Chat | 256K | $0.50 | $1.50 | Vision + tools |
-| Mistral Small 3.2 | Fast | 130K | $0.10 | $0.30 | Low latency efficient |
-| Codestral | Chat | 256K | $0.30 | $0.90 | Professional code model |
+|---|---|
+| Source-catalog access reference | Mistral API |
+| Ordinary API preset example | `https://api.mistral.ai/v1` / OpenAI Chat Completions |
+| Official entry | [console.mistral.ai](https://console.mistral.ai/) |
+| Before configuring | Check the actual protocol, tools, and context; a code model is not necessarily compatible with every tool. |
 
 ### xAI
 
 | Info | Details |
-|------|---------|
-| **Endpoint** | `https://api.x.ai/v1` |
-| **Pricing Currency** | USD |
-| **API Key** | [console.x.ai](https://console.x.ai/) |
-
-| Model | Type | Context | Input Price | Output Price | Features |
-|-------|------|---------|-------------|--------------|----------|
-| Grok 4 | Chat/Reasoning | 262K | $3 | $15 | Reasoning |
-| Grok 4.1 Fast | Chat | 2M | $0.20 | $0.50 | Ultra-long context high-speed |
+|---|---|
+| Source-catalog access reference | xAI API |
+| Ordinary API preset example | `https://api.x.ai/v1` / OpenAI Chat Completions |
+| Official entry | [console.x.ai](https://console.x.ai/) |
+| Before configuring | Check the model ID, reasoning support, and accepted input types. |
 
 ### Cohere
 
 | Info | Details |
-|------|---------|
-| **Endpoint** | `https://api.cohere.ai/compatibility/v1` |
-| **Pricing Currency** | USD |
-| **API Key** | [dashboard.cohere.com](https://dashboard.cohere.com/) |
-
-| Model | Type | Context | Input Price | Output Price | Features |
-|-------|------|---------|-------------|--------------|----------|
-| Command A | Chat | 262K | $2.50 | $10 | RAG and tool calling |
-| Embed V4 | Embedding | 131K | $0.12 | - | Multilingual embedding |
-| Rerank V3.5 | Rerank | - | $2 | - | Semantic reranking |
+|---|---|
+| Source-catalog access reference | Cohere API |
+| Ordinary API preset example | `https://api.cohere.ai/compatibility/v1` / OpenAI Chat Completions |
+| Official entry | [dashboard.cohere.com](https://dashboard.cohere.com/) |
+| Before configuring | Chat, embedding, and reranking are different purposes; verify the connection and model declarations. |
 
 ### Perplexity
 
 | Info | Details |
-|------|---------|
-| **Endpoint** | `https://api.perplexity.ai` |
-| **Pricing Currency** | USD |
-| **API Key** | [perplexity.ai](https://www.perplexity.ai/) |
-
-| Model | Type | Context | Input Price | Output Price | Features |
-|-------|------|---------|-------------|--------------|----------|
-| Sonar Pro | Chat | 200K | $3 | $15 | Built-in web search |
-| Sonar Reasoning Pro | Chat | 128K | $2 | $8 | Deep reasoning + search |
-| Sonar | Chat | 128K | $1 | $1 | Lightweight search |
+|---|---|
+| Source-catalog access reference | Perplexity API |
+| Ordinary API preset example | `https://api.perplexity.ai` / OpenAI Chat Completions |
+| Official entry | [perplexity.ai](https://www.perplexity.ai/) |
+| Before configuring | A model with web search can incur search-related fees; consult the selected connection and provider billing. |
 
 ## China Providers
 
 ### DeepSeek
 
 | Info | Details |
-|------|---------|
-| **Endpoint** | `https://api.deepseek.com/v1` |
-| **Pricing Currency** | CNY |
-| **API Key** | [platform.deepseek.com](https://platform.deepseek.com/) |
-
-| Model | Type | Context | Input Price | Output Price | Features |
-|-------|------|---------|-------------|--------------|----------|
-| DeepSeek V3.2 | Chat | 64K | ¥2 | ¥8 | General-purpose chat |
-| DeepSeek R1 | Reasoning | 64K | ¥4 | ¥16 | Deep reasoning |
+|---|---|
+| Source-catalog access reference | DeepSeek API |
+| Ordinary API preset example | `https://api.deepseek.com` / OpenAI Chat Completions |
+| Official entry | [platform.deepseek.com](https://platform.deepseek.com/) |
+| Before configuring | Check reasoning, tools, and vision against the current model ID and endpoint. |
 
 ### Alibaba Tongyi Qianwen (DashScope)
 
 | Info | Details |
-|------|---------|
-| **Endpoint** | `https://dashscope.aliyuncs.com/compatible-mode/v1` |
-| **Pricing Currency** | CNY |
-| **API Key** | [dashscope.console.aliyun.com](https://dashscope.console.aliyun.com/) |
-
-| Model | Type | Context | Input Price | Output Price | Features |
-|-------|------|---------|-------------|--------------|----------|
-| Qwen3.5-Plus | Chat | 262K | ¥0.8 | ¥4.8 | Multimodal |
-| Qwen-Max | Chat | 128K | ¥2.4 | ¥9.6 | Max series |
-| Qwen-Plus | Chat | 128K | ¥0.8 | ¥2 | Daily chat |
-| Qwen-Turbo | Chat | 1M | ¥0.3 | ¥0.6 | Million context |
-| Qwen-Long | Chat | 10M | ¥0.5 | ¥2 | 10M context |
-| Qwen3-Max | Chat | 262K | ¥2.5 | ¥10 | Max series |
-| Tongyi Wanxiang V2 | Image Gen | - | - | - | Text-to-image |
-| CosyVoice V2 | Voice Synth | - | - | - | Chinese/English voice |
-| Paraformer V2 | Speech Recog | - | - | - | Chinese optimized |
-
-> Price unit: CNY / million tokens
+|---|---|
+| Source-catalog access reference | DashScope API; separate Coding Plan and Token Plan connections |
+| Ordinary API preset example | `https://dashscope.aliyuncs.com/compatible-mode/v1` / OpenAI Chat Completions |
+| Official entry | [dashscope.console.aliyun.com](https://dashscope.console.aliyun.com/) |
+| Before configuring | Review endpoints, authorization, and quotas separately for ordinary API, Coding Plan, and Token Plan. Check image and speech capabilities separately. |
 
 ### Volcano Engine Doubao
 
 | Info | Details |
-|------|---------|
-| **Endpoint** | `https://ark.cn-beijing.volces.com/api/v3` |
-| **Pricing Currency** | CNY |
-| **API Key** | [console.volcengine.com](https://console.volcengine.com/) |
-
-| Model | Type | Context | Input Price | Output Price | Features |
-|-------|------|---------|-------------|--------------|----------|
-| Doubao 2.0 Pro | Chat | 256K | ¥3.2 | ¥16 | Sonnet series |
-| Doubao Seed-1.8 | Chat | 256K | ¥0.8 | ¥2 | Deep thinking + multimodal |
-| Doubao Seed-1.6 | Chat | 256K | ¥0.8 | ¥8 | General-purpose model |
-| Doubao Seed-Code | Chat | 256K | ¥1.2 | ¥8 | Programming specialized |
+|---|---|
+| Source-catalog access reference | Volcano Engine API; separate Coding Plan connection |
+| Ordinary API preset example | `https://ark.cn-beijing.volces.com/api/v3` / OpenAI Chat Completions |
+| Official entry | [console.volcengine.com](https://console.volcengine.com/) |
+| Before configuring | Check region, project, model ID, and API address; do not assume a chat endpoint also provides media services. |
 
 ### Moonshot AI Kimi
 
 | Info | Details |
-|------|---------|
-| **Endpoint** | `https://api.moonshot.cn/v1` |
-| **Pricing Currency** | CNY |
-| **API Key** | [platform.moonshot.cn](https://platform.moonshot.cn/) |
-
-| Model | Type | Context | Input Price | Output Price | Features |
-|-------|------|---------|-------------|--------------|----------|
-| Kimi K2.5 | Chat | 256K | ¥4 | ¥21 | Native multimodal, agent cluster |
-| Kimi K2 | Chat | 256K | ¥4 | ¥16 | Trillion-parameter MoE |
-| Kimi K2 Thinking | Reasoning | 256K | ¥4 | ¥16 | Deep reasoning |
+|---|---|
+| Source-catalog access reference | Moonshot API; separate Coding Plan connection |
+| Ordinary API preset example | `https://api.moonshot.cn/v1` / OpenAI Chat Completions |
+| Official entry | [platform.moonshot.cn](https://platform.moonshot.cn/) |
+| Before configuring | Distinguish ordinary API from subscriptions; check the model ID and actual capabilities. |
 
 ### Zhipu GLM
 
 | Info | Details |
-|------|---------|
-| **Endpoint** | `https://open.bigmodel.cn/api/paas/v4` |
-| **Pricing Currency** | CNY |
-| **API Key** | [open.bigmodel.cn](https://open.bigmodel.cn/) |
-
-| Model | Type | Context | Input Price | Output Price | Features |
-|-------|------|---------|-------------|--------------|----------|
-| GLM-5 | Chat | 200K | ¥4 | ¥18 | 744B parameters |
-| GLM-4.7 | Chat | 200K | ¥4 | ¥16 | 355B MoE |
-| GLM-4.7 Thinking | Reasoning | 200K | ¥8 | ¥32 | Deep thinking |
-| GLM-4.6V | Vision | 128K | ¥8 | ¥32 | Multimodal |
+|---|---|
+| Source-catalog access reference | Zhipu API; separate Coding Plan and embedding connections |
+| Ordinary API preset example | `https://open.bigmodel.cn/api/anthropic` / Anthropic Messages |
+| Official entry | [open.bigmodel.cn](https://open.bigmodel.cn/) |
+| Before configuring | Different connections may use different protocols. Check embedding and chat purposes, endpoints, and models separately. |
 
 ### Baidu Ernie
 
 | Info | Details |
-|------|---------|
-| **Endpoint** | `https://qianfan.baidubce.com/v2` |
-| **Pricing Currency** | CNY |
-| **API Key** | [console.bce.baidu.com](https://console.bce.baidu.com/) |
-
-| Model | Type | Context | Input Price | Output Price | Features |
-|-------|------|---------|-------------|--------------|----------|
-| ERNIE 5.0 | Chat/Reasoning | 128K | ¥8 | ¥32 | Multimodal |
-| ERNIE 4.5 Turbo | Chat | 128K | ¥0.8 | ¥3.2 | Turbo series |
+|---|---|
+| Source-catalog access reference | Baidu API; separate Coding Plan connection |
+| Ordinary API preset example | `https://qianfan.baidubce.com/v2` / OpenAI Chat Completions |
+| Official entry | [console.bce.baidu.com](https://console.bce.baidu.com/) |
+| Before configuring | Check account, endpoint, and model ID; do not mix ordinary API access and subscriptions. |
 
 ### Tencent Hunyuan
 
 | Info | Details |
-|------|---------|
-| **Endpoint** | `https://api.hunyuan.cloud.tencent.com/v1` |
-| **Pricing Currency** | CNY |
-| **API Key** | [cloud.tencent.com](https://cloud.tencent.com/) |
-
-| Model | Type | Context | Input Price | Output Price | Features |
-|-------|------|---------|-------------|--------------|----------|
-| Hunyuan 2.0 Think | Reasoning | 128K | ¥3.975 | ¥15.9 | 406B MoE deep reasoning |
-| Hunyuan Turbo S | Chat | 262K | ¥0.8 | ¥2 | High-speed reasoning |
+|---|---|
+| Source-catalog access reference | Tencent API; separate Token Plan connection |
+| Ordinary API preset example | `https://api.hunyuan.cloud.tencent.com/v1` / OpenAI Chat Completions |
+| Official entry | [cloud.tencent.com](https://cloud.tencent.com/) |
+| Before configuring | Check ordinary API and Token Plan access, quotas, and billing separately. |
 
 ### Other China Providers
 
-| Provider | Representative Models | Features | API Key |
-|----------|----------------------|----------|---------|
-| Baichuan | M3-Plus, M2-Plus | Medical enhanced | [platform.baichuan-ai.com](https://platform.baichuan-ai.com/) |
-| 01.AI Yi | Yi Lightning | Smart routing, cost-effective | [platform.lingyiwanwu.com](https://platform.lingyiwanwu.com/) |
-| MiniMax | M2.5, M2.1 | Million context | [platform.minimaxi.com](https://platform.minimaxi.com/) |
-| iFlytek Spark | X1, 4.0 Ultra | Domestic computing power | [xinghuo.xfyun.cn](https://xinghuo.xfyun.cn/) |
+| Provider | Ordinary API preset example (URL / protocol) | What to check | Official entry |
+|---|---|---|---|
+| Baichuan | `https://api.baichuan-ai.com/v1` / OpenAI Chat Completions | API: check the account and target model | [platform.baichuan-ai.com](https://platform.baichuan-ai.com/) |
+| 01.AI Yi | No verified ordinary API endpoint in the formal bundled catalog; check the official site | The source catalog has an access identifier; verify whether current service is available | [platform.lingyiwanwu.com](https://platform.lingyiwanwu.com/) |
+| MiniMax | `https://api.minimaxi.com/anthropic` / Anthropic Messages | Check API and Coding Plan protocol, account, and quota separately | [platform.minimaxi.com](https://platform.minimaxi.com/) |
+| iFlytek Spark | `https://spark-api-open.xf-yun.com/v1` / OpenAI Chat Completions | Catalog includes Spark and another access entry; check the account and endpoint | [xinghuo.xfyun.cn](https://xinghuo.xfyun.cn/) |
 
 ## Aggregation Platforms
 
 ### OpenRouter
 
 | Info | Details |
-|------|---------|
-| **Endpoint** | `https://openrouter.ai/api/v1` |
-| **Features** | One key for multiple models, some models free |
-| **API Key** | [openrouter.ai](https://openrouter.ai/) |
-
-Available free models: Gemini 2.5 Flash, Qwen3 Coder 480B, etc.
+|---|---|
+| Source-catalog access reference | OpenRouter aggregation API |
+| Ordinary API preset example | `https://openrouter.ai/api/v1` / OpenAI Chat Completions |
+| Official entry | [openrouter.ai](https://openrouter.ai/) |
+| Before configuring | The same upstream name can have different access configurations. Check the full model ID, actual route, quota, and price; do not rely on a historical free-model list as a current availability promise. |
 
 ### SiliconFlow
 
 | Info | Details |
-|------|---------|
-| **Endpoint** | `https://api.siliconflow.cn/v1` |
-| **Features** | China model aggregation, open-source model inference |
-| **API Key** | [cloud.siliconflow.cn](https://cloud.siliconflow.cn/) |
+|---|---|
+| Source-catalog access reference | SiliconFlow aggregation API |
+| Ordinary API preset example | `https://api.siliconflow.cn/v1` / OpenAI Chat Completions |
+| Official entry | [cloud.siliconflow.cn](https://cloud.siliconflow.cn/) |
+| Before configuring | Check model IDs, service types, regions, and actual billing for the selected connection. |
 
 ## Creative Generation
 
-| Provider | Service Type | Representative Model | API Key |
-|----------|--------------|----------------------|---------|
-| Stability AI | Image Gen | Stable Diffusion 3.5 | [platform.stability.ai](https://platform.stability.ai/) |
-| Kling AI | Video Gen | Kling V2.5 | [klingai.com](https://klingai.com/) |
+| Provider | Ordinary API preset example (URL / protocol) | Access purpose reference | Official entry |
+|---|---|---|---|
+| Stability AI | `https://api.stability.ai/v2beta` / Stability REST API | Image generation; check current models and billing | [platform.stability.ai](https://platform.stability.ai/) |
+| Kling AI | `https://api.klingai.com/v1` / Kling Task API | Video generation; check task API, models, quotas, and fees | [klingai.com](https://klingai.com/) |
+
+Use eligible models through the relevant media feature and check service type, default mappings, and billing. A successful connection or verification is not proof that media was generated.
 
 ## Local Deployment
 
-| Provider | Service Type | Description | No API Key Required |
-|----------|--------------|-------------|---------------------|
-| Ollama | Chat | Run open-source models locally (Llama, etc.) | Yes |
-| Local Whisper | Speech Recog | Run Whisper model locally | Yes |
+| Provider | Service purpose reference | Requirements |
+|---|---|---|
+| Ollama | Chat and other supported capabilities | Use Ollama Quick Setup, formal preset example `http://localhost:11434/v1` (OpenAI Chat Completions). The address is relative to the running instance; check the model. Local detection does not require an API key |
+| Local Whisper | Speech recognition | The current instance needs the relevant local speech capability and available resources; a catalog name does not establish readiness |
+
+A keyless Ollama local address does not mean offline or free. Using cloud models through a local server can still require Ollama sign-in, network access, and quota, and may transmit data to the cloud. Direct Ollama Cloud API access requires appropriate credentials. See [Ollama official quickstart](https://docs.ollama.com/quickstart).
+
+When data must stay on the device, use a downloaded model verified to run locally on the target machine, check the actual endpoint and fixed model, and separately check connected tools and other model requests for external transmission. Local inference still uses device resources.
