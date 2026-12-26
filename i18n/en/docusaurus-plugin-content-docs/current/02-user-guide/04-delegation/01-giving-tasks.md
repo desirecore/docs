@@ -11,23 +11,23 @@ You've taught the agent rules and examples; now it's time to hand over the work.
 
 ## The Difference Between "Giving a Task" and "Simple Inquiry"
 
-When conversing with the agent, your messages are automatically recognized as one of two intents:
+There is no need to switch to a special mode. Say directly what you want to know or what you want the agent to do. These are two common kinds of request, not an exhaustive list of intents:
 
 | Type | What You're Doing | Agent's Response | Example |
 |------|-------------------|------------------|---------|
-| **Simple Inquiry** | Asking for information or advice | Direct answer | "What are the regulations about penalty fees in contract law?" |
-| **Giving a Task** | Delegating work that needs execution | First creates a plan, then executes | "Help me review this procurement contract." |
+| **Simple Inquiry** | Asking for information or advice | Answer directly; use authorized read-only tools when facts need checking | "What should I look out for in a contract’s penalty clause?" |
+| **Giving a Task** | Delegating work that needs execution or a deliverable | Check the goal, scope, and permissions; prepare a plan when required, then execute | "Help me review this procurement contract and produce a report." |
 
-You don't need to deliberately distinguish—the agent will automatically judge based on your expression. However, understanding this difference helps you use DesireCore more efficiently.
+The same phrase, “check this,” could mean reading a status, running tests, changing a file, or publishing a result. State the outcome you need and say explicitly if you only want an explanation or allow read-only inspection. In an ordinary chat that is not linked to a Global Task Board item, a simple, clearly scoped read-only inquiry does not require creating a persistent plan or task.
 
 :::tip How to Let the Agent Know You're Giving a Task?
-Use action-oriented expressions:
+You can use action-oriented expressions:
 
 - "Help me review..." / "Help me write..." / "Help me organize..."
 - "Take this document..." / "Check..."
 - "I need you to complete..."
 
-Instead of:
+If you only want an explanation or advice, try:
 - "What is..." / "What do you think..." / "Explain..."
 :::
 
@@ -53,7 +53,7 @@ You: "Focus on penalty clauses, payment terms, and warranty period when reviewin
 ```
 
 :::info If You've Taught Rules Before
-If you've already taught the agent contract review rules, you can skip this step—it will automatically apply what it learned.
+If you have taught the agent contract review rules, refer to the saved rules or template instead of repeating everything. For important work, check the current version, applicability, and actual output; teaching a rule before does not guarantee that this task will use it correctly.
 :::
 
 ### 3. Scope and Boundaries
@@ -62,16 +62,19 @@ Let the agent know what should and shouldn't be done:
 
 ```
 You: "Only look at the main body of the contract, no need to review appendices and attachments.
-    If you find major risks, tell me first, don't directly send revision suggestions to the other party."
+    If you find major risks, tell me first, don't directly send revision suggestions to the other party.
+    Save the report in output/ and leave the source contract unchanged."
 ```
 
 ### 4. Time and Priority (Optional)
 
-If there's urgency:
+If there is urgency, state the deadline:
 
 ```
 You: "This contract is quite urgent, need review results by 3 PM this afternoon."
 ```
+
+A deadline is a business requirement, not a scheduled job or a guarantee of on-time completion. Check actual progress against it.
 
 ## Good Task Description Examples
 
@@ -86,7 +89,7 @@ You: "This contract is quite urgent, need review results by 3 PM this afternoon.
 ---
 
 **Good Description**:
-> "Help me write an email to Director Zhang telling him that next Tuesday's meeting is moved to Wednesday at 2 PM because of a conference room conflict. Tone should be formal but friendly, keep it brief."
+> "Help me write an email to Director Zhang telling him that next Tuesday's meeting is moved to Wednesday at 2 PM because of a conference room conflict. Tone should be formal but friendly, keep it brief. Draft it only; do not send it."
 
 **Vague Description**:
 > "Help me write an email."
@@ -102,33 +105,36 @@ You: "This contract is quite urgent, need review results by 3 PM this afternoon.
 
 ## What Happens After Giving a Task
 
-After you give a task, the agent operates according to the following process:
+This diagram shows a typical execution task. As of the released v10.0.228, work involving actual operations, persistent changes, delegation, or multi-step delivery requires creating or reading a plan within the authorized scope first. When working on a linked Global Task Board item, the agent also has to check its matching task plan and actual claim or review permissions. An ordinary clarification or simple read-only inquiry not linked to a task does not require creating a new plan.
 
 ```mermaid
 flowchart TD
-    accTitle: How the agent clarifies a task, executes it and submits a receipt
-    A["You assign a task"]:::info --> B["The agent creates or reads<br/>a plan in the working directory"]
-    B -->|Unclear| C["Asks for details<br/>(Clarify)"]:::caution
-    C --> D["Revises the plan<br/>using your reply"]
-    B -->|Ready| E["Works within its<br/>permissions<br/>(Execute)"]
-    D --> E
-    E -->|Key step| F["Waits for approval<br/>(Human Gate)"]:::caution
+    accTitle: How the agent checks goals and permissions, plans, executes and verifies output
+    A["You assign a task"]:::info --> B{"Required operations authorized?"}
+    B -->|Scope or permission unclear| C["Clarify and wait for your reply"]:::caution
+    C --> B
+    B -->|Authorized and needs execution| D["Prepare plan, clarify goal if needed"]
+    D --> E["Execute after prerequisites are met"]
+    E -->|Action needs approval| F["Pause and wait for approval"]:::caution
     F -->|Approved| E
-    E -->|Done| G["Sends a receipt<br/>(Reflect)"]:::accent
+    F -->|Denied or not authorized| H["Stop the restricted action and explain"]
+    E -->|Execution ends| G["Verify actual results and deliver"]:::accent
 ```
 
-You can see and control every step. This is the difference between "delegation" and "handing it to AI and forgetting about it."
+A plan is not approval or proof that work is complete. If a required plan file cannot be written within the permitted scope, the agent should explain the conflict and wait for clarification rather than bypass the restriction. Check actual progress using plans, task records, tool results, and deliverable files. Approved means the operation is allowed; you still need to verify actual execution and success.
 
 ## Task Scope Control
 
-You can control the agent's autonomy as needed:
+Use your task description to tell the agent which decisions it may make itself and which require asking you first. These are constraints on this task, not approval-mode switches.
 
 | Control Level | Applicable Scenario | Expression |
 |---------------|---------------------|------------|
-| **Full Autonomy** | Low-risk, repetitive tasks | "Just help me do it directly, no need to ask me every step" |
+| **Autonomy within scope** | Low-risk, repetitive tasks | "Proceed within the scope above and ask me about new risks first" |
 | **Key Node Confirmation** | Medium-risk tasks | "Ask me about important decisions, use your judgment for the rest" |
-| **Step-by-Step Confirmation** | High-risk or first-time execution | "Confirm with me before every step" |
+| **Step-by-Step Confirmation** | High-risk or first-time execution | "Explain each work step and wait for my confirmation before taking it" |
+
+These requests do not increase the agent’s permissions, change approval settings automatically, or override required human gates. Even if you permit independent handling, tool, file, and conversation permissions still apply.
 
 :::info Next Step
-After receiving a task, the agent creates or reads a Plan in the working directory. See [Plan Files and Natural Collaboration](./02-plan-confirmation.md) to learn how to review, edit, and revise it through natural conversation.
+Work that requires a plan can create or read a Plan in an authorized working directory. See [Plan Files and Natural Collaboration](./02-plan-confirmation.md) to learn how to review, edit, and revise it through natural conversation.
 :::
