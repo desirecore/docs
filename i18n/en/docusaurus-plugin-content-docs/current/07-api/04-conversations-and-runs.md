@@ -8,7 +8,7 @@ keywords: [API, Agent, Run, Receipt, conversation, runtime state, pagination]
 
 # Conversations and Runs
 
-For backend team integration, request lookup and cancellation with an application token, use the [Node.js SDK](./15-node-sdk.md).
+For backend team integration, request lookup and cancellation with an application token, use the [Node.js SDK](./15-node-sdk.md). The direct HTTP / Socket.IO example later on this page is for deployment owners authorized to connect directly, not the application SDK contract. Their credentials, requests and state handling are not interchangeable.
 
 Deployment owners can query Agents and execution records in their own standalone instance to select a target Agent, observe a known Run, and read execution receipts. See [Connect to an Instance and Authenticate](./01-connection-and-auth.md) for the address and instance token. All read requests below use `X-Agent-Service-Token`.
 
@@ -300,7 +300,7 @@ Query parameters do not change execution permissions. Read endpoints can be quer
 
 ## Start and Continue a Conversation {#submit-conversation}
 
-Submit through HTTP and receive progress and turn termination through Socket.IO. Use an Agent with its model and execution permissions configured. HTTP and Socket.IO must connect to the same instance using an instance token for the same identity.
+The following direct integration is for deployment owners, using the released v10.0.228 as an example. Submit through HTTP and receive progress and turn termination through Socket.IO. Use an Agent with its model and execution permissions configured. HTTP and Socket.IO must connect to the same instance using an instance token for the same identity. Do not distribute an instance owner token to clients that only need application SDK permissions.
 
 ### Run the Node.js Example {#node-client-example}
 
@@ -351,7 +351,7 @@ The program verifies the handshake, registers event listeners, and connects thro
 | `options.fileReferences` | Optional references to uploaded general files; the example reads them from attachment receipts rather than placing them at the start request's top level |
 | `clientRequestId` | Stable ID for one submission; preserve it for recovery or bounded replay, and use a new ID for another turn |
 | `userMessageId` | Stable user message ID for this turn, saved with the request |
-| `requestDigest` | Request content digest beginning `qrd1:`, calculated by the example according to the protocol; it is not an access credential |
+| `requestDigest` | Request content digest beginning `qrd1:`, calculated by the example according to the protocol; it is not an access credential, and the service independently checks the actual business request content |
 | `originSocketId` | Current authenticated `socket.id`; update it after reconnection rather than reusing an old connection ID |
 
 Reliable correlation and recovery need these stable identifiers. See [OpenAPI Downloads](./07-openapi.md) for complete fields and constraints. Adding undeclared permission objects or user identity fields cannot expand authorization.
@@ -381,6 +381,8 @@ A duplicate admission for a start or follow-up can include the original `session
 | `requestDigest` | The turn's `qrd1:` digest calculated and saved by the example |
 
 An admitted follow-up returns `202` with `ok: true`, `sessionId`, and the corresponding `clientRequestId`. Duplicate admission can include `duplicate`. Do not submit the start request's `prompt/options` object as a follow-up.
+
+In the released v10.0.228, both start and follow-up reject the retired executable Mention fields `mentionOccurrences` and `mentionRecipientRequests` (HTTP `400`). To express a non-executable reference to another Agent in a message, use `agentReferences` according to the actual schema. It expresses a reference only: it does not directly dispatch a task, trigger execution, or expand permissions. Cross-Agent execution must follow the Agent's authorized delegation process. Changing such references changes request content; it is not a transport retry of the same request.
 
 ### Receive Events and Determine Turn Termination {#conversation-events}
 
@@ -415,7 +417,7 @@ Without a matching `clientRequestId` or structured `terminal`, the example does 
 
 ## Unknown Admission, Retries, and Reconnection {#request-reconciliation}
 
-After a timeout, lost response, or disconnection, preserve the original request IDs, digest, and dispatch time. Use read-only admission lookup to observe its status before deciding whether bounded replay is allowed. Do not generate a new request ID just to retry.
+After a timeout, lost response, or disconnection, preserve the original request IDs, digest, and dispatch time. Use read-only admission lookup to observe its status before deciding whether bounded replay is allowed. Do not generate a new request ID just to retry. Idempotency protection applies to the same instance, authenticated user, target Agent and request identity; it is not global deduplication across users or Agents, and grants no read or execution permission. Conversation, message, attachment and non-executable reference content must match the original request. Do not reuse the same ID for different business work.
 
 ### `POST /api/query/client-requests/lookup`
 
@@ -466,7 +468,7 @@ Resume a saved request:
 node agent-client.mjs --resume ./request.json
 ```
 
-The example preserves the original IDs and content and updates only `originSocketId` after reconnection. It does not replay committed requests, keeps observing reserved requests, and stops automatic replay for unknown or expired requests. Recovery does not replace an unusable original session with a new start request. The URL and handshake instance identity must match the saved target.
+The example preserves the original IDs and content and updates only `originSocketId` after reconnection, using a connection for the same authenticated identity. If the source connection is unavailable and the service returns `503` with `retryable: true`, re-establish that identity’s connection and perform read-only reconciliation first. Bounded replay with the same IDs and content is appropriate only when the retry conditions above are met. Do not automatically retry a `403` source-identity mismatch. It does not replay committed requests, keeps observing reserved requests, and stops automatic replay for unknown or expired requests. Recovery does not replace an unusable original session with a new start request. The URL and handshake instance identity must match the saved target.
 
 Inspect admission and readable execution records without submitting:
 
@@ -491,6 +493,7 @@ When no terminal outcome is recorded, cancellation sends Socket.IO `query:abort`
 | HTTP status or identifier | Action |
 |---|---|
 | `400`, invalid submission or lookup fields | Correct the corresponding request shape; lookup returns `client request lookup body does not match schema` |
+| `400`, retired executable Mention fields | Remove `mentionOccurrences` and `mentionRecipientRequests`; use `agentReferences` according to the schema for non-executable references, not delegation |
 | `401` / `403` | Check the instance token, page origin, matching HTTP/Socket identity, and target connection; do not alter markers to bypass authentication |
 | `409`, `busy: true` and `retryable: true` | The conversation is being cleared; wait for clearing to finish, then retry with the original request ID and content |
 | `409 CLIENT_REQUEST_BODY_MISMATCH`, `retryable: false` | The saved ID and request content differ; stop replay and check the original saved request |
