@@ -10,11 +10,11 @@ keywords: [AgentFS, File System, File Explorer, Agent Files, File Structure]
 `v10.0.179+` (standing instructions in `instructions.md`).
 :::
 
-Each Agent's configuration, memory, and skills are stored as files in AgentFS (Agent File System). The file explorer lets you intuitively browse and manage these files.
+An Agent package’s configuration, memory, and skills are stored in AgentFS (Agent File System). The resource explorer lets you browse these files and edit supported content. It may also display your preferences and private memory for that Agent; it is not a complete listing of the Agent’s files or a general disk file manager.
 
 ## AgentFS File Structure Overview
 
-Each Agent's files are stored in the `~/.desirecore/agents/<agent_id>/` directory:
+Under the standard edition’s default data root, the Agent package is located at `~/.desirecore/agents/<agent_id>/`. Other editions, custom data roots, and remote connections may use different directories. Check the service instance actually running the Agent. The following is a typical structure, not a required set of files for every Agent:
 
 ```
 <agent_id>/
@@ -37,28 +37,39 @@ Each Agent's files are stored in the `~/.desirecore/agents/<agent_id>/` director
 ```
 
 :::info Why Use File System?
-DesireCore's design philosophy is "everything is files." Files are more transparent than databases - you can directly view, edit, back up, and version manage them. Every change to an Agent is recorded in Git history.
+DesireCore's design philosophy is "everything is files." Files are more transparent than databases - you can directly view, edit, back up, and version manage them. The Agent package can use Git for version management. Saving a file and creating a Git commit are separate steps; personal preferences and private memory are not part of the Agent package’s Git history. Check their separate scopes when backing up, publishing, or syncing.
 :::
 
 ## Browsing Agent Files
 
 ### Opening the File Explorer
 
-1. Enter the Agent details page
-2. Click the "Files" tab
-3. The file explorer displays all the Agent's files in a tree structure
+1. Open **Resources** → **Agents** and select the Agent.
+2. Expand its file tree on the left of the details page. On a narrow screen, select **Agent Configuration** to open the tree. Common files show friendly names alongside their original names; use the actual path.
+3. Select a file to view it on the right. The tree excludes hidden entries and limits expansion depth. **Preferences** (`preferences/`) and **Private Memory** (`user-memory/`) are virtual groups in the current user scope, not directories of the Agent package. A missing group does not prove that no such data exists.
 
 ### File Preview
 
-Click any file to preview its content on the right:
+Select a supported file to preview its content on the right:
 
 - **Markdown files** (`.md`): Rendered rich text preview
-- **JSON files** (`.json`): Syntax-highlighted JSON view
-- **YAML files** (`.yaml`): Syntax-highlighted YAML view
+- **JSON files** (`.json`): Syntax-highlighted JSON view; `agent.json` defaults to a configuration form and can switch to raw JSON while editing
+- **YAML files** (`.yaml`, `.yml`): Syntax-highlighted YAML view
+
+Ordinary AgentFS file reads are limited to 5 MiB. Binary files are not guaranteed to preview here. If a read fails, check the message, file type and size, current Agent, and connection instance.
 
 ### File Editing
 
-For Markdown and configuration files, you can edit directly in the preview interface. After editing and saving, a Git commit is automatically generated and recorded in version history.
+Select a Markdown or configuration file and click **Edit**, then **Save** when you finish. Keep any unsaved draft before switching files or leaving edit mode.
+
+| What you see | What to do |
+|---|---|
+| File saved successfully | Check the content read back. If the Agent package has a Git repository, a commit is attempted in the background; saving does not establish that a commit or remote sync succeeded |
+| File was changed elsewhere; save was not applied | Copy your draft, reopen the file to read the latest content, merge your changes, and save; do not overwrite someone else's changes blindly |
+| Content written but refresh failed | Reopen the file to confirm the actual content before editing again, avoiding duplicate writes |
+| You keep typing during a save | New input may still be an unsaved draft; check the edit state again |
+
+Supported Markdown files show a version history entry when a remote repository is configured; private memory and preferences do not use this entry. After saving persona, principles, or standing instructions, review validation messages. Validation issues do not necessarily prevent the content from being written.
 
 :::warning Edit Configuration Files with Caution
 Directly editing core configuration files like `agent.json` may affect the Agent's normal operation. If you're unsure about the meaning of a field, it's recommended to modify through the interface or conversation.
@@ -72,20 +83,17 @@ This file has no L0/L1/L2 loading tiers. Saved changes are read when the next in
 
 ## Uploading and Managing Resource Files
 
-You can upload reference documents, templates, data files, etc. to the Agent's `resources/` directory for the Agent to reference during work.
+Reference documents and templates can be Agent resources, but this details page mainly browses and edits configuration. It is not a general workspace for uploading, renaming, or moving files. Before adding resources to the Agent package, check whether they should be shared; personal or project material can remain in an authorized working directory.
 
 ### Uploading Files
 
-1. Navigate to the `resources/` directory in the file explorer
-2. Click the "Upload" button
-3. Select local files
-4. Files are automatically committed after upload
+1. If the material actually belongs in the Agent package, confirm the target Agent and resource path.
+2. Use a supported file operation or ask the Agent in a conversation to place the specified material there. Check access permissions and the sharing scope.
+3. Reopen the file tree afterward to verify the resulting content. If Git history matters, check it separately.
 
 ### Managing Files
 
-- **Rename**: Right-click the file, select "Rename"
-- **Delete**: Right-click the file, select "Delete" (recorded in version history, recoverable)
-- **Move**: Drag and drop files to the target directory
+To rename, move, or delete files, use the corresponding supported file operation, for example by asking the Agent to act on authorized files in chat. Do not mistake the **Delete** button on the details page for deleting an individual file: it targets the Agent itself. Check the confirmation for the exact deletion or archive scope. Check the scope, backups, and actual version records before deletion; Git is not guaranteed to recover uncommitted files or private user data.
 
 ## File Type Reference
 
