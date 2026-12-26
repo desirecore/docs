@@ -18,12 +18,12 @@ Keeping a local copy means you can revisit yesterday’s chat without reconnecti
 
 ## API Key Secure Storage
 
-When you configure AI providers, you need to enter an API Key. DesireCore's protection measures for API Keys:
+When you configure a provider using your own API key, enter the corresponding key. The following protection measures and boundaries are based on released `v10.0.228`:
 
-- **Centralized local store**: Keys managed by DesireCore are kept in `config/secrets.json`; compute Provider configuration stores only an `apiKeyRef`
-- **File permissions**: Platforms with POSIX permissions restrict the secrets file to the current user; other platforms rely on OS account and directory access controls
-- **Agent access controls**: Built-in file tools, content search, and command approval block Agents from directly reading the protected secrets file
-- **Constrained destination**: A BYOK value is not uploaded to DesireCore servers as configuration. When a model request is made, it is used only as authentication for the endpoint configured for that Provider
+- **Centralized local store**: Keys managed by DesireCore are kept in `config/secrets.json` under the current instance's data root; compute Provider configuration uses `apiKeyRef` to reference the key. Current writes encrypt this secrets file. Normal reads of older plaintext files attempt migration to encrypted storage, retaining the existing content if migration fails
+- **File permissions**: When writing the secrets file, the app attempts to restrict it to owner-only read and write on platforms supporting POSIX permissions. Other platforms rely on OS account and directory access controls
+- **Agent access controls**: Built-in file reads and content search have separate path checks for protected runtime secrets files. Command execution has denial rules and approval checks. These are distinct protection layers, not operating-system sandbox isolation for arbitrary command processes
+- **Constrained purpose**: A BYOK value is not uploaded to DesireCore servers as configuration merely because a compute Provider is configured. When an online request uses your own key, the key authenticates the applicable Provider request endpoint. Inspect actual API Audit evidence to investigate a particular request destination
 
 OAuth, CLI, or subscription sign-in may be managed by the corresponding external tool or operating-system mechanism. These credentials are different from API keys managed by DesireCore and are excluded from optional API-key migration.
 
@@ -41,26 +41,27 @@ flowchart LR
 A request can also include system instructions, attachments, file excerpts, or tool results. Your own API key authenticates the request to the endpoint you configured. Remote connections and third-party integrations may send the data they need to carry out the operation. Each third-party service handles the data it receives under its own policies. See the [Privacy Policy](../../privacy.md).
 
 :::tip Want to check where a request went?
-Open **Activity → API Audit** and find the call. When transmission details are available, for example for MCP tool descriptions, check which stage the request reached.
+Find the matching historical request under **Operations → Diagnostics → Proxy Audit → Model requests**. Inspect the available request information and evidence. For **MCP server instruction evidence** in released `v10.0.228`, open the **Prompt** section of the audit detail:
 
-- **Assembled** means the request was prepared. A preview or an older record without transmission details cannot confirm delivery.
-- **Submitted** means the request reached the provider’s transport interface. Without a recorded response, the provider’s receipt remains uncertain.
-- **Response observed** means a reply arrived. Read it to check the outcome.
+- **Assembly**: candidate instructions selected into context do not establish that a protocol payload was prepared or submitted.
+- **Protocol payload prepared**: the request object was prepared; this does not establish actual submission.
+- **Submitted**: the final serialized request was handed to the underlying transport. This does not establish supplier receipt, completed response or model reading. An attempt cancelled before submission is not counted as sent. Unknown submission or incomplete transport coverage must remain unknown for the corresponding submission facts.
+- **Response status**: response headers received or no response observed, for example, are observations for individual attempts. Response headers do not establish receipt of the complete model reply. Without an observed response, supplier receipt remains unknown. Inspect available response content and actual tool-call records to determine outcomes.
 
-Body recording depends on the settings at the time of the call. A request may have been sent even if its body is missing. Redactions in a shared copy apply only to that copy. Check the body and attachments before sharing.
+A missing body does not prove a request was never submitted. Detected model-copy transformations, omission of marked instruction bodies when copying for sharing, and local body-recording settings are separate. No detected change does not guarantee that sensitive information is absent; the shared copy does not prove outbound redaction. Inspect bodies and attachments before sharing. See [Audit Trail](./03-audit-trail.md) for the full evidence fields and their interpretation.
 :::
 
 ### How do I change what API Audit saves?
 
-Open **API Audit → Recording**. By default, the app records request and response bodies, skips raw streaming chunks, and keeps records for 30 days including the current UTC day. Check the settings shown there, as your administrator may lock some options.
+Open **Operations → Diagnostics → Proxy Audit → Model requests → Recording**. Released `v10.0.228` defaults to recording request and response bodies, skipping raw streaming chunks, and retaining records for 30 days including the current UTC day. Some switches may be locked by environment variables. Check the settings for your current instance.
 
-Turning off capture affects future records only. Requests can still go out and earlier records remain. After you shorten retention, the app attempts to remove expired records by UTC date on subsequent successful writes.
+Turning off the corresponding body or stream-chunk recording flag affects only subsequent requests. It does not block model requests or immediately delete previous records. Turning it back on does not backfill older bodies. After you shorten retention, the app attempts to remove expired records by UTC date on subsequent successful writes.
 
 
 ## Data Encryption
 
 - **Transmission encryption**: Supported online services use HTTPS/TLS by default. The final security of a custom Provider depends on the user-configured endpoint; do not use plaintext HTTP in production
-- **Local secrets protection**: The secrets file relies on the OS account, file permissions, and device security. Enable FileVault, BitLocker, or equivalent full-disk encryption
+- **Local secrets protection**: Encryption of the secrets file still requires OS account, file permission, and device protection. Do not assume the whole data directory is encrypted or that the secrets file is safe to share. Enable FileVault, BitLocker, or equivalent full-disk encryption
 - **Migration encryption**: A regular backup excludes the original secrets file. Only after explicit opt-in are eligible compute API keys processed with scrypt and placed in a separate AES-256-GCM migration payload
 - **Local data**: Other local files primarily rely on operating-system permissions. Do not assume that the whole data directory or a regular backup is encrypted by DesireCore
 
@@ -95,6 +96,6 @@ To maximize protection of your data security, we recommend:
 
 1. **Enable Disk Encryption**: Turn on the operating system's full-disk encryption feature
 2. **Regular Backup**: Use **Export Data** for same-device recovery, and use **Migrate to New Device** with a rollback point when changing devices
-3. **Review API Calls**: Regularly check API audits in activity records to confirm data flow meets expectations
+3. **Review API Calls**: Regularly check API Audit in Operations and use observed transport and response evidence to verify data flow. Do not assert an outcome where coverage is unknown
 4. **Use Local Models**: For highly sensitive tasks, consider using locally deployed models like Ollama
 5. **Manage API Key Permissions**: Set minimum necessary permissions for API Keys in AI provider backends
