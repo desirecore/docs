@@ -10,62 +10,44 @@ keywords: [Create Agent, Custom Agent, Conversation Creation, Template]
 `v10.0.179+` (standing instructions in `instructions.md`).
 :::
 
-When there is no Agent in the marketplace that meets your needs, you can create a fully custom Agent. DesireCore provides two creation methods.
+When the Marketplace has no assistant that fits your needs, create your own. Select **+ → New Agent** in the conversation list, then choose creation with an existing assistant or set up its details directly. The interface and workflow below are based on the released v10.0.228.
 
 ## Create Through Conversation (Recommended)
 
-The simplest way is to directly tell the DesireCore Core Agent what kind of assistant you need.
+Describe the assistant you need to the DesireCore Core Agent, or another existing assistant with the required capability and permissions.
 
 ### Operation Steps
 
-1. Open a conversation with DesireCore Core Agent
+1. In the New Agent dialog choose **Create with an existing assistant**, then select the assistant that will create it. You can also open your existing Core Agent conversation.
 2. Describe the Agent you want, for example:
 
-   > "Help me create a financial analysis assistant, professional and rigorous, good at data analysis and report writing."
+   > Create a financial analysis assistant named Lin Qiao, with the job title Financial Analyst. Before analysing data, verify its definitions; provide key metrics and calculation evidence in a table. Flag uncertainties rather than making up data.
 
-3. The Core Agent will guide you to confirm the following information:
-   - **Name and Description**: What the Agent is called and what it does
-   - **Role Positioning**: Professional domain and behavioral style
-   - **Skill Requirements**: What capabilities are needed
-   - **Behavioral Guidelines**: What should or shouldn't be done
-   - **Standing Instructions** (optional): Stable responsibilities, default work strategies, and expected deliverables
-
-4. After confirmation, the Core Agent automatically creates the complete Agent configuration
-5. The new Agent appears in your Agent list and can be used immediately
+3. Review the information actually needed with the creating assistant: name, job title, role and style, behavioral boundaries, skill requirements and standing responsibilities. Leave business details open for later if you have not decided them.
+4. If approval is requested, follow the prompt. After an actual successful ManageAgent creation, the assistant reports the new Agent’s name and ID, with a creation receipt and an opening action. Submitting the creation request or opening the original assistant conversation does not mean the Agent has been created.
+5. Open the new Agent from the receipt or conversation list. Check its name, responsibilities and saved files, then select appropriate compute and verify actual execution with a nonsensitive test task.
 
 :::tip Why Recommend Conversation Creation?
-The conversation creation process itself is a "teaching"—you describe your needs, and the Agent helps you transform vague ideas into structured configurations. After creation, you can continue teaching it new things through conversation at any time.
+Conversational creation is useful for designing responsibilities, workflows and behavior boundaries step by step. Continue refining them afterward in conversation, but check that the intended conventions were saved. An ordinary chat is not automatically a standing rule.
 :::
 
 ## Manual Creation (Advanced Users)
 
-If you are familiar with the AgentFS file system structure, you can directly create and edit configuration files.
+If you want to create an assistant quickly, set up its details directly. You do not need to write AgentFS files first.
 
 ### Operation Steps
 
-1. Click "New Agent" on the Agent management page
-2. Fill in basic information:
-   - Name (required)
-   - Description
-   - Avatar
-   - Category tags
-
-3. Configure Persona (`persona.md`):
-   - Role positioning and tone style
-   - Expression preferences and answer structure
-
-4. Configure Principles (`principles.md`):
-   - Core principles
-   - Safety rules
-   - Escalation conditions
-
-5. Add Skills (optional):
-   - Install from skill marketplace
-   - Or manually write SKILL.md
+1. In the conversation list, select **+ → New Agent → Set up an assistant**.
+2. Fill in three fields:
+   - **Name (required)**: at least one visible character, for example Lin Qiao.
+   - **Job title (optional)**: a short single-line role such as Financial Analyst; do not squeeze all responsibilities into the title.
+   - **Standing responsibilities (optional)**: the ongoing work it should own and expected deliverables; nonempty content is saved to `instructions.md`.
+3. Select **Create and open chat**. DesireCore creates the basic configuration, default persona and principles. If creation has succeeded but opening the chat fails, select **Open the new agent** to retry opening, rather than creating a duplicate.
+4. After creation, customize the avatar, persona (`persona.md`), principles (`principles.md`) and needed [Skills](./07-skills-management.md) separately, and check compute, tool permissions, approvals and connections.
 
 ### Add Standing Instructions (Optional)
 
-You can describe stable responsibilities during conversational creation or add them afterward. For example:
+Describe stable responsibilities in conversational creation, enter them in the Standing responsibilities field, or add them afterward. For example:
 
 > “Save standing instructions for this financial assistant: check the data period and definitions before each analysis, and deliver conclusions, key metrics, calculation evidence, and open questions. Keep detailed analysis procedures in a skill.”
 
@@ -73,7 +55,7 @@ The content is stored in `instructions.md`. Edit it after creation through [File
 
 ### AgentFS Directory Structure
 
-After creation, the Agent's files are stored in `~/.desirecore/agents/<agent_id>/`:
+Agent files are under `agents/<agent_id>/` in the connected instance’s data root (standard edition local default: `~/.desirecore/agents/<agent_id>/`). A display name is distinct from a stable Agent ID; the system normally generates a unique ID from the name. A typical directory is:
 
 ```
 <agent_id>/
@@ -82,16 +64,20 @@ After creation, the Agent's files are stored in `~/.desirecore/agents/<agent_id>
 ├── principles.md     # Principles
 ├── instructions.md   # Optional stable responsibilities, work strategies, and delivery standards
 ├── memory/           # Memory directory
-├── skills/           # Skills directory
-├── tools/            # Tool registration
-└── .git/             # Git version management
+├── skills/           # Skills added when needed
+├── tools/            # Custom tools added when needed
+└── .git/             # Version control after initialization succeeds
 ```
+
+Creation writes the basic configuration, persona, principles, optional standing instructions, and initial memory files. Add skills and custom tools later as needed. Git initialization is attempted but a failure does not stop Agent creation; if Version Control is unavailable, check Git state rather than assuming creation established a version history.
 
 ## Creation Process Steps
 
-Regardless of the method, the creation process follows these steps:
+The original diagram illustrates the overall process of creating and developing an assistant, not a required step-by-step creation wizard. Follow the actual interface steps above.
 
 ![Seven steps to create a custom agent](/img/user-guide/agents/create-flow-en.svg)
+
+Creation uses Smart compute routing by default, storing routing preferences rather than a selected concrete model. Available and authorized compute and models are resolved before actual execution. A created Agent does not automatically have external credentials or all skills. Avatar generation is normally queued separately after successful creation; it can use configured image compute and incur applicable charges. A failed avatar does not undo Agent creation, so do not create a duplicate. In conversational creation, explicitly request no automatic avatar generation or an existing image if desired.
 
 ## Best Practices
 
@@ -99,7 +85,7 @@ Regardless of the method, the creation process follows these steps:
 1. **Start small**: Create a simple Agent first and gradually improve it through use. You don't need to configure everything at the beginning.
 2. **Clear role**: Give the Agent a clear positioning, such as "Legal assistant focused on contract review," rather than "All-purpose assistant that can do everything."
 3. **Set boundaries**: Clearly tell the Agent what it should and shouldn't do. Agents with clear boundaries are more reliable than "universal" Agents.
-4. **Leverage teaching**: After creation, continuously teach it through daily conversation—it will learn your preferences and continuously improve.
+4. **Leverage teaching**: State which preferences should persist and check that they have been saved; start with small representative tasks and expand the scope gradually.
 :::
 
 ## Next Steps
