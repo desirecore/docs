@@ -38,7 +38,7 @@ These reads support display and search. Configuration, messages, or tool records
 
 Results are ordered by `updatedAt`, newest first. Archiving and run status are separate properties; archived entries can include `archivedAt`. The list retains historical branches that can be opened. A branch may include messages inherited from a predecessor, so concatenating branches does not produce a deduplicated conversation.
 
-This list does not enumerate delegated child Runs, separate conversations created in manual mode, or dedicated timelines such as schedules, Webhooks, and Mentions. There is no `includeDelegated` or `includeManual` switch. Background incoming conversations may have `background: true`; appearing first in the list does not make an entry a suitable target for the next follow-up.
+This list does not enumerate delegated child Runs, separate conversations created in manual mode, or dedicated timelines such as schedules, Webhooks, and legacy Mentions. Mention here refers to historical record classification. The released v10.0.228 retired executable Mention submission fields; readable historical records do not authorize new execution through those fields. There is no `includeDelegated` or `includeManual` switch. Background incoming conversations may have `background: true`; appearing first in the list does not make an entry a suitable target for the next follow-up.
 
 ```bash
 curl --silent --show-error --get \
@@ -183,7 +183,7 @@ Use this endpoint to display the continuous visible timeline of an Agent or one 
 
 Send canonical decimal integers for `limit` and `offset`. The service accepts legacy integer-prefix parsing; do not depend on conversions of mixed strings or fractions. The largest safe integer is `9007199254740991`.
 
-Without `conversationId`, an Agent currently in manual mode excludes separate manual conversations. Once manual mode is disabled, existing manual conversations join the default timeline again. An explicit `conversationId` selects only that conversation. Cleared and archived records, delegated child Runs, and dedicated schedule and Webhook execution timelines are excluded. Mention execution timelines remain separate, but visible Conversation source messages can appear. No visible history returns an empty page; it neither establishes that an Agent is missing nor reveals other users' records.
+Without `conversationId`, an Agent currently in manual mode excludes separate manual conversations. Once manual mode is disabled, existing manual conversations join the default timeline again. An explicit `conversationId` selects only that conversation. Cleared and archived records, delegated child Runs, and dedicated schedule and Webhook execution timelines are excluded. Legacy Mention execution timelines remain separate, but existing visible Conversation source messages can appear. These records do not establish that a new non-executable Agent reference dispatched a task, nor grant access to other Runs or permission to continue execution. No visible history returns an empty page; it neither establishes that an Agent is missing nor reveals other users' records.
 
 ```bash
 curl --silent --show-error --get \
@@ -386,12 +386,14 @@ node history.mjs runtime-reference run-example
 
 These endpoints return message views for display and search. Some tool results contain credentials, interface content, or other sensitive information; history, session snapshots, and topic messages replace that content with a placeholder. Protocol records may also withhold result bodies when the tool-call identity cannot be verified or contains conflicting facts.
 
-For ordinary results allowed in the public view, `toolUse` items may also include `modelOutput`/`modelOutputRefs`: structured result text or references intended for the model. They need not match the UI `summary`. Read the fields actually returned; do not fetch replacement bodies when they are absent.
+For ordinary results allowed in the history read view, `toolUse` items may also include `modelOutput`/`modelOutputRefs`: structured result text or references prepared for the model. They need not match the UI `summary`. Read the fields actually returned; do not fetch replacement bodies when they are absent.
+
+A history projection is not the original request actually sent to the model or a complete protocol archive. An image thumbnail, textual summary, image reference, or `modelOutput` alone does not establish that the model actually received image pixels or complete content. To investigate actual transmission, inspect available audit evidence for the corresponding call within your authorization. Distinguish assembly from actual submission, retaining confirmed redaction, truncation, or unknown status. Submission evidence does not establish that the model understood or used the content.
 
 - `toolUse[].summary` or a tool-result content block may be replaced. Summaries for running or interrupted tools may also be absent. Do not depend on the exact placeholder wording.
 - For withheld results, body references or preview markers such as `modelOutput`, `modelOutputRefs`, `summaryRef`, `summaryIncomplete`, and `externalizedPreview` may be removed. An absent reference does not mean the tool never ran, and does not permit constructing a filename to obtain its body.
 - Preserve and read the actual `status`, `isError`, and other outcome fields. A placeholder for a failed result still represents failure; the word `completed` in a summary does not establish completion of the submitted turn or the business task.
-- If sensitive output is needed, have the user obtain it through the original tool or application. A placeholder is not a reason to rerun tools, resubmit a conversation, or approve an action automatically.
+- If sensitive output is needed, have an authorized user inspect the existing result through the original tool or application, using read-only access first. Its resource permissions still apply. If the original result is unavailable, report the gap rather than treating another action with side effects as read-only recovery. A placeholder is not a reason to rerun tools, resubmit a conversation, or approve an action automatically.
 
 The same historical record may produce different display content over time because of privacy rules, display deduplication, or concurrent writes. Message IDs and source-row windows locate records; they do not guarantee byte-identical bodies. These reads are not a full backup or model-protocol replay. The pagination rules and request-terminal rules above continue to apply independently.
 
