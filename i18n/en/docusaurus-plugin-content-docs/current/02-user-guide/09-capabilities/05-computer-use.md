@@ -1,6 +1,6 @@
 ---
 title: GUI Desktop Automation
-description: Learn how DesireCore uses HostAgent on macOS and the bundled CUA Driver on Windows for local GUI automation.
+description: Learn how DesireCore supports local macOS and Windows GUI automation, with edition-specific drivers and permissions.
 keywords: [Computer Use, CUA Driver, GUI, Windows, macOS, desktop automation, HostAgent]
 ---
 
@@ -8,34 +8,42 @@ keywords: [Computer Use, CUA Driver, GUI, Windows, macOS, desktop automation, Ho
 
 ## Current Availability
 
-DesireCore can currently operate native application interfaces on **local macOS and Windows computers**. It can inspect windows and accessibility elements, click controls, type text, send keys, and capture interface state. The setup requirements differ by platform:
+Computer Control can inspect windows, click controls, type text and capture interface state on eligible local macOS or Windows computers. Paired devices use a separate control path. This chapter covers local native applications, not universal control of any remote device or operating system.
 
-- **macOS**: Connect HostAgent and grant the permissions your task requires, such as Accessibility and Screen Recording.
-- **Windows**: The bundled CUA Driver operates local application interfaces; no separate HostAgent installation is required.
+- **macOS**: Standard DesireCore uses the bundled macOS CUA Driver. Some other editions use the HostAgent companion app. Both paths require the applicable system permissions.
+- **Windows**: An available CUA Driver operates local application interfaces; standard DesireCore bundles it, and no separate HostAgent is required.
 
-The Windows installer bundles and enables [CUA Driver](https://github.com/trycua/cua) by default. Under normal circumstances, Windows users do not need to install a separate driver or HostAgent.
+Standard DesireCore does not require a separate HostAgent installation or connection for local macOS control. Editions using the companion app follow its connection prompts. The two local components are not used together in one edition; editions without a local component may still support paired devices.
+
+Standard DesireCore for Windows supplies [CUA Driver](https://github.com/trycua/cua) for the corresponding x64 or ARM64 architecture. Some editions may omit it. Check the Computer Control details for its runtime status. No separate HostAgent is needed.
 
 | Scenario | Current status | Component |
 |----------|----------------|-----------|
-| Local macOS GUI automation | Supported | macOS HostAgent; applicable system permissions are required |
-| Local Windows GUI automation | Supported | Bundled CUA Driver; no separate installation |
-| GUI automation on Linux, other desktop systems, Android, iOS, and HarmonyOS | Not yet available | — |
+| Local macOS GUI automation | Depends on edition and permissions | macOS CUA Driver or HostAgent; applicable system permissions are required |
+| Local Windows GUI automation | Supported | Available CUA Driver (bundled or appropriately installed) |
+| Local native GUI automation on Linux, other desktop systems, Android, iOS, and HarmonyOS (not paired-remote capability) | Not yet available | — |
+
+:::info Effective version
+`v10.0.228+` (the standard DesireCore macOS embedded-driver entry described here).
+:::
 
 ## How It Works
 
-### macOS: HostAgent path
+### macOS: local computer use {#macos-hostagent-path}
 
-1. Describe the task in DesireCore.
-2. With HostAgent connected and the required permissions granted, the agent reads the interface and performs the requested clicks, typing, or screenshots.
-3. The agent checks the interface after each step and reports the result or asks for confirmation when needed.
+1. When using an edition with the embedded driver, open a chat in the main window of this Mac through its local connection and describe the task. If the task needs computer use and access has not been granted, the interface can ask you for permission.
+2. Confirm the local connection in Settings → Instances & Connections. Then enable the Computer Control plugin and Local control in Settings → Computer use and grant Accessibility and Screen Recording as prompted. Enabling local control does not authorize every application.
+3. Authorize the specific app for this conversation or choose revocable Always allow when the option is offered. Authorize the entire desktop only when necessary (this task only). App permissions are specific to the local instance, user and agent. Ask the agent to operate within the granted scope and inspect the interface again after important steps. If denied, expired or stopped, follow the prompt rather than trying to bypass it.
+
+Editions using HostAgent retain the companion connection and system permission flow.
 
 ### Windows: CUA Driver path
 
 1. Describe the task, for example: “Open Notepad and type the meeting summary.”
 2. The agent uses the available desktop tools to read windows, click controls, type text, and take screenshots.
-3. It checks the interface after each step and confirms the final result.
+3. Ask the agent to inspect the interface after important steps and check the result.
 
-If a separately installed `cua-driver` is already on your `PATH`, DesireCore prefers it. Otherwise, it falls back to the bundled version. If neither is available, the capability is skipped without repeatedly producing connection errors.
+A usable separately installed `cua-driver` on `PATH` is preferred; otherwise the bundled driver for the edition and architecture is checked. Editions that omit it do not use older leftover bundled files. If neither is available, this local control path cannot operate.
 
 ## Supported Operations
 
@@ -57,18 +65,18 @@ Example requests:
 
 ### macOS
 
-- Confirm that macOS HostAgent is running and connected to DesireCore.
-- In **System Settings → Privacy & Security**, check Screen Recording, Accessibility, and other permissions required by the task. A permission change may require restarting HostAgent or DesireCore.
-- If HostAgent is offline, check its connection in the device or infrastructure area before retrying.
+- Embedded driver: In Settings → Computer use, check Local control, plugin status and system permissions. A remote connection cannot use this Mac’s local permission. Control pauses during lock or sleep; the enabled choice can persist across restarts. Revoke long-term permission for a specific app under Always allowed apps. Allow All does not enable local control or replace app authorization.
+- HostAgent path: Check the companion card in Computer Control details or Explorer → Compute → Devices. It can install and start automatically when bundled. Multiple instances in the same environment may share the companion process. Disabling this instance’s Computer Control preserves pairing; stopping the shared process affects those instances.
+- For either path, inspect required permissions under **System Settings → Privacy & Security** and restart the applicable application when prompted. Verify actual interface reading in a test window without sensitive information. An enabled feature or granted permission alone is not sufficient to confirm operation.
 
 ### Windows
 
 Open **Explorer** → **Compute** → **Runtime Environment**, refresh detection, and check **CUA Driver**:
 
-- If a version and path are shown, the capability is available. The path may point to a user-installed version or DesireCore's bundled directory.
-- If it is unavailable, update to the latest Windows version of DesireCore, restart the app, and refresh detection.
+- A version and path show the driver was detected, not that a real application was successfully operated. Confirm Computer Control is enabled and verify actual interface reading and results in a harmless test window.
+- If unavailable, check that a usable driver is present with the correct architecture and executable path, then refresh detection. If the interface reports incomplete shutdown, local control remains unavailable. Use the recheck action and wait for the system to confirm the previous driver exited before resuming.
 
-The installer contains the driver for supported architectures. Refer to the CUA project's official installation instructions only when the bundled file is missing or quarantined, or when you deliberately need to test a newer upstream version. Do not download executables from untrusted sources.
+Bundling depends on the edition; builds carrying the component support x64 and ARM64. Refer to the CUA project's official installation instructions only when the bundled file is missing or quarantined, or when you deliberately need to test a newer upstream version. Do not download executables from untrusted sources.
 
 ## Known Boundaries
 
@@ -76,13 +84,15 @@ GUI automation depends on the accessibility, window, and input capabilities expo
 
 - Some modern, legacy, or custom-drawn interfaces expose insufficient platform accessibility capability. The Agent may need to click and type instead, or may be unable to complete the action reliably.
 - Background actions are not reliable in every app. Raising a window, opening a dialog, or creating a new window may interrupt your current work.
-- On macOS, HostAgent cannot perform the corresponding reads or actions without Accessibility or Screen Recording permission. On Windows, elevated applications, the UAC secure desktop, locked screens, and protected content may also be inaccessible. Do not broaden system permissions merely to bypass a restriction.
+- On macOS, the corresponding local reads or actions cannot operate without applicable Accessibility or Screen Recording permissions. On Windows, elevated applications, the UAC secure desktop, locked screens, and protected content may also be inaccessible. Do not broaden system permissions merely to bypass a restriction.
 - Display scaling, app updates, loading delays, and overlapping windows can invalidate element locations. Important actions should be followed by another interface inspection.
 - Payments, publishing, deletion, messages, and system changes have real external effects. Rewinding local state generally cannot reverse them.
 
 ## Privacy and Safety
 
 Window titles, accessibility text, screenshots, and text you ask the agent to enter may contain personal, account, or business information. To complete the task, this material may be sent in conversation context to your selected model or related service. Before use, make sure the target window does not expose information you do not want processed or transmitted, and follow your organization's security requirements.
+
+On Windows, DesireCore disables the bundled CUA Driver’s own telemetry and startup update checks when launching it. Separately installed versions run under their own settings. DesireCore’s current permissions and approvals still govern operations. This does not mean model requests never transmit interface information.
 
 Recommended practices:
 
@@ -92,7 +102,7 @@ Recommended practices:
 - Test business-critical workflows with a test account or copied data first.
 
 :::warning Third-party component
-The CUA Driver currently used on Windows is an independent third-party program supplied under its own license. It is not a DesireCore-owned component or HostAgent. Its version, compatibility, and upstream support may change. See the notices supplied with the software and [Third-Party Software and Licenses](../../05-more/10-third-party-software.md).
+The CUA Driver used on macOS and Windows is an independent third-party program supplied under its own license. It is not a DesireCore-owned component or HostAgent. Its version, compatibility, and upstream support may change. See the notices supplied with the software and [Third-Party Software and Licenses](../../05-more/10-third-party-software.md).
 :::
 
 ## Next Steps
