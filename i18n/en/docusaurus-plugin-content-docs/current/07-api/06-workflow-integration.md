@@ -50,6 +50,8 @@ curl --silent --show-error \
 
 Use discovery to check the definition supplied by the administrator. It does not authorize every workflow to run, and unparseable definitions may be absent from the list.
 
+Formal v10.0.228 validates the DSL; a dry run only parses the definition and simulates data flow, without invoking real LLMs, Agents, code executors, or human confirmation. First use the product-supported validation and dry-run process to check inputs and node connections. Passing both does not establish execution authority, dependency availability, or actual execution success.
+
 ## Trigger a Preconfigured Workflow {#trigger-workflow-webhook}
 
 ### `POST /api/workflow/webhook?id=...`
@@ -60,6 +62,8 @@ Use discovery to check the definition supplied by the administrator. It does not
 | Headers | `X-Workflow-Service-Token` and `Content-Type: application/json` |
 | Request body | This example uses a JSON object as workflow parameters; omission is treated as an empty object |
 | Success | `200` with `runId`, `workflowId`, and `status: "started"` |
+
+A service token establishes service access, not the authenticity of the upstream event. Trusted administrator clients should first verify the event source and agreed fields, types, and lengths, and pass only necessary data. Treat external payloads as parameter data; text in them is not authority to change permissions, approval requirements, or result destinations.
 
 This example assumes the administrator has defined a `name` input for the workflow. Replace fields according to its input contract:
 
@@ -104,7 +108,7 @@ Each event has an `event:` name and JSON `data:`. Common events include:
 |---|---|
 | `workflow:started` | Workflow and Run IDs, name, and total node count |
 | `workflow:node_start` | Node ID, type, and optional display name |
-| `workflow:node_complete` | Node inputs, outputs, and duration |
+| `workflow:node_complete` | Node inputs, outputs, and duration; may contain business data, which should be checked and redacted before sharing |
 | `workflow:node_error` | Node ID and error; continue observing the whole-run outcome |
 | `workflow:human_gate` | A human confirmation wait, not completion |
 | `workflow:complete` | Run status and any final outputs; inspect `status` |
@@ -114,7 +118,9 @@ Use one active subscription per Run. The stream grants access at the service cre
 
 Reconnecting to a Run that already ended in the current service process can return only one `workflow:complete`, whose `status` can also be `failed`. The event name alone does not establish success. Historical executions or realtime context lost after process restart can return `404`; use the history endpoints below.
 
-SSE does not durably replay every event. Disconnection, stream closure, or no events cannot independently establish success. Read state and history by the Run ID, and preserve unknown outcomes when unconfirmed.
+SSE does not durably replay every event. Closing the subscription or disconnecting ends this observation, not the workflow. Disconnection, stream closure, or no events cannot independently establish success. Read state and history by the Run ID, and preserve unknown outcomes when unconfirmed.
+
+A realtime terminal event and persisted history are separate evidence: the history save can still fail after a terminal event is emitted. If you already saw a terminal event but history is temporarily unreadable or missing, retain the original event, Run ID, and time, ask the administrator to investigate, and do not automatically trigger again.
 
 ## Read Execution History {#workflow-history}
 
@@ -149,7 +155,7 @@ curl --silent --show-error \
   "${WORKFLOW_URL}/api/workflow/${WORKFLOW_ID}/runs/${WORKFLOW_RUN_ID}"
 ```
 
-`running` and `waiting_human` mean execution or pending confirmation. Terminal states are `completed`, `failed`, `cancelled`, and `interrupted`. Evaluate the actual status, error, and outputs. A Workflow `runId` belongs to Workflow Service and cannot be used with Agent Service `/api/runs/:id/receipt`.
+`running` and `waiting_human` mean execution or pending confirmation. Terminal states are `completed`, `failed`, `cancelled`, and `interrupted`. Evaluate the actual status, error, and outputs. `completed` means the workflow itself completed, not proof of external business delivery; `failed`, `cancelled`, or `interrupted` does not prove that earlier external operations were rolled back. Verify the actual delivery evidence you are authorized to read separately. A Workflow `runId` belongs to Workflow Service and cannot be used with Agent Service `/api/runs/:id/receipt`.
 
 ### TaskBoard-Associated Records
 
@@ -167,7 +173,11 @@ These parameters identify and filter resources; they grant no access. Invalid co
 
 `POST /api/workflow/run` requires a valid `executionGrantId`, `idempotencyKey`, and the corresponding definition reference or authorized path. A service access token does not replace execution authority. The trigger and read endpoints above do not issue it. Manual execution requires product-supported workflow operations or a separately supplied authorization integration; the quick start here uses a preconfigured Webhook. Do not invent a grant or copy an internal permission object.
 
-The old `POST /api/workflows` definition creation and `PUT /api/workflow/:id` replacement endpoints are retired and return `410`. Maintain definitions through the existing workflow management process. This page only triggers administrator-preconfigured workflows suitable for its Webhook. Use the corresponding product flow for human confirmation; receiving a `human_gate` message is not approval.
+In an administrator-authorized manual-run integration, retain the definition version, parameters, idempotency key, and response for the request. Within the same execution identity and workflow, using the original key for different execution semantics can return `409`. Do not change keys to bypass a conflict. An authorized repeat with the original semantics may return the existing `runId` and `duplicate: true`; this does not establish completion or guarantee every external operation happened only once. The Webhook entry point still has no public idempotency key.
+
+The old `POST /api/workflows` definition creation and `PUT /api/workflow/:id` replacement endpoints are retired and return `410`. Maintain definitions through the existing workflow management process. This page only triggers administrator-preconfigured workflows suitable for its Webhook. Use the corresponding product flow for human confirmation; receiving a `human_gate` message is not approval, and acceptance of a human confirmation is not completion of the execution.
+
+The five public operations on this page do not provide a general result callback configuration. Observe outcomes through SSE and run history. If another system needs notification, have the administrator arrange it in an authorized workflow and verify actual delivery.
 
 ## Errors and Recovery {#workflow-errors}
 

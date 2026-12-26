@@ -50,6 +50,8 @@ curl --silent --show-error \
 
 列表发现用于核对管理员交付的定义，不证明所有工作流都获准执行；无法解析的定义也可能不在列表中。
 
+正式 v10.0.228 的定义校验检查 DSL，干跑只解析定义并模拟数据流，不会调用真实 LLM、智能体、代码执行器或人工确认。先使用产品支持的校验与干跑流程核对输入及节点衔接；两者通过不代表获得执行授权、依赖服务可用或实际运行成功。
+
 ## 触发预置工作流 {#trigger-workflow-webhook}
 
 ### `POST /api/workflow/webhook?id=...`
@@ -60,6 +62,8 @@ curl --silent --show-error \
 | 请求头 | `X-Workflow-Service-Token`、`Content-Type: application/json` |
 | 请求体 | 本例使用 JSON 对象，其字段作为该工作流的参数；省略时按空对象处理 |
 | 成功响应 | `200`，包含 `runId`、`workflowId`、`status: "started"` |
+
+服务令牌证明请求具备服务访问凭据，不证明上游事件的真实来源。可信的管理员客户端应先核对事件来源及约定字段、类型和长度，仅传入必要数据；外部载荷作为参数数据处理，不能把其中的文字当作改变权限、审批要求或结果去向的授权。
 
 下面假设管理员已为这个工作流约定 `name` 参数。实际字段按工作流的输入要求替换：
 
@@ -104,7 +108,7 @@ curl --no-buffer --silent --show-error --get \
 |---|---|
 | `workflow:started` | 工作流与运行 ID、名称、总节点数 |
 | `workflow:node_start` | 节点 ID、类型与可能存在的显示名 |
-| `workflow:node_complete` | 节点输入/输出与耗时 |
+| `workflow:node_complete` | 节点输入/输出与耗时，可能含业务数据；分享前核对并脱敏 |
 | `workflow:node_error` | 节点 ID 和错误；还需观察整次运行结果 |
 | `workflow:human_gate` | 人工确认等待信息，不等于运行完成 |
 | `workflow:complete` | 运行状态和可能存在的最终输出；必须读取 `status` |
@@ -114,7 +118,9 @@ curl --no-buffer --silent --show-error --get \
 
 已经在当前服务进程结束的运行重新连接时，可能只收到一条 `workflow:complete`，其中 `status` 也可能是 `failed`。事件名称本身不代表成功。历史运行或进程重启后不再存在的实时上下文可能返回 `404`，应改查下面的历史端点。
 
-SSE 不是持久的全部事件重放接口。断线、流结束或没有收到事件都不能独立证明任务成功；使用运行 ID 读取状态与历史，对无法确认的情况保留未知。
+SSE 不是持久的全部事件重放接口。关闭订阅或断开连接只结束这次观察，并不取消工作流。断线、流结束或没有收到事件都不能独立证明任务成功；使用运行 ID 读取状态与历史，对无法确认的情况保留未知。
+
+实时终态事件与持久历史是两份证据：终态事件发出后仍可能保存历史失败。若已经看到终态，但历史暂不可读或找不到，保留原事件、运行 ID 和时间，请管理员核对，不自动重新触发。
 
 ## 读取运行历史 {#workflow-history}
 
@@ -149,7 +155,7 @@ curl --silent --show-error \
   "${WORKFLOW_URL}/api/workflow/${WORKFLOW_ID}/runs/${WORKFLOW_RUN_ID}"
 ```
 
-`running`、`waiting_human` 表示仍在执行或等待确认；`completed`、`failed`、`cancelled`、`interrupted` 是结束状态。核对 `status`、错误和输出后判断本次运行。Workflow 的 `runId` 属于工作流服务，不能拿去调用 Agent Service 的 `/api/runs/:id/receipt`。
+`running`、`waiting_human` 表示仍在执行或等待确认；`completed`、`failed`、`cancelled`、`interrupted` 是结束状态。核对 `status`、错误和输出后判断本次运行。`completed` 表示工作流自身完成，不证明外部业务已经交付；`failed`、`cancelled` 或 `interrupted` 也不证明先前产生的外部操作已回滚。要确认外部操作结果，另外核对获准读取的实际交付证据。Workflow 的 `runId` 属于工作流服务，不能拿去调用 Agent Service 的 `/api/runs/:id/receipt`。
 
 ### TaskBoard 关联记录
 
@@ -167,7 +173,11 @@ curl --silent --show-error \
 
 `POST /api/workflow/run` 要求有效 `executionGrantId`、`idempotencyKey` 和对应定义引用或获准的定义路径；服务访问令牌不能替代执行授权。上述触发与读取接口不签发这项授权。手动运行需要产品支持的工作流操作，或管理员另外提供的授权集成流程；本页的快速开始使用预置 Webhook。不能自造 grant 或复制内部权限对象。
 
-旧 `POST /api/workflows` 创建定义和 `PUT /api/workflow/:id` 覆盖定义的入口已退役，返回 `410`。使用现有工作流管理流程维护定义，本页只触发管理员已预置且适用该 Webhook 的工作流。需要人工确认时使用相应产品流程；不能把收到 `human_gate` 消息当成已批准执行。
+在管理员获准的手动运行集成中，保留本次定义版本、参数、幂等键及响应；同一执行身份及工作流中，原键用于不同执行语义可能返回 `409`。不要换新键绕过冲突。符合原语义且经授权的重复请求可能返回既有 `runId` 与 `duplicate: true`，不代表该运行已完成，也不保证所有外部操作只发生一次。Webhook 入口仍无公开幂等键。
+
+旧 `POST /api/workflows` 创建定义和 `PUT /api/workflow/:id` 覆盖定义的入口已退役，返回 `410`。使用现有工作流管理流程维护定义，本页只触发管理员已预置且适用该 Webhook 的工作流。需要人工确认时使用相应产品流程；不能把收到 `human_gate` 消息当成已批准执行，也不能把人工确认已受理当成本次运行已完成。
+
+本页五种公开操作未提供通用结果回调设置；用 SSE 与运行历史观察结果。如需要向其他系统通知结果，先由管理员在获准的流程中安排，再核查真实送达。
 
 ## 错误与恢复 {#workflow-errors}
 
