@@ -54,9 +54,9 @@ Success returns the receipt directly, without a `data` or `success` wrapper:
 | `sha256` | Lowercase SHA-256 of the file bytes, 64 hexadecimal characters |
 | `fileReference` | File reference on the target service; pass it unchanged in Query `options.fileReferences` on the same instance, rather than opening it on your own machine or constructing a path |
 
-This endpoint accepts general files without the media MIME list below. It stores files without extracting or executing them, and does not guarantee that a model or tool can parse their format. Passing a reference to an Agent does not automatically grant tool execution, editing, or cross-user read permission.
+This endpoint accepts general files without the media MIME list below. It stores files without extracting or executing them, and does not guarantee that a model or tool can parse their format. The MIME type declared during upload is a content-type description, not proof that a file was correctly parsed or is safe to use. Passing a reference to an Agent does not automatically grant tool execution, editing, or cross-user read permission.
 
-Upload one non-empty file per request, at most **20 MiB (20,971,520 bytes)**. Each user can retain up to 256 attachment directories and **512 MiB** of file contents. Exceeding a quota returns `429`. This page provides no attachment deletion endpoint. Each successful POST creates a new attachment, so do not repeatedly upload a file as an automatic retry. If no complete receipt arrives, treat the upload outcome as unknown and inspect the error before deciding whether to upload again.
+Upload one non-empty file per request, at most **20 MiB (20,971,520 bytes)**. Released v10.0.228 fully buffers the attachment bytes before saving them; the size limit does not guarantee sufficient instance memory or a successful upload. Each user can retain up to 256 attachment directories and **512 MiB** of file contents. Exceeding a quota returns `429`. This page provides no attachment deletion endpoint. Each successful POST creates a new attachment, so do not repeatedly upload a file as an automatic retry. If no complete receipt arrives, treat the upload outcome as unknown and inspect the error before deciding whether to upload again.
 
 ## Upload, then send to an Agent {#upload-and-query}
 
@@ -114,7 +114,7 @@ curl --fail-with-body --silent --show-error \
   "${BASE_URL}/api/attachments/${ATTACHMENT_ID}"
 ```
 
-Success returns file bytes with `Content-Type: application/octet-stream`, a filename in `Content-Disposition`, actual `Content-Length`, `Cache-Control: no-store`, and `X-Content-Type-Options: nosniff`. Do not parse it as JSON. This endpoint does not provide the media Range contract.
+Success returns file bytes with `Content-Type: application/octet-stream`, a filename in `Content-Disposition`, actual `Content-Length`, `Cache-Control: no-store`, and `X-Content-Type-Options: nosniff`. Do not parse it as JSON. This endpoint does not provide the media Range contract. Released v10.0.228 checks the actual file length against the stored receipt before returning it; it does not recalculate the file SHA-256 in that step. When download integrity matters, calculate the SHA-256 of the complete downloaded bytes before using the file and compare it and the size with the original upload receipt. HTTP 200 or matching length alone is insufficient.
 
 An invalid, missing, other-user, or unreadable attachment returns `404 attachment_not_found`. Paths or attachment IDs in [message history](./08-session-history-and-messages.md#session-messages) do not replace the download's identity check.
 
@@ -130,7 +130,7 @@ Use single-file multipart again, with one of these MIME types:
 | Audio | `audio/mpeg`, `audio/mp3`, `audio/opus`, `audio/aac`, `audio/flac`, `audio/wav`, `audio/ogg` |
 | Video | `video/mp4`, `video/webm` |
 
-Unsupported MIME types return `415`; empty files return `400`. This endpoint uses the service's multipart file limit of **2 GiB (2,147,483,648 bytes)**, rather than the general attachment limit of 20 MiB. Reverse proxies and deployments may impose smaller limits. Compress large files or shorten their duration before uploading.
+Unsupported MIME types return `415`; empty files return `400`. This endpoint uses the service's multipart file limit of **2 GiB (2,147,483,648 bytes)**, rather than the general attachment limit of 20 MiB. Reverse proxies and deployments may impose smaller limits. Released v10.0.228 fully buffers the uploaded media in instance memory before saving it. The parser limit is not a guarantee of available memory or reliable upload capacity; content truncated at the limit is not saved as a successful upload. Check available instance memory and deployment limits before uploading large files, and compress them or shorten their duration when appropriate.
 
 ```bash
 curl --fail-with-body --silent --show-error \
@@ -151,7 +151,7 @@ curl --fail-with-body --silent --show-error \
 }
 ```
 
-`type` is `image`, `audio`, or `video`; `width` and `height` appear only when image dimensions were obtained. Keep the metadata. To attach media to a Query, put it in the top-level `mediaRefs` array; general file references still belong in `options.fileReferences`. Upload success does not guarantee that the selected model supports the format.
+`type` is `image`, `audio`, or `video`; `width` and `height` appear only when image dimensions were obtained. Keep the metadata. To attach media to a Query, put it in the top-level `mediaRefs` array; general file references still belong in `options.fileReferences`. Upload success does not guarantee that the selected model supports the format. Accepting the declared MIME type or returning image dimensions does not mean the entire content has been verified for format, parseability, or safety. Only submit files from trusted sources that you are authorized to use.
 
 New uploads belong to the authenticated user. Link issuance checks ownership and actual media contents, so guessing a `mediaId` is insufficient to obtain a link for another user's new media. Some media saved by older instances lacks ownership records and retains legacy read compatibility; do not treat historical media IDs as cross-user isolation credentials.
 

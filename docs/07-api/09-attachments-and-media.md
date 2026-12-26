@@ -54,9 +54,9 @@ curl --fail-with-body --silent --show-error \
 | `sha256` | 文件字节的小写 SHA-256 摘要，64 个十六进制字符 |
 | `fileReference` | 目标服务上的文件参考；原样放入同一实例 Query 的 `options.fileReferences`，不要在调用方机器上打开它或自行拼接 |
 
-此入口接受通用文件，不采用下方媒体入口的 MIME 清单。它只存储文件，不解压、不执行，也不保证模型或工具能解析相应格式。把参考交给智能体不会自动授予工具执行、文件编辑或跨用户读取权限。
+此入口接受通用文件，不采用下方媒体入口的 MIME 清单。它只存储文件，不解压、不执行，也不保证模型或工具能解析相应格式。上传声明的 MIME 是内容类型描述，不证明文件已被正确解析或安全可用。把参考交给智能体不会自动授予工具执行、文件编辑或跨用户读取权限。
 
-单次只上传一个非空文件，最大 **20 MiB（20,971,520 字节）**。每个用户最多保留 256 个附件目录，总文件内容最多 **512 MiB**。额度不足返回 `429`。本页没有附件删除接口，不要靠反复上传相同文件做重试；每次成功 POST 都会创建新附件。没有收到完整收据时，保留上传结果未知的状态，检查错误后再决定是否重新上传。
+单次只上传一个非空文件，最大 **20 MiB（20,971,520 字节）**。正式 v10.0.228 的附件上传会先完整缓冲文件字节再保存，大小上限不是实例可用内存或成功上传的保证。每个用户最多保留 256 个附件目录，总文件内容最多 **512 MiB**。额度不足返回 `429`。本页没有附件删除接口，不要靠反复上传相同文件做重试；每次成功 POST 都会创建新附件。没有收到完整收据时，保留上传结果未知的状态，检查错误后再决定是否重新上传。
 
 ## 上传后交给智能体 {#upload-and-query}
 
@@ -114,7 +114,7 @@ curl --fail-with-body --silent --show-error \
   "${BASE_URL}/api/attachments/${ATTACHMENT_ID}"
 ```
 
-成功正文是文件字节，`Content-Type: application/octet-stream`，带文件名的 `Content-Disposition`、实际 `Content-Length`、`Cache-Control: no-store` 和 `X-Content-Type-Options: nosniff`。不要把它当 JSON 解析。本端点没有媒体的 Range 合同。
+成功正文是文件字节，`Content-Type: application/octet-stream`，带文件名的 `Content-Disposition`、实际 `Content-Length`、`Cache-Control: no-store` 和 `X-Content-Type-Options: nosniff`。不要把它当 JSON 解析。本端点没有媒体的 Range 合同。正式 v10.0.228 在返回文件前检查实际文件长度与收据记录长度是否一致，并不在此步骤重新计算文件的 SHA-256。需要验证下载完整性时，在使用文件前用下载的完整字节计算 SHA-256，与上传时保存的原收据摘要及大小核对；仅有 HTTP 200 或相同长度并不足够。
 
 ID 非法、不存在、属于另一个用户，或文件/收据不可读时返回 `404 attachment_not_found`。[历史消息](./08-session-history-and-messages.md#session-messages)中出现的路径或附件 ID 不代替本次下载的身份检查。
 
@@ -130,7 +130,7 @@ ID 非法、不存在、属于另一个用户，或文件/收据不可读时返�
 | 音频 | `audio/mpeg`、`audio/mp3`、`audio/opus`、`audio/aac`、`audio/flac`、`audio/wav`、`audio/ogg` |
 | 视频 | `video/mp4`、`video/webm` |
 
-不支持的 MIME 返回 `415`；空文件返回 `400`。此入口使用服务的单文件 multipart 上限 **2 GiB（2,147,483,648 字节）**，不是通用附件的 20 MiB；反向代理和部署限制可能更小。大文件应先压缩或缩短时长。
+不支持的 MIME 返回 `415`；空文件返回 `400`。此入口使用服务的单文件 multipart 上限 **2 GiB（2,147,483,648 字节）**，不是通用附件的 20 MiB；反向代理和部署限制可能更小。正式 v10.0.228 会先在实例内存中完整缓冲上传媒体，再保存；解析器上限不是可用内存或可靠上传容量，达到上限而被截断的内容不会按成功上传保存。大文件应先核对实例的可用内存和部署限制，按需压缩或缩短时长。
 
 ```bash
 curl --fail-with-body --silent --show-error \
@@ -151,7 +151,7 @@ curl --fail-with-body --silent --show-error \
 }
 ```
 
-`type` 为 `image`、`audio` 或 `video`；`width`、`height` 仅在取得图片尺寸时存在。保存完整元信息；需要随 Query 发送媒体时，把它放入顶层 `mediaRefs` 数组，通用文件参考仍放在 `options.fileReferences`。上传成功不保证后续模型支持该媒体格式。
+`type` 为 `image`、`audio` 或 `video`；`width`、`height` 仅在取得图片尺寸时存在。保存完整元信息；需要随 Query 发送媒体时，把它放入顶层 `mediaRefs` 数组，通用文件参考仍放在 `options.fileReferences`。上传成功不保证后续模型支持该媒体格式。上传时接受了声明的 MIME 或返回图片尺寸，也不表示已验证全部内容的格式、可解析性或安全性。只提交你有权使用且来源可信的文件。
 
 新上传媒体归当前认证用户所有。签发链接时会核对归属和媒体实际内容，不能只凭猜到的 `mediaId` 为别人的新媒体换链接。旧实例保存的部分媒体没有用户归属记录，读取保留兼容行为；不要把历史媒体 ID 当成跨用户隔离的凭证。
 
