@@ -9,14 +9,14 @@ keywords: [Windows, installation, NSIS, SmartScreen]
 This guide covers how to install DesireCore on Windows.
 
 :::tip Estimated time
-The entire installation typically takes just **1–2 minutes** (depending on download speed).
+Download, installation, and initial component preparation times depend on your connection, disk performance, and security scans. Allow enough time; do not repeatedly launch the installer if progress is slow.
 :::
 
 ## Installation Steps
 
 1. **Download the installer**
 
-   Go to the [official website](https://www.desirecore.com) and click the download button. The website will automatically detect your system architecture and provide the corresponding `.exe` installer. To manually select a version (x64 / ARM64), click "More download options".
+   Go to the [official website](https://www.desirecore.com) and click the download button. The website attempts to recommend a corresponding `.exe` installer; confirm it matches your Windows system type. To manually select a version (x64 / ARM64), click "More download options". If unsure, check **Settings → System → About → System type** in Windows. Most 64-bit Intel or AMD computers use x64; ARM-based computers use ARM64. Do not rely on the installer icon alone.
 
    <!-- Screenshot placeholder: Download Windows installer (windows-download.png) -->
 
@@ -27,13 +27,13 @@ The entire installation typically takes just **1–2 minutes** (depending on dow
 3. **Choose installation options**
 
    - You can choose the installation location (defaults to `C:\Users\YourUsername\AppData\Local\Programs\DesireCore`)
-   - Choose whether to install for the current user or all users
+   - If the setup wizard offers this option, choose whether to install for the current user or all users
 
    <!-- Screenshot placeholder: Installation options (windows-install-options.png) -->
 
 4. **Wait for installation to complete**
 
-   The installation process usually takes only a few seconds. Click "Finish" when done.
+   Wait for setup to complete, then click "Finish". The first launch may also prepare local components; follow the prompts.
 
 5. **Launch DesireCore**
 
@@ -43,7 +43,7 @@ The entire installation typically takes just **1–2 minutes** (depending on dow
 
 ## Local Components Included in the Installer
 
-The Windows installer provides portable Git and local GUI automation components. Managed runtime availability depends on the release and architecture.
+You don’t need to set up a development environment just to install DesireCore and start chatting. Here’s what comes in the installer and when you might need to install something separately.
 
 ### Portable Git
 
@@ -51,7 +51,7 @@ The installer bundles a portable version of Git. After first startup, DesireCore
 
 ### Python / Node.js Runtimes
 
-DesireCore prepares managed runtimes in the background on supported platforms without replacing system-wide versions. Managed Python through Hatch is not available on Windows ARM64 in v10.0.220 or v10.0.221. See [Detailed System Requirements](../../05-more/08-system-requirements-detail.md).
+DesireCore prepares managed runtimes in the background on supported platforms without replacing system-wide versions. Managed Python through Hatch is not available on Windows ARM64 in v10.0.220 or v10.0.221. The source asset manifest includes native ARM64 Hatch and its distribution components starting with v10.0.222. Check the Runtime Environment page in your installed version to see whether the components are ready; bundled distribution does not mean preparation has succeeded on every computer. See [Detailed System Requirements](../../05-more/08-system-requirements-detail.md).
 
 ### CUA Driver (GUI Automation)
 
@@ -65,13 +65,13 @@ Open **Explorer** → **Compute** → **Runtime Environment** to inspect actual 
 
 ## Handling Windows SmartScreen Prompts
 
-On the first run, Windows Defender SmartScreen may display a "Windows protected your PC" warning. This happens because DesireCore is a newly released application and hasn't yet accumulated enough reputation with Windows.
+On the first run, Windows Defender SmartScreen may display a "Windows protected your PC" warning. This may relate to Windows checking the reputation of the downloaded file or its publisher.
 
 :::info Verify the source and signature first
 The prompt by itself only means that Windows wants you to confirm reputation or source information; it does not by itself prove that a file is safe or unsafe. Download the installer only from the official DesireCore download page, and verify its publisher and digital signature before proceeding. Do not run copies from unknown sources or with an unexpected signature.
 :::
 
-To proceed:
+Consider these steps only after verifying the official source, publisher, valid digital signature, and compatibility with your computer's security policy:
 
 1. Click "More info"
 2. Click "Run anyway"
@@ -94,12 +94,12 @@ To uninstall DesireCore:
 4. Follow the prompts to complete the uninstallation
 
 :::warning Data Cleanup
-During uninstallation, you'll be asked whether to also delete application data. If you plan to reinstall, it's recommended to keep the data; if you're sure you won't use it again, you can choose to delete everything.
+If the uninstaller asks whether to also delete application data, keep the data if you plan to reinstall. Before selecting deletion, back up anything you need, confirm which local instance will be affected, and check whether the directory is shared with other instances. If the scope is unclear, do not select deletion; see data cleanup in [Data and Privacy Questions](../../06-faq/05-data-privacy.md).
 :::
 
 ## Troubleshooting
 
-- **Installer won't open**: Verify the download completed successfully (file size ~100–200 MB), then try downloading again.
+- **Installer won't open**: Confirm the architecture and version, then compare the file size with that release on the [official release page](https://github.com/desirecore/agent-os/releases). For example, the [v10.0.228](https://github.com/desirecore/agent-os/releases/tag/v10.0.228) x64 installer is about 780 MiB and the ARM64 installer is about 690 MiB; sizes vary by release. If the download is incomplete or verification fails, download it again from an official source.
 - **Security software blocks installation**: Keep real-time protection on. Check **Windows Security → Virus & threat protection → Protection history**. Download the right installer for your architecture from the [official releases](https://github.com/desirecore/agent-os/releases) and verify its digital signature in file properties. If the signature is invalid or the block persists, do not run the installer; contact support.
 - **Other issues**: Visit the [FAQ](../../06-faq/index.md) or contact our support team.
 
