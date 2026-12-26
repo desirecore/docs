@@ -12,17 +12,15 @@ For supported OS versions and architectures on each platform, please refer to [S
 
 ## Hardware Requirements
 
-See [System Requirements](../01-getting-started/01-system-requirements.md) for desktop memory and platform planning guidance. Local models, large files, and parallel tasks may need more resources.
+Start with the [system requirements](../01-getting-started/01-system-requirements.md) for your platform. For ordinary desktop use, 8 GB of memory is a planning reference, not a measured minimum; 16 GB or more leaves more room for large documents and concurrent tasks. Estimate local model and runtime resources separately. A display resolution of 1920 × 1080 or higher is a usability suggestion for side-by-side chats and documents, not an installation requirement.
 
 ### Additional Requirements for Local Models (Ollama)
 
-If you plan to use Ollama to run AI models locally, additional hardware resources are needed:
+When running models locally with Ollama, resource requirements depend on the specific model and inference configuration. Parameter count alone does not tell you whether a model will run or how fast it will be.
 
-| Model Size | Memory Requirement | GPU VRAM | Notes |
-|---------|---------|---------|------|
-| 7B parameters | 8 GB | 6 GB+ | Lightweight model, entry-level |
-| 13B parameters | 16 GB | 10 GB+ | Medium model, better results |
-| 70B parameters | 64 GB | 40 GB+ | Large model, near commercial level |
+- **Model weights:** At the same parameter count, 4-bit or 8-bit quantization and 16-bit precision use different amounts of memory. Ideal 4-bit weights alone are approximately 0.5 GB per billion parameters: about 3.5 GB for 7B, 6.5 GB for 13B, and 35 GB for 70B. These are rough weight-only estimates (decimal GB), not download sizes or minimum total RAM or VRAM.
+- **Runtime headroom:** Allow for quantization metadata, KV cache, context length, concurrent requests, the inference framework, the OS, and DesireCore itself. How GPU VRAM, CPU RAM, or unified memory share model data depends on the hardware and configuration.
+- **Choosing a model:** Check the requirements of the exact quantized model and inference framework. Try a smaller model and shorter context first, observe memory use, speed, and task results, then increase context or concurrency gradually.
 
 ## Software Dependencies
 
@@ -35,12 +33,11 @@ The DesireCore desktop package includes the baseline components needed for core 
 | Git | Yes | Portable Git is bundled; system Git can also be selected |
 | Python | Depends on release and architecture | Where managed Python is supported, DesireCore can import the bundled archive into a user directory |
 | Node.js | Yes | A recommended official archive is bundled and silently imported into a Volta-managed directory after first startup |
-| macOS HostAgent | Used on macOS | Current carrier for macOS GUI operations; applicable system permissions are required |
-| CUA Driver | Windows only | Local Windows GUI automation; enabled by default |
+| CUA Driver | Windows and macOS x64 / ARM64 builds | Local GUI automation; macOS requires user authorization and system permissions |
 
-The current bundled manifest identifies Git 2.53.0, Python 3.13.9, Node.js 24.18.0, and CUA Driver 0.7.1. Exact patch versions can change with a DesireCore release. Check **Explorer** → **Compute** → **Runtime Environment** and the notices supplied with your installer.
+The v10.0.228 tagged and current development source preparation manifests specify Git 2.53.0, recommended Python 3.13.9, recommended Node.js 26.13.0, Windows CUA Driver 0.76.7, and macOS CUA Driver 0.77.0. Installed and active versions may differ. Check **Explorer** → **Compute** → **Runtime Environment** and the notices supplied with the installer; the manifest is not proof of readiness on every device.
 
-On platforms that support the respective managed runtime, imports run in the background. Runtime Environment shows available installation options. They do not replace system-wide versions. **Managed Python through Hatch is not available on Windows ARM64 in v10.0.220 or v10.0.221.** Do not wait for an automatic import or online fallback. If a task needs Python, check whether your system Python is detected in Runtime Environment.
+On supported platforms, DesireCore prepares managed runtimes in the background, normally without replacing system-wide Python or Node.js. Check readiness before running tasks that need them. **Windows ARM64 in v10.0.220 and v10.0.221 does not offer managed Python through Hatch.** Starting with the v10.0.222 tagged asset manifest, native Windows ARM64 Hatch and distribution components are included; check Runtime Environment in your installed version for the actual state. Bundled archives or native packaging checks do not establish successful first launch or offline upgrades. If a task needs a runtime that is not ready, check whether a system Python is detected.
 
 ## Runtime Environment Detection
 
@@ -58,7 +55,7 @@ Open **Explorer** -> **Compute** -> **Runtime Environment** to inspect local too
 
 Git detection shows the version, path, and actual source. In the default Auto mode, DesireCore validates both system and bundled Git and uses the newer version; if their versions match, it prefers system Git. You can explicitly choose System or Bundled on the Runtime Environment page. If that source is unavailable, DesireCore reports the fallback and uses the other source.
 
-macOS currently uses HostAgent for local GUI operations and requires applicable permissions such as Accessibility and Screen Recording. On Windows, CUA Driver prefers a usable user-installed version on `PATH`, then falls back to the bundled version. It controls only the current Windows computer. GUI automation is not yet available on Linux or mobile devices. See [GUI Desktop Automation](../02-user-guide/09-capabilities/05-computer-use.md).
+Local desktop GUI automation on macOS and Windows uses CUA Driver. On macOS, the user must also enable local computer control and grant applicable OS permissions such as Accessibility and Screen Recording. The Runtime Environment CUA Driver command check is currently Windows-only, which does not imply the feature is missing on macOS. Windows first checks a usable user-installed version on `PATH`, then falls back to the bundled version. This refers to local desktop CUA in the current Windows and macOS builds; assess other capabilities, such as remote connections and web access on Linux or mobile devices, separately. See [GUI Desktop Automation](../02-user-guide/09-capabilities/05-computer-use.md).
 
 Docker, Podman, and task-specific runtime versions may still need to be installed separately.
 
@@ -78,17 +75,17 @@ DesireCore requires network access in the following scenarios:
 
 | Scenario | Target Address | Notes |
 |------|---------|------|
-| AI Model Calls | Various provider API addresses | Depends on your configured provider |
+| Online Model Calls | Official cloud compute or the selected provider API | Local inference is assessed separately |
 | Update Check | `download.desirecore.net` | Check for client updates |
-| Agent Marketplace | Marketplace GitHub repository address | Browse and install Agents/skills |
+| Agent Marketplace | Marketplace services and configured resource repositories | Browse, download, and update Agents/skills |
 
 ### Offline-Capable Features
 
-The following features do not require network (when using Ollama local models):
+In an installed and prepared local instance, these features can work without remote model or resource services. Whether a task is fully offline also depends on whether it uses account services, online compute, external tools, remote Ollama, or network resources:
 
 - Browse and edit installed Agent configurations
 - AgentFS file management
-- Local model conversations (requires Ollama)
+- Conversations with a downloaded Ollama model confirmed to run locally (model downloads and networked tools are separate)
 - View conversation history
 - Data export
 
@@ -99,18 +96,19 @@ The following features do not require network (when using Ollama local models):
 | Any available port | Agent Service (Fastify + Socket.IO) | Internal app communication, auto-assigned |
 | Any available port | Workflow Service | Workflow execution service, auto-assigned |
 | Any available port | Mail Service | Mail service, auto-assigned |
-| 11434 | Ollama local models | Only needed when using Ollama |
-| 8080 | Local Whisper | Only needed when using local voice recognition |
+| 11434 (common example) | Ollama model service | Actual port depends on the connection configuration |
+| 8080 (configuration example) | Self-provided Whisper-compatible speech service | Not a fixed port; check the service configuration |
 
 ## Storage Space Analysis
 
-Allow room separately for the **download, installed app and runtimes, and temporary update files**. For example, the [v10.0.221 Linux AppImages](https://github.com/desirecore/agent-os/releases/tag/v10.0.221) are about 825–887 MiB each. That is the file size, not an upper bound for installation or upgrade space. Conversations, caches, and local models take additional space.
+Allow room separately for the **download, installed app and runtimes, and temporary update files**. For example, [v10.0.221 Linux AppImages](https://github.com/desirecore/agent-os/releases/tag/v10.0.221) are about 825–887 MiB each. The [v10.0.228 official release](https://github.com/desirecore/agent-os/releases/tag/v10.0.228) provides Windows EXEs of about 690–780 MiB, macOS DMGs of about 801–825 MiB, and Linux AppImages of about 848–911 MiB. These are release-specific download sizes, not upper bounds for installation, first import, or upgrade space. Conversations, attachments, caches, and local models require additional space.
 
 | Data Type | Estimated Size | Notes |
 |---------|---------|------|
 | App installation | Varies by platform, architecture, and package format | Download size is not the installed size |
-| Core Agents | 5-10 MB | DesireCore built-in Agents |
-| Each Custom Agent | 1-50 MB | Depends on skills and memory |
-| Conversation History | 10-100 MB/month | Depends on usage frequency |
-| Cache | 50-200 MB | Can be safely cleared |
-| Logs | 10-50 MB | Can be periodically cleared |
+| Agents and skills | Varies by installation and use | Includes knowledge, memory, and additional resources |
+| Conversation history and attachments | Varies with use | Large attachments and long histories increase usage |
+| Local models | Varies by specific model and quantized version | May be much larger than the application installer |
+| Cache and logs | Varies with tasks and effective capture settings | Confirm the actual instance and retention needs; do not blindly delete shared directories |
+
+To free up space, check usage in **Settings → Data & Privacy → Storage space** and the actual data location under Technical details (in versions with this page). Confirm the intended local instance and back up needed data before cleanup. Do not delete an entire directory if it is shared or its scope is unclear. See [Data and Privacy Questions](../06-faq/05-data-privacy.md).
