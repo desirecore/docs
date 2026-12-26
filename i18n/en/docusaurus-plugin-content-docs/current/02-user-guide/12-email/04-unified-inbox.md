@@ -6,7 +6,7 @@ keywords: [unified inbox, multi-account aggregation, provider filter, email brow
 
 # Unified Inbox
 
-When you have two or more accounts linked, the **Unified Inbox** lets you browse all emails in a single list without switching between accounts.
+When you have two or more accounts linked, the **Unified Inbox** lets you browse loaded messages from multiple accounts on the connected instance in a single list without switching between accounts.
 
 ## Entering the Unified Inbox
 
@@ -20,11 +20,11 @@ On the Accounts Home page, click the "Unified Inbox" card at the top. This card 
 
 The top bar displays aggregate information for all accounts:
 
-- **Unread / Total count** — Combined email stats across all accounts
+- **Unread / Total count** — Aggregate of currently known messages, not a complete live server count
 - **Account count** — How many accounts are currently aggregated
 - **Sync status** — Pulse animation shown during active sync
-- **Compose** — Opens the compose dialog
-- **Sync All** — Triggers email sync for all accounts simultaneously
+- **Compose** — If multiple accounts can send, choose the sender account; with just one, enter its compose interface directly
+- **Sync All** — Requests sync for supported accounts; check partial failures and authorization errors. Archive-only accounts are not syncable
 
 ### Folder Tabs
 
@@ -38,7 +38,7 @@ Below the folder tabs, filter buttons allow you to narrow by account type:
 
 - "All" is selected by default, showing mixed emails from every account
 - Click a specific provider to show only emails from that type
-- Each button displays the email count for that provider
+- Each button displays the number of currently loaded messages for that provider, not the full remote mailbox count
 
 ### Authorization Failure Banner
 
@@ -54,68 +54,46 @@ Emails from all accounts are displayed in reverse chronological order. Each emai
 
 Unread emails show their subject in bold with an unread indicator dot on the left.
 
-Scrolling to the bottom of the list automatically loads more emails.
+Scrolling near the bottom can load additional messages. The All view also offers a Load More button. A provider selection filters the loaded data; absence does not prove there are no older messages.
 
 ## Sorting and Search
 
 ### Sort Options
 
-The email list is sorted by **time (descending)** by default. Click the sort icon at the top of the list to switch:
-
-| Sort mode | Description |
-|-----------|-------------|
-| Time (default) | Newest first |
-| Sender | Alphabetical by sender name |
-| Subject | Alphabetical by subject |
-| Unread first | Unread emails always on top; rest sorted by time |
+The current Unified Inbox is sorted by time descending and does not offer a separate sort switch. Use the relevant single-account mail list if you need different browsing options.
 
 ### Quick Search
 
-Enter keywords in the search box above the email list to filter in real time:
-
-- Searches **subject**, **sender**, and **body preview**
-- Filters as you type—no need to press Enter
-- Click ✕ on the right side of the search box to clear and restore the full list
+The current Unified Inbox has no separate keyword search box. Filter by provider and folder, or open the relevant single-account view for keyword searching.
 
 :::tip Advanced Search
-For more precise searching (by date range, labels, or attachment types), enter a single-account view and use [Advanced Filters](./05-reading-email.md#advanced-filters).
+Use [Advanced Filters](./05-reading-email.md#advanced-filters) in the single-account view and check the actual synced local search scope.
 :::
 
 ## Labels and Batch Operations
 
 ### Single-Email Actions
 
-Hovering over an email in the list reveals quick-action buttons:
-
-- **Mark read/unread** — Toggle read status
-- **Archive** — Remove from inbox (without deleting)
-- **Delete** — Move to trash
+Open a message to view its details. For non-archive-only accounts, applicable operations include marking as read, replying, marking or unmarking junk, and Gmail labels or Outlook categories where supported. The list does not offer hover archive/delete actions.
 
 ### Batch Operations
 
-1. Click the **multi-select** button (☑️ icon) in the top-left of the list
-2. Check the emails you want to operate on (or click "Select all" for the current page)
-3. A batch-action bar appears at the bottom:
+The current Unified Inbox has no cross-account multi-select or batch-action bar. For batch actions:
 
-| Action | Description |
-|--------|-------------|
-| Mark read | Mark all selected emails as read |
-| Mark unread | Mark all selected emails as unread |
-| Archive | Archive all selected emails |
-| Delete | Move all selected emails to trash |
-| Cancel selection | Exit multi-select mode |
-
-![Batch operations](/img/user-guide/email/batch-actions.png)
+1. Return to Accounts Home, open the target single-account mail list, and select the folder to work with.
+2. If the account permits editing, hover over a message and select its left-hand checkbox. The batch-action bar appears after selection. Select All applies to the current list data, not the entire server mailbox.
+3. Use available actions such as Mark read, Mark unread or Delete and verify the selected count and scope. Delete behavior varies by provider.
+4. Check the actual results. Messages are submitted separately, so some can succeed even when a batch reports failure. Refresh and verify before retrying only unfinished messages. Archive-only accounts do not offer these mutation controls.
 
 :::info Cross-Account Batch Actions
-Batch operations in the Unified Inbox work **across accounts**. For example, you can select emails from both Gmail and Outlook and mark them all as read at once.
+Process each account separately when dealing with multiple mailboxes; do not confuse single-account batch actions with a cross-account batch interface.
 :::
 
 ## Viewing Email Details
 
-Click any email in the list to enter the detail view, which shows the full email body, attachments, labels, and more. Opening an email automatically marks it as read.
+Click an email that can be opened to enter the detail view, which attempts to load the email body, attachments, and labels. If loading fails, do not treat the existing preview as the complete message. Opening an eligible unread message attempts to mark it as read; archive-only mail does not trigger the change. Check the state if the operation fails.
 
-From the detail view, you can reply to or forward the email directly.
+Use Reply for accounts with available sending capability; for forwarding use the available single-account entry. Receive-only or archive-only accounts cannot send merely because the message is visible.
 
 ## Next Steps
 
