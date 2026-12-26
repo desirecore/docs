@@ -1,24 +1,22 @@
 ---
 title: Team Version Management
-description: Manage an entire Agent team as a single versioned unit — track organizational changes, sync to GitHub/Gitee, publish to the community, or install from someone else's link in one click.
+description: Record team organization changes, check member sources and versions, and sync, release, install, and archive teams safely.
 keywords: [Team Version Management, Team Collaboration, Team Publishing, Team Install, Cross-Device Sync, Team Git]
 ---
 
 # Team Version Management
 
-If every Agent is a single colleague, a team is a small group with its own formation, rules, and shared memory. Once you've spent time getting that group right — choosing a leader, building out the roster, writing shared principles — you'll want to preserve the whole group as "a finished result": carry it to another machine, let a friend clone it in one click, and know exactly who changed what along the way.
-
-That's what team version management is for: **giving teams the same version history, remote sync, and sharing capabilities that individual Agents already have**.
+Preserving a well-developed team lets you retain its organization and shared rules and reuse them on another device. This guide describes released v10.0.228. The team's Git repository, each member's own repository, local approvals, and the shared work directory are separate. A team repository is not a backup of the entire device or all member data.
 
 ## Why Teams Need Version Management
 
 | Your situation | How team version management helps |
 |---|---|
-| You built a team on a laptop and want to keep using it on your desktop | Push it to GitHub/Gitee, then pull it on the other machine — organization and shared resources arrive intact |
-| Two people are tuning a customer-support team at work | Each side pushes/pulls to merge — who added whom, who changed the leader, all visible |
-| You want to share a carefully built sales team with the community | Publish once; anyone with the link can install the complete team, including all member Agents |
-| You accidentally replaced a key leader | Find that change in the version history and return to the prior organization |
-| You see someone published a great ops team | Paste their link, fork it to your machine, modify freely without affecting the original author |
+| You built a team on a laptop and want to keep using it on your desktop | Push the team commits, install the team on the other device, and check its members and local settings |
+| Two people are tuning a customer-support team at work | Share committed changes via push and pull, and check conflicts and the final roster |
+| You want to share a carefully built sales team with the community | Provide an accessible team repository and available member sources, then check installation outcomes |
+| You accidentally replaced a key leader | Consult commit records and check the members and supervisor before deciding how to recover |
+| You see someone published a great ops team | Install an independent local team from the repository, and review and approve the necessary content |
 
 ## Two Layers: Team and Member
 
@@ -26,28 +24,28 @@ DesireCore manages teams in two layers:
 
 | Layer | What it tracks | Who maintains it |
 |---|---|---|
-| **The team itself** | Who's the leader, who's a member, shared skills/memory/rules, the team's remote repo address | Team version management (this chapter) |
-| **Each member Agent** | Its own persona, principles, memory, skills, learned conversation knowledge | Each Agent's own version management ([previous chapter](./08-version-control.md)) |
+| **The team itself** | Team configuration, member declarations and lock records, and shared resources under version control | Team version management (this chapter) |
+| **Each member Agent** | Its persona, principles, memory, skills and other content under version control in its own repository | Each Agent's own version management ([previous chapter](./08-version-control.md)) |
 
-This means the team repository **does not embed copies of member Agents**. It only keeps a "roster" pointing to where each member lives (locally, in a git repo, or at a specific marketplace version). This way you can package and share a team as a whole without any Agent ending up duplicated and out of sync.
+The team repository references members through declarations and lock records rather than embedding copies of member Agent repositories. A team commit does not automatically back up each member's chats, account credentials, uncommitted content, external shared directories, or the workspace excluded by default.
 
 :::info An analogy
-A team repository is like a band's "setlist" — it lists who plays what and which arrangement to use. Each musician still has their own practice book (the member's Agent repo); the setlist just references them.
+A team repository is like a band's setlist, recording members and versions. Each musician still has their own practice book (the member Agent's repository).
 :::
 
 ## Four Member Sources
 
-When you add an Agent to a team, the system records where it comes from. Four options:
+Member declarations support the sources below. Installation depends on the actual source, permissions, and locked version.
 
 | Source | When to use |
 |---|---|
-| **Local** | The Agent only exists on your machine — not in a git repo, not in the marketplace. Fine for personal use, but **a team containing local members cannot be shared** |
-| **Git Repo** | The Agent is already pushed to GitHub/Gitee/etc., with a public or private address. The most common collaboration and sharing format |
-| **Marketplace** | An Agent installed from the DesireCore marketplace, with a specific version |
-| **Built-in Core** | DesireCore's built-in core Agent (`desirecore`) — everyone has it, no upload needed |
+| **Local** | Only available locally. A team with local-source members does not meet full remote distribution requirements |
+| **Git Repo** | A member has an accessible remote repository; check its URL and revision |
+| **Marketplace** | A member has a marketplace source and corresponding version records |
+| **Built-in Core** | Built-in core sources in compatibility manifests need no download; this does not mean the core Agent can be added to an ordinary team |
 
 :::tip For a team to be shareable, every member needs a "remote source"
-If you plan to share a team with others, make sure every member is published or pushed to git first. Purely local Agents can't be installed by anyone else.
+Before sharing, check distributability, missing members, and diverged members in Team Version History. Distributability describes the member-source structure; it does not guarantee that every repository is accessible, every locked version is obtainable, or every member is ready.
 :::
 
 ## Default Member Display
@@ -63,182 +61,152 @@ Installing a team, refreshing configuration, or synchronizing updates reloads th
 
 ## Connecting a Team Remote Repository
 
-To sync a team across devices or share it with others, first connect a remote repository (GitHub, Gitee, Gitea, etc.).
+For cross-device Git sync, prepare an HTTPS repository you are authorized to access, and check the team files you intend to share.
 
-1. Open team settings, or click "More" in the leader's top-right menu
-2. Choose "Connect Remote Repository"
-3. Pick a connected OAuth account (add GitHub/Gitee accounts in settings first if you don't have one)
-4. Fill in the repository URL and branch name (defaults to `main`)
-5. Mark whether it's a private repository
-6. Save
+1. In the supervisor conversation header, choose **More → Connect Team Remote** and check the team name and ID.
+2. Select an appropriate local account connection (or anonymous if authentication is unnecessary), then enter the HTTPS repository URL and branch, defaulting to `main`.
+3. Check the private-repository flag and push destination, then save. Marking a repository private does not change its remote access permissions.
 
-Once saved, the system commits the team's current state as a snapshot, ready to sync the next time you push.
+Saving sets the local remote binding and attempts to record a configuration commit. Successful configuration does not guarantee a commit or mean anything has been uploaded. Check the separate connection and destination on another device or for an installed team.
 
 :::tip You can version-manage without a remote
-Even without a remote, local version history is recorded as usual. A remote just adds cloud backup for cross-device sync and external sharing — it's not required.
+A local Git repository can record versions independently. Initialize it from Team Version History if necessary. A remote repository is not a full backup of the team and all member data.
 :::
 
 ## Viewing Team Modification History
 
-Every time someone joins the team, gets removed, gets promoted to leader, or the team is pushed/pulled, the system automatically leaves a record.
+Open the version history entry in team settings, or choose **Team Version History** from the supervisor's More menu. This shows actual Git commits, not a complete audit log of all operations.
 
-1. Open the team settings panel and expand the "Version History" section; or click "Team Version History" in the leader's More menu
-2. The status card at the top shows the current sync state:
-   - **Synced** — local and remote are identical
-   - **N ahead** — local has new changes, ready to push
-   - **N behind** — remote has new changes, ready to pull
-   - **Diverged** — both sides changed, needs merging
-3. Below is a reverse-chronological list of all modifications, each showing:
-   - What was done (e.g., "added member alice", "changed leader: alice → bob")
-   - Who did it, when
-   - Which team files were affected at the time
+1. Refresh and check the sync state. Synced, ahead, behind, and diverged describe the commit relationship that can currently be determined. If there is no remote or status is unavailable, do not infer that the two sides are identical.
+2. Read the first line of the commit message, short commit ID, author, and time. Inspect the commit in the corresponding repository to see individual file changes.
+3. Check distributability, missing and diverged members, and the approvals for team rules and roster separately from Git sync status.
 
-Actions that automatically leave a record:
+Team operations attempt to record commits. These are possible examples, not a guarantee every operation creates a record:
 
 | Your action | Record example |
 |---|---|
 | Create a new team | Initialize team repository |
 | Add member | Add member: alice |
 | Remove member | Remove member: bob |
-| Change leader | Change organization: leader alice → bob |
-| Bulk add/remove | Add members in bulk (N people) |
+| Change leader | Change organization |
+| Bulk add/remove | Change members |
 | Configure / remove remote | Modify remote configuration |
-| Upgrade member versions | Upgrade member versions |
+| Resolve members | Update member lock records |
 | Publish a new version | Release vX.Y.Z |
-| Disband and archive | Archive team |
+| Disband and archive | Attempt archive commit and tag |
 
 ## Push and Pull a Team
 
-Just like individual Agents, teams sync with the remote via "push" and "pull".
+- **Push**: publish local committed changes to the authorized remote branch. Check the destination, scope, and result; uncommitted changes are not necessarily uploaded.
+- **Pull**: sync remote team files locally and attempt member alignment. A successful team pull and successful installation of all members are separate outcomes.
 
-- **Push** — send your local changes (added members, leader changes, shared skill updates, etc.) to the remote
-- **Pull** — bring remote changes down to your local
-
-The "Push" and "Pull" buttons are at the top of the team version history panel (visible only after connecting a remote).
+With a remote connected, the version history panel offers Push and Pull, and also Resolve Members. After remote team content changes, if rules or the roster require approval, open the corresponding review entry, inspect the rules, supervisor and members, and approve only the content you reviewed. If content changes before approval, review it again. Do not interpret installation or sync success as approval.
 
 ### When conflicts happen
 
-If both you and someone else changed the same part of the same team, pulling will produce a conflict. DesireCore first tries to merge automatically with "prefer remote" strategy; if that still fails, it lists the conflicting files for manual resolution.
+First save, commit, or back up local changes you need to keep. Pull attempts a normal merge. Eligible conflicts may enter a recovery merge that favors the remote. This can overwrite conflicting local changes. The system attempts to create a backup tag and reports overwritten files and available backup information; it may also abort or require manual resolution.
 
-:::info Team conflicts are usually mild
-Because the team repository only records "the roster and shared resources" — not the contents of member Agents — most conflicts are around the member list (e.g., two people each added a different member). The system takes the union and merges automatically.
+:::warning Check the roster and backup after merging
+Member lists are not always merged by taking their union. Even when two people add different members, do not assume both additions survive. Check the final roster, shared rules, member installation results and conflict backup before pushing. A success message is not proof that every local change was preserved.
 :::
 
 ## Upgrading Team Members to Their Latest Version
 
-When a member Agent in a team gets a new version published in its own repo, the team still points at the old version by default — this is intentional, and **guarantees reproducibility**: the team you publish today will still install the same member versions for someone six months from now, instead of drifting whenever individual members update.
+Member lock records describe specific sources and versions. They do not guarantee permanent reproducibility or forcibly reset an existing local Agent to the team's locked version.
 
-When you want to bring the team in sync with members' latest versions:
+1. In Team Version History, inspect missing, diverged and locked members. Use **Resolve Members** to update source resolution records.
+2. To update an installed member, choose an appropriate Agent Sync operation in that member's own version management and check the result and local changes.
+3. Check the team declarations and lock records again. For missing members, use available installation controls in team settings.
 
-1. Click "Upgrade Members" at the top of the team version history
-2. The system re-checks each member's latest version
-3. The team's "roster" updates to the new versions and a record is added
-4. The corresponding member Agents on your machine are also updated
-
-:::warning Locally diverged members are not overwritten
-If you've modified a member Agent on your machine, the system marks it as "diverged" and **won't automatically overwrite your changes** during upgrade. It just flags the difference; whether to sync is up to you.
+:::warning Locally diverged members are not forcibly rolled back
+Team member installation and upgrade no longer use forceUpdate to forcibly update existing Agents. Check source adoption, version divergence, source conflicts and installation results separately. Incomplete or failed operations do not mean the earlier version has been replaced.
 :::
 
 ## Publishing a New Team Version
 
-When a team reaches a stable state and is ready to share externally or freeze as a milestone, "publish" it:
+1. Choose **Release Team Version** from the supervisor's More menu, and check team identity, member sources, committed content and privacy.
+2. The system suggests the next version from formal version tags and drafts release notes that you can edit.
+3. For a local release only, uncheck **Push to remote after release**. To publish remotely, confirm that you are authorized to publish to the destination.
+4. Click **Release vX.Y.Z**, then check the actual tag, commit and push status shown.
 
-1. Click "Release New Team Version" in the leader's More menu
-2. The system calculates the next version number automatically (e.g., 0.1.0 → 0.1.1)
-3. The system drafts a changelog based on modifications since the last release; you can edit it
-4. Check "Push to remote after release" (recommended) so the release reaches the remote too
-5. Click "Release vX.Y.Z" to finish
+Successful local release writes the version and CHANGELOG and creates a commit and version tag. A successful remote release requires successful pushes of both the branch and tag.
 
-The release leaves a record in the team version history with the version number, and creates a corresponding "version tag" so you can revisit the exact state at release time later.
-
-:::tip A failed release won't leave the team in a half-state
-If something goes wrong during release (e.g., tagging fails or the remote push fails), the system automatically rolls the team back to its pre-release state, keeping the version number and changelog consistent.
+:::warning A successful local release is not a successful remote release
+If local version creation fails, the system attempts to restore the relevant files and, if a commit was created, to make a compensating commit; compensation may also fail. If remote publication fails or its outcome is unknown, the created local version remains, and the branch may have been pushed while the tag is unconfirmed. Keep the tag and commit, check the remote branch, tag, and local state, then resolve the same version based on the result. Do not directly create a new version or assume a rollback.
 :::
 
 ## Installing a Team From Someone Else's Link
 
-If someone published a great team and gave you a git link, you can clone it to your machine in one click:
-
-1. In the team list, click "Add Team" → "Install From Link"
-2. Paste the team's git repository URL
-3. Optional: give the team a new name (leave blank to use the original)
-4. Check "Also install member Agents" (recommended) — the system pulls the team's required members to your machine
-5. Confirm → wait for installation
+1. In the conversation list's **+** menu, select **Install Team from Repository**.
+2. Enter the authorized team's Git HTTPS URL, and optionally a new name.
+3. To pin the install source, enter a **Source revision** (tag, branch, or full commit SHA); optionally supply an **Expected source commit**. A mismatch prevents installation. Leave the revision empty to use the default branch.
+4. Select **Also install member agents** if needed and confirm.
+5. Open that team's settings and check the installation receipt, member readiness, rules and roster approvals, and the shared work directory.
 
 :::tip Installed teams are independent copies
-DesireCore automatically disconnects the original author's remote and clears the repository address. You can modify freely, connect your own remote, and nothing affects the original author. This is the same idea as a "fork" on GitHub.
+A team fork disconnects the original origin remote. Push and pull do not continue syncing with the original author unless you configure a remote yourself. The team repository is independent, but existing local members may still be referenced. If the installation response times out or the outcome is unknown, use **Check installation status**; do not directly install again, as this may create another team.
 :::
 
-During installation, each member is handled individually:
+Members are processed individually. Consult the actual receipt:
 
 | Status | Meaning |
 |---|---|
-| **Installed** | The member Agent didn't exist before — just downloaded from the remote |
-| **Already present (matching version)** | The Agent already exists locally at the version the team needs — skipped |
-| **Local version is older** | You have this Agent locally but at a lower version than the team needs. **Your local version is not overwritten**, just flagged |
-| **Locally diverged** | You have the same Agent ID locally but modified its content. **Not overwritten** |
-| **Skipped (core Agent)** | DesireCore's built-in core Agent — everyone has it, no download needed |
-| **Cannot install** | The team needs this member, but it has no remote address (purely local). You'll need to contact the author |
+| **Installed** | This operation installed the member; check readiness separately |
+| **Already present** | A local member exists; check the actual version and source |
+| **Local version is older** | Local and locked versions differ; team installation does not force a rollback or upgrade |
+| **Locally diverged** | Check the actual commit and source conflicts; a team lock is not authority to overwrite |
+| **Skipped (core Agent)** | Core sources in compatibility manifests need no download |
+| **Cannot install** | Possible missing or inaccessible sources, validation failures, or other errors; consult the specific error |
+
+An installed team does not mean its supervisor and all members are ready. Review and approve remote rules and roster as indicated by their actual states, then start team tasks after checking readiness.
 
 ## Disbanding a Team Is Reversible
 
-When you no longer need a team, "disband" it:
-
-1. Click "Disband Team" in the team settings panel
-2. After confirmation, the system:
-   - Leaves a disband record in the team version history
-   - Creates an "archive tag"
-   - Moves the entire team folder to the archive area (**not actually deleted**)
-
-If you change your mind later, you can manually restore it from the archive — all version history, shared resources, and member roster are preserved intact.
+1. In team settings, select **Disband** and confirm the team.
+2. Successful disband moves the team directory into its local archive, attempts to record a commit and archive tag, and removes the team from the active list. Record or archive-manifest failures produce warnings. Member repositories and external work directories are not copies made by this archive.
+3. Use **Undo** in the success notification or **Settings → Data & Privacy → Archive** to inspect and restore an archive. Restoration may require selecting a new supervisor, addressing ID conflicts, or reconfiguring work directories and approvals.
 
 :::info Archived teams don't clutter the main list
-A disbanded team disappears from the team list but stays on disk. To permanently clean up, delete the archive folder manually.
+Archives are local and excluded from subsequent ordinary backups. Only an existing archive that meets restoration conditions can be restored; check the actual outcome and warnings. To permanently clean up, use archive management after checking scope and backups. Do not count on Undo for permanent deletion.
 :::
 
 ## Common Scenarios
 
 ### Scenario 1: Same team on laptop and desktop
 
-1. Connect the team to a private GitHub repo on the laptop
-2. Push once after finishing the setup
-3. On the desktop, "Add Team → Install From Link" with the same GitHub URL
-4. After that, any change on either machine syncs via push/pull
+1. On the laptop, configure an authorized private repository, check the content, and push the commits to be shared.
+2. Install the team from the repository on the desktop, then check members, work directories, rules and roster.
+3. Installation creates an independent team. If two-way collaboration is needed, configure the same authorized remote and branch separately on the desktop.
+4. Commit, pull, check conflicts and roster, then push. Sync is not a full-device backup.
 
 ### Scenario 2: A friend sent me a team link — how do I install it?
 
-1. Get the link (something like `https://github.com/xxx/team-xxx.git`)
-2. "Add Team → Install From Link", paste the URL
-3. Check "Also install member Agents"
-4. Confirm → wait — all members arrive, ready to use immediately
+1. Get the link (such as `https://github.com/xxx/team-xxx.git`) and confirm the source and access.
+2. Install the team from the repository, optionally selecting a revision and expected commit, and choose whether to install members.
+3. Check the receipt, supervisor and members; complete any rules and roster review before using the team.
 
 ### Scenario 3: Publish a team for the community
 
-1. Confirm every member is already published to the marketplace or pushed to git (no local-source members)
-2. Configure the team's remote repository
-3. Click "Release New Team Version", fill in the version notes
-4. Share the team's git URL
+1. Check the member sources and versions that need to be distributed and the recipients' access rights.
+2. Inspect the team commits and shared resources to be shared and configure the appropriate remote.
+3. Release the new version, fill in the notes, and verify the local version and remote branch and tag.
+4. Share only repositories and related version information authorized for publication.
 
 ### Scenario 4: Two people changed the team at the same time — how to merge?
 
-A added carol, B added dave. When the second person tries to push, they're told "the remote moved first".
+A added carol, B added dave. If a push is rejected:
 
-The second person:
-
-1. Pull first — the system auto-merges (union: includes both carol and dave)
-2. Push again
-
-No manual git operations required.
+1. Preserve local changes, pull and check the actual merge result, backup tag and roster.
+2. Resolve any necessary conflicts or restore missing members manually, and check rules and roster approvals.
+3. Push again only once the outcome has been checked.
 
 ### Scenario 5: The new release has a bug — how do I revert?
 
-Every "release" in the team version history has a version tag. To return to the previous version:
+A version tag identifies an earlier commit. Team commit history is not a one-click restore interface and provides no button to roll back all member Agents together.
 
-1. Find the previous release tag in the version history
-2. Click "Revert to this version"
-3. The system creates a "rollback" record and restores the team configuration to that state
-
-Member versions revert to the roster from that point in time. You can choose whether to roll back the local member Agents too.
+1. Check the target tag and commit, and protect current team and member changes first.
+2. If the old version is on an accessible remote, use Install Team from Repository with the source revision and expected commit to install another independent team for checking the old configuration.
+3. Existing local members may still use their current versions. Adjust their versions individually if needed. Installing an older team is not a rollback of the original team or all of its members.
 
 ## Next Steps
 
