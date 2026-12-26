@@ -1,6 +1,6 @@
 ---
 title: Receipt System
-description: Check task status, tool calls, and recovery options in a receipt.
+description: Understand execution states and tool call summaries in receipts, and how to verify outcomes using related records.
 keywords: [receipt, Receipt, audit, trace, rollback, transparency]
 ---
 
@@ -8,7 +8,7 @@ keywords: [receipt, Receipt, audit, trace, rollback, transparency]
 
 ## What is a Receipt
 
-A **receipt** records a task’s execution. After asking an agent to update a report, for example, check which tools it used, which files changed, and whether any steps failed.
+A **receipt** is an execution record. A longer run can produce multiple round receipts. After asking an agent to update a report, inspect the relevant outcome, tool calls, and available summaries, then check actual files or differences to confirm what changed. One successful round does not mean the entire task has been accepted.
 
 ## Check the outcome
 
@@ -25,8 +25,8 @@ Fields vary by task and action.
 | Field | Description | Analogy |
 |-------|-------------|---------|
 | Receipt ID | Unique identifier | Tracking number |
-| Version Snapshot | Bound Git Commit | "Snapshot" at that time |
-| Session Info | Which user, which companion, which session | Sender/recipient info |
+| Related Run | Use the run ID to locate the corresponding execution record | Related tracking number |
+| Session Info | Check the related run for its user, agent, and session; verify Git snapshots separately if available | Sender/recipient info |
 
 ### Task Summary
 
@@ -34,28 +34,28 @@ Fields vary by task and action.
 |-------|-------------|
 | Input Summary | What you asked the companion to do |
 | Output Summary | What result the companion produced |
-| Completion Status | Successfully completed / Rejected / Modified / Needs escalation |
-| User Modification Count | How many adjustments you made to the result |
+| Execution Outcome | Success / Partial / Failed; the automatic-completion flag is separate and does not establish success |
+| User Modification Count | Receipts do not currently measure your actual edits to the result in the workbench. A missing record means not measured, not zero edits |
 
 ### Tool Call List
 
-Records which tools the companion used, what inputs were given, what outputs were produced, how long it took, and whether it went through your confirmation.
+Inspect the receipt's tool chain for tool names, recorded start and end times, durations, and outcomes such as success or error. Current structured tool execution audit records retain parameter names only, not parameter values or credentials; older formats or compatibility records may have different fields. Output is a summary, not necessarily the full return value. For actual parameters, results, or approvals, inspect available call details, approval records, and saved outputs from the same run.
 
 ### Retrieval Trail
 
-Records what the companion searched for in memory and knowledge bases, what content was matched. This is particularly useful for understanding "why the companion did this."
+To find what memory or knowledge the agent referred to, check the related run's request audit and actual citations. Where a memory retrieval manifest is available, inspect its recorded items. If only a summary is retained or details are unavailable, do not infer a complete retrieval trail.
 
 ### Step Type Statistics
 
-Statistics on how many hardened steps, flexible steps, and human gates were in this task. Helps you understand the companion's autonomy level.
+When the workflow retains its actual nodes and run records, inspect which nodes executed rules, called a model, or waited for a human response. Ordinary task receipts do not guarantee hardened/flexible/human-gate labels or counts for every step. Counts alone do not establish agent autonomy or result safety.
 
 ### Memory/Skill Patches
 
-If this task taught the companion something new, the receipt records the specific diff — what was changed and why.
+If this task updated memory or skills, inspect the saved content, revision history, or file differences where available, and then check the related receipt. Ordinary execution receipts do not guarantee a complete learning diff or reason for an update.
 
 ### Risk and Rollback
 
-Check the risk level and any recovery options. What you can restore depends on checkpoint coverage.
+To understand the risk of an action, check actual risk notices in the related approval card or run record. To restore local changes, inspect available checkpoints and their coverage; the receipt itself is not a guarantee of reversal.
 
 ## Uses of Receipts
 
@@ -73,7 +73,7 @@ If a checkpoint is available, review the diff and confirm which local files you 
 
 ### 4. Estimate time saved
 
-Through time data in receipts, you can quantify how much time the companion saved you:
+The receipt duration is elapsed time from the start to the end of this round and may include waiting. To estimate human time saved, you must also supply the estimated time to do the work yourself and the time you actually spent intervening. Agent execution time is not itself human time saved. For example:
 
 ```
 Estimated time to do yourself: 30 minutes
@@ -82,9 +82,11 @@ Companion execution time: 45 seconds
 Time saved: 28 minutes
 ```
 
+The 28 minutes here estimate human effort avoided by subtracting actual human intervention from estimated manual effort. It is not a time difference measured automatically by the receipt or the entire task's actual delivery time.
+
 ### 5. Continuous Improvement
 
-Receipt data accumulates over time, allowing analysis of the companion's performance trends: Is the rework rate decreasing? Is the automatic completion rate increasing? Which types of tasks still need more training?
+Use valid receipt outcomes, recorded human intervention, and tasks with explicit acceptance decisions to examine trends, such as which tasks need repeated rework or which complete without human intervention. Do not treat unrecorded edits or rework as zero, and use a consistent population when comparing rates.
 
 ## Find a past action
 
@@ -107,4 +109,4 @@ For example, if you’re unsure whether a message went out, check the Sent folde
 ## Next Steps
 
 - Want to understand the overall trust-building framework? Read [Three-Layer Controllability](./three-layer-control)
-- Want to understand how companions continuously improve through receipts? Read [Self-Evolution](./self-evolution)
+- Want to learn how to improve an agent over time? Read [Self-Evolution](./self-evolution)
