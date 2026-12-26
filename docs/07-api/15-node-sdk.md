@@ -12,9 +12,9 @@ keywords: [Node.js, TypeScript, SDK, 团队部署, 多轮对话, 委派]
 
 ## 选择接入方式 {#choose}
 
-在受信后端使用 Node.js 22 或更高版本。下文固定使用可公开安装的闭源预览包，许可证标识为 `UNLICENSED`。预览版的包版本、HTTP 契约版本和客户端版本分别编号。
+在受信后端使用 Node.js 22 或更高版本。以下示例针对闭源公开预览 SDK，许可证标识为 `UNLICENSED`。实际版本及能否安装以 npm 当前官方返回为准。预览版的包版本、HTTP 契约版本和客户端版本分别编号。
 
-安装前先核对 npm 的版本标签。`@preview` 跟随预览发布，`@latest` 是默认标签，省略标签通常也会安装 `latest`。标签可能变动，复现本例请固定安装以下版本。
+安装前先核对 npm 的版本标签与可用性。`@preview` 跟随预览发布，`@latest` 是默认标签，省略标签通常也会安装 `latest`。标签可能变动。以下示例固定为正式 v10.0.228 对应的 SDK `0.0.0-preview.5` 和 v1 契约 `1.0.0-preview.3`，不表示 npm 当前的最新版本。复现本例请固定安装以下版本并保留锁文件。
 
 ```bash
 npm view @desirecore/sdk dist-tags
@@ -65,11 +65,11 @@ node sdk-team.mjs send ./event-1.json ticket_42 < question.txt
 node sdk-team.mjs status ./event-1.json
 ```
 
-`load` 返回 `teamId`、主管 `agentId`、其余 `memberIds` 及 `sha256`。重复加载同一原包会核对部署状态，保留运行后的记忆与工作文件。示例在提交前独占创建状态文件，保留去掉输入正文的原始引用。请使用受保护的持久目录，已有文件不会被覆盖或再次提交。
+`load` 返回 `teamId`、主管 `agentId`、其余 `memberIds` 及 `sha256`。重复加载同一原包会核对部署状态，保留运行后的记忆与工作文件；加载成功不等于已经实际执行工单，后续派发仍需满足当前授权与运行依赖。示例在提交前独占创建状态文件，保留去掉输入正文的原始引用。请使用受保护的持久目录，已有文件不会被覆盖或再次提交。
 
 - 状态为 `awaiting_approval` 时，由有权限的人在 DesireCore 完成审批。超时或重启后，使用原文件执行 `status`。等待超时只停止本地等待。
 - 本轮结束后，用 `node sdk-team.mjs send ./event-2.json ticket_42 < followup.txt` 继续。复用话题，每轮单独保存状态。其他工单请换话题。
-- 要取消本轮，请用 `node sdk-team.mjs cancel ./event-1.json`，然后再次查询状态。取消已请求时仍需确认终态，已完成的操作不会回滚。
+- 要取消本轮，先停止自己队列中尚未发出的提交，再用 `node sdk-team.mjs cancel ./event-1.json` 并查询状态。取消结果可能为 `requested`（已请求）、`already_terminal`（已结束）或 `unconfirmed`（未确认）。这些不是原轮的具体终态；仍需查询本轮结果，已完成的操作不会回滚。
 
 ## 在 TypeScript 中接入 {#typescript}
 
@@ -95,7 +95,9 @@ export async function openTeam(baseUrl: string, token: string, zipPath: string) 
 }
 ```
 
-通过 `const team = await openTeam(baseUrl, token, './support.zip')` 加载团队，再用 `team.prepare('ticket_42', input)` 准备请求。每个业务事件在数据库中按唯一键原子保存请求，仅首次插入成功后调用 `team.sendSaved(request)`。重复事件、响应丢失或进程重启时，取出原引用并调用 `team.status(request)`。查询和取消可去掉 `input`，请保留其余字段。对话引用使用 1–96 个英文字母、数字、下划线或短横线。
+通过 `const team = await openTeam(baseUrl, token, './support.zip')` 加载团队，再用 `team.prepare('ticket_42', input)` 准备请求。每个业务事件在数据库中按唯一键原子保存请求，仅首次插入成功后调用 `team.sendSaved(request)`。重复事件先用所保存的完整请求核对输入正文、智能体、团队及话题。任一项变化都先核实是不是新的业务意图，不要覆盖旧记录或把旧结果归到新任务。对于内容相同的重复事件、响应丢失或进程重启，取出原引用并调用 `team.status(request)`。必须保留原准备时间；只读查询和取消可以使用仅去掉 `input` 的副本，但该副本不能再次提交。对话引用使用 1–96 个英文字母、数字、下划线或短横线。
+
+上例 `maxReplays: 0` 禁用了等待期间的自动重放。提交或等待异常时先按原引用查询；等待超时并没有发出取消命令。只读查询和取消旧请求仍需当前对应权限，但不要求团队的运行依赖仍然可用；遇到成员、技能或模型不可用时，先对账，再恢复新派发，不要直接重载或重发来判断旧轮是否完成。
 
 只有 `admission === 'committed'`、`execution === 'completed'` 且 `result.status === 'available'` 时，才展示 `result.text`。结果未知或过期时，请保留原记录，由实例所有者核对。不要换 ID 重发可能已经执行过的业务动作。
 

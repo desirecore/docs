@@ -12,9 +12,9 @@ Test a team in DesireCore, then call the same configuration from a customer's ba
 
 ## Choose an integration {#choose}
 
-Use Node.js 22 or newer on a trusted backend. This guide pins a publicly installable, closed-source preview package marked `UNLICENSED`. Package versions, HTTP contract revisions and desktop client versions are numbered independently.
+Use Node.js 22 or newer on a trusted backend. This example targets the closed-source public preview SDK marked `UNLICENSED`. Actual versions and installability depend on current official npm results. Package versions, HTTP contract revisions and desktop client versions are numbered independently.
 
-Check the npm distribution tags before installing. `@preview` follows preview releases. `@latest` is the default tag and is normally used when you omit a tag. Tags can change, so pin the version below to reproduce this example.
+Check the npm distribution tags and package availability before installing. `@preview` follows preview releases. `@latest` is the default tag and is normally used when you omit a tag. Tags can change. This example pins SDK `0.0.0-preview.5` and v1 contract `1.0.0-preview.3` associated with formal v10.0.228, without asserting which version is currently latest on npm. Pin the version below and retain the lockfile to reproduce this example.
 
 ```bash
 npm view @desirecore/sdk dist-tags
@@ -65,11 +65,11 @@ node sdk-team.mjs send ./event-1.json ticket_42 < question.txt
 node sdk-team.mjs status ./event-1.json
 ```
 
-`load` returns `teamId`, the supervisor's `agentId`, the other `memberIds` and `sha256`. Loading the same original ZIP again verifies the deployment while preserving memory and files created at runtime. The script exclusively creates a state file before submitting. It stores the original reference with the input text removed. Use a protected persistent directory. An existing file prevents another submission.
+`load` returns `teamId`, the supervisor's `agentId`, the other `memberIds` and `sha256`. Loading the same original ZIP again verifies the deployment while preserving memory and files created at runtime. A successful load does not mean a ticket has actually run; subsequent dispatch still depends on current authorization and runtime dependencies. The script exclusively creates a state file before submitting. It stores the original reference with the input text removed. Use a protected persistent directory. An existing file prevents another submission.
 
 - For `awaiting_approval`, an authorized person approves or rejects the request in DesireCore. After a timeout or restart, use `status` with the original file. A timeout stops only local waiting.
 - Once the turn ends, use `node sdk-team.mjs send ./event-2.json ticket_42 < followup.txt` to continue. Reuse the topic with a new state file for each turn. Use a different topic for another ticket.
-- To cancel a turn, run `node sdk-team.mjs cancel ./event-1.json` and check the status again. Confirm the final outcome after a cancellation request. Completed actions remain in effect.
+- To cancel a turn, first stop unsent submissions in your own queue, then run `node sdk-team.mjs cancel ./event-1.json` and check the status again. The cancellation result can be `requested`, `already_terminal`, or `unconfirmed`; these do not specify the original turn's exact final outcome. Read that turn's result separately. Completed actions remain in effect.
 
 ## Integrate with TypeScript {#typescript}
 
@@ -95,7 +95,9 @@ export async function openTeam(baseUrl: string, token: string, zipPath: string) 
 }
 ```
 
-Load the team with `const team = await openTeam(baseUrl, token, './support.zip')`. Prepare a request with `team.prepare('ticket_42', input)`. Insert it atomically in your database using a unique business event key. Call `team.sendSaved(request)` only on the first successful insert. For a duplicate event, lost response or process restart, retrieve the stored reference and call `team.status(request)`. For lookup or cancellation you can remove `input` but must keep every other field. Use 1–96 ASCII letters, digits, underscores or hyphens for the conversation reference.
+Load the team with `const team = await openTeam(baseUrl, token, './support.zip')`. Prepare a request with `team.prepare('ticket_42', input)`. Insert it atomically in your database using a unique business event key. Call `team.sendSaved(request)` only on the first successful insert. For a duplicate event, first compare the input text, Agent, team and topic with the complete saved request. If any differs, determine whether it is a new business intent; do not overwrite the old record or attribute its outcome to a new task. For duplicates with unchanged content, a lost response or a process restart, retrieve the stored reference and call `team.status(request)`. Preserve the original preparation time. Lookup and cancellation can use a copy with only `input` removed; that copy cannot be submitted again. Use 1–96 ASCII letters, digits, underscores or hyphens for the conversation reference.
+
+The example's `maxReplays: 0` disables automatic replay while waiting. If submit or wait fails, first query using the original reference; a wait timeout has not sent a cancellation command. Reading or cancelling existing requests still requires the current corresponding permissions, but does not require the team's runtime dependencies to remain available. If members, skills or models become unavailable, reconcile existing requests before restoring new dispatch. Do not reload or resubmit just to determine whether an earlier turn completed.
 
 Display `result.text` only if `admission === 'committed'`, `execution === 'completed'` and `result.status === 'available'`. If the result is unknown or expired, keep the original record and ask the owner to reconcile it. Do not resubmit a potentially completed action under a new ID.
 
