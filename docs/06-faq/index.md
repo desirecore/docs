@@ -21,15 +21,15 @@ sidebar_position: 0
 
 ### 我的数据安全吗？
 
-智能体配置、记忆和对话记录等核心数据默认保存在本机。使用云端算力或其他联网功能时，相应服务会收到完成操作所需的数据。DesireCore 管理的 API Key 保存在受保护的本地密钥存储中。详见[数据与隐私问题](./05-data-privacy.md)。
+智能体配置、记忆和对话记录等核心数据默认保存在本机。使用云端算力或其他联网功能时，完成操作所需的数据可能会发往相应服务。DesireCore 官方云端算力承诺不在其服务器持久化保存普通模型推理请求和响应正文，授权、计费等必要元数据按现行隐私政策处理。该承诺不涵盖所有上游服务、异步任务和其他联网功能。若资料允许发往云端，但不适合交给会留存正文的第三方在线模型，可选择官方云端算力；严格不允许出网时，应使用确认在本机运行的模型，并检查其他联网功能。DesireCore 管理的 API Key 保存在受保护的本地密钥存储中。详见[数据与隐私问题](./05-data-privacy.md)。
 
 ### 如何给 Companion 添加新工具？
 
-通过 MCP（Model Context Protocol）协议接入外部工具。在 Companion 的配置中添加 MCP 服务器配置即可，Companion 会自动发现并注册可用的工具。
+通过 MCP（Model Context Protocol）协议接入外部工具。在 Companion 中添加 MCP 服务器配置后，检查连接是否启用、服务能否连通，并按需完成授权。确认工具已发现且当前智能体有调用权限，再查看实际调用结果。
 
 ### 支持哪些 AI 模型？
 
-DesireCore 支持多家模型供应商，包括 OpenAI、Anthropic (Claude)、Google、DeepSeek、MiniMax 等。你需要自行配置各供应商的 API Key。详见 [API Key 与连接问题](./02-api-key.md)。
+DesireCore 支持多家模型供应商，包括 OpenAI、Anthropic (Claude)、Google、DeepSeek、MiniMax 等。可以选择 DesireCore 官方云端算力、自备 API Key 的在线模型，或已配置的本地模型。自备 Key 的调用由相应供应商计费，官方云端算力按适用订阅额度或 credit 结算；模型验证也可能产生费用。详见 [API Key 与连接问题](./02-api-key.md)。
 
 ### 回执（Receipt）有什么用？
 
@@ -45,7 +45,7 @@ DesireCore 支持多家模型供应商，包括 OpenAI、Anthropic (Claude)、Go
 | [API Key 与连接](./02-api-key.md) | Key 无效、连接超时、模型不可用 |
 | [对话问题](./03-conversations.md) | 消息失败、回复太慢、历史丢失 |
 | [智能体问题](./04-agents.md) | 安装失败、重置智能体、记忆问题 |
-| [数据与隐私](./05-data-privacy.md) | 数据存储位置、备份方法、完全删除 |
+| [数据与隐私](./05-data-privacy.md) | 数据存储位置、备份方法、确认本机清理范围 |
 | [性能问题](./06-performance.md) | 内存占用、磁盘空间、GPU、优化方法 |
 | [委派与协作](./07-delegation.md) | 委派进展、团队协作、回执查看 |
 | [自动化问题](./08-automation.md) | 调度 vs 心跳、定时任务、周期任务 |
