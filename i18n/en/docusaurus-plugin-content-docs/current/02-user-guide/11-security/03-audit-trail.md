@@ -41,9 +41,45 @@ API Audit is not a complete network capture of every program or external service
 
 ![Model requests in API Audit, with time and source filters and no model-request records](/img/user-guide/security/audit-trail/audit-requests-en.png)
 
+The earlier screenshot shows an empty model-request list to help identify the entry point and filters; it is not a live screenshot of the individual request details described below. Layout may differ in the released version. **Proxy Audit** is the Diagnostics navigation label; **API Audit** is also used on the audit surface.
+
 **Session messages** holds a different record type. An opening message can have a message event without a model request. Request bodies, prompt manifests, and other details depend on the record, body-recording settings, and retained data. A missing body does not prove that a request was never sent.
 
 The 7 days and 30 days buttons change the viewing window, not the log retention period. Recheck the data source after switching instances.
+
+### Check what was assembled and what was actually submitted
+
+:::info Effective version
+The MCP server instruction evidence fields below are based on released `v10.0.228`.
+:::
+
+Find the relevant existing model request, then open **Audit Detail → Prompt**. This view separates two evidence sources and shows system instructions when they can be parsed from the retained request body:
+
+- **Prompt manifest**: inspect assembly information including the origin, character counts and trust labels of system sections, skill selection, tool definitions, memory retrieval, and dynamic injections. The manifest does not contain prompt or memory bodies. If only a summary survives, or details are malformed or truncated, use only the readable portion. Tool definitions in the manifest do not establish actual tool calls.
+- **MCP server instruction evidence**: collapsed by default; expand the title to inspect assembly, prepared payload, and actual transport observations for MCP server instructions in this record. Historical records or unobserved transport are explicitly unknown. Do not infer submission from a preview, tool list, or the latest Agent snapshot.
+
+| Evidence shown | What it establishes |
+| --- | --- |
+| **Assembly input** | Counts of candidate instructions, those in context, ignored, omitted by budget/filter, source truncation, and detected model-copy transformations. Being in context does not establish transmission. |
+| **A protocol payload was prepared** | A request object was prepared; this is still preparation. |
+| **No supplier request was submitted on this fully observed path** | There were no submission observations on the fully observed path; this conclusion does not apply to records with incomplete coverage. |
+| **Transport attempt: cancelled before submission; not counted as sent** | That attempt was cancelled before submission. Evaluate other attempts separately. |
+| **Transport attempt: submitted to supplier transport** | The final serialized request was handed to the underlying transport. The same row's included, absent or unknown status and block count describe marked instructions in that submission. This alone does not establish supplier receipt, a response, or model reading. |
+| **Incomplete coverage / submission unknown / unknown** | Unobserved SDK or WebSocket paths may exist. Do not treat this as either sent or not sent. |
+
+Each transport attempt also has a separate response status: pending, response headers received, no response observed, or cancelled without an observed response, for example. Response headers do not prove the model read a particular instruction; without an observed response, supplier receipt remains unknown. If the record says details for additional observations were omitted, do not treat the visible attempts as the complete count.
+
+For example (illustrative fields, not a real request), if assembly shows two instruction blocks in context and a fully observed path shows no submission, the evidence establishes assembly without submission on that path. If coverage is incomplete, report actual submission as unknown. If another attempt is submitted and includes two instruction blocks, that establishes handing this request to transport, not model reading. To determine whether the agent called a particular tool, inspect related tool-call records and results rather than assuming a visible instruction or tool definition proves invocation.
+
+### Distinguish redaction from body recording
+
+For submitted attempts that include marked instructions, the evidence reports exact-match transformations, source-truncated blocks, and unknown transformation states for that submitted copy. A matched block with zero transformations means only that the detector found no change, not that there was no sensitive information or that everything was redacted.
+
+- **Model-copy transformations** cover only credentials and paths recognized by the existing detectors and do not guarantee absolute safety. Do not infer the state of every submitted copy from assembly detection counts.
+- **Sharing copies**: in the released version, the relevant copy buttons within System Instructions and Raw data omit marked MCP instruction bodies while retaining source markers. The copied text is not the model's actual outbound payload and does not guarantee that other fields contain no sensitive information.
+- **Local body recording**: whether original bodies are retained depends on the recording policy when the request occurred. **Recording** lets you separately control request body, response body and stream chunks, and set retention. Environment-locked settings cannot be edited here. Enabling recording now applies only to subsequent requests; existing records cannot be backfilled.
+
+If the detail panel reports “Body not recorded for this request,” inspect the available metadata, prompt manifest summary, and MCP server instruction evidence. Do not infer that the request was not submitted from a missing body. If the manifest or instruction evidence is missing, malformed or incompletely observed, mark the relevant facts unknown rather than substituting a simulated preview from [Prompt Center](../06-agents/12-prompt-center.md) for historical evidence.
 
 ## Investigate Error Logs
 
@@ -64,7 +100,7 @@ Log severity and low, medium, or high tool-risk badges are different classificat
 
 ## Preserve Troubleshooting Context
 
-Note the app version, time, current instance, filters, and necessary error summary. Before sharing screenshots or copying details, check for conversations, file paths, service addresses, personal information, or credentials. Keep only what is needed to investigate.
+Note the app version, time, current instance, filters, and necessary error summary. Before sharing screenshots or copying details, check for conversations, file paths, service addresses, personal information, or credentials. Keep only what is needed to investigate. For MCP instruction troubleshooting, record the assembly counts, per-attempt submission and response status, transformed and unknown-block counts, and coverage. Do not treat an omitted-for-sharing UI copy as complete original audit body content.
 
 For backups, follow [Data and Privacy](../10-settings/06-data-privacy.md) and check the categories returned by the scan. A conversation backup does not replace a complete model-audit archive. Do not assume every backup scan offers a separate audit category.
 
