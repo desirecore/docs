@@ -6,22 +6,22 @@ keywords: [receipt, Receipt, audit, rollback, execution record, traceability]
 
 # Execution Receipts
 
-Receipts are one of DesireCore's core mechanisms—after each agent operation, a complete execution record is automatically generated. It's the "receipt" for your delegated tasks.
+Receipts are one of DesireCore's core mechanisms—supported agent executions can leave receipts to help you review recorded goals, tools, outcomes, and evidence. A receipt is not a complete network capture and does not guarantee a viewable record for every operation.
 
 ## What Are Receipts
 
-A receipt is a detailed "work report" recording what the agent did in a task, why it did it, what tools it used, and what the results were.
+A receipt is a detailed "work report" to help you understand what the agent did, which tools it used, and which evidence and outcomes were recorded. Contents depend on the evidence available for that execution.
 
 You can analogize it to:
 - Bank transaction receipts
 - Courier delivery receipts
 - Code commit records
 
-**With receipts, delegation is trustworthy.** Delegation without receipts is like giving money to someone without getting a receipt—you don't know where the money was spent.
+**Check the receipt before judging the result.** A receipt alone does not establish task success or that an external service received a request; a missing receipt alone does not establish that nothing happened.
 
 ## What Receipts Contain
 
-A complete receipt contains the following:
+Execution details may show the goal, outcome, tool call chain, evidence, input, and output. The illustration and contract-review examples below explain possible fields; they are not screenshots of the actual interface or real receipts. IDs, rule thresholds, durations, and statuses are illustrative.
 
 ![Example execution receipt for a procurement contract review](/img/user-guide/delegation/receipt-example-en.svg)
 
@@ -99,9 +99,13 @@ A complete receipt contains the following:
 
 ### View in Conversation
 
-After task completion, the agent displays a receipt summary in the conversation. You can click to expand and view complete information.
+When a conversation shows an execution summary, tool call, or receipt, you can review it first. Do not treat an agent-generated text summary as independent execution evidence.
+
+Open **Operations → Activity** in the left navigation and locate the record matching the time, agent, and task. Select a record that supports opening **Execution Details**. Expand the tool call chain, input, output, and available evidence; load earlier rounds if available.
 
 ### View Historical Receipts
+
+Availability depends on the connected instance, filters, and record permissions. The following is only an example of asking in natural language; the agent may not be able to list arbitrary history or provide clickable receipt IDs.
 
 ```
 You: "Show the last 5 receipts."
@@ -114,7 +118,7 @@ Agent: "Recent execution receipts:
         4. RCPT-20250314-100830  Translate technical document    ✅ Complete
         5. RCPT-20250313-153045  Send client email               ✅ Complete
 
-        Click receipt ID to view details."
+        Check available execution details in Operations."
 ```
 
 ### Search Receipts
@@ -125,19 +129,35 @@ You: "Find all receipts about contract review from last week."
 
 ## How to Interpret Receipts
 
+First check whether the outcome is successful, partial, or failed, then inspect individual tool results, errors, and actual outputs. If you see an unauthorized, expired or missing, temporarily unavailable, or skipped damaged/oversized-record notice, check permissions, instance, filters, or retry loading as appropriate. Do not interpret missing records as success or non-execution.
+
 Focus on the following aspects:
 
 | Focus Point | Why It's Important |
 |-------------|-------------------|
 | **Step type distribution** | Many deterministic steps indicate high rule-based task structure, many adaptive steps indicate high AI judgment component |
-| **Human Gate trigger count** | Too many triggers may indicate overly strict permission configuration, too few may indicate security risks |
+| **Human Gate trigger count** | Approval grants the relevant authorization; it does not prove successful execution. Trigger count alone does not establish safety. |
 | **Warnings and risk items** | Content needing careful checking |
 | **Basis traceability** | Confirm whether the agent made judgments based on correct rules |
 | **Execution time** | Abnormally long execution may indicate task complexity exceeded expectations |
 
+### Distinguish Preparation, Submission, and Observed Responses
+
+To check whether a model request was actually submitted, open **Operations → Diagnostics → API Audit → Model Requests** and select the relevant record, rather than relying solely on an execution receipt or prompt preview. For example, MCP server instruction evidence distinguishes the following:
+
+| Audit evidence | What it shows | What it does not show |
+|---|---|---|
+| Assembly or prepared protocol request | Context preparation, possibly including instructions | Submission or tool authorization |
+| Submitted to the provider transport | The final serialized request was handed to the underlying transport | Provider receipt, processing, or model reading |
+| Response headers observed | A response was observed for that attempt | A complete response or successful business operation |
+| Cancelled before submission; no submission on a fully observed path | No submission for that attempt or observed path | That no other path made a request |
+| Uncertain submission, no observed response, or incomplete coverage | Insufficient evidence; even after a local failure, provider receipt may be unknown | That the provider did not receive the request; verify external results before retrying |
+
+For MCP instructions, assembly transformation counts and the status of the submitted copy are distinct evidence. Zero transformations means only that no changes were detected; an unknown transformation status must not be treated as redacted. Shared copies separately omit marked text, which does not prove the outgoing model copy was redacted. Body retention depends on audit settings at the time of the call. A receipt or audit summary is not proof of the complete body. Check for sensitive content before sharing. See [Audit Trail](../11-security/03-audit-trail.md) and [Data Security](../11-security/04-data-security.md).
+
 ## Rolling Back Through Receipts
 
-Find the step in the receipt, then open [Checkpoints](../02-conversations/10-rewind-checkpoints.md) to review what you can restore. Local recovery cannot reverse sent emails, payments, or publications. Follow up in the relevant service.
+A receipt helps locate a problem but is not an arbitrary step-undo button. Locate the relevant change, then open [Checkpoints](../02-conversations/10-rewind-checkpoints.md) to review what you can restore. Local recovery cannot reverse sent emails, payments, or publications. Follow up in the relevant service.
 
 | What to restore | What to check first |
 |---|---|
@@ -147,14 +167,11 @@ Find the step in the receipt, then open [Checkpoints](../02-conversations/10-rew
 | An earlier version | Whether version history contains the version you need |
 
 ```
-You: "Roll back the result of step 4 of this contract review."
+You: "Find files changed by step 4 and check for an available restore checkpoint."
 
-Agent: "Will undo the result of step 4 (analyze imported equipment clauses).
-        Specific changes:
-        - Import equipment related analysis content will be removed from review report
-        - Comprehensive risk assessment will be recalculated
-
-        Confirm rollback?"
+Agent: "First check the checkpoint and file differences. If no checkpoint
+        covers the change, manual editing or re-execution may be necessary.
+        Confirm the scope before restoring."
 ```
 
 :::tip Check Receipts Before Rolling Back
