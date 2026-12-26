@@ -45,17 +45,7 @@ Agent (Legal Advisor): "I have completed the legal review of the contract, but f
 
 When multiple agents collaborate, information transfers between them in an orderly manner:
 
-```
-┌──────────────┐      ┌──────────────┐      ┌──────────────┐
-│  Legal Advisor│ ───→ │  Trade Advisor│ ───→ │  Document Assistant│
-│              │      │              │      │              │
-│ Review contract clauses │      │ Review trade clauses │      │ Generate formal report │
-│              │      │              │      │              │
-│ Output:        │      │ Output:        │      │ Output:        │
-│ - Penalty clause risks │      │ - Trade clause analysis │      │ - Complete review report │
-│ - Payment term issues │      │ - Compliance suggestions │      │              │
-└──────────────┘      └──────────────┘      └──────────────┘
-```
+![How a contract review passes from the legal advisor to the trade advisor and the document assistant](/img/user-guide/delegation/cross-agent-flow-en.svg)
 
 ### Content Transferred
 
@@ -102,29 +92,7 @@ Sensitive paths such as `.env`, `.ssh`, credential files, and Git internals rema
 
 When multiple agents collaborate, you can see the overall progress panel:
 
-```
-┌──────────────────────────────────────────────────────┐
-│  🤝 Collaboration Task: Comprehensive Contract Review  │
-├──────────────────────────────────────────────────────┤
-│                                                        │
-│  Participating agents: 3                              │
-│  Overall progress: ━━━━━━━━━━━━━━░░░░░░  75%          │
-│                                                        │
-│  ✅ Legal Advisor          Complete                    │
-│     └─ Reviewed 15 clauses, found 2 risk points       │
-│                                                        │
-│  🔄 Trade Advisor          In progress                 │
-│     └─ Analyzing international trade clauses...       │
-│                                                        │
-│  ⏳ Document Assistant       Waiting                   │
-│     └─ Waiting for previous tasks to complete before starting │
-│                                                        │
-│  ┌──────────┐  ┌──────────┐                            │
-│  │  View Details │  │  ⏸ Pause  │                            │
-│  └──────────┘  └──────────┘                            │
-│                                                        │
-└──────────────────────────────────────────────────────┘
-```
+![A contract review is 75% complete. The legal advisor has finished, the trade advisor is working, and the document assistant is waiting.](/img/user-guide/delegation/cross-agent-progress-en.svg)
 
 ### View Detailed Progress of Each Agent
 

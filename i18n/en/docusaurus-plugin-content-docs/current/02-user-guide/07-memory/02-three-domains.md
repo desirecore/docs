@@ -10,20 +10,7 @@ DesireCore divides agent memory into three independent domains, each with differ
 
 ## Understanding the Three Domains at a Glance
 
-```
-┌─────────────────────────────────────────────────────┐
-│                    Agent Memory                      │
-├──────────┬──────────────────┬────────────────────────┤
-│   Core   │   Relationship   │       Shared           │
-│  Memory  │     Memory       │       Memory           │
-│          │                  │                        │
-│ Factory  │ Between you and  │ Shared across multiple │
-│ knowledge│ the agent        │ agents                 │
-│          │                  │                        │
-│ Analogy: │ Analogy:         │ Analogy:               │
-│Personality│ Private diary   │ Team handbook          │
-└──────────┴──────────────────┴────────────────────────┘
-```
+![Core, relationship, and shared memory compared](/img/user-guide/memory/three-domains-en.svg)
 
 ## Core Memory
 

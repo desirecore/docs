@@ -1,33 +1,33 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 320" fill="none">
-  <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="520" y2="320" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#1a1a2e"/>
-      <stop offset="1" stop-color="#16213e"/>
-    </linearGradient>
-  </defs>
-  <rect width="520" height="320" rx="12" fill="url(#bg)"/>
-  <!-- Title -->
-  <text x="24" y="36" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="600" fill="#e2e8f0">语言设置</text>
-  <line x1="24" y1="48" x2="496" y2="48" stroke="#334155" stroke-width="1"/>
-  <!-- Language selector -->
-  <rect x="24" y="64" width="472" height="56" rx="8" fill="#1e293b" stroke="#334155" stroke-width="1"/>
-  <text x="40" y="88" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="500" fill="#cbd5e1">语言 / Language</text>
-  <rect x="380" y="76" width="104" height="32" rx="6" fill="#0f172a" stroke="#475569" stroke-width="1"/>
-  <text x="392" y="96" font-family="system-ui, -apple-system, sans-serif" font-size="12" fill="#94a3b8">简体中文</text>
-  <path d="M472 90 L476 96 L480 90" stroke="#64748b" stroke-width="1.5" fill="none"/>
-  <!-- Language options -->
-  <rect x="24" y="136" width="472" height="80" rx="8" fill="#1e293b" stroke="#334155" stroke-width="1"/>
-  <text x="40" y="160" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="500" fill="#cbd5e1">支持的语言</text>
-  <!-- Chinese option (selected) -->
-  <rect x="40" y="176" width="220" height="28" rx="4" fill="#0f172a" stroke="#3b82f6" stroke-width="1.5"/>
-  <text x="56" y="194" font-family="system-ui, -apple-system, sans-serif" font-size="12" fill="#e2e8f0">🇨🇳  简体中文 (zh-CN)</text>
-  <text x="236" y="194" font-family="system-ui, -apple-system, sans-serif" font-size="11" fill="#3b82f6">✓</text>
-  <!-- English option -->
-  <rect x="276" y="176" width="208" height="28" rx="4" fill="#0f172a" stroke="#334155" stroke-width="1"/>
-  <text x="292" y="194" font-family="system-ui, -apple-system, sans-serif" font-size="12" fill="#94a3b8">🇺🇸  English (en-US)</text>
-  <!-- Info box -->
-  <rect x="24" y="232" width="472" height="72" rx="8" fill="#0f172a" stroke="#1e40af" stroke-width="1"/>
-  <text x="40" y="256" font-family="system-ui, -apple-system, sans-serif" font-size="12" fill="#60a5fa">ℹ️  语言切换只影响应用 UI 文案</text>
-  <text x="40" y="276" font-family="system-ui, -apple-system, sans-serif" font-size="11" fill="#94a3b8">智能体的对话语言取决于其角色设定，不受界面语言影响。</text>
-  <text x="40" y="292" font-family="system-ui, -apple-system, sans-serif" font-size="11" fill="#64748b">翻译回退：缺少翻译时自动回退到简体中文。</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 544 398" xml:lang="zh-Hans" width="544" height="398">
+  <title>语言设置</title>
+  <style id="diagram-theme">
+    :root { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif; }
+    :root { --paper: #f7f9fa; --surface: #ffffff; --line: #dce3e7; --green-soft: #dff5ea; --green: #087453; --ink: #192731; --inset: #edf1f4; --muted: #506270; --blue-soft: #e4efff; --blue: #225ea6; }
+    @media (prefers-color-scheme: dark) {
+      :root { --paper: #11161b; --surface: #1b232a; --line: #35424d; --green-soft: #153d33; --green: #76e3b3; --ink: #eff5fa; --inset: #252e37; --muted: #b1c0cd; --blue-soft: #1b3451; --blue: #94c3ff; }
+    }
+  </style>
+  <rect x="0" y="0" width="544" height="398" fill="var(--paper)"/>
+  <rect x="16" y="16" width="512" height="366" rx="16" fill="var(--surface)" stroke="var(--line)"/>
+  <rect x="36" y="34" width="36" height="36" rx="11" fill="var(--green-soft)"/>
+  <path transform="translate(43 41) scale(0.9167)" d="M2 6h12M8 3v3m4 0c-1 6-4 10-9 12M5 9c1 3 3 5 6 7m1 5 5-13 5 13m-8-4h6" fill="none" stroke="var(--green)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="84" y="59" font-size="19" font-weight="650" fill="var(--ink)">语言设置</text>
+  <path d="M36 86L508 86" stroke="var(--line)" stroke-width="1"/>
+  <text x="36" y="125" font-size="15" font-weight="600" fill="var(--ink)">语言 / Language</text>
+  <rect x="352" y="100" width="156" height="38" rx="10" fill="var(--inset)"/>
+  <text x="366" y="124" font-size="14" font-weight="500" fill="var(--ink)">简体中文</text>
+  <path transform="translate(477 110) scale(0.75)" d="M6 9l6 6 6-6" fill="none" stroke="var(--muted)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="36" y="176" font-size="15" font-weight="600" fill="var(--ink)">支持的语言</text>
+  <rect x="36" y="192" width="230" height="64" rx="11" fill="var(--green-soft)" stroke="var(--green)"/>
+  <text x="52" y="218" font-size="15" font-weight="600" fill="var(--green)">简体中文</text>
+  <text x="52" y="240" font-size="13" fill="var(--muted)">zh-CN</text>
+  <path transform="translate(232 215) scale(0.75)" d="M4 12l5 5L20 6" fill="none" stroke="var(--green)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="278" y="192" width="230" height="64" rx="11" fill="var(--paper)" stroke="var(--line)"/>
+  <text x="294" y="218" font-size="15" font-weight="600" fill="var(--ink)">English</text>
+  <text x="294" y="240" font-size="13" fill="var(--muted)">en-US</text>
+  <rect x="36" y="272" width="472" height="90" rx="11" fill="var(--blue-soft)"/>
+  <path transform="translate(51 286) scale(0.75)" d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 11v6m0-10v.1" fill="none" stroke="var(--blue)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="78" y="300" font-size="14" font-weight="600" fill="var(--blue)">语言切换只影响应用界面</text>
+  <text x="78" y="323" font-size="13" fill="var(--ink)">智能体的对话语言取决于其角色设定，不受界面语言影响。</text>
+  <text x="78" y="344" font-size="13" fill="var(--ink)">缺少翻译时，界面会自动显示简体中文。</text>
 </svg>

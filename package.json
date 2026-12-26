@@ -15,6 +15,7 @@
     "write-translations": "docusaurus write-translations",
     "write-heading-ids": "docusaurus write-heading-ids",
     "typecheck": "tsc",
+    "diagrams:sync": "node scripts/sync-diagram-themes.mjs",
     "api:check": "node scripts/check-api-docs.mjs",
     "sitemap:check": "node scripts/check-sitemap-links.mjs",
     "changelog:cover": "node scripts/generate-changelog-cover.mjs"

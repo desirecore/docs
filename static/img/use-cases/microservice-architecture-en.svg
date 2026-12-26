@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 584 428" width="584" height="428" xml:lang="en">
+  <title>Microservice architecture</title>
+  <style id="diagram-theme">
+    :root { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif; }
+    :root { --wire: #738491; --green: #087453; --violet: #6847ac; --paper: #f7f9fa; --blue-soft: #e4efff; --blue: #225ea6; --green-soft: #dff5ea; --surface: #ffffff; --line: #dce3e7; --ink: #192731; --violet-soft: #efeaff; }
+    @media (prefers-color-scheme: dark) {
+      :root { --wire: #879aaa; --green: #76e3b3; --violet: #c7b2ff; --paper: #11161b; --blue-soft: #1b3451; --blue: #94c3ff; --green-soft: #153d33; --surface: #1b232a; --line: #35424d; --ink: #eff5fa; --violet-soft: #342c50; }
+    }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1 7 4 1 7" fill="none" stroke="var(--wire)" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+    </marker>
+    <marker id="green" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1 7 4 1 7" fill="none" stroke="var(--green)" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+    </marker>
+    <marker id="violet" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1 7 4 1 7" fill="none" stroke="var(--violet)" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+    </marker>
+  </defs>
+  <rect width="584" height="428" fill="var(--paper)"/>
+
+  <!-- Frontend and gateway -->
+  <rect x="170" y="22" width="244" height="52" rx="13" fill="var(--blue-soft)"/>
+  <path d="M4 4h16q2 0 2 2v12q0 2-2 2H4q-2 0-2-2V6q0-2 2-2M2 9h20M6 6.5h.1M9 6.5h.1" transform="translate(189.5 36.5) scale(0.958)" fill="none" stroke="var(--blue)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="304" y="54" font-size="17" font-weight="650" fill="var(--blue)" text-anchor="middle">React frontend</text>
+  <rect x="170" y="104" width="244" height="52" rx="13" fill="var(--green-soft)"/>
+  <path d="M2 4h20v6H2zM2 14h20v6H2zM6 7h.1M6 17h.1M12 7h6M12 17h6" transform="translate(189.5 118.5) scale(0.958)" fill="none" stroke="var(--green)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="304" y="136" font-size="17" font-weight="650" fill="var(--green)" text-anchor="middle">Nginx gateway</text>
+  <path d="M292 74v27" fill="none" stroke="var(--wire)" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <path d="M292 156v41" fill="none" stroke="var(--wire)" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <path d="M292 177H108q-12 0-12 12v8" fill="none" stroke="var(--wire)" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <path d="M292 177h184q12 0 12 12v8" fill="none" stroke="var(--wire)" stroke-width="1.6" marker-end="url(#arrow)"/>
+
+  <!-- Service calls -->
+  <rect x="20" y="200" width="152" height="78" rx="12" fill="var(--surface)" stroke="var(--line)"/>
+  <path d="M12 3a4 4 0 1 1 0 8 4 4 0 0 1 0-8 M4 21a8 7 0 0 1 16 0" transform="translate(84.5 213.5) scale(0.958)" fill="none" stroke="var(--green)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="96" y="259" font-size="15" font-weight="600" fill="var(--ink)" text-anchor="middle">User service</text>
+  <rect x="216" y="200" width="152" height="78" rx="12" fill="var(--surface)" stroke="var(--line)"/>
+  <path d="M5 4q0-2 2-2h7l5 5v13q0 2-2 2H7q-2 0-2-2z M14 2v6h5M9 12h6m-6 4h6" transform="translate(280.5 213.5) scale(0.958)" fill="none" stroke="var(--green)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="292" y="259" font-size="15" font-weight="600" fill="var(--ink)" text-anchor="middle">Order service</text>
+  <rect x="412" y="200" width="152" height="78" rx="12" fill="var(--surface)" stroke="var(--line)"/>
+  <path d="M4 4h16q2 0 2 2v12q0 2-2 2H4q-2 0-2-2V6q0-2 2-2M2 9h20M6 15h4" transform="translate(476.5 213.5) scale(0.958)" fill="none" stroke="var(--green)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="488" y="259" font-size="15" font-weight="600" fill="var(--ink)" text-anchor="middle">Payment service</text>
+  <path d="M216 239H175" fill="none" stroke="var(--green)" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#green)"/>
+  <path d="M368 239h41" fill="none" stroke="var(--green)" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#green)"/>
+
+  <!-- All three services connect to both data stores -->
+  <path d="M84 278v25q0 10 10 10H464q12 0 12-12v-23M280 278v35" fill="none" stroke="var(--wire)" stroke-width="1.6"/>
+  <path d="M192 313v36" fill="none" stroke="var(--wire)" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <path d="M108 278v46q0 12 12 12H488q12 0 12-12v-46M304 278v58" fill="none" stroke="var(--paper)" stroke-width="6"/>
+  <path d="M108 278v46q0 12 12 12H488q12 0 12-12v-46M304 278v58" fill="none" stroke="var(--violet)" stroke-width="1.6" stroke-dasharray="5 4"/>
+  <path d="M392 336v13" fill="none" stroke="var(--violet)" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#violet)"/>
+  <rect x="109" y="352" width="166" height="54" rx="12" fill="var(--surface)" stroke="var(--line)"/>
+  <path d="M3 6a9 3.5 0 1 0 18 0A9 3.5 0 1 0 3 6M3 6v12a9 3.5 0 0 0 18 0V6M3 12a9 3.5 0 0 0 18 0" transform="translate(133 368) scale(0.917)" fill="none" stroke="var(--ink)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="202" y="385" font-size="17" font-weight="650" fill="var(--ink)" text-anchor="middle">MySQL</text>
+  <rect x="309" y="352" width="166" height="54" rx="12" fill="var(--violet-soft)"/>
+  <path d="M12 2l10 5-10 5L2 7zM2 12l10 5 10-5M2 17l10 5 10-5" transform="translate(333 368) scale(0.917)" fill="none" stroke="var(--violet)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="402" y="385" font-size="17" font-weight="650" fill="var(--violet)" text-anchor="middle">Redis</text>
+</svg>

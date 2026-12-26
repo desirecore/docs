@@ -12,26 +12,7 @@ The conversation list is located in the middle column of the interface (290px wi
 
 The conversation list consists of two parts:
 
-```
-+----------------------------------+
-|  Chat           [+]  [Search]    |  <- Header (title + action buttons)
-+----------------------------------+
-|  [Search box]                    |  <- Search input
-+----------------------------------+
-|                                  |
-|  DesireCore       11:05          |  <- General Agent (top, no group title)
-|  Last message preview...         |
-|                                  |
-|  --- Pro Agents ---              |  <- Group separator
-|                                  |
-|  Property Agent   Yesterday      |  <- Pro Agent list
-|  Last message preview...         |
-|                                  |
-|  Legal Assistant  Monday         |
-|  Last message preview...         |
-|                                  |
-+----------------------------------+
-```
+![New chat and search controls appear above general and professional agent conversations.](/img/user-guide/interface/conversation-list-en.svg)
 
 ### Header Area
 

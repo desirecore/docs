@@ -251,7 +251,7 @@ DesireCore 的首个公开版本，包含以下核心功能：
 
 下图概述了 DesireCore 的分支模型、发布渠道与 Tag 规范。整体策略是：**任意分支打 Tag 即可进入 Alpha/Beta 渠道，人工切换到 Stable，主分支（`main`）负责稳定发布**。
 
-![DesireCore 版本管理架构](/img/changelog/version-architecture.png)
+![DesireCore 版本管理架构](/img/changelog/version-architecture.svg)
 
 ### 分支与开发流程
 

@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 544 476" xml:lang="en" width="544" height="476">
+  <title>Progress of a collaborative contract review</title>
+  <style id="diagram-theme">
+    :root { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif; }
+    :root { --paper: #f7f9fa; --surface: #ffffff; --line: #dce3e7; --green-soft: #dff5ea; --green: #087453; --ink: #192731; --muted: #506270; --inset: #edf1f4; --blue-soft: #e4efff; --blue: #225ea6; --solid: #087453; --white: #ffffff; }
+    @media (prefers-color-scheme: dark) {
+      :root { --paper: #11161b; --surface: #1b232a; --line: #35424d; --green-soft: #153d33; --green: #76e3b3; --ink: #eff5fa; --muted: #b1c0cd; --inset: #252e37; --blue-soft: #1b3451; --blue: #94c3ff; --solid: #087453; --white: #ffffff; }
+    }
+  </style>
+  <rect x="0" y="0" width="544" height="476" fill="var(--paper)"/>
+  <rect x="16" y="16" width="512" height="444" rx="16" fill="var(--surface)" stroke="var(--line)"/>
+  <rect x="36" y="34" width="36" height="36" rx="11" fill="var(--green-soft)"/>
+  <path transform="translate(43 41) scale(0.9167)" d="M12 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0M1 20v-1a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v1m1-16a4 4 0 0 1 0 8m2 3a5 5 0 0 1 5 5" fill="none" stroke="var(--green)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="84" y="59" font-size="19" font-weight="650" fill="var(--ink)">Collaboration task</text>
+  <rect x="390" y="40" width="118" height="24" rx="7" fill="var(--green-soft)"/>
+  <text x="449" y="57" font-size="13" font-weight="600" text-anchor="middle" fill="var(--green)">3 agents</text>
+  <text x="36" y="112" font-size="17" font-weight="600" fill="var(--ink)">Comprehensive contract review</text>
+  <text x="459" y="112" font-size="13" font-weight="500" text-anchor="end" fill="var(--muted)">Overall progress</text>
+  <text x="508" y="112" font-size="17" font-weight="650" text-anchor="end" fill="var(--green)">75%</text>
+  <rect x="36" y="130" width="472" height="8" rx="4" fill="var(--inset)"/>
+  <rect x="36" y="130" width="354" height="8" rx="4" fill="var(--green)"/>
+  <path d="M50 208L50 254" stroke="var(--line)" stroke-width="2"/>
+  <circle cx="50" cy="194" r="14" fill="var(--green-soft)"/>
+  <path transform="translate(42 186) scale(0.6667)" d="M4 12l5 5L20 6" fill="none" stroke="var(--green)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="82" y="191" font-size="16" font-weight="600" fill="var(--ink)">Legal Advisor</text>
+  <text x="82" y="213" font-size="14" fill="var(--muted)">Reviewed 15 clauses and flagged 2 risks</text>
+  <rect x="412" y="182" width="96" height="24" rx="7" fill="var(--green-soft)"/>
+  <text x="460" y="199" font-size="13" font-weight="600" text-anchor="middle" fill="var(--green)">Complete</text>
+  <path d="M50 282L50 328" stroke="var(--line)" stroke-width="2"/>
+  <circle cx="50" cy="268" r="14" fill="var(--blue-soft)"/>
+  <path transform="translate(42 260) scale(0.6667)" d="M12 2A10 10 0 1 1 2 12M2.8 8l.2-.4m2.2-2.7.3-.3m2.3-1.5.4-.2" fill="none" stroke="var(--blue)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="82" y="265" font-size="16" font-weight="600" fill="var(--ink)">Trade Advisor</text>
+  <text x="82" y="287" font-size="14" fill="var(--muted)">Analyzing international trade clauses…</text>
+  <rect x="412" y="256" width="96" height="24" rx="7" fill="var(--blue-soft)"/>
+  <text x="460" y="273" font-size="13" font-weight="600" text-anchor="middle" fill="var(--blue)">In progress</text>
+  <circle cx="50" cy="342" r="14" fill="var(--inset)"/>
+  <path transform="translate(42 334) scale(0.6667)" d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 6v6l4 2" fill="none" stroke="var(--muted)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="82" y="339" font-size="16" font-weight="600" fill="var(--ink)">Document Assistant</text>
+  <text x="82" y="361" font-size="14" fill="var(--muted)">Waiting for the earlier tasks to finish</text>
+  <rect x="412" y="330" width="96" height="24" rx="7" fill="var(--inset)"/>
+  <text x="460" y="347" font-size="13" font-weight="600" text-anchor="middle" fill="var(--muted)">Waiting</text>
+  <path d="M36 382L508 382" stroke="var(--line)" stroke-width="1"/>
+  <rect x="36" y="401" width="230" height="38" rx="10" fill="var(--solid)"/>
+  <text x="151" y="425" font-size="15" font-weight="600" text-anchor="middle" fill="var(--white)">View Details</text>
+  <rect x="278" y="401" width="230" height="38" rx="10" fill="var(--surface)" stroke="var(--line)"/>
+  <path transform="translate(359 412) scale(0.6667)" d="M8 5v14m8-14v14" fill="none" stroke="var(--ink)" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="405" y="425" font-size="15" font-weight="600" text-anchor="middle" fill="var(--ink)">Pause</text>
+</svg>

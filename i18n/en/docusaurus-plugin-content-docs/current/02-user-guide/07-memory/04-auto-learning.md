@@ -57,16 +57,11 @@ Each memory goes through the following stages:
 
 ```mermaid
 flowchart LR
-    A[Active] --> B[Recent]
-    B --> C[Archived]
-    C --> D[Compressed]
-    D --> E[Pruned]
-
-    style A fill:#c8e6c9,stroke:#4caf50,color:#333
-    style B fill:#fff9c4,stroke:#ffc107,color:#333
-    style C fill:#ffe0b2,stroke:#ff9800,color:#333
-    style D fill:#ffccbc,stroke:#ff5722,color:#333
-    style E fill:#ffcdd2,stroke:#f44336,color:#333
+    accTitle: Five stages of memory
+    A["Active"]:::accent --> B["Recent"]:::info
+    B --> C["Archived"]
+    C --> E["Compressed"]
+    E --> F["Pruned"]:::caution
 ```
 
 | Stage | Description | What You Can See |
@@ -93,18 +88,12 @@ Auto Dream is inspired by the human "dreaming" mechanism: when you're not using 
 
 ```mermaid
 flowchart LR
-    A[Active] --> B[Recent]
-    B --> C[Archived]
-    C --> D[💤 Dream\nLossless]
-    D --> E[Compressed]
-    E --> F[Pruned]
-
-    style A fill:#c8e6c9,stroke:#4caf50,color:#333
-    style B fill:#fff9c4,stroke:#ffc107,color:#333
-    style C fill:#ffe0b2,stroke:#ff9800,color:#333
-    style D fill:#e1bee7,stroke:#9c27b0,color:#333
-    style E fill:#ffccbc,stroke:#ff5722,color:#333
-    style F fill:#ffcdd2,stroke:#f44336,color:#333
+    accTitle: Memory lifecycle with Auto Dream
+    A["Active"]:::accent --> B["Recent"]:::info
+    B --> C["Archived"]
+    C --> D["Dream<br/>Lossless"]:::special
+    D --> E["Compressed"]
+    E --> F["Pruned"]:::caution
 ```
 
 With Auto Dream added, the complete memory lifecycle becomes:

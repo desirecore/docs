@@ -1,89 +1,56 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 480" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 556" width="500" height="556" xml:lang="zh-Hans">
+  <title>邮件同步流程</title>
+  <style id="diagram-theme">
+    :root { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif; }
+    :root { --wire: #738491; --paper: #f7f9fa; --green-soft: #dff5ea; --green: #087453; --surface: #ffffff; --line: #dce3e7; --ink: #192731; --muted: #506270; --blue-soft: #e4efff; --blue: #225ea6; }
+    @media (prefers-color-scheme: dark) {
+      :root { --wire: #879aaa; --paper: #11161b; --green-soft: #153d33; --green: #76e3b3; --surface: #1b232a; --line: #35424d; --ink: #eff5fa; --muted: #b1c0cd; --blue-soft: #1b3451; --blue: #94c3ff; }
+    }
+  </style>
   <defs>
-    <linearGradient id="sfBlue" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#007AFF"/>
-      <stop offset="100%" stop-color="#5AC8FA"/>
-    </linearGradient>
-    <linearGradient id="sfGreen" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#34C759"/>
-      <stop offset="100%" stop-color="#30D158"/>
-    </linearGradient>
-    <linearGradient id="sfPurple" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#AF52DE"/>
-      <stop offset="100%" stop-color="#BF5AF2"/>
-    </linearGradient>
-    <linearGradient id="sfOrange" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#FF9500"/>
-      <stop offset="100%" stop-color="#FFCC00"/>
-    </linearGradient>
-    <filter id="sfShadow">
-      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#000" flood-opacity="0.08"/>
-    </filter>
-    <marker id="sfArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M 0 0 L 10 5 L 0 10 z" fill="#999"/>
+    <marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1 7 4 1 7" fill="none" stroke="var(--wire)" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
     </marker>
   </defs>
+  <rect width="500" height="556" fill="var(--paper)"/>
 
-  <!-- 添加账户 -->
-  <g filter="url(#sfShadow)">
-    <rect x="140" y="16" width="180" height="44" rx="22" fill="url(#sfBlue)"/>
-    <text x="230" y="44" text-anchor="middle" fill="#fff" font-size="14" font-weight="600">添加账户</text>
-  </g>
+  <!-- Initial sync -->
+  <rect x="55" y="24" width="244" height="52" rx="13" fill="var(--green-soft)" stroke="var(--green)"/>
+  <path d="M12 4v16M4 12h16" transform="translate(74 40) scale(0.833)" fill="none" stroke="var(--green)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="112" y="55" font-size="15" font-weight="600" fill="var(--green)" text-anchor="start">添加账户</text>
+  <path d="M177 76v25" fill="none" stroke="var(--wire)" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <rect x="55" y="104" width="244" height="68" rx="13" fill="var(--surface)" stroke="var(--line)"/>
+  <rect x="68" y="121" width="34" height="34" rx="11" fill="var(--green-soft)"/>
+  <path d="M4 4h16q2 0 2 2v12q0 2-2 2H4q-2 0-2-2V6q0-2 2-2M2 6l10 7L22 6" transform="translate(75 128) scale(0.833)" fill="none" stroke="var(--green)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="112" y="134" font-size="15" font-weight="600" fill="var(--ink)" text-anchor="start">拉取初始邮件</text>
+  <text x="112" y="155" font-size="13" font-weight="400" fill="var(--muted)" text-anchor="start">最近 50 封</text>
+  <path d="M177 172v25" fill="none" stroke="var(--wire)" stroke-width="1.6" marker-end="url(#arrow)"/>
 
-  <line x1="230" y1="60" x2="230" y2="88" stroke="#999" stroke-width="1.5" marker-end="url(#sfArrow)"/>
-
-  <!-- 拉取初始邮件 -->
-  <g filter="url(#sfShadow)">
-    <rect x="120" y="90" width="220" height="44" rx="12" fill="#F2F2F7" stroke="#E5E5EA" stroke-width="1"/>
-    <text x="230" y="110" text-anchor="middle" fill="#333" font-size="13" font-weight="500">拉取初始邮件</text>
-    <text x="230" y="126" text-anchor="middle" fill="#999" font-size="11">最近 50 封</text>
-  </g>
-
-  <line x1="230" y1="134" x2="230" y2="162" stroke="#999" stroke-width="1.5" marker-end="url(#sfArrow)"/>
-
-  <!-- 启动后台轮询 -->
-  <g filter="url(#sfShadow)">
-    <rect x="120" y="164" width="220" height="44" rx="12" fill="url(#sfPurple)"/>
-    <text x="230" y="184" text-anchor="middle" fill="#fff" font-size="13" font-weight="600">启动后台轮询</text>
-    <text x="230" y="200" text-anchor="middle" fill="rgba(255,255,255,0.85)" font-size="11">默认每 30 秒</text>
-  </g>
-
-  <line x1="230" y1="208" x2="230" y2="236" stroke="#999" stroke-width="1.5" marker-end="url(#sfArrow)"/>
-
-  <!-- 检查新邮件？ -->
-  <g filter="url(#sfShadow)">
-    <polygon points="230,238 330,280 230,322 130,280" fill="url(#sfOrange)" stroke="none"/>
-    <text x="230" y="277" text-anchor="middle" fill="#fff" font-size="12" font-weight="600">有新邮件？</text>
-  </g>
-
-  <!-- 否 → 等待下一轮 -->
-  <line x1="330" y1="280" x2="395" y2="280" stroke="#999" stroke-width="1.5" marker-end="url(#sfArrow)"/>
-  <text x="358" y="272" fill="#FF3B30" font-size="11" font-weight="500">否</text>
-  <g filter="url(#sfShadow)">
-    <rect x="397" y="262" width="50" height="36" rx="8" fill="#F2F2F7" stroke="#E5E5EA" stroke-width="1"/>
-    <text x="422" y="278" text-anchor="middle" fill="#666" font-size="10">等待</text>
-    <text x="422" y="291" text-anchor="middle" fill="#666" font-size="10">下轮</text>
-  </g>
-  <!-- 回到轮询 -->
-  <path d="M 422 262 L 422 186 L 340 186" fill="none" stroke="#999" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#sfArrow)"/>
-
-  <!-- 是 → 下载并存储 -->
-  <line x1="230" y1="322" x2="230" y2="350" stroke="#999" stroke-width="1.5" marker-end="url(#sfArrow)"/>
-  <text x="245" y="340" fill="#34C759" font-size="11" font-weight="500">是</text>
-
-  <g filter="url(#sfShadow)">
-    <rect x="145" y="352" width="170" height="44" rx="12" fill="url(#sfGreen)"/>
-    <text x="230" y="379" text-anchor="middle" fill="#fff" font-size="14" font-weight="600">下载并存储</text>
-  </g>
-
-  <line x1="230" y1="396" x2="230" y2="424" stroke="#999" stroke-width="1.5" marker-end="url(#sfArrow)"/>
-
-  <!-- 推送通知 -->
-  <g filter="url(#sfShadow)">
-    <rect x="145" y="426" width="170" height="44" rx="12" fill="url(#sfBlue)"/>
-    <text x="230" y="453" text-anchor="middle" fill="#fff" font-size="14" font-weight="600">推送通知</text>
-  </g>
-
-  <!-- 回到轮询 -->
-  <path d="M 145 448 L 40 448 L 40 186 L 120 186" fill="none" stroke="#999" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#sfArrow)"/>
+  <!-- Polling cycle -->
+  <rect x="55" y="200" width="244" height="68" rx="13" fill="var(--surface)" stroke="var(--line)"/>
+  <rect x="68" y="217" width="34" height="34" rx="11" fill="var(--green-soft)"/>
+  <path d="M21 10a9 9 0 0 0-16-4L3 9m0-6v6h6m-6 5a9 9 0 0 0 16 4l2-3m0 6v-6h-6" transform="translate(75 224) scale(0.833)" fill="none" stroke="var(--green)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="112" y="230" font-size="15" font-weight="600" fill="var(--ink)" text-anchor="start">后台轮询</text>
+  <text x="112" y="251" font-size="13" font-weight="400" fill="var(--muted)" text-anchor="start">默认每 30 秒</text>
+  <path d="M177 268v25" fill="none" stroke="var(--wire)" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <rect x="55" y="296" width="244" height="52" rx="13" fill="var(--blue-soft)" stroke="var(--blue)"/>
+  <path d="M84 313l9 9-9 9-9-9z" fill="none" stroke="var(--blue)" stroke-width="1.8" stroke-linejoin="round"/>
+  <text x="112" y="327" font-size="15" font-weight="600" fill="var(--blue)" text-anchor="start">有新邮件？</text>
+  <path d="M299 322h59" fill="none" stroke="var(--wire)" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <text x="328" y="312" font-size="13" font-weight="600" fill="var(--muted)" text-anchor="middle">否</text>
+  <rect x="361" y="289" width="118" height="66" rx="12" fill="var(--surface)" stroke="var(--line)"/>
+  <path d="M12 2a10 10 0 1 1 0 20 10 10 0 1 1 0-20M12 6v6l4 2" transform="translate(410 299) scale(0.833)" fill="none" stroke="var(--muted)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="420" y="339" font-size="14" font-weight="550" fill="var(--ink)" text-anchor="middle">等待下一轮</text>
+  <path d="M420 289v-43q0-12-12-12H302" fill="none" stroke="var(--wire)" stroke-width="1.6" stroke-dasharray="4 5" marker-end="url(#arrow)"/>
+  <path d="M177 348v47" fill="none" stroke="var(--wire)" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <text x="188" y="377" font-size="13" font-weight="600" fill="var(--green)" text-anchor="start">是</text>
+  <rect x="55" y="398" width="244" height="52" rx="13" fill="var(--surface)" stroke="var(--line)"/>
+  <rect x="68" y="407" width="34" height="34" rx="11" fill="var(--green-soft)"/>
+  <path d="M12 2v13m-5-5 5 5 5-5M3 16v3q0 2 2 2h14q2 0 2-2v-3" transform="translate(75 414) scale(0.833)" fill="none" stroke="var(--green)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="112" y="429" font-size="15" font-weight="600" fill="var(--ink)" text-anchor="start">下载并存储</text>
+  <path d="M177 450v25" fill="none" stroke="var(--wire)" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <rect x="55" y="478" width="244" height="52" rx="13" fill="var(--green-soft)" stroke="var(--green)"/>
+  <path d="M5 10a7 7 0 0 1 14 0q0 5 2 7H3q2-2 2-7M10 20q2 3 4 0" transform="translate(74 494) scale(0.833)" fill="none" stroke="var(--green)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="112" y="509" font-size="15" font-weight="600" fill="var(--green)" text-anchor="start">推送通知</text>
+  <path d="M55 504H34q-12 0-12-12V246q0-12 12-12h18" fill="none" stroke="var(--wire)" stroke-width="1.6" stroke-dasharray="4 5" marker-end="url(#arrow)"/>
 </svg>

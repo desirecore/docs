@@ -1,136 +1,48 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 420" fill="none">
-  <defs>
-    <filter id="shadow" x="-2%" y="-2%" width="104%" height="108%">
-      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-opacity="0.08"/>
-    </filter>
-    <linearGradient id="purpleHeader" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#AF52DE"/>
-      <stop offset="100%" stop-color="#BF5AF2"/>
-    </linearGradient>
-    <linearGradient id="progressGrad" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#AF52DE"/>
-      <stop offset="100%" stop-color="#BF5AF2"/>
-    </linearGradient>
-    <linearGradient id="btnPrimaryGrad" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#AF52DE"/>
-      <stop offset="100%" stop-color="#BF5AF2"/>
-    </linearGradient>
-  </defs>
-  <style>
-    text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
-      /* Secondary / inset backgrounds */
-      rect[fill="#F2F2F7"], rect[fill="#f2f2f2"] { fill: #2C2C2E !important; }
-
-      /* Tinted backgrounds → dark versions */
-      rect[fill="#FFFBE6"] { fill: #3A3520 !important; }
-      rect[fill="#FFF3E0"] { fill: #3A2E20 !important; }
-      rect[fill="#E8F5E9"] { fill: #1A3020 !important; }
-      rect[fill="#F3E5F5"], rect[fill="#F3E8FF"] { fill: #2A1A30 !important; }
-      rect[fill="#E3F2FD"] { fill: #1A2530 !important; }
-
-      /* Near-black text → light */
-      [fill="#1C1C1E"] { fill: #F5F5F7 !important; }
-      [fill="#333"], [fill="#333333"] { fill: #F5F5F7 !important; }
-      [fill="#4a4a4a"] { fill: #E5E5E7 !important; }
-      [fill="#3f3d56"] { fill: #E5E5E7 !important; }
-      [fill="#3A3A3C"] { fill: #D1D1D6 !important; }
-      [fill="#555"] { fill: #D1D1D6 !important; }
-      [fill="#666"] { fill: #C7C7CC !important; }
-
-      /* Medium gray text → brighter */
-      [fill="#636366"] { fill: #AEAEB2 !important; }
-      [fill="#8E8E93"] { fill: #A1A1A6 !important; }
-      [fill="#888"] { fill: #AEAEB2 !important; }
-      [fill="#999"] { fill: #AEAEB2 !important; }
-      [fill="#a8a8a8"] { fill: #C7C7CC !important; }
-
-      /* Gray shape fills */
-      rect[fill="#E5E5EA"] { fill: #48484A !important; }
-      rect[fill="#d8d8d8"] { fill: #48484A !important; }
-      rect[fill="#C7C7CC"] { fill: #48484A !important; }
-      circle[fill="#C7C7CC"] { fill: #48484A !important; }
-      circle[fill="#d8d8d8"] { fill: #48484A !important; }
-
-      /* Borders and strokes */
-      [stroke="#E5E5EA"] { stroke: #38383A !important; }
-      [stroke="#D1D1D6"] { stroke: #38383A !important; }
-      [stroke="#C6C6C8"] { stroke: #38383A !important; }
-      [stroke="#C7C7CC"] { stroke: #48484A !important; }
-      [stroke="#F2F2F7"] { stroke: #2C2C2E !important; }
-
-      /* Arrows and connectors */
-      [stroke="#999"] { stroke: #636366 !important; }
-      [stroke="#AAA"] { stroke: #636366 !important; }
-      [stroke="#8E8E93"] { stroke: #58585A !important; }
-      path[fill="#999"] { fill: #636366 !important; }
-
-      /* Warning stroke */
-      rect[stroke="#FFD60A"] { stroke: #B39700 !important; }
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 544 476" xml:lang="zh-Hans" width="544" height="476">
+  <title>协作任务</title>
+  <style id="diagram-theme">
+    :root { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif; }
+    :root { --paper: #f7f9fa; --surface: #ffffff; --line: #dce3e7; --green-soft: #dff5ea; --green: #087453; --ink: #192731; --muted: #506270; --inset: #edf1f4; --blue-soft: #e4efff; --blue: #225ea6; --solid: #087453; --white: #ffffff; }
+    @media (prefers-color-scheme: dark) {
+      :root { --paper: #11161b; --surface: #1b232a; --line: #35424d; --green-soft: #153d33; --green: #76e3b3; --ink: #eff5fa; --muted: #b1c0cd; --inset: #252e37; --blue-soft: #1b3451; --blue: #94c3ff; --solid: #087453; --white: #ffffff; }
     }
   </style>
-
-  <!-- Main card -->
-  <g filter="url(#shadow)">
-    <rect x="10" y="10" width="500" height="400" rx="12" fill="#fff" stroke="#E5E5EA" stroke-width="1"/>
-
-    <!-- Header -->
-    <rect x="10" y="10" width="500" height="52" rx="12" fill="url(#purpleHeader)"/>
-    <rect x="10" y="42" width="500" height="20" fill="url(#purpleHeader)"/>
-    <text x="30" y="43" fill="#fff" font-size="17" font-weight="600">&#x1F91D; 协作任务：合同综合审查</text>
-
-    <!-- Agent count -->
-    <text x="30" y="88" fill="#888" font-size="13">参与智能体：</text>
-    <text x="108" y="88" fill="#333" font-size="13" font-weight="600">3 个</text>
-
-    <!-- Overall progress -->
-    <text x="30" y="115" fill="#888" font-size="13">整体进度：</text>
-    <text x="450" y="115" fill="#AF52DE" font-size="13" font-weight="600" text-anchor="end">75%</text>
-    <rect x="108" y="104" width="330" height="8" rx="4" fill="#F2F2F7"/>
-    <rect x="108" y="104" width="248" height="8" rx="4" fill="url(#progressGrad)"/>
-
-    <!-- Divider -->
-    <line x1="30" y1="130" x2="490" y2="130" stroke="#E5E5EA" stroke-width="1"/>
-
-    <!-- Agent 1: 法律顾问 - 完成 -->
-    <circle cx="44" cy="158" r="10" fill="#34C759"/>
-    <text x="38" y="163" fill="#fff" font-size="12" font-weight="700">&#x2713;</text>
-    <text x="64" y="163" fill="#333" font-size="14" font-weight="600">法律顾问</text>
-    <rect x="390" y="146" width="56" height="24" rx="12" fill="#E8FAE8"/>
-    <text x="418" y="163" text-anchor="middle" fill="#34C759" font-size="12" font-weight="600">完成</text>
-    <text x="80" y="188" fill="#888" font-size="12">审查了 15 个条款，发现 2 个风险点</text>
-
-    <!-- Divider -->
-    <line x1="64" y1="202" x2="490" y2="202" stroke="#F2F2F7" stroke-width="1"/>
-
-    <!-- Agent 2: 贸易顾问 - 执行中 -->
-    <circle cx="44" cy="228" r="10" fill="none" stroke="#007AFF" stroke-width="2"/>
-    <circle cx="44" cy="228" r="4" fill="#007AFF">
-      <animate attributeName="opacity" values="1;0.3;1" dur="1.5s" repeatCount="indefinite"/>
-    </circle>
-    <text x="64" y="233" fill="#333" font-size="14" font-weight="600">贸易顾问</text>
-    <rect x="390" y="216" width="56" height="24" rx="12" fill="#E8F0FE"/>
-    <text x="418" y="233" text-anchor="middle" fill="#007AFF" font-size="12" font-weight="600">执行中</text>
-    <text x="80" y="258" fill="#888" font-size="12">正在分析国际贸易条款...</text>
-
-    <!-- Divider -->
-    <line x1="64" y1="272" x2="490" y2="272" stroke="#F2F2F7" stroke-width="1"/>
-
-    <!-- Agent 3: 文书助手 - 等待中 -->
-    <circle cx="44" cy="298" r="10" fill="none" stroke="#C7C7CC" stroke-width="2"/>
-    <circle cx="44" cy="298" r="3" fill="#C7C7CC"/>
-    <text x="64" y="303" fill="#333" font-size="14" font-weight="600">文书助手</text>
-    <rect x="390" y="286" width="56" height="24" rx="12" fill="#F2F2F7"/>
-    <text x="418" y="303" text-anchor="middle" fill="#8E8E93" font-size="12" font-weight="600">等待中</text>
-    <text x="80" y="328" fill="#888" font-size="12">等待前序任务完成后开始</text>
-
-    <!-- Divider -->
-    <line x1="30" y1="348" x2="490" y2="348" stroke="#E5E5EA" stroke-width="1"/>
-
-    <!-- Buttons -->
-    <rect x="30" y="366" width="100" height="34" rx="8" fill="url(#btnPrimaryGrad)"/>
-    <text x="80" y="388" text-anchor="middle" fill="#fff" font-size="13" font-weight="600">查看详情</text>
-
-    <rect x="145" y="366" width="100" height="34" rx="8" fill="#F2F2F7"/>
-    <text x="195" y="388" text-anchor="middle" fill="#666" font-size="13" font-weight="600">&#x23F8; 暂停</text>
-  </g>
+  <rect x="0" y="0" width="544" height="476" fill="var(--paper)"/>
+  <rect x="16" y="16" width="512" height="444" rx="16" fill="var(--surface)" stroke="var(--line)"/>
+  <rect x="36" y="34" width="36" height="36" rx="11" fill="var(--green-soft)"/>
+  <path transform="translate(43 41) scale(0.9167)" d="M12 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0M1 20v-1a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v1m1-16a4 4 0 0 1 0 8m2 3a5 5 0 0 1 5 5" fill="none" stroke="var(--green)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="84" y="59" font-size="19" font-weight="650" fill="var(--ink)">协作任务</text>
+  <rect x="390" y="40" width="118" height="24" rx="7" fill="var(--green-soft)"/>
+  <text x="449" y="57" font-size="13" font-weight="600" text-anchor="middle" fill="var(--green)">3 个智能体</text>
+  <text x="36" y="112" font-size="17" font-weight="600" fill="var(--ink)">合同综合审查</text>
+  <text x="459" y="112" font-size="13" font-weight="500" text-anchor="end" fill="var(--muted)">整体进度</text>
+  <text x="508" y="112" font-size="17" font-weight="650" text-anchor="end" fill="var(--green)">75%</text>
+  <rect x="36" y="130" width="472" height="8" rx="4" fill="var(--inset)"/>
+  <rect x="36" y="130" width="354" height="8" rx="4" fill="var(--green)"/>
+  <path d="M50 208L50 254" stroke="var(--line)" stroke-width="2"/>
+  <circle cx="50" cy="194" r="14" fill="var(--green-soft)"/>
+  <path transform="translate(42 186) scale(0.6667)" d="M4 12l5 5L20 6" fill="none" stroke="var(--green)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="82" y="191" font-size="16" font-weight="600" fill="var(--ink)">法律顾问</text>
+  <text x="82" y="213" font-size="14" fill="var(--muted)">审查了 15 个条款，发现 2 个风险点</text>
+  <rect x="438" y="182" width="70" height="24" rx="7" fill="var(--green-soft)"/>
+  <text x="473" y="199" font-size="13" font-weight="600" text-anchor="middle" fill="var(--green)">完成</text>
+  <path d="M50 282L50 328" stroke="var(--line)" stroke-width="2"/>
+  <circle cx="50" cy="268" r="14" fill="var(--blue-soft)"/>
+  <path transform="translate(42 260) scale(0.6667)" d="M12 2A10 10 0 1 1 2 12M2.8 8l.2-.4m2.2-2.7.3-.3m2.3-1.5.4-.2" fill="none" stroke="var(--blue)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="82" y="265" font-size="16" font-weight="600" fill="var(--ink)">贸易顾问</text>
+  <text x="82" y="287" font-size="14" fill="var(--muted)">正在分析国际贸易条款…</text>
+  <rect x="438" y="256" width="70" height="24" rx="7" fill="var(--blue-soft)"/>
+  <text x="473" y="273" font-size="13" font-weight="600" text-anchor="middle" fill="var(--blue)">执行中</text>
+  <circle cx="50" cy="342" r="14" fill="var(--inset)"/>
+  <path transform="translate(42 334) scale(0.6667)" d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 6v6l4 2" fill="none" stroke="var(--muted)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="82" y="339" font-size="16" font-weight="600" fill="var(--ink)">文书助手</text>
+  <text x="82" y="361" font-size="14" fill="var(--muted)">等待前序任务完成后开始</text>
+  <rect x="438" y="330" width="70" height="24" rx="7" fill="var(--inset)"/>
+  <text x="473" y="347" font-size="13" font-weight="600" text-anchor="middle" fill="var(--muted)">等待中</text>
+  <path d="M36 382L508 382" stroke="var(--line)" stroke-width="1"/>
+  <rect x="36" y="401" width="230" height="38" rx="10" fill="var(--solid)"/>
+  <text x="151" y="425" font-size="15" font-weight="600" text-anchor="middle" fill="var(--white)">查看详情</text>
+  <rect x="278" y="401" width="230" height="38" rx="10" fill="var(--surface)" stroke="var(--line)"/>
+  <path transform="translate(366 412) scale(0.6667)" d="M8 5v14m8-14v14" fill="none" stroke="var(--ink)" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="405" y="425" font-size="15" font-weight="600" text-anchor="middle" fill="var(--ink)">暂停</text>
 </svg>

@@ -66,8 +66,13 @@ Here are some useful things you can try with DesireCore:
 
 ## Complete Flow Recap
 
-```
-Select agent → Type in the input box → Press Enter to send → Wait for reply → Continue the conversation
+```mermaid
+flowchart TD
+    accTitle: Starting and continuing your first conversation
+    A["Select an agent"]:::info --> B["Type in the input box"]
+    B --> C["Press Enter to send"]
+    C --> D["Wait for a reply"]
+    D --> E["Continue the conversation"]:::accent
 ```
 
 That's it! DesireCore's core experience is natural conversation — you talk, it acts. The more you use it, the better it understands your preferences and habits.

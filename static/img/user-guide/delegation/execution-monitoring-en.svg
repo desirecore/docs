@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 544 636" xml:lang="en" width="544" height="636">
+  <title>Progress of a procurement contract review</title>
+  <style id="diagram-theme">
+    :root { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif; }
+    :root { --paper: #f7f9fa; --surface: #ffffff; --line: #dce3e7; --blue-soft: #e4efff; --blue: #225ea6; --ink: #192731; --green: #087453; --inset: #edf1f4; --muted: #506270; --green-soft: #dff5ea; --amber: #925109; --red: #ab3944; }
+    @media (prefers-color-scheme: dark) {
+      :root { --paper: #11161b; --surface: #1b232a; --line: #35424d; --blue-soft: #1b3451; --blue: #94c3ff; --ink: #eff5fa; --green: #76e3b3; --inset: #252e37; --muted: #b1c0cd; --green-soft: #153d33; --amber: #ffc477; --red: #ffabb2; }
+    }
+  </style>
+  <rect x="0" y="0" width="544" height="636" fill="var(--paper)"/>
+  <rect x="16" y="16" width="512" height="604" rx="16" fill="var(--surface)" stroke="var(--line)"/>
+  <rect x="36" y="34" width="36" height="36" rx="11" fill="var(--blue-soft)"/>
+  <path transform="translate(43 41) scale(0.9167)" d="M12 2A10 10 0 1 1 2 12M2.8 8l.2-.4m2.2-2.7.3-.3m2.3-1.5.4-.2" fill="none" stroke="var(--blue)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="84" y="59" font-size="19" font-weight="650" fill="var(--ink)">Review procurement contract</text>
+  <rect x="422" y="40" width="86" height="24" rx="7" fill="var(--blue-soft)"/>
+  <text x="465" y="57" font-size="13" font-weight="600" text-anchor="middle" fill="var(--blue)">Running</text>
+  <rect x="36" y="88" width="472" height="100" rx="11" fill="var(--paper)"/>
+  <text x="52" y="116" font-size="15" font-weight="600" fill="var(--ink)">Overall progress</text>
+  <text x="492" y="116" font-size="17" font-weight="650" text-anchor="end" fill="var(--green)">60%</text>
+  <rect x="52" y="130" width="440" height="8" rx="4" fill="var(--inset)"/>
+  <rect x="52" y="130" width="264" height="8" rx="4" fill="var(--green)"/>
+  <text x="52" y="170" font-size="14" fill="var(--muted)">Elapsed  1 min 15 sec</text>
+  <text x="492" y="170" font-size="14" text-anchor="end" fill="var(--muted)">Estimated time left  1–2 min</text>
+  <path d="M50 226L50 510" stroke="var(--line)" stroke-width="2"/>
+  <circle cx="50" cy="226" r="14" fill="var(--green-soft)"/>
+  <path transform="translate(42 218) scale(0.6667)" d="M4 12l5 5L20 6" fill="none" stroke="var(--green)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="80" y="231" font-size="13" fill="var(--muted)">Step 1/6</text>
+  <text x="147" y="231" font-size="15" font-weight="600" fill="var(--ink)">Parse contract file</text>
+  <text x="508" y="231" font-size="14" font-weight="500" text-anchor="end" fill="var(--green)">Done (0.8 s)</text>
+  <circle cx="50" cy="280" r="14" fill="var(--green-soft)"/>
+  <path transform="translate(42 272) scale(0.6667)" d="M4 12l5 5L20 6" fill="none" stroke="var(--green)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="80" y="285" font-size="13" fill="var(--muted)">Step 2/6</text>
+  <text x="147" y="285" font-size="15" font-weight="600" fill="var(--ink)">Check penalty percentage</text>
+  <text x="508" y="285" font-size="14" font-weight="500" text-anchor="end" fill="var(--green)">Done (0.2 s)</text>
+  <text x="147" y="308" font-size="14" fill="var(--muted)">15%, within the 20% limit</text>
+  <circle cx="50" cy="346" r="14" fill="var(--green-soft)"/>
+  <path transform="translate(42 338) scale(0.6667)" d="M4 12l5 5L20 6" fill="none" stroke="var(--green)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="80" y="351" font-size="13" fill="var(--muted)">Step 3/6</text>
+  <text x="147" y="351" font-size="15" font-weight="600" fill="var(--ink)">Check payment terms</text>
+  <text x="508" y="351" font-size="14" font-weight="500" text-anchor="end" fill="var(--green)">Done (0.2 s)</text>
+  <path transform="translate(147 362) scale(0.5833)" d="M10 4a2.3 2.3 0 0 1 4 0l8 14a2 2 0 0 1-1.8 3H3.8A2 2 0 0 1 2 18zM12 9v4m0 4v.1" fill="none" stroke="var(--amber)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="169" y="374" font-size="14" fill="var(--amber)">15 days, below the 30-day minimum</text>
+  <circle cx="50" cy="412" r="14" fill="var(--blue-soft)"/>
+  <path transform="translate(42 404) scale(0.6667)" d="M12 2A10 10 0 1 1 2 12M2.8 8l.2-.4m2.2-2.7.3-.3m2.3-1.5.4-.2" fill="none" stroke="var(--blue)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="80" y="417" font-size="13" fill="var(--muted)">Step 4/6</text>
+  <text x="147" y="417" font-size="15" font-weight="600" fill="var(--ink)">Analyze imported equipment terms</text>
+  <text x="508" y="417" font-size="14" font-weight="500" text-anchor="end" fill="var(--blue)">In progress</text>
+  <text x="147" y="440" font-size="14" fill="var(--muted)">Analyzing clauses 12–15…</text>
+  <circle cx="50" cy="470" r="14" fill="var(--inset)"/>
+  <path transform="translate(42 462) scale(0.6667)" d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 6v6l4 2" fill="none" stroke="var(--muted)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="80" y="475" font-size="13" fill="var(--muted)">Step 5/6</text>
+  <text x="147" y="475" font-size="15" font-weight="600" fill="var(--ink)">Assess overall risk</text>
+  <text x="508" y="475" font-size="14" font-weight="500" text-anchor="end" fill="var(--muted)">Waiting</text>
+  <circle cx="50" cy="510" r="14" fill="var(--inset)"/>
+  <path transform="translate(42 502) scale(0.6667)" d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 6v6l4 2" fill="none" stroke="var(--muted)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="80" y="515" font-size="13" fill="var(--muted)">Step 6/6</text>
+  <text x="147" y="515" font-size="15" font-weight="600" fill="var(--ink)">Get confirmation before sending</text>
+  <text x="508" y="515" font-size="14" font-weight="500" text-anchor="end" fill="var(--muted)">Waiting</text>
+  <path d="M36 542L508 542" stroke="var(--line)" stroke-width="1"/>
+  <rect x="36" y="561" width="230" height="38" rx="10" fill="var(--surface)" stroke="var(--line)"/>
+  <path transform="translate(117 572) scale(0.6667)" d="M8 5v14m8-14v14" fill="none" stroke="var(--ink)" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="163" y="585" font-size="15" font-weight="600" text-anchor="middle" fill="var(--ink)">Pause</text>
+  <rect x="278" y="561" width="230" height="38" rx="10" fill="var(--surface)" stroke="var(--line)"/>
+  <path transform="translate(365 572) scale(0.6667)" d="M5 5h14v14H5z" fill="none" stroke="var(--red)" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="405" y="585" font-size="15" font-weight="600" text-anchor="middle" fill="var(--red)">Stop</text>
+</svg>

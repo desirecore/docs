@@ -8,7 +8,7 @@ keywords: [data storage, file path, macOS, Windows, Linux, directory]
 
 DesireCore stores all data in the local file system, not relying on cloud servers to store your personal data.
 
-![DesireCore Data Storage Flow Diagram](./assets/data-flow-diagram.png)
+![DesireCore Data Storage Flow Diagram](/img/more/data-flow-diagram-en.svg)
 
 ## Platform Data Root Directories
 

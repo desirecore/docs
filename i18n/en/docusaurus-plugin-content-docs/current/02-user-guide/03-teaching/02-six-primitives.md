@@ -136,32 +136,23 @@ Agent: "Review complete. Receipt as follows:
 
 The six primitives are not one-time; they form a continuous optimization cycle:
 
-```
-  Teach → Demonstrate
-    ↑           ↓
-  Reflect ← Clarify
-    ↑           ↓
-  Execute ← Plan
+```mermaid
+flowchart TD
+    accTitle: The cycle of six primitives from teaching to reflection
+    A["Teach"]:::info --> B["Demonstrate"]
+    B --> C["Clarify"]
+    C --> D["Plan"]:::special
+    D --> E["Execute"]
+    E --> F["Reflect"]:::accent
+    C --> F
+    F -.-> A
 ```
 
 Each cycle makes the agent more reliable. The more rules you teach and the richer the examples you provide, the stronger its ability to handle tasks becomes.
 
 ## When to Use Which Primitive
 
-```mermaid
-flowchart TD
-    Start([What do you want to do?]) --> A{Passing on knowledge/experience?}
-    A -->|Yes| B{Have concrete examples?}
-    B -->|Yes| Demo[Demonstrate: Give examples]
-    B -->|No| Teach[Teach: State rules]
-    A -->|No| C{Need the agent to do something?}
-    C -->|Yes| Delegate[Let agent Plan → Execute → Reflect]
-    C -->|No| D{Want to improve the agent?}
-    D -->|Yes| E{Based on completed task?}
-    E -->|Yes| Reflect[Reflect: Review and improve]
-    E -->|No| Teach
-    D -->|No| Chat[Regular conversation]
-```
+![Decision tree for choosing how to interact with an agent](/img/user-guide/teaching/primitive-decision-tree-en.svg)
 
 :::tip Small Tip
 You don't need to deliberately "use" a specific primitive. Just express yourself naturally, like talking to a colleague. The agent will automatically recognize your intent. When you say "Remember to always do it this way," it knows you're "Teaching"; when you say "Look at this example," it knows you're "Demonstrating."

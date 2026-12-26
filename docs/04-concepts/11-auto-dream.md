@@ -60,8 +60,15 @@ Auto Dream 的工作分为四个阶段：
 
 在 [自动学习与遗忘](../user-guide/memory/auto-learning) 中，我们介绍了记忆的五阶段生命周期。加入 Auto Dream 后，完整的生命周期变为：
 
-```
-活跃 → 近期 → 归档 → 💤 Dream → 压缩 → 清理
+```mermaid
+flowchart TD
+    accTitle: 包含 Dream 阶段的记忆生命周期
+    A["活跃"]:::accent --> B["近期"]:::info
+    B --> C["归档"]
+    C --> D["Dream"]:::special
+    D --> E["压缩"]
+    E --> F["清理"]:::caution
+    D -. 新知识 .-> B
 ```
 
 Dream 阶段插入在**归档和压缩之间**。当一组归档记忆达到 Dream 条件时，系统会先尝试整合，而不是直接压缩。整合成功后，产出的结构化知识会以"近期"状态重新进入生命周期 -- 因为它是新生成的、有价值的知识，理应获得更高的优先级。

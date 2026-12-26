@@ -12,30 +12,7 @@ Every time you teach the agent something new, it gives you feedback—telling yo
 
 When you teach a rule or give an example, the agent generates a **learning feedback card** summarizing what it understood:
 
-```
-┌──────────────────────────────────────────────────┐
-│  📝 Learned New Content                           │
-├──────────────────────────────────────────────────┤
-│                                                    │
-│  Type: Rule                                        │
-│  Topic: Contract Review - Penalty Standards        │
-│  Level: Mandatory                                  │
-│                                                    │
-│  My Understanding:                                 │
-│  "When reviewing contracts, if the penalty         │
-│   percentage exceeds 20% of the total contract     │
-│   amount, mark as high risk and suggest revising   │
-│   to not exceed 20%."                              │
-│                                                    │
-│  Applicable Scope: All procurement contracts       │
-│  Source: This conversation                         │
-│                                                    │
-│  ┌──────────┐  ┌──────────┐  ┌──────────┐        │
-│  │  ✓ Correct │  │  ✎ Modify │  │  ✗ Undo  │        │
-│  └──────────┘  └──────────┘  └──────────┘        │
-│                                                    │
-└──────────────────────────────────────────────────┘
-```
+![The agent learned a mandatory rule to flag procurement contract penalties above 20% as high risk.](/img/user-guide/teaching/feedback-card-new-en.svg)
 
 ### Information Included in the Card
 
@@ -69,28 +46,9 @@ If the agent's understanding isn't quite right, you can modify it:
 ```
 You: "The understanding is basically correct, but add one point: this rule only applies to procurement contracts.
     The penalty standard for sales contracts is 30%."
-
-Agent:
-┌──────────────────────────────────────────────────┐
-│  📝 Updated                                       │
-├──────────────────────────────────────────────────┤
-│                                                    │
-│  Rule (Modified):                                  │
-│  "When reviewing procurement contracts, penalty    │
-│   not exceeding 20% is normal.                     │
-│   When reviewing sales contracts, penalty          │
-│   not exceeding 30% is normal.                     │
-│   Exceeding standard is marked as high risk."      │
-│                                                    │
-│  Change: Added distinction for sales contract      │
-│          penalty standards                         │
-│                                                    │
-│  ┌──────────┐  ┌──────────┐  ┌──────────┐        │
-│  │  ✓ Correct │  │  ✎ Modify │  │  ✗ Undo  │        │
-│  └──────────┘  └──────────┘  └──────────┘        │
-│                                                    │
-└──────────────────────────────────────────────────┘
 ```
+
+![The agent updated the penalty limits to 20% for procurement contracts and 30% for sales contracts.](/img/user-guide/teaching/feedback-card-updated-en.svg)
 
 ### Undo Learning
 
@@ -112,25 +70,9 @@ Agent: "[In review report] Clause 5 payment cycle is 25 days,
 You: "This is wrong. Although 25 days is below the 30-day standard, the gap is small,
     it should be marked as 'medium risk' not 'high risk.' High risk is when the gap
     exceeds 50%, like a payment cycle of only 10 days."
-
-Agent:
-┌──────────────────────────────────────────────────┐
-│  📝 Corrected Previous Understanding              │
-├──────────────────────────────────────────────────┤
-│                                                    │
-│  Original Understanding:                           │
-│  "Below 30-day standard → High risk"              │
-│                                                    │
-│  Corrected:                                        │
-│  "Deviation ≤50% → Medium risk (e.g., 25 vs 30)   │
-│   Deviation >50% → High risk (e.g., 10 vs 30)"    │
-│                                                    │
-│  ┌──────────┐  ┌──────────┐  ┌──────────┐        │
-│  │  ✓ Correct │  │  ✎ Modify │  │  ✗ Undo  │        │
-│  └──────────┘  └──────────┘  └──────────┘        │
-│                                                    │
-└──────────────────────────────────────────────────┘
 ```
+
+![The agent corrected the payment rule to flag shortfalls up to 50% as medium risk and larger shortfalls as high risk.](/img/user-guide/teaching/feedback-card-corrected-en.svg)
 
 ## Viewing Learning History
 

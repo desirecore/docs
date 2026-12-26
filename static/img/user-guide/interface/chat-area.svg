@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 676 462" xml:lang="zh-Hans" width="676" height="462">
+  <title>聊天区域</title>
+  <style id="diagram-theme">
+    :root { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif; }
+    :root { --paper: #f7f9fa; --surface: #ffffff; --line: #dce3e7; --solid: #087453; --white: #ffffff; --ink: #192731; --green: #087453; --muted: #506270; --blue-soft: #e4efff; --blue: #225ea6; --inset: #edf1f4; --green-soft: #dff5ea; }
+    @media (prefers-color-scheme: dark) {
+      :root { --paper: #11161b; --surface: #1b232a; --line: #35424d; --solid: #087453; --white: #ffffff; --ink: #eff5fa; --green: #76e3b3; --muted: #b1c0cd; --blue-soft: #1b3451; --blue: #94c3ff; --inset: #252e37; --green-soft: #153d33; }
+    }
+  </style>
+  <rect x="0" y="0" width="676" height="462" fill="var(--paper)"/>
+  <rect x="16" y="16" width="644" height="430" rx="16" fill="var(--surface)" stroke="var(--line)"/>
+
+  <!-- Header -->
+  <g>
+    <circle cx="58" cy="51" r="20" fill="var(--solid)"/>
+    <text x="58" y="58" font-size="20" font-weight="650" text-anchor="middle" fill="var(--white)">D</text>
+    <text x="94" y="48" font-size="16" font-weight="650" fill="var(--ink)">DesireCore</text>
+    <circle cx="196" cy="43" r="3" fill="var(--green)"/>
+    <text x="206" y="48" font-size="13" font-weight="500" fill="var(--green)">在线</text>
+    <text x="94" y="69" font-size="13" fill="var(--muted)">通用智能体</text>
+    <rect x="356" y="34" width="104" height="34" rx="9" fill="var(--blue-soft)"/>
+    <text x="408" y="56" font-size="14" font-weight="600" text-anchor="middle" fill="var(--blue)">沉浸式交互</text>
+    <path transform="translate(476 41) scale(0.8333)" d="M8 8a4 4 0 1 1 8 0 4 4 0 1 1-8 0Zm-4 13a8 7 0 0 1 16 0" fill="none" stroke="var(--muted)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+    <path transform="translate(512 41) scale(0.8333)" d="M2 6a2 2 0 0 1 2-2h5l3 3h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2z" fill="none" stroke="var(--muted)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+    <path transform="translate(548 41) scale(0.8333)" d="M2 12h5l3-9 4 18 3-9h5" fill="none" stroke="var(--muted)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+    <path transform="translate(584 41) scale(0.8333)" d="M12 16V3m-5 5 5-5 5 5M4 14v5a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5" fill="none" stroke="var(--muted)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="624" cy="51" r="2" fill="var(--muted)"/>
+    <circle cx="631" cy="51" r="2" fill="var(--muted)"/>
+    <circle cx="638" cy="51" r="2" fill="var(--muted)"/>
+    <path d="M16 86L660 86" stroke="var(--line)" stroke-width="1"/>
+  </g>
+
+  <!-- Messages -->
+  <g>
+    <text x="40" y="129" font-size="16" fill="var(--ink)">你好，有什么可以帮你？</text>
+    <rect x="398" y="157" width="192" height="44" rx="14" fill="var(--inset)"/>
+    <rect x="574" y="157" width="16" height="16" fill="var(--inset)"/>
+    <text x="414" y="185" font-size="16" fill="var(--ink)">我想了解合同审查流程</text>
+    <circle cx="620" cy="174" r="17" fill="var(--green-soft)"/>
+    <text x="620" y="180" font-size="16" font-weight="600" text-anchor="middle" fill="var(--green)">Y</text>
+    <text x="40" y="243" font-size="16" fill="var(--ink)">好的，让我为你分析…</text>
+  </g>
+
+  <!-- Summary and input -->
+  <g>
+    <rect x="36" y="274" width="604" height="36" rx="9" fill="var(--paper)"/>
+    <path transform="translate(49 283) scale(0.75)" d="M4 6h2M4 12h2M4 18h2M10 6h10M10 12h10M10 18h10" fill="none" stroke="var(--green)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="78" y="297" font-size="14" font-weight="600" fill="var(--ink)">查询摘要</text>
+    <text x="620" y="297" font-size="14" text-anchor="end" fill="var(--muted)">智能体未在思考时显示</text>
+    <rect x="36" y="320" width="604" height="74" rx="14" fill="var(--surface)" stroke="var(--line)"/>
+    <text x="54" y="346" font-size="15" fill="var(--muted)">输入文字…</text>
+    <path transform="translate(53 362) scale(0.75)" d="M12 4v16M4 12h16" fill="none" stroke="var(--muted)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+    <path transform="translate(89 362) scale(0.75)" d="M4 3h16a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM6 8a2 2 0 1 1 4 0 2 2 0 1 1-4 0zM6 21l10-10 5 5" fill="none" stroke="var(--muted)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+    <path transform="translate(125 362) scale(0.75)" d="M9 7A3 3 0 1 1 3 7a3 3 0 1 1 6 0ZM9 17a3 3 0 1 1-6 0 3 3 0 1 1 6 0ZM8.5 8.5 21 20m0-16L8.5 15.5" fill="none" stroke="var(--muted)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="610" cy="363" r="18" fill="var(--inset)"/>
+    <path transform="translate(600 353) scale(0.8333)" d="M12 20V4M5 11l7-7 7 7" fill="none" stroke="var(--muted)" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="156" y="405" width="26" height="24" rx="6" fill="var(--paper)" stroke="var(--line)"/>
+    <text x="169" y="422" font-size="13" font-weight="500" text-anchor="middle" fill="var(--ink)">/</text>
+    <text x="192" y="422" font-size="13" fill="var(--muted)">命令</text>
+    <rect x="251" y="405" width="56" height="24" rx="6" fill="var(--paper)" stroke="var(--line)"/>
+    <text x="279" y="422" font-size="13" font-weight="500" text-anchor="middle" fill="var(--ink)">Enter</text>
+    <text x="317" y="422" font-size="13" fill="var(--muted)">发送</text>
+    <rect x="377" y="405" width="106" height="24" rx="6" fill="var(--paper)" stroke="var(--line)"/>
+    <text x="430" y="422" font-size="13" font-weight="500" text-anchor="middle" fill="var(--ink)">Shift + Enter</text>
+    <text x="493" y="422" font-size="13" fill="var(--muted)">换行</text>
+  </g>
+</svg>

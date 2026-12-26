@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 412 438" xml:lang="zh-Hans" width="412" height="438">
+  <title>对话列表</title>
+  <style id="diagram-theme">
+    :root { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif; }
+    :root { --paper: #f7f9fa; --surface: #ffffff; --line: #dce3e7; --ink: #192731; --green: #087453; --muted: #506270; --inset: #edf1f4; --green-soft: #dff5ea; --solid: #087453; --white: #ffffff; --blue-soft: #e4efff; --blue: #225ea6; --red: #ab3944; --violet-soft: #efeaff; --violet: #6847ac; }
+    @media (prefers-color-scheme: dark) {
+      :root { --paper: #11161b; --surface: #1b232a; --line: #35424d; --ink: #eff5fa; --green: #76e3b3; --muted: #b1c0cd; --inset: #252e37; --green-soft: #153d33; --solid: #087453; --white: #ffffff; --blue-soft: #1b3451; --blue: #94c3ff; --red: #ffabb2; --violet-soft: #342c50; --violet: #c7b2ff; }
+    }
+  </style>
+  <rect x="0" y="0" width="412" height="438" fill="var(--paper)"/>
+  <rect x="16" y="16" width="380" height="406" rx="16" fill="var(--surface)" stroke="var(--line)"/>
+  <text x="38" y="58" font-size="20" font-weight="650" fill="var(--ink)">对话</text>
+  <path transform="translate(309 40) scale(0.9167)" d="M12 4v16M4 12h16" fill="none" stroke="var(--green)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+  <path transform="translate(349 41) scale(0.8333)" d="M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0M16 16l5 5" fill="none" stroke="var(--muted)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="32" y="84" width="348" height="38" rx="10" fill="var(--inset)"/>
+  <path transform="translate(43 94) scale(0.75)" d="M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0M16 16l5 5" fill="none" stroke="var(--muted)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="70" y="108" font-size="14" fill="var(--muted)">搜索智能体…</text>
+
+  <!-- General agent -->
+  <g>
+    <rect x="30" y="138" width="352" height="78" rx="12" fill="var(--green-soft)"/>
+    <circle cx="65" cy="177" r="21" fill="var(--solid)"/>
+    <text x="65" y="184" font-size="20" font-weight="650" text-anchor="middle" fill="var(--white)">D</text>
+    <circle cx="80" cy="192" r="5" fill="var(--green)" stroke="var(--surface)"/>
+    <text x="101" y="171" font-size="16" font-weight="650" fill="var(--ink)">DesireCore</text>
+    <text x="366" y="171" font-size="13" text-anchor="end" fill="var(--muted)">11:05</text>
+    <text x="101" y="196" font-size="14" fill="var(--muted)">你好！有什么可以帮你的吗？</text>
+  </g>
+
+  <!-- Professional agents -->
+  <g>
+    <text x="38" y="249" font-size="14" font-weight="600" fill="var(--muted)">专业 Agent</text>
+    <path d="M134 244L374 244" stroke="var(--line)" stroke-width="1"/>
+    <rect x="44" y="275" width="42" height="42" rx="12" fill="var(--blue-soft)"/>
+    <path transform="translate(54 285) scale(0.9167)" d="M3 10l9-8 9 8v10a1 1 0 0 1-1 1h-5v-8H9v8H4a1 1 0 0 1-1-1Z" fill="none" stroke="var(--blue)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="83" cy="314" r="5" fill="var(--green)" stroke="var(--surface)"/>
+    <text x="101" y="290" font-size="16" font-weight="600" fill="var(--ink)">房产顾问</text>
+    <text x="366" y="290" font-size="13" text-anchor="end" fill="var(--muted)">昨天</text>
+    <text x="101" y="315" font-size="14" fill="var(--muted)">我找到了几套适合你的房源…</text>
+    <circle cx="356" cy="310" r="10" fill="var(--red)"/>
+    <text x="356" y="315" font-size="13" font-weight="650" text-anchor="middle" fill="var(--surface)">2</text>
+    <path d="M101 335L369 335" stroke="var(--line)" stroke-width="1"/>
+    <rect x="44" y="353" width="42" height="42" rx="12" fill="var(--violet-soft)"/>
+    <path transform="translate(54 363) scale(0.9167)" d="M12 3v18m-5 0h10M2 6h20M6 6l-4 9h8zm12 0-4 9h8z" fill="none" stroke="var(--violet)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="83" cy="392" r="5" fill="var(--green)" stroke="var(--surface)"/>
+    <text x="101" y="368" font-size="16" font-weight="600" fill="var(--ink)">法律助手</text>
+    <text x="366" y="368" font-size="13" text-anchor="end" fill="var(--muted)">周一</text>
+    <text x="101" y="393" font-size="14" fill="var(--muted)">合同审查报告已经完成…</text>
+  </g>
+</svg>

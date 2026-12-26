@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 570 348" width="570" height="348" xml:lang="en">
+  <title>Tools must be allowed by all three policies</title>
+  <style id="diagram-theme">
+    :root { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif; }
+    :root { --paper: #f7f9fa; --blue: #225ea6; --violet: #6847ac; --green: #087453; --solid: #087453; --white: #ffffff; --blue-soft: #e4efff; --ink: #192731; --muted: #506270; --violet-soft: #efeaff; --green-soft: #dff5ea; }
+    @media (prefers-color-scheme: dark) {
+      :root { --paper: #11161b; --blue: #94c3ff; --violet: #c7b2ff; --green: #76e3b3; --solid: #087453; --white: #ffffff; --blue-soft: #1b3451; --ink: #eff5fa; --muted: #b1c0cd; --violet-soft: #342c50; --green-soft: #153d33; }
+    }
+  </style>
+  <rect width="570" height="348" fill="var(--paper)"/>
+
+  <!-- Intersection of the three policies -->
+  <circle cx="148" cy="106" r="80" fill="var(--blue)" fill-opacity=".09" stroke="var(--blue)" stroke-width="1.5" stroke-opacity=".75"/>
+  <circle cx="104" cy="182" r="80" fill="var(--violet)" fill-opacity=".09" stroke="var(--violet)" stroke-width="1.5" stroke-opacity=".75"/>
+  <circle cx="192" cy="182" r="80" fill="var(--green)" fill-opacity=".09" stroke="var(--green)" stroke-width="1.5" stroke-opacity=".75"/>
+  <path d="M148 115.2A80 80 0 0 1 183.9 177.5A80 80 0 0 1 112.1 177.5A80 80 0 0 1 148 115.2Z" fill="var(--solid)" stroke="var(--solid)" stroke-width="1"/>
+  <path d="M4 13l5 5L20 6" transform="translate(136 143) scale(1)" fill="none" stroke="var(--white)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Global policy -->
+  <path d="M12 2a10 10 0 1 1 0 20 10 10 0 1 1 0-20M12 2q-8 10 0 20 8-10 0-20M2 12h20" transform="translate(135 57) scale(1.08)" fill="none" stroke="var(--blue)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="296" y="50" width="36" height="36" rx="12" fill="var(--blue-soft)"/>
+  <path d="M12 2a10 10 0 1 1 0 20 10 10 0 1 1 0-20M12 2q-8 10 0 20 8-10 0-20M2 12h20" transform="translate(304 58) scale(0.833)" fill="none" stroke="var(--blue)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="344" y="65" font-size="16" font-weight="650" fill="var(--ink)" text-anchor="start">Global policy</text>
+  <text x="344" y="87" font-size="14" font-weight="400" fill="var(--muted)" text-anchor="start">Agent defaults</text>
+
+  <!-- User policy -->
+  <path d="M12 3a4 4 0 1 1 0 8 4 4 0 0 1 0-8 M4 21a8 7 0 0 1 16 0" transform="translate(57 188) scale(1.08)" fill="none" stroke="var(--violet)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="296" y="126" width="36" height="36" rx="12" fill="var(--violet-soft)"/>
+  <path d="M12 3a4 4 0 1 1 0 8 4 4 0 0 1 0-8 M4 21a8 7 0 0 1 16 0" transform="translate(304 134) scale(0.833)" fill="none" stroke="var(--violet)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="344" y="141" font-size="16" font-weight="650" fill="var(--ink)" text-anchor="start">User policy</text>
+  <text x="344" y="163" font-size="14" font-weight="400" fill="var(--muted)" text-anchor="start">Your personal settings</text>
+
+  <!-- Session policy -->
+  <path d="M5 3h14q2 0 2 2v11q0 2-2 2H9l-6 4V5q0-2 2-2M7 8h10M7 12h5" transform="translate(213 188) scale(1.08)" fill="none" stroke="var(--green)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="296" y="202" width="36" height="36" rx="12" fill="var(--green-soft)"/>
+  <path d="M5 3h14q2 0 2 2v11q0 2-2 2H9l-6 4V5q0-2 2-2M7 8h10M7 12h5" transform="translate(304 210) scale(0.833)" fill="none" stroke="var(--green)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="344" y="217" font-size="16" font-weight="650" fill="var(--ink)" text-anchor="start">Session policy</text>
+  <text x="344" y="239" font-size="14" font-weight="400" fill="var(--muted)" text-anchor="start">Current chat permission mode</text>
+  <rect x="24" y="282" width="522" height="48" rx="12" fill="var(--green-soft)"/>
+  <path d="M12 2a10 10 0 1 1 0 20 10 10 0 1 1 0-20M12 2q-8 10 0 20 8-10 0-20M2 12h20" transform="translate(55 296) scale(0.833)" fill="none" stroke="var(--blue)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M12 3a4 4 0 1 1 0 8 4 4 0 0 1 0-8 M4 21a8 7 0 0 1 16 0" transform="translate(141 296) scale(0.833)" fill="none" stroke="var(--violet)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M5 3h14q2 0 2 2v11q0 2-2 2H9l-6 4V5q0-2 2-2M7 8h10M7 12h5" transform="translate(227 296) scale(0.833)" fill="none" stroke="var(--green)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="108" y="312" font-size="19" font-weight="500" fill="var(--muted)" text-anchor="middle">∩</text>
+  <text x="194" y="312" font-size="19" font-weight="500" fill="var(--muted)" text-anchor="middle">∩</text>
+  <text x="280" y="312" font-size="19" font-weight="500" fill="var(--muted)" text-anchor="middle">=</text>
+  <circle cx="321" cy="306" r="12" fill="var(--solid)"/>
+  <path d="M4 13l5 5L20 6" transform="translate(313 298) scale(0.667)" fill="none" stroke="var(--white)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="344" y="312" font-size="16" font-weight="650" fill="var(--green)" text-anchor="start">Available tools</text>
+</svg>

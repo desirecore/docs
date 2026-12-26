@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 544 384" xml:lang="en" width="544" height="384">
+  <title>Corrected payment terms rule</title>
+  <style id="diagram-theme">
+    :root { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif; }
+    :root { --paper: #f7f9fa; --surface: #ffffff; --line: #dce3e7; --green-soft: #dff5ea; --green: #087453; --ink: #192731; --red-soft: #ffe8ea; --red: #ab3944; --solid: #087453; --white: #ffffff; }
+    @media (prefers-color-scheme: dark) {
+      :root { --paper: #11161b; --surface: #1b232a; --line: #35424d; --green-soft: #153d33; --green: #76e3b3; --ink: #eff5fa; --red-soft: #49282f; --red: #ffabb2; --solid: #087453; --white: #ffffff; }
+    }
+  </style>
+  <rect x="0" y="0" width="544" height="384" fill="var(--paper)"/>
+  <rect x="16" y="16" width="512" height="352" rx="16" fill="var(--surface)" stroke="var(--line)"/>
+  <rect x="36" y="34" width="36" height="36" rx="11" fill="var(--green-soft)"/>
+  <path transform="translate(43 41) scale(0.9167)" d="M5 15L17 3l4 4L9 19l-6 2z M14 6l4 4" fill="none" stroke="var(--green)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="84" y="59" font-size="19" font-weight="650" fill="var(--ink)">Corrected Previous Understanding</text>
+  <rect x="420" y="40" width="88" height="24" rx="7" fill="var(--green-soft)"/>
+  <text x="464" y="57" font-size="13" font-weight="600" text-anchor="middle" fill="var(--green)">Corrected</text>
+  <rect x="36" y="86" width="472" height="76" rx="11" fill="var(--red-soft)"/>
+  <text x="54" y="112" font-size="14" font-weight="600" fill="var(--red)">Original understanding</text>
+  <text x="54" y="140" font-size="15" font-weight="500" fill="var(--ink)">Payment period under 30 days → High risk</text>
+  <rect x="36" y="174" width="472" height="101" rx="11" fill="var(--green-soft)"/>
+  <text x="54" y="200" font-size="14" font-weight="600" fill="var(--green)">Correction</text>
+  <text x="54" y="228" font-size="15" font-weight="500" fill="var(--ink)">Shortfall ≤ 50% → Medium risk (e.g., 25 vs. 30 days)</text>
+  <text x="54" y="253" font-size="15" font-weight="500" fill="var(--ink)">Shortfall &gt; 50% → High risk (e.g., 10 vs. 30 days)</text>
+  <path d="M36 290L508 290" stroke="var(--line)" stroke-width="1"/>
+  <rect x="36" y="309" width="149" height="38" rx="10" fill="var(--solid)"/>
+  <path transform="translate(72 320) scale(0.6667)" d="M4 12l5 5L20 6" fill="none" stroke="var(--white)" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="122" y="333" font-size="15" font-weight="600" text-anchor="middle" fill="var(--white)">Correct</text>
+  <rect x="197" y="309" width="149" height="38" rx="10" fill="var(--surface)" stroke="var(--line)"/>
+  <path transform="translate(235 320) scale(0.6667)" d="M5 15L17 3l4 4L9 19l-6 2z M14 6l4 4" fill="none" stroke="var(--ink)" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="283" y="333" font-size="15" font-weight="600" text-anchor="middle" fill="var(--ink)">Modify</text>
+  <rect x="358" y="309" width="149" height="38" rx="10" fill="var(--surface)" stroke="var(--line)"/>
+  <path transform="translate(401 320) scale(0.6667)" d="M8 4l-5 5 5 5M3 9h11a6 6 0 0 1 0 12H9" fill="none" stroke="var(--red)" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="444" y="333" font-size="15" font-weight="600" text-anchor="middle" fill="var(--red)">Undo</text>
+</svg>

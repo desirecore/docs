@@ -125,6 +125,12 @@ Keep this convention and AGENTS.md consistent when updating either file.
 - Replace implementation-status caveats with an effective version, current support scope, or visible steps. Keep component names and technical details when they help with configuration, troubleshooting, permissions, or licenses.
 - Keep advice for documentation authors out of user-facing prose. Apply this approach in both languages while preserving actual limitations and authorization conditions.
 
+### Diagrams
+
+[Diagram colors](./src/css/diagrams.css) are shared by tables, Mermaid flowcharts and SVGs. For Mermaid, give the flowchart an `accTitle` and use the node classes `:::accent`, `:::info`, `:::special`, `:::caution` or `:::danger` for emphasis. Horizontal steps stack on small screens.
+
+For a new SVG, include `<!-- palette -->` inside the root element and use variables such as `fill="var(--ink)"`. Run `pnpm diagrams:sync` after changing colors or adding variables. This embeds the colors needed by each image so it can follow the page theme. Use `pnpm diagrams:sync --check` to check for stale palettes without writing files.
+
 ### API documentation
 
 Public API guides live in `docs/07-api/`, with matching English files under `i18n/en/docusaurus-plugin-content-docs/current/07-api/`. Keep endpoint provenance and publication scope in [api/endpoint-catalog.json](./api/endpoint-catalog.json); follow [the API maintenance guide](./api/README.md) when updating contracts and examples.

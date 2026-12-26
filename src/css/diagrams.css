@@ -1,0 +1,239 @@
+/* Also embedded in standalone SVGs by scripts/sync-diagram-themes.mjs. */
+:root {
+  --diagram-paper: #f7f9fa;
+  --diagram-surface: #ffffff;
+  --diagram-inset: #edf1f4;
+  --diagram-line: #dce3e7;
+  --diagram-wire: #738491;
+  --diagram-ink: #192731;
+  --diagram-muted: #506270;
+  --diagram-green: #087453;
+  --diagram-green-soft: #dff5ea;
+  --diagram-blue: #225ea6;
+  --diagram-blue-soft: #e4efff;
+  --diagram-violet: #6847ac;
+  --diagram-violet-soft: #efeaff;
+  --diagram-amber: #925109;
+  --diagram-amber-soft: #fff0d8;
+  --diagram-red: #ab3944;
+  --diagram-red-soft: #ffe8ea;
+  --diagram-solid: #087453;
+  --diagram-white: #ffffff;
+}
+
+html[data-theme="dark"] {
+  --diagram-paper: #11161b;
+  --diagram-surface: #1b232a;
+  --diagram-inset: #252e37;
+  --diagram-line: #35424d;
+  --diagram-wire: #879aaa;
+  --diagram-ink: #eff5fa;
+  --diagram-muted: #b1c0cd;
+  --diagram-green: #76e3b3;
+  --diagram-green-soft: #153d33;
+  --diagram-blue: #94c3ff;
+  --diagram-blue-soft: #1b3451;
+  --diagram-violet: #c7b2ff;
+  --diagram-violet-soft: #342c50;
+  --diagram-amber: #ffc477;
+  --diagram-amber-soft: #46331d;
+  --diagram-red: #ffabb2;
+  --diagram-red-soft: #49282f;
+  --diagram-solid: #087453;
+  --diagram-white: #ffffff;
+}
+
+/* Embedded SVG media queries follow the site's explicit mode, including
+   when the visitor has overridden their system preference. */
+:is(.diagram-preview, .diagram-viewer) img {
+  color-scheme: light;
+}
+
+[data-theme="dark"] :is(.diagram-preview, .diagram-viewer) img {
+  color-scheme: dark;
+}
+
+.diagram-preview,
+.docusaurus-mermaid-container {
+  display: block;
+  margin: 1.5rem auto;
+  border-radius: 16px;
+  background: var(--diagram-paper);
+  border: 1px solid var(--diagram-line);
+  box-shadow: 0 2px 3px rgb(16 38 52 / 3%), 0 10px 28px rgb(16 38 52 / 5%);
+}
+
+.docusaurus-mermaid-container {
+  overflow-x: auto;
+  background-image: radial-gradient(circle, var(--diagram-line) 0.8px, transparent 1px);
+  background-size: 18px 18px;
+  background-position: center;
+}
+
+.docusaurus-mermaid-container > svg {
+  display: block;
+  margin-inline: auto;
+  max-width: 100%;
+  height: auto;
+}
+
+.diagram-preview {
+  width: fit-content;
+  max-width: 100%;
+  padding: 0;
+  overflow: hidden;
+  cursor: zoom-in;
+}
+
+.diagram-preview img {
+  display: block;
+}
+
+@media (max-width: 700px) {
+  .diagram-preview::after {
+    content: attr(data-label);
+    display: block;
+    padding: 0.45rem;
+    border-top: 1px solid var(--diagram-line);
+    color: var(--diagram-green);
+    background: var(--diagram-surface);
+    font: 500 0.8rem/1.4 var(--ifm-font-family-base);
+  }
+}
+
+.diagram-preview:is(:hover, :focus-visible) {
+  border-color: var(--diagram-green);
+}
+
+html:has(.diagram-viewer[open]) {
+  overflow: hidden;
+}
+
+.diagram-viewer {
+  color: var(--diagram-ink);
+  background: var(--diagram-paper);
+  padding: 0;
+  border: 1px solid var(--diagram-line);
+  border-radius: 16px;
+  box-shadow: var(--ifm-global-shadow-tl);
+  max-width: calc(100% - 24px);
+  max-height: calc(100% - 24px);
+}
+
+.diagram-viewer::backdrop {
+  background: rgb(8 16 24 / 70%);
+}
+
+.diagram-controls {
+  display: flex;
+  justify-content: flex-end;
+  padding: 4px 8px;
+  border-bottom: 1px solid var(--diagram-line);
+  background: var(--diagram-surface);
+}
+
+.diagram-controls button {
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: inherit;
+  font-size: 22px;
+  height: 44px;
+  width: 44px;
+  cursor: pointer;
+}
+
+.diagram-controls button:is(:hover, :focus-visible) {
+  background: var(--diagram-inset);
+}
+
+.diagram-controls button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.diagram-scroll {
+  overflow: auto;
+  overscroll-behavior: contain;
+  max-height: calc(100vh - 80px);
+  max-height: calc(100dvh - 80px);
+}
+
+.diagram-scroll img {
+  display: block;
+  max-width: none;
+}
+
+/* Mermaid emits ID-scoped styles inside each SVG. Keep overrides local
+   to flowcharts and leave other diagram types to their built-in themes. */
+.docusaurus-mermaid-container .node {
+  --node-fill: var(--diagram-surface);
+  --node-stroke: var(--diagram-wire);
+  --node-ink: var(--diagram-ink);
+}
+
+.docusaurus-mermaid-container .node.accent {
+  --node-fill: var(--diagram-green-soft);
+  --node-stroke: var(--diagram-green);
+  --node-ink: var(--diagram-green);
+}
+
+.docusaurus-mermaid-container .node.info {
+  --node-fill: var(--diagram-blue-soft);
+  --node-stroke: var(--diagram-blue);
+  --node-ink: var(--diagram-blue);
+}
+
+.docusaurus-mermaid-container .node.special {
+  --node-fill: var(--diagram-violet-soft);
+  --node-stroke: var(--diagram-violet);
+  --node-ink: var(--diagram-violet);
+}
+
+.docusaurus-mermaid-container .node.caution {
+  --node-fill: var(--diagram-amber-soft);
+  --node-stroke: var(--diagram-amber);
+  --node-ink: var(--diagram-amber);
+}
+
+.docusaurus-mermaid-container .node.danger {
+  --node-fill: var(--diagram-red-soft);
+  --node-stroke: var(--diagram-red);
+  --node-ink: var(--diagram-red);
+}
+
+.docusaurus-mermaid-container .node > .label-container {
+  fill: var(--node-fill) !important;
+  stroke: var(--node-stroke) !important;
+  stroke-width: 1.2px !important;
+  filter: drop-shadow(0 2px 2px rgb(12 29 42 / 6%));
+}
+
+.docusaurus-mermaid-container .node > rect.label-container {
+  rx: 10px;
+  ry: 10px;
+}
+
+.docusaurus-mermaid-container .node .nodeLabel {
+  color: var(--node-ink) !important;
+}
+
+.docusaurus-mermaid-container .node foreignObject {
+  overflow: visible;
+}
+
+.docusaurus-mermaid-container .flowchart-link {
+  stroke: var(--diagram-wire) !important;
+  stroke-width: 1.6px !important;
+}
+
+.docusaurus-mermaid-container .marker {
+  fill: var(--diagram-wire) !important;
+  stroke: var(--diagram-wire) !important;
+}
+
+.docusaurus-mermaid-container .edgeLabel,
+.docusaurus-mermaid-container .edgeLabel p {
+  background: var(--diagram-paper) !important;
+  color: var(--diagram-muted) !important;
+}

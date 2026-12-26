@@ -31,8 +31,11 @@ OAuth, CLI, or subscription sign-in may be managed by the corresponding external
 
 Say you ask an online model to summarize a document. The model service may receive your question and the document content used for the task:
 
-```text
-On your device: question and relevant document → selected online model → reply returns to your device
+```mermaid
+flowchart LR
+    accTitle: Data flow when an online model summarizes a document
+    A["On your device<br/>Your question and<br/>the relevant document"]:::info --> B["Selected<br/>online model"]:::special
+    B --> C["Reply returns<br/>to your device"]:::info
 ```
 
 A request can also include system instructions, attachments, file excerpts, or tool results. Your own API key authenticates the request to the endpoint you configured. Remote connections and third-party integrations may send the data they need to carry out the operation. Each third-party service handles the data it receives under its own policies. See the [Privacy Policy](../../privacy.md).

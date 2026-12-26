@@ -1,103 +1,49 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 420" fill="none">
-  <defs>
-    <filter id="shadow" x="-4%" y="-4%" width="108%" height="108%">
-      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-opacity="0.08"/>
-    </filter>
-    <linearGradient id="blueGrad" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#007AFF"/>
-      <stop offset="100%" stop-color="#5AC8FA"/>
-    </linearGradient>
-    <linearGradient id="purpleGrad" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#AF52DE"/>
-      <stop offset="100%" stop-color="#BF5AF2"/>
-    </linearGradient>
-    <linearGradient id="orangeGrad" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#FF9500"/>
-      <stop offset="100%" stop-color="#FFCC00"/>
-    </linearGradient>
-    <linearGradient id="greenGrad" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#34C759"/>
-      <stop offset="100%" stop-color="#30D158"/>
-    </linearGradient>
-    <style>
-      text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
-      /* Secondary / inset backgrounds */
-      rect[fill="#F2F2F7"], rect[fill="#f2f2f2"] { fill: #2C2C2E !important; }
-
-      /* Tinted backgrounds → dark versions */
-      rect[fill="#FFFBE6"] { fill: #3A3520 !important; }
-      rect[fill="#FFF3E0"] { fill: #3A2E20 !important; }
-      rect[fill="#E8F5E9"] { fill: #1A3020 !important; }
-      rect[fill="#F3E5F5"], rect[fill="#F3E8FF"] { fill: #2A1A30 !important; }
-      rect[fill="#E3F2FD"] { fill: #1A2530 !important; }
-
-      /* Near-black text → light */
-      [fill="#1C1C1E"] { fill: #F5F5F7 !important; }
-      [fill="#333"], [fill="#333333"] { fill: #F5F5F7 !important; }
-      [fill="#4a4a4a"] { fill: #E5E5E7 !important; }
-      [fill="#3f3d56"] { fill: #E5E5E7 !important; }
-      [fill="#3A3A3C"] { fill: #D1D1D6 !important; }
-      [fill="#555"] { fill: #D1D1D6 !important; }
-      [fill="#666"] { fill: #C7C7CC !important; }
-
-      /* Medium gray text → brighter */
-      [fill="#636366"] { fill: #AEAEB2 !important; }
-      [fill="#8E8E93"] { fill: #A1A1A6 !important; }
-      [fill="#888"] { fill: #AEAEB2 !important; }
-      [fill="#999"] { fill: #AEAEB2 !important; }
-      [fill="#a8a8a8"] { fill: #C7C7CC !important; }
-
-      /* Gray shape fills */
-      rect[fill="#E5E5EA"] { fill: #48484A !important; }
-      rect[fill="#d8d8d8"] { fill: #48484A !important; }
-      rect[fill="#C7C7CC"] { fill: #48484A !important; }
-      circle[fill="#C7C7CC"] { fill: #48484A !important; }
-      circle[fill="#d8d8d8"] { fill: #48484A !important; }
-
-      /* Borders and strokes */
-      [stroke="#E5E5EA"] { stroke: #38383A !important; }
-      [stroke="#D1D1D6"] { stroke: #38383A !important; }
-      [stroke="#C6C6C8"] { stroke: #38383A !important; }
-      [stroke="#C7C7CC"] { stroke: #48484A !important; }
-      [stroke="#F2F2F7"] { stroke: #2C2C2E !important; }
-
-      /* Arrows and connectors */
-      [stroke="#999"] { stroke: #636366 !important; }
-      [stroke="#AAA"] { stroke: #636366 !important; }
-      [stroke="#8E8E93"] { stroke: #58585A !important; }
-      path[fill="#999"] { fill: #636366 !important; }
-
-      /* Warning stroke */
-      rect[stroke="#FFD60A"] { stroke: #B39700 !important; }
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 348" width="520" height="348" xml:lang="zh-Hans">
+  <title>三个权限策略的交集决定最终可用工具集</title>
+  <style id="diagram-theme">
+    :root { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif; }
+    :root { --paper: #f7f9fa; --blue: #225ea6; --violet: #6847ac; --green: #087453; --solid: #087453; --white: #ffffff; --blue-soft: #e4efff; --ink: #192731; --muted: #506270; --violet-soft: #efeaff; --green-soft: #dff5ea; }
+    @media (prefers-color-scheme: dark) {
+      :root { --paper: #11161b; --blue: #94c3ff; --violet: #c7b2ff; --green: #76e3b3; --solid: #087453; --white: #ffffff; --blue-soft: #1b3451; --ink: #eff5fa; --muted: #b1c0cd; --violet-soft: #342c50; --green-soft: #153d33; }
     }
   </style>
-  </defs>
+  <rect width="520" height="348" fill="var(--paper)"/>
 
-  <!-- Layer 1: Global Policy -->
-  <rect x="90" y="20" width="300" height="60" rx="12" fill="url(#blueGrad)" filter="url(#shadow)"/>
-  <text x="240" y="46" text-anchor="middle" font-size="15" font-weight="600" fill="#FFFFFF">全局策略</text>
-  <text x="240" y="66" text-anchor="middle" font-size="11" fill="rgba(255,255,255,0.85)">智能体默认配置</text>
+  <!-- 全局、用户和会话策略的交集 -->
+  <circle cx="148" cy="106" r="80" fill="var(--blue)" fill-opacity=".09" stroke="var(--blue)" stroke-width="1.5" stroke-opacity=".75"/>
+  <circle cx="104" cy="182" r="80" fill="var(--violet)" fill-opacity=".09" stroke="var(--violet)" stroke-width="1.5" stroke-opacity=".75"/>
+  <circle cx="192" cy="182" r="80" fill="var(--green)" fill-opacity=".09" stroke="var(--green)" stroke-width="1.5" stroke-opacity=".75"/>
+  <path d="M148 115.2A80 80 0 0 1 183.9 177.5A80 80 0 0 1 112.1 177.5A80 80 0 0 1 148 115.2Z" fill="var(--solid)" stroke="var(--solid)" stroke-width="1"/>
+  <path d="M4 13l5 5L20 6" transform="translate(136 143) scale(1)" fill="none" stroke="var(--white)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
 
-  <!-- Arrow 1 -->
-  <text x="240" y="106" text-anchor="middle" font-size="22" font-weight="700" fill="#8E8E93">∩</text>
+  <!-- 全局策略 -->
+  <path d="M12 2a10 10 0 1 1 0 20 10 10 0 1 1 0-20M12 2q-8 10 0 20 8-10 0-20M2 12h20" transform="translate(135 57) scale(1.08)" fill="none" stroke="var(--blue)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="296" y="50" width="36" height="36" rx="12" fill="var(--blue-soft)"/>
+  <path d="M12 2a10 10 0 1 1 0 20 10 10 0 1 1 0-20M12 2q-8 10 0 20 8-10 0-20M2 12h20" transform="translate(304 58) scale(0.833)" fill="none" stroke="var(--blue)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="344" y="65" font-size="16" font-weight="650" fill="var(--ink)" text-anchor="start">全局策略</text>
+  <text x="344" y="87" font-size="14" font-weight="400" fill="var(--muted)" text-anchor="start">智能体默认配置</text>
 
-  <!-- Layer 2: User Policy -->
-  <rect x="90" y="120" width="300" height="60" rx="12" fill="url(#purpleGrad)" filter="url(#shadow)"/>
-  <text x="240" y="146" text-anchor="middle" font-size="15" font-weight="600" fill="#FFFFFF">用户策略</text>
-  <text x="240" y="166" text-anchor="middle" font-size="11" fill="rgba(255,255,255,0.85)">你的个性化配置</text>
+  <!-- 用户策略 -->
+  <path d="M12 3a4 4 0 1 1 0 8 4 4 0 0 1 0-8 M4 21a8 7 0 0 1 16 0" transform="translate(57 188) scale(1.08)" fill="none" stroke="var(--violet)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="296" y="126" width="36" height="36" rx="12" fill="var(--violet-soft)"/>
+  <path d="M12 3a4 4 0 1 1 0 8 4 4 0 0 1 0-8 M4 21a8 7 0 0 1 16 0" transform="translate(304 134) scale(0.833)" fill="none" stroke="var(--violet)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="344" y="141" font-size="16" font-weight="650" fill="var(--ink)" text-anchor="start">用户策略</text>
+  <text x="344" y="163" font-size="14" font-weight="400" fill="var(--muted)" text-anchor="start">你的个性化配置</text>
 
-  <!-- Arrow 2 -->
-  <text x="240" y="206" text-anchor="middle" font-size="22" font-weight="700" fill="#8E8E93">∩</text>
-
-  <!-- Layer 3: Session Policy -->
-  <rect x="90" y="220" width="300" height="60" rx="12" fill="url(#orangeGrad)" filter="url(#shadow)"/>
-  <text x="240" y="246" text-anchor="middle" font-size="15" font-weight="600" fill="#FFFFFF">会话策略</text>
-  <text x="240" y="266" text-anchor="middle" font-size="11" fill="rgba(255,255,255,0.85)">当前对话的权限模式</text>
-
-  <!-- Down arrow -->
-  <polygon points="240,300 260,320 252,320 252,345 228,345 228,320 220,320" fill="#8E8E93" opacity="0.5"/>
-
-  <!-- Result -->
-  <rect x="60" y="360" width="360" height="50" rx="12" fill="url(#greenGrad)" filter="url(#shadow)"/>
-  <text x="240" y="391" text-anchor="middle" font-size="16" font-weight="700" fill="#FFFFFF">最终可用工具集</text>
+  <!-- 会话策略 -->
+  <path d="M5 3h14q2 0 2 2v11q0 2-2 2H9l-6 4V5q0-2 2-2M7 8h10M7 12h5" transform="translate(213 188) scale(1.08)" fill="none" stroke="var(--green)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="296" y="202" width="36" height="36" rx="12" fill="var(--green-soft)"/>
+  <path d="M5 3h14q2 0 2 2v11q0 2-2 2H9l-6 4V5q0-2 2-2M7 8h10M7 12h5" transform="translate(304 210) scale(0.833)" fill="none" stroke="var(--green)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="344" y="217" font-size="16" font-weight="650" fill="var(--ink)" text-anchor="start">会话策略</text>
+  <text x="344" y="239" font-size="14" font-weight="400" fill="var(--muted)" text-anchor="start">当前对话的权限模式</text>
+  <rect x="24" y="282" width="472" height="48" rx="12" fill="var(--green-soft)"/>
+  <path d="M12 2a10 10 0 1 1 0 20 10 10 0 1 1 0-20M12 2q-8 10 0 20 8-10 0-20M2 12h20" transform="translate(55 296) scale(0.833)" fill="none" stroke="var(--blue)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M12 3a4 4 0 1 1 0 8 4 4 0 0 1 0-8 M4 21a8 7 0 0 1 16 0" transform="translate(141 296) scale(0.833)" fill="none" stroke="var(--violet)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M5 3h14q2 0 2 2v11q0 2-2 2H9l-6 4V5q0-2 2-2M7 8h10M7 12h5" transform="translate(227 296) scale(0.833)" fill="none" stroke="var(--green)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="108" y="312" font-size="19" font-weight="500" fill="var(--muted)" text-anchor="middle">∩</text>
+  <text x="194" y="312" font-size="19" font-weight="500" fill="var(--muted)" text-anchor="middle">∩</text>
+  <text x="280" y="312" font-size="19" font-weight="500" fill="var(--muted)" text-anchor="middle">=</text>
+  <circle cx="321" cy="306" r="12" fill="var(--solid)"/>
+  <path d="M4 13l5 5L20 6" transform="translate(313 298) scale(0.667)" fill="none" stroke="var(--white)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="344" y="312" font-size="16" font-weight="650" fill="var(--green)" text-anchor="start">最终可用工具集</text>
 </svg>

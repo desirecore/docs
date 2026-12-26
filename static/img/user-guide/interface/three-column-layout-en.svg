@@ -1,81 +1,99 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" font-family="system-ui, -apple-system, sans-serif">
-  <defs>
-    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" style="stop-color:#1a1a2e"/>
-      <stop offset="100%" style="stop-color:#16213e"/>
-    </linearGradient>
-    <linearGradient id="glass" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" style="stop-color:rgba(255,255,255,0.12)"/>
-      <stop offset="100%" style="stop-color:rgba(255,255,255,0.05)"/>
-    </linearGradient>
-  </defs>
-  <rect width="800" height="450" fill="url(#bg)" rx="12"/>
-  <text x="400" y="35" text-anchor="middle" fill="#e0e0e0" font-size="16" font-weight="600">DesireCore Three-Column Layout</text>
-  <!-- NavRail -->
-  <rect x="30" y="55" width="62" height="370" rx="8" fill="url(#glass)" stroke="rgba(255,255,255,0.15)" stroke-width="0.5"/>
-  <text x="61" y="80" text-anchor="middle" fill="#4ade80" font-size="10" font-weight="600">NavRail</text>
-  <text x="61" y="95" text-anchor="middle" fill="#94a3b8" font-size="9">62px</text>
-  <circle cx="61" cy="125" r="12" fill="rgba(74,222,128,0.2)" stroke="#4ade80" stroke-width="1"/>
-  <text x="61" y="129" text-anchor="middle" fill="#4ade80" font-size="8">Logo</text>
-  <rect x="47" y="150" width="28" height="24" rx="4" fill="rgba(74,222,128,0.15)" stroke="#4ade80" stroke-width="0.8"/>
-  <text x="61" y="165" text-anchor="middle" fill="#4ade80" font-size="7">Chat</text>
-  <rect x="47" y="180" width="28" height="24" rx="4" fill="rgba(255,255,255,0.05)" stroke="rgba(255,255,255,0.2)" stroke-width="0.5"/>
-  <text x="61" y="195" text-anchor="middle" fill="#94a3b8" font-size="6">Relationships</text>
-  <rect x="47" y="210" width="28" height="24" rx="4" fill="rgba(255,255,255,0.05)" stroke="rgba(255,255,255,0.2)" stroke-width="0.5"/>
-  <text x="61" y="225" text-anchor="middle" fill="#94a3b8" font-size="6">Resources</text>
-  <rect x="47" y="240" width="28" height="24" rx="4" fill="rgba(255,255,255,0.05)" stroke="rgba(255,255,255,0.2)" stroke-width="0.5"/>
-  <text x="61" y="255" text-anchor="middle" fill="#94a3b8" font-size="7">Apps</text>
-  <rect x="47" y="270" width="28" height="24" rx="4" fill="rgba(255,255,255,0.05)" stroke="rgba(255,255,255,0.2)" stroke-width="0.5"/>
-  <text x="61" y="285" text-anchor="middle" fill="#94a3b8" font-size="6">Marketplace</text>
-  <circle cx="61" cy="380" r="8" fill="rgba(255,149,0,0.2)" stroke="#ff9500" stroke-width="0.8"/>
-  <text x="61" y="383" text-anchor="middle" fill="#ff9500" font-size="6">🔔</text>
-  <circle cx="61" cy="405" r="8" fill="rgba(255,255,255,0.1)" stroke="rgba(255,255,255,0.3)" stroke-width="0.5"/>
-  <text x="61" y="408" text-anchor="middle" fill="#94a3b8" font-size="6">⚙</text>
-  <!-- Conversation List -->
-  <rect x="102" y="55" width="200" height="370" rx="8" fill="url(#glass)" stroke="rgba(255,255,255,0.15)" stroke-width="0.5"/>
-  <text x="202" y="80" text-anchor="middle" fill="#60a5fa" font-size="10" font-weight="600">Conversation List</text>
-  <text x="202" y="95" text-anchor="middle" fill="#94a3b8" font-size="9">290px</text>
-  <rect x="112" y="105" width="180" height="30" rx="6" fill="rgba(96,165,250,0.1)" stroke="rgba(96,165,250,0.3)" stroke-width="0.5"/>
-  <text x="202" y="124" text-anchor="middle" fill="#94a3b8" font-size="9">Search agents...</text>
-  <rect x="112" y="145" width="180" height="45" rx="6" fill="rgba(74,222,128,0.08)" stroke="rgba(74,222,128,0.3)" stroke-width="0.8"/>
-  <circle cx="130" cy="167" r="10" fill="rgba(74,222,128,0.3)"/>
-  <text x="148" y="163" fill="#e0e0e0" font-size="9">DesireCore</text>
-  <text x="148" y="178" fill="#64748b" font-size="8">Let me analyze this...</text>
-  <text x="275" y="163" fill="#64748b" font-size="7">11:05</text>
-  <rect x="112" y="200" width="180" height="45" rx="6" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.1)" stroke-width="0.5"/>
-  <circle cx="130" cy="222" r="10" fill="rgba(175,82,222,0.3)"/>
-  <text x="148" y="218" fill="#e0e0e0" font-size="9">Legal Assistant</text>
-  <text x="148" y="233" fill="#64748b" font-size="8">Contract reviewed...</text>
-  <text x="275" y="218" fill="#64748b" font-size="7">Yest.</text>
-  <rect x="112" y="255" width="180" height="45" rx="6" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.1)" stroke-width="0.5"/>
-  <circle cx="130" cy="277" r="10" fill="rgba(0,122,255,0.3)"/>
-  <text x="148" y="273" fill="#e0e0e0" font-size="9">Data Analyst</text>
-  <text x="148" y="288" fill="#64748b" font-size="8">Report ready...</text>
-  <text x="275" y="273" fill="#64748b" font-size="7">Mon</text>
-  <!-- Chat Area -->
-  <rect x="312" y="55" width="460" height="370" rx="8" fill="url(#glass)" stroke="rgba(255,255,255,0.15)" stroke-width="0.5"/>
-  <text x="542" y="80" text-anchor="middle" fill="#f472b6" font-size="10" font-weight="600">Chat Area</text>
-  <text x="542" y="95" text-anchor="middle" fill="#94a3b8" font-size="9">flex-1 adaptive</text>
-  <!-- Header -->
-  <rect x="322" y="105" width="440" height="35" rx="6" fill="rgba(255,255,255,0.05)" stroke="rgba(255,255,255,0.1)" stroke-width="0.5"/>
-  <circle cx="342" cy="122" r="10" fill="rgba(74,222,128,0.3)"/>
-  <text x="360" y="126" fill="#e0e0e0" font-size="9" font-weight="500">DesireCore</text>
-  <circle cx="420" cy="122" r="3" fill="#4ade80"/>
-  <text x="430" y="126" fill="#4ade80" font-size="8">Online</text>
-  <text x="630" y="126" fill="#64748b" font-size="8">[Immersive] [Profile] [More]</text>
-  <!-- Messages -->
-  <rect x="340" y="155" width="250" height="35" rx="12" fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.1)" stroke-width="0.5"/>
-  <text x="355" y="176" fill="#e0e0e0" font-size="9">Hello! How can I help?</text>
-  <rect x="500" y="200" width="220" height="35" rx="12" fill="rgba(74,222,128,0.2)" stroke="rgba(74,222,128,0.3)" stroke-width="0.5"/>
-  <text x="515" y="221" fill="#e0e0e0" font-size="9">Please analyze this report.</text>
-  <rect x="340" y="250" width="300" height="50" rx="12" fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.1)" stroke-width="0.5"/>
-  <text x="355" y="271" fill="#e0e0e0" font-size="9">Let me read and analyze the file...</text>
-  <rect x="355" y="280" width="120" height="14" rx="3" fill="rgba(0,122,255,0.15)"/>
-  <text x="360" y="290" fill="#60a5fa" font-size="7">Read file...</text>
-  <!-- Input -->
-  <rect x="322" y="385" width="440" height="30" rx="15" fill="rgba(255,255,255,0.06)" stroke="rgba(74,222,128,0.4)" stroke-width="1"/>
-  <text x="410" y="404" fill="#64748b" font-size="9">Type a message...</text>
-  <text x="340" y="404" fill="#94a3b8" font-size="9">[+] [📷] [✂]</text>
-  <circle cx="742" cy="400" r="12" fill="rgba(74,222,128,0.3)" stroke="#4ade80" stroke-width="1"/>
-  <text x="742" y="404" text-anchor="middle" fill="#4ade80" font-size="8">↑</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 744 498" xml:lang="en" width="744" height="498">
+  <title>DesireCore three-column layout</title>
+  <style id="diagram-theme">
+    :root { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif; }
+    :root { --paper: #f7f9fa; --violet: #6847ac; --muted: #506270; --blue: #225ea6; --green: #087453; --surface: #ffffff; --line: #dce3e7; --solid: #087453; --white: #ffffff; --green-soft: #dff5ea; --inset: #edf1f4; --ink: #192731; --violet-soft: #efeaff; --blue-soft: #e4efff; }
+    @media (prefers-color-scheme: dark) {
+      :root { --paper: #11161b; --violet: #c7b2ff; --muted: #b1c0cd; --blue: #94c3ff; --green: #76e3b3; --surface: #1b232a; --line: #35424d; --solid: #087453; --white: #ffffff; --green-soft: #153d33; --inset: #252e37; --ink: #eff5fa; --violet-soft: #342c50; --blue-soft: #1b3451; }
+    }
+  </style>
+  <rect x="0" y="0" width="744" height="498" fill="var(--paper)"/>
+  <desc>From left to right, the window contains a navigation rail, a conversation list and a chat area. The rail includes Chat, Relationships, Resources, Apps, Marketplace, Notifications, Settings and Profile.</desc>
+
+  <!-- Column labels -->
+  <g>
+    <text x="56" y="33" font-size="15" font-weight="600" text-anchor="middle" fill="var(--violet)">Nav rail</text>
+    <text x="56" y="55" font-size="13" text-anchor="middle" fill="var(--muted)">62 px</text>
+    <rect x="18" y="72" width="76" height="3" rx="1.5" fill="var(--violet)"/>
+    <text x="220" y="33" font-size="15" font-weight="600" text-anchor="middle" fill="var(--blue)">Conversation list</text>
+    <text x="220" y="55" font-size="13" text-anchor="middle" fill="var(--muted)">290 px</text>
+    <rect x="98" y="72" width="244" height="3" rx="1.5" fill="var(--blue)"/>
+    <text x="536" y="33" font-size="15" font-weight="600" text-anchor="middle" fill="var(--green)">Chat area</text>
+    <text x="536" y="55" font-size="13" text-anchor="middle" fill="var(--muted)">Flexible</text>
+    <rect x="346" y="72" width="380" height="3" rx="1.5" fill="var(--green)"/>
+  </g>
+
+  <!-- Navigation -->
+  <g>
+    <rect x="16" y="86" width="712" height="396" rx="15" fill="var(--surface)" stroke="var(--line)"/>
+    <path d="M96 86L96 482" stroke="var(--line)" stroke-width="1"/>
+    <path d="M344 86L344 482" stroke="var(--line)" stroke-width="1"/>
+    <rect x="40" y="101" width="32" height="32" rx="10" fill="var(--solid)"/>
+    <text x="56" y="124" font-size="20" font-weight="700" text-anchor="middle" fill="var(--white)">D</text>
+    <rect x="35" y="143" width="42" height="36" rx="11" fill="var(--green-soft)"/>
+    <path transform="translate(46 151) scale(0.8333)" d="M19 3H5a3 3 0 0 0-3 3v15l5-4h12a3 3 0 0 0 3-3V6a3 3 0 0 0-3-3Z" fill="none" stroke="var(--green)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+    <path transform="translate(46 195) scale(0.8333)" d="M12 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0M1 20v-1a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v1m1-16a4 4 0 0 1 0 8m2 3a5 5 0 0 1 5 5" fill="none" stroke="var(--muted)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+    <path transform="translate(46 239) scale(0.8333)" d="M2 6a2 2 0 0 1 2-2h5l3 3h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2z" fill="none" stroke="var(--muted)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+    <path transform="translate(46 283) scale(0.8333)" d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z" fill="none" stroke="var(--muted)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+    <path transform="translate(46 327) scale(0.8333)" d="M4 7h16l1 14H3zM8 10V6a4 4 0 0 1 8 0v4" fill="none" stroke="var(--muted)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+    <path transform="translate(46 377) scale(0.8333)" d="M5 10a7 7 0 0 1 14 0v4l2 4H3l2-4ZM10 21q2 2 4 0" fill="none" stroke="var(--muted)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+    <path transform="translate(46 413) scale(0.8333)" d="M15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0M10 2h4l.7 2.8 2 .9 2.4-1.1 2.2 3.7-2.2 2v3.4l2.2 2-2.2 3.7-2.4-1.1-2 .9L14 22h-4l-.7-2.8-2-.9-2.4 1.1-2.2-3.7 2.2-2v-3.4l-2.2-2 2.2-3.7 2.4 1.1 2-.9z" fill="none" stroke="var(--muted)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="56" cy="460" r="12" fill="var(--green-soft)"/>
+    <text x="56" y="465" font-size="13" font-weight="600" text-anchor="middle" fill="var(--green)">Y</text>
+  </g>
+
+  <!-- Conversations -->
+  <g>
+    <rect x="108" y="100" width="188" height="34" rx="9" fill="var(--inset)"/>
+    <path transform="translate(117 109) scale(0.6667)" d="M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0M16 16l5 5" fill="none" stroke="var(--muted)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="140" y="122" font-size="14" fill="var(--muted)">Search agents…</text>
+    <path transform="translate(307 108) scale(0.75)" d="M12 4v16M4 12h16" fill="none" stroke="var(--muted)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="106" y="150" width="228" height="64" rx="12" fill="var(--green-soft)"/>
+    <circle cx="134" cy="182" r="18" fill="var(--solid)"/>
+    <text x="134" y="188" font-size="17" font-weight="650" text-anchor="middle" fill="var(--white)">D</text>
+    <text x="162" y="177" font-size="14" font-weight="600" fill="var(--ink)">DesireCore</text>
+    <text x="162" y="198" font-size="13" fill="var(--muted)">Let me analyze this…</text>
+    <text x="324" y="177" font-size="12" text-anchor="end" fill="var(--muted)">11:05</text>
+    <circle cx="134" cy="254" r="18" fill="var(--violet-soft)"/>
+    <path transform="translate(124 244) scale(0.8333)" d="M12 3v18m-5 0h10M2 6h20M6 6l-4 9h8zm12 0-4 9h8z" fill="none" stroke="var(--violet)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="162" y="249" font-size="14" font-weight="600" fill="var(--ink)">Legal assistant</text>
+    <text x="162" y="270" font-size="13" fill="var(--muted)">Contract reviewed…</text>
+    <text x="324" y="249" font-size="12" text-anchor="end" fill="var(--muted)">Yest.</text>
+    <circle cx="134" cy="326" r="18" fill="var(--blue-soft)"/>
+    <path transform="translate(124 316) scale(0.8333)" d="M4 21V9m8 12V3m8 18v-7" fill="none" stroke="var(--blue)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="162" y="321" font-size="14" font-weight="600" fill="var(--ink)">Data analyst</text>
+    <text x="162" y="342" font-size="13" fill="var(--muted)">Report ready…</text>
+    <text x="324" y="321" font-size="12" text-anchor="end" fill="var(--muted)">Mon</text>
+  </g>
+
+  <!-- Chat -->
+  <g>
+    <circle cx="380" cy="117" r="16" fill="var(--solid)"/>
+    <text x="380" y="123" font-size="17" font-weight="650" text-anchor="middle" fill="var(--white)">D</text>
+    <text x="407" y="112" font-size="15" font-weight="650" fill="var(--ink)">DesireCore</text>
+    <circle cx="410" cy="127" r="3" fill="var(--green)"/>
+    <text x="419" y="131" font-size="12" font-weight="500" fill="var(--green)">Online</text>
+    <text x="545" y="122" font-size="13" font-weight="500" fill="var(--blue)">Immersive</text>
+    <text x="632" y="122" font-size="13" font-weight="500" fill="var(--muted)">Profile</text>
+    <circle cx="688" cy="117" r="1.7" fill="var(--muted)"/>
+    <circle cx="695" cy="117" r="1.7" fill="var(--muted)"/>
+    <circle cx="702" cy="117" r="1.7" fill="var(--muted)"/>
+    <path d="M345 148L728 148" stroke="var(--line)" stroke-width="1"/>
+    <rect x="364" y="170" width="194" height="40" rx="13" fill="var(--inset)"/>
+    <text x="378" y="195" font-size="15" fill="var(--ink)">Hello! How can I help?</text>
+    <rect x="482" y="228" width="226" height="40" rx="13" fill="var(--green-soft)"/>
+    <text x="496" y="253" font-size="15" fill="var(--ink)">Please analyze this report.</text>
+    <rect x="364" y="286" width="268" height="40" rx="13" fill="var(--inset)"/>
+    <text x="378" y="311" font-size="15" fill="var(--ink)">Let me read and analyze the file…</text>
+    <rect x="364" y="336" width="134" height="34" rx="9" fill="var(--blue-soft)"/>
+    <path transform="translate(375 345) scale(0.6667)" d="M6 2h8l6 6v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zM14 2v6h6M8 12h8m-8 5h6" fill="none" stroke="var(--blue)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="400" y="358" font-size="14" font-weight="500" fill="var(--blue)">Read file…</text>
+    <rect x="360" y="402" width="352" height="64" rx="14" fill="var(--surface)" stroke="var(--line)"/>
+    <text x="376" y="426" font-size="15" fill="var(--muted)">Type a message…</text>
+    <path transform="translate(376 440) scale(0.6667)" d="M12 4v16M4 12h16" fill="none" stroke="var(--muted)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+    <path transform="translate(408 440) scale(0.6667)" d="M3 7h4l2-3h6l2 3h4a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1ZM16 13a4 4 0 1 1-8 0 4 4 0 1 1 8 0" fill="none" stroke="var(--muted)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+    <path transform="translate(440 440) scale(0.6667)" d="M9 7A3 3 0 1 1 3 7a3 3 0 1 1 6 0ZM9 17a3 3 0 1 1-6 0 3 3 0 1 1 6 0ZM8.5 8.5 21 20m0-16L8.5 15.5" fill="none" stroke="var(--muted)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="687" cy="442" r="15" fill="var(--solid)"/>
+    <path transform="translate(678 433) scale(0.75)" d="M12 20V4M5 11l7-7 7 7" fill="none" stroke="var(--white)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
 </svg>

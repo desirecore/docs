@@ -91,27 +91,7 @@ After creation, the Agent's files are stored in `~/.desirecore/agents/<agent_id>
 
 Regardless of the method, the creation process follows these steps:
 
-```
-Select creation method
-    |
-    v
-Fill in basic information (name, description)
-    |
-    v
-Configure Persona
-    |
-    v
-Configure Principles (optional, can be added later)
-    |
-    v
-Add Skills (optional, can be added later)
-    |
-    v
-Creation complete, initialize Git repository
-    |
-    v
-Start using
-```
+![Seven steps to create a custom agent](/img/user-guide/agents/create-flow-en.svg)
 
 ## Best Practices
 

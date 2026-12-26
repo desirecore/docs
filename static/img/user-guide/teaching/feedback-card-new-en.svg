@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 544 392" xml:lang="en" width="544" height="392">
+  <title>New contract review rule</title>
+  <style id="diagram-theme">
+    :root { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif; }
+    :root { --paper: #f7f9fa; --surface: #ffffff; --line: #dce3e7; --green-soft: #dff5ea; --green: #087453; --ink: #192731; --muted: #506270; --solid: #087453; --white: #ffffff; --red: #ab3944; }
+    @media (prefers-color-scheme: dark) {
+      :root { --paper: #11161b; --surface: #1b232a; --line: #35424d; --green-soft: #153d33; --green: #76e3b3; --ink: #eff5fa; --muted: #b1c0cd; --solid: #087453; --white: #ffffff; --red: #ffabb2; }
+    }
+  </style>
+  <rect x="0" y="0" width="544" height="392" fill="var(--paper)"/>
+  <rect x="16" y="16" width="512" height="360" rx="16" fill="var(--surface)" stroke="var(--line)"/>
+  <rect x="36" y="34" width="36" height="36" rx="11" fill="var(--green-soft)"/>
+  <path transform="translate(43 41) scale(0.9167)" d="M12 21V7C9 4 6 4 2 4v14c4 0 7 0 10 3 3-3 6-3 10-3V4c-4 0-7 0-10 3" fill="none" stroke="var(--green)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="84" y="59" font-size="19" font-weight="650" fill="var(--ink)">Learned New Content</text>
+  <path d="M36 86L508 86" stroke="var(--line)" stroke-width="1"/>
+  <text x="36" y="112" font-size="13" fill="var(--muted)">Type</text>
+  <text x="36" y="137" font-size="15" font-weight="600" fill="var(--ink)">Rule</text>
+  <text x="138" y="112" font-size="13" fill="var(--muted)">Topic</text>
+  <text x="138" y="137" font-size="15" font-weight="600" fill="var(--ink)">Contract review · Penalty limits</text>
+  <text x="422" y="112" font-size="13" fill="var(--muted)">Level</text>
+  <text x="422" y="137" font-size="15" font-weight="600" fill="var(--ink)">Mandatory</text>
+  <path d="M116 104L116 136" stroke="var(--line)" stroke-width="1"/>
+  <path d="M400 104L400 136" stroke="var(--line)" stroke-width="1"/>
+  <rect x="36" y="154" width="472" height="101" rx="11" fill="var(--green-soft)"/>
+  <text x="54" y="180" font-size="14" font-weight="600" fill="var(--green)">My understanding</text>
+  <text x="54" y="208" font-size="15" font-weight="500" fill="var(--ink)">Flag penalties above 20% of the contract value as high risk.</text>
+  <text x="54" y="233" font-size="15" font-weight="500" fill="var(--ink)">Suggest reducing the penalty to 20% or less.</text>
+  <text x="36" y="282" font-size="14" fill="var(--muted)">Scope</text>
+  <text x="90" y="282" font-size="14" font-weight="500" fill="var(--ink)">All procurement contracts</text>
+  <text x="303" y="282" font-size="14" fill="var(--muted)">Source</text>
+  <text x="365" y="282" font-size="14" font-weight="500" fill="var(--ink)">This conversation</text>
+  <path d="M36 298L508 298" stroke="var(--line)" stroke-width="1"/>
+  <rect x="36" y="317" width="149" height="38" rx="10" fill="var(--solid)"/>
+  <path transform="translate(72 328) scale(0.6667)" d="M4 12l5 5L20 6" fill="none" stroke="var(--white)" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="122" y="341" font-size="15" font-weight="600" text-anchor="middle" fill="var(--white)">Correct</text>
+  <rect x="197" y="317" width="149" height="38" rx="10" fill="var(--surface)" stroke="var(--line)"/>
+  <path transform="translate(235 328) scale(0.6667)" d="M5 15L17 3l4 4L9 19l-6 2z M14 6l4 4" fill="none" stroke="var(--ink)" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="283" y="341" font-size="15" font-weight="600" text-anchor="middle" fill="var(--ink)">Modify</text>
+  <rect x="358" y="317" width="149" height="38" rx="10" fill="var(--surface)" stroke="var(--line)"/>
+  <path transform="translate(401 328) scale(0.6667)" d="M8 4l-5 5 5 5M3 9h11a6 6 0 0 1 0 12H9" fill="none" stroke="var(--red)" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="444" y="341" font-size="15" font-weight="600" text-anchor="middle" fill="var(--red)">Undo</text>
+</svg>

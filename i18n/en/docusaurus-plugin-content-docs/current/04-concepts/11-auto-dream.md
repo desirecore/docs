@@ -60,8 +60,15 @@ Auto Dream's work proceeds in four phases:
 
 In [Auto-Learning and Forgetting](../user-guide/memory/auto-learning), we introduced the five-stage memory lifecycle. With Auto Dream, the complete lifecycle becomes:
 
-```
-Active → Recent → Archived → 💤 Dream → Compressed → Cleaned
+```mermaid
+flowchart TD
+    accTitle: Memory lifecycle including the Dream phase
+    A["Active"]:::accent --> B["Recent"]:::info
+    B --> C["Archived"]
+    C --> D["Dream"]:::special
+    D --> E["Compressed"]
+    E --> F["Pruned"]:::caution
+    D -. New knowledge .-> B
 ```
 
 The Dream phase is inserted **between Archived and Compressed**. When a group of archived memories meets the Dream criteria, the system attempts consolidation first, rather than compressing directly. After successful consolidation, the resulting structured knowledge re-enters the lifecycle as "Recent" status — because it's newly generated, valuable knowledge that deserves higher priority.

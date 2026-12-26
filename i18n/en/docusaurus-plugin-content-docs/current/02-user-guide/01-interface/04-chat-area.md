@@ -10,25 +10,7 @@ The chat area is your main workspace for interacting with Agents, occupying most
 
 ## Area Structure
 
-```
-+------------------------------------------+
-|  [Avatar] Agent Name · Online            |  <- Header (70px)
-|                    [Interact] [Buttons] [More] |
-+------------------------------------------+
-|                                          |
-|    Hello, how can I help?|  <- Agent message (left)
-|                                          |
-|            I want to learn about contract review [My Avatar] |  <- User message (right)
-|                                          |
-|    Okay, let me analyze... |
-|                                          |
-+------------------------------------------+
-|  Query Summary Bar                        |  <- Displayed when not thinking
-+------------------------------------------+
-|  [+] [Img] [Scr] [Type text...]   [Send] |  <- Input area
-|         / commands  Enter send  Shift+Enter newline |
-+------------------------------------------+
-```
+![The agent header sits above the messages, query summary, and message input.](/img/user-guide/interface/chat-area-en.svg)
 
 ## Header Information Bar
 

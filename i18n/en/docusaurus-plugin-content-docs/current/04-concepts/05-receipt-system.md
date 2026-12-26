@@ -107,9 +107,17 @@ This means you can backtrack to any operation at any time, viewing the complete 
 
 The receipt system is a key mechanism for building user trust in intelligent agents:
 
-```
-With receipts → Behavior transparent → Can verify → Build trust → Dare to delegate more tasks
-Without receipts → Behavior black box → Cannot verify → Lack trust → Only dare simple tasks
+```mermaid
+flowchart TD
+    accTitle: How receipts affect verification, trust and delegation
+    A["With receipts"]:::accent --> B["Actions are visible"]
+    B --> C["You can verify<br/>the work"]
+    C --> D["Trust grows"]
+    D --> E["You delegate<br/>more tasks"]:::accent
+    F["Without receipts"]:::caution --> G["Actions stay hidden"]
+    G --> H["You can't verify<br/>the work"]
+    H --> I["Trust stays low"]
+    I --> J["You delegate<br/>only simple tasks"]:::caution
 ```
 
 As trust builds, you can gradually放开 the companion's permissions, letting it handle increasingly complex tasks — because you know everything is receipt-documented.

@@ -14,7 +14,7 @@ DesireCore stores email data locally and keeps it consistent with the email serv
 
 After adding an account, DesireCore automatically starts background polling to check for new emails periodically.
 
-![Sync flow](/img/user-guide/email/sync-flow.svg)
+![Sync flow](/img/user-guide/email/sync-flow-en.svg)
 
 ### Incremental Sync
 

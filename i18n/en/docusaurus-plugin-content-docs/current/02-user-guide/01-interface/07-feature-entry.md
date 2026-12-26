@@ -285,8 +285,12 @@ Suitable scenarios:
 
 Example:
 
-```text
-Collect webpage materials → Organize the table → Generate a report → Send an email
+```mermaid
+flowchart LR
+    accTitle: Workflow for collecting web content and emailing a report
+    A["Collect web<br/>content"]:::info --> B["Organize<br/>the table"]
+    B --> C["Generate<br/>a report"]
+    C --> D["Send<br/>an email"]:::accent
 ```
 
 If there is no workflow yet, the page displays that no workflow is available. Later, you can create and manage workflows through AI in a conversation.

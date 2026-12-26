@@ -20,21 +20,7 @@ The entry to the Notification Center is the **bell icon** at the bottom of the l
 
 The notification panel slides in from the right, 320px wide, containing the following areas:
 
-```
-+----------------------------------+
-|  Notifications  [Read All] [Clear]|  <- Top bar
-+----------------------------------+
-|  [All] [Messages] [System] [Tasks]|  <- Category Tabs
-+----------------------------------+
-|                                  |
-|  [Icon] Title           3m ago    |  <- Notification item
-|         Body content...   (unread)|
-|                                  |
-|  [Icon] Title           1h ago    |
-|         Body content...           |
-|                                  |
-+----------------------------------+
-```
+![The notification center shows bulk actions, category tabs, and a list with dots beside unread items.](/img/user-guide/interface/notifications-en.svg)
 
 ## Notification Types
 

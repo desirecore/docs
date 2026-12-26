@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 592 360" width="592" height="360" xml:lang="en">
+  <title>Email navigation</title>
+  <style id="diagram-theme">
+    :root { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif; }
+    :root { --wire: #738491; --paper: #f7f9fa; --surface: #ffffff; --line: #dce3e7; --green-soft: #dff5ea; --green: #087453; --ink: #192731; --muted: #506270; --blue: #225ea6; --blue-soft: #e4efff; }
+    @media (prefers-color-scheme: dark) {
+      :root { --wire: #879aaa; --paper: #11161b; --surface: #1b232a; --line: #35424d; --green-soft: #153d33; --green: #76e3b3; --ink: #eff5fa; --muted: #b1c0cd; --blue: #94c3ff; --blue-soft: #1b3451; }
+    }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1 7 4 1 7" fill="none" stroke="var(--wire)" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+    </marker>
+  </defs>
+  <rect width="592" height="360" fill="var(--paper)"/>
+
+  <!-- Accounts -->
+  <rect x="151" y="24" width="290" height="76" rx="16" fill="var(--surface)" stroke="var(--line)"/>
+  <rect x="170" y="41" width="42" height="42" rx="14" fill="var(--green-soft)"/>
+  <path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z" transform="translate(181 52) scale(0.833)" fill="none" stroke="var(--green)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="228" y="59" font-size="17" font-weight="650" fill="var(--ink)" text-anchor="start">Accounts Home</text>
+  <text x="228" y="81" font-size="14" font-weight="400" fill="var(--muted)" text-anchor="start">All email account cards</text>
+
+  <!-- Account and unified inbox views -->
+  <path d="M278 100v8q0 10 -10 10H176q-10 0 -10 10v10" fill="none" stroke="var(--wire)" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <text x="166" y="158" font-size="15" font-weight="600" fill="var(--blue)" text-anchor="middle">Select an account</text>
+  <text x="166" y="178" font-size="13" font-weight="400" fill="var(--muted)" text-anchor="middle">Open one mailbox</text>
+  <path d="M166 189v17" fill="none" stroke="var(--wire)" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <rect x="52" y="210" width="228" height="128" rx="14" fill="var(--surface)" stroke="var(--line)"/>
+  <rect x="148" y="221" width="36" height="36" rx="12" fill="var(--blue-soft)"/>
+  <path d="M4 4h16q2 0 2 2v12q0 2-2 2H4q-2 0-2-2V6q0-2 2-2M9 4v16M13 9h5M13 13h4" transform="translate(156 229) scale(0.833)" fill="none" stroke="var(--blue)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="166" y="281" font-size="16" font-weight="650" fill="var(--ink)" text-anchor="middle">Single account</text>
+  <text x="166" y="304" font-size="14" font-weight="400" fill="var(--muted)" text-anchor="middle">Two-column layout</text>
+  <text x="166" y="323" font-size="14" font-weight="400" fill="var(--muted)" text-anchor="middle">Browse messages or threads</text>
+  <path d="M52 274H36q-10 0 -10 -10V74q0 -12 12 -12H148" fill="none" stroke="var(--wire)" stroke-width="1.6" stroke-dasharray="4 5" marker-end="url(#arrow)"/>
+  <text x="86" y="52" font-size="13" font-weight="550" fill="var(--muted)" text-anchor="middle">Back</text>
+  <path d="M314 100v8q0 10 10 10H416q10 0 10 10v10" fill="none" stroke="var(--wire)" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <text x="426" y="158" font-size="15" font-weight="600" fill="var(--green)" text-anchor="middle">Select Unified Inbox</text>
+  <text x="426" y="178" font-size="13" font-weight="400" fill="var(--muted)" text-anchor="middle">Shown with 2+ accounts</text>
+  <path d="M426 189v17" fill="none" stroke="var(--wire)" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <rect x="312" y="210" width="228" height="128" rx="14" fill="var(--surface)" stroke="var(--line)"/>
+  <rect x="408" y="221" width="36" height="36" rx="12" fill="var(--green-soft)"/>
+  <path d="M2 13l4-9h12l4 9v7H2zM2 13h6l2 3h4l2-3h6" transform="translate(416 229) scale(0.833)" fill="none" stroke="var(--green)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="426" y="281" font-size="16" font-weight="650" fill="var(--ink)" text-anchor="middle">Unified Inbox</text>
+  <text x="426" y="304" font-size="14" font-weight="400" fill="var(--muted)" text-anchor="middle">Mail from all accounts</text>
+  <text x="426" y="323" font-size="14" font-weight="400" fill="var(--muted)" text-anchor="middle">Filter by provider</text>
+  <path d="M540 274H556q10 0 10 -10V74q0 -12 -12 -12H444" fill="none" stroke="var(--wire)" stroke-width="1.6" stroke-dasharray="4 5" marker-end="url(#arrow)"/>
+  <text x="506" y="52" font-size="13" font-weight="550" fill="var(--muted)" text-anchor="middle">Back</text>
+</svg>

@@ -1,3 +1,5 @@
+@import './diagrams.css';
+
 /**
  * DesireCore Docs — "Liquid Glass" Design System
  * Aligned with DesireCore main app visual identity.
@@ -63,7 +65,7 @@
    2. DARK MODE COLORS
    ============================================================ */
 
-[data-theme="dark"] {
+html[data-theme="dark"] {
   --ifm-color-primary: #30D158;
   --ifm-color-primary-dark: #28B84C;
   --ifm-color-primary-darker: #25AE48;
@@ -93,12 +95,6 @@
   --dc-glass-footer: rgba(28, 28, 30, 0.85);
   --dc-glass-backtop: rgba(28, 28, 30, 0.72);
   --dc-glass-border: rgba(255, 255, 255, 0.08);
-}
-
-/* SVG diagrams — invert for dark mode (rendered as <img>, so internal CSS won't work) */
-[data-theme="dark"] article img[src$=".svg"],
-[data-theme="dark"] article img[src^="data:image/svg+xml"] {
-  filter: invert(93%) hue-rotate(180deg);
 }
 
 /* ============================================================
@@ -312,30 +308,54 @@ code {
    9. TABLES
    ============================================================ */
 
-table {
+.theme-doc-markdown table {
+  width: fit-content;
+  max-width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--diagram-line);
+  border-radius: var(--ifm-global-radius);
   border-collapse: separate;
   border-spacing: 0;
+  background: var(--diagram-surface);
+  color: var(--diagram-ink);
+  font-size: 0.95rem;
+  font-variant-numeric: tabular-nums;
 }
 
-table thead tr {
-  background: rgba(0, 0, 0, 0.02);
+.theme-doc-markdown table :is(th, td) {
+  padding: 0.7rem 1rem;
+  border: none;
+  vertical-align: top;
 }
 
-[data-theme="dark"] table thead tr {
-  background: rgba(255, 255, 255, 0.04);
+.theme-doc-markdown table thead th {
+  background: var(--diagram-inset);
+  color: var(--diagram-ink);
+  text-align: start;
+  font-weight: 600;
+  white-space: nowrap;
 }
 
-table tbody tr:nth-child(even) {
-  background: rgba(0, 0, 0, 0.015);
+.theme-doc-markdown table tbody tr {
+  background: var(--diagram-surface);
 }
 
-[data-theme="dark"] table tbody tr:nth-child(even) {
-  background: rgba(255, 255, 255, 0.02);
+.theme-doc-markdown table tbody tr:nth-child(even) {
+  background: var(--diagram-paper);
 }
 
-table th,
-table td {
-  border-color: var(--dc-glass-border);
+.theme-doc-markdown table tbody td {
+  border-top: 1px solid var(--diagram-line);
+}
+
+.theme-doc-markdown table a {
+  color: var(--diagram-green);
+}
+
+@media (hover: hover) {
+  .theme-doc-markdown table tbody tr:hover {
+    background: var(--diagram-green-soft);
+  }
 }
 
 /* ============================================================

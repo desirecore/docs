@@ -11,37 +11,7 @@ DesireCore is built around the core philosophy of "cultivating and hosting digit
 
 ## Concept Relationship Diagram
 
-```
-                    ┌──────────────────────┐
-                    │   Digital Companion  │ ← The starting point of everything
-                    │  (Digital Companion)  │
-                    └─────────┬────────────┘
-                              │
-              ┌───────────────┼───────────────┐
-              ▼               ▼               ▼
-     ┌────────────┐  ┌──────────────┐  ┌───────────┐
-     │Delegation  │  │  AgentFS     │  │ Compute   │
-     │ Model      │  │  Filesystem  │  │ Model     │
-     └──────┬─────┘  └──────┬───────┘  └───────────┘
-            │               │
-     ┌──────┴──────┐  ┌─────┴──────┐
-     ▼             ▼  ▼            ▼
-┌─────────┐ ┌──────────┐ ┌──────────┐
-│Hardened/│ │ Receipt  │ │ Self-    │
-│Flexible/│ │ System   │ │Evolution │
-│Human Gate│ │          │ │          │
-└─────────┘ └──────────┘ └──────────┘
-     │             │           │
-     └─────────────┼───────────┘
-                   ▼
-          ┌────────────────┐
-          │ Three-Layer    │
-          │ Controllability│
-          │ Visible/       │
-          │ Controllable/  │
-          │ Reversible     │
-          └────────────────┘
-```
+![Digital companion, delegation, AgentFS and three-layer control](/img/concepts/concept-map-en.svg)
 
 ## Quick Navigation
 

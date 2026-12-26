@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 628 614" width="628" height="614" xml:lang="en">
+  <title>Choosing an interaction primitive</title>
+  <style id="diagram-theme">
+    :root { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif; }
+    :root { --wire: #738491; --paper: #f7f9fa; --solid: #087453; --white: #ffffff; --surface: #ffffff; --line: #dce3e7; --ink: #192731; --green: #087453; --muted: #506270; --green-soft: #dff5ea; --inset: #edf1f4; }
+    @media (prefers-color-scheme: dark) {
+      :root { --wire: #879aaa; --paper: #11161b; --solid: #087453; --white: #ffffff; --surface: #1b232a; --line: #35424d; --ink: #eff5fa; --green: #76e3b3; --muted: #b1c0cd; --green-soft: #153d33; --inset: #252e37; }
+    }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1 7 4 1 7" fill="none" stroke="var(--wire)" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+    </marker>
+  </defs>
+  <rect width="628" height="614" fill="var(--paper)"/>
+  <rect x="192" y="20" width="244" height="44" rx="22" fill="var(--solid)"/>
+  <text x="314" y="48" font-size="16" font-weight="600" fill="var(--white)" text-anchor="middle">What do you want to do?</text>
+  <path d="M314 64v23" fill="none" stroke="var(--wire)" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <rect x="193" y="90" width="242" height="60" rx="12" fill="var(--surface)" stroke="var(--line)"/>
+  <text x="314" y="115" font-size="15" font-weight="600" fill="var(--ink)" text-anchor="middle">Sharing knowledge</text>
+  <text x="314" y="136" font-size="15" font-weight="600" fill="var(--ink)" text-anchor="middle">or experience?</text>
+  <path d="M193 120h-19q-12 0-12 12v61" fill="none" stroke="var(--wire)" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <path d="M435 120h19q12 0 12 12v61" fill="none" stroke="var(--wire)" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <text x="139" y="167" font-size="13" font-weight="600" fill="var(--green)" text-anchor="middle">Yes</text>
+  <text x="490" y="167" font-size="13" font-weight="600" fill="var(--muted)" text-anchor="middle">No</text>
+
+  <!-- Demonstrate or teach -->
+  <rect x="62" y="196" width="200" height="60" rx="12" fill="var(--surface)" stroke="var(--line)"/>
+  <text x="162" y="221" font-size="15" font-weight="600" fill="var(--ink)" text-anchor="middle">Do you have a</text>
+  <text x="162" y="242" font-size="15" font-weight="600" fill="var(--ink)" text-anchor="middle">specific example?</text>
+  <path d="M84 256v47" fill="none" stroke="var(--wire)" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <text x="104" y="285" font-size="13" font-weight="600" fill="var(--green)" text-anchor="middle">Yes</text>
+  <path d="M240 256v47" fill="none" stroke="var(--wire)" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <text x="260" y="285" font-size="13" font-weight="600" fill="var(--muted)" text-anchor="middle">No</text>
+  <rect x="18" y="306" width="132" height="60" rx="12" fill="var(--green-soft)"/>
+  <text x="84" y="331" font-size="15" font-weight="650" fill="var(--green)" text-anchor="middle">Demonstrate</text>
+  <text x="84" y="353" font-size="14" font-weight="500" fill="var(--green)" text-anchor="middle">Give examples</text>
+  <rect x="174" y="306" width="132" height="60" rx="12" fill="var(--green-soft)"/>
+  <text x="240" y="331" font-size="15" font-weight="650" fill="var(--green)" text-anchor="middle">Teach</text>
+  <text x="240" y="353" font-size="14" font-weight="500" fill="var(--green)" text-anchor="middle">State rules</text>
+
+  <!-- Delegate -->
+  <rect x="354" y="196" width="224" height="60" rx="12" fill="var(--surface)" stroke="var(--line)"/>
+  <text x="466" y="221" font-size="15" font-weight="600" fill="var(--ink)" text-anchor="middle">Do you need the agent</text>
+  <text x="466" y="242" font-size="15" font-weight="600" fill="var(--ink)" text-anchor="middle">to perform a task?</text>
+  <path d="M466 256v47" fill="none" stroke="var(--wire)" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <text x="486" y="285" font-size="13" font-weight="600" fill="var(--green)" text-anchor="middle">Yes</text>
+  <rect x="354" y="306" width="224" height="60" rx="12" fill="var(--green-soft)"/>
+  <text x="466" y="331" font-size="15" font-weight="650" fill="var(--green)" text-anchor="middle">Delegate to the agent</text>
+  <text x="466" y="353" font-size="14" font-weight="500" fill="var(--green)" text-anchor="middle">Plan → Execute → Reflect</text>
+  <path d="M578 226h11q12 0 12 12v196q0 12-12 12h-8" fill="none" stroke="var(--wire)" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <text x="600" y="212" font-size="13" font-weight="600" fill="var(--muted)" text-anchor="middle">No</text>
+
+  <!-- Reflect, teach or chat -->
+  <rect x="354" y="416" width="224" height="60" rx="12" fill="var(--surface)" stroke="var(--line)"/>
+  <text x="466" y="441" font-size="15" font-weight="600" fill="var(--ink)" text-anchor="middle">Do you want to</text>
+  <text x="466" y="462" font-size="15" font-weight="600" fill="var(--ink)" text-anchor="middle">improve the agent?</text>
+  <path d="M354 446h-37" fill="none" stroke="var(--wire)" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <text x="334" y="436" font-size="13" font-weight="600" fill="var(--green)" text-anchor="middle">Yes</text>
+  <rect x="166" y="416" width="148" height="60" rx="12" fill="var(--surface)" stroke="var(--line)"/>
+  <text x="240" y="441" font-size="15" font-weight="600" fill="var(--ink)" text-anchor="middle">Based on a</text>
+  <text x="240" y="462" font-size="15" font-weight="600" fill="var(--ink)" text-anchor="middle">completed task?</text>
+  <path d="M240 416v-47" fill="none" stroke="var(--wire)" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <text x="260" y="396" font-size="13" font-weight="600" fill="var(--muted)" text-anchor="middle">No</text>
+  <path d="M240 476v47" fill="none" stroke="var(--wire)" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <text x="260" y="505" font-size="13" font-weight="600" fill="var(--green)" text-anchor="middle">Yes</text>
+  <rect x="144" y="526" width="192" height="60" rx="12" fill="var(--green-soft)"/>
+  <text x="240" y="551" font-size="15" font-weight="650" fill="var(--green)" text-anchor="middle">Reflect</text>
+  <text x="240" y="573" font-size="14" font-weight="500" fill="var(--green)" text-anchor="middle">Review and improve</text>
+  <path d="M466 476v47" fill="none" stroke="var(--wire)" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <text x="486" y="505" font-size="13" font-weight="600" fill="var(--muted)" text-anchor="middle">No</text>
+  <rect x="354" y="526" width="224" height="60" rx="12" fill="var(--inset)"/>
+  <text x="466" y="561" font-size="15" font-weight="600" fill="var(--muted)" text-anchor="middle">Regular conversation</text>
+</svg>
