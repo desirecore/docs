@@ -14,7 +14,7 @@ These three endpoints let an external program browse objects and obtain links or
 
 - The current user has installed and enabled **Object Storage** in **My Apps**. Disabled, uninstalled, or uncertain availability returns `403 capabilityDisabled`.
 - Add a connection in the client under **Resources → Object Storage**, with the bucket and access credentials. Confirm that the provider account can list and read the target objects.
-- Use an existing connection's `id`. Requests do not submit an access key or secret key, and connection summaries do not return credentials. An instance token accesses the instance's configured connections; it is not a separate grant for one object or prefix.
+- Use an existing connection's `id`. Requests do not submit an access key or secret key, and connection summaries do not return credentials. An instance token grants access to the instance's API; it is not a separate grant for one object or prefix. Actual reads also depend on the selected connection's provider permissions. Only use connections and objects you are authorized to access.
 
 The handshake's `capabilities.objectStorageCapability` indicates support for the user capability switch. It does not mean the current user enabled the feature or that a connection works. Use the actual endpoint response.
 
@@ -97,7 +97,7 @@ curl --silent --show-error --get \
 
 When `is_truncated` is `true`, keep the connection, prefix, delimiter and page size unchanged, and pass the token back. Do not decode it or calculate a next page from object counts. The final page normally omits `next_continuation_token`, rather than returning `null`. `prefix` is also omitted without a nonempty prefix. If a truncated page has no token, stop and report the inconsistency. Objects may change between pages; there is no fixed snapshot or total count contract.
 
-The server converts `max_keys` to a number. An omitted value, `0`, or a value that cannot be converted uses `100`, then the result is clamped to `1`–`1000`. Decimal fractions and malformed input are not uniformly rejected with `400`. The example rejects nonintegers before connecting.
+The server converts `max_keys` to a number. An omitted value, `0`, or a value that cannot be converted uses `100`, then the result is clamped to `1`–`1000`. Decimal fractions and malformed input are not uniformly rejected with `400`. The example rejects nonintegers before connecting. Listing sends a request to the storage provider; a read-only operation is not necessarily offline or free.
 
 ## Download objects {#download-object}
 
@@ -137,11 +137,13 @@ curl --silent --show-error --get \
 - `url_type: presigned`: a time limited signed URL, with `expires_in`. This is used when a public address is absent or unreachable. Credentials, provider policy or object changes may invalidate it earlier.
 - `content_type` and `content_length` can be omitted, for example when provider metadata is absent or length is zero. Numeric conversion for `expires_in` follows the same pattern as listing: an omitted value, `0`, or an unconvertible value uses `3600`, then it is clamped to `60`–`604800`.
 
-A download URL can grant read access to its holder. Limit sharing, and do not send the instance's `X-Agent-Service-Token` to an S3/CDN URL. These URLs are separate from [signed attachment media URLs](./09-attachments-and-media.md).
+Link mode first requests object metadata (HEAD) from the storage provider and also checks the reachability of a configured public address. Provider request charges may occur even if the returned link is never visited. Downloading may also incur transfer charges; check the applicable storage or CDN bill. Reachability neither guarantees a subsequent download nor verifies content integrity.
+
+A download URL can grant read access to its holder. Protect signed links as temporary credentials and share them only with people authorized to read the object, even during the validity period. Public links have no expiry set by this endpoint. Limit sharing, and do not send the instance's `X-Agent-Service-Token` to an S3/CDN URL. These URLs are separate from [signed attachment media URLs](./09-attachments-and-media.md).
 
 ### Download bytes directly
 
-With `mode=binary`, success returns file content instead of a JSON wrapper. Headers include `Content-Type` (falling back to `application/octet-stream`), `Content-Length`, and an attachment `Content-Disposition`. An object can itself contain JSON, HTML or any other data; its MIME type alone does not identify an API status response. This endpoint provides no Range or resume contract.
+With `mode=binary`, success returns file content instead of a JSON wrapper. Headers include `Content-Type` (falling back to `application/octet-stream`), `Content-Length`, and an attachment `Content-Disposition`. An object can itself contain JSON, HTML or any other data; its MIME type alone does not identify an API status response. In released v10.0.228, this endpoint buffers the complete object returned by the provider in the associated instance's memory before returning the bytes; it does not stream bytes through the server. This endpoint provides no Range or resume contract.
 
 The example below requires an explicit local filename and does not derive a destination from a server filename. Handle unsuccessful HTTP responses before writing a target file.
 
@@ -162,7 +164,7 @@ node s3.mjs download --connection-id storage-main --key reports/summary.txt \
 
 The example verifies the instance handshake before reading storage endpoints. Listing reads one page by default. `--all` reads at most 100 pages, adjustable with `--max-pages`. Missing or repeated tokens and page limits produce an error; previously emitted pages remain partial results. Use `--delimiter ''` for an ungrouped list.
 
-Link mode prints the returned URL without visiting it. Binary mode requests only the verified instance, refuses redirects, defaults to a 100 MiB limit, requires an explicit output path and never overwrites existing files. An interrupted download removes the incomplete file created by that request. The example does not retry, upload or delete objects. Protect object keys and signed links in its output as business data.
+Link mode prints the returned URL without visiting it. Binary mode requests only the verified instance, refuses redirects, defaults to a 100 MiB limit, requires an explicit output path and never overwrites existing files. The example's `--max-bytes` limits response reception and local file writing; it does not limit instance memory, provider reads or network traffic. Storage request or transfer charges may already have been incurred even if the client rejects the file for exceeding the limit. For large objects, check the size and available instance memory before selecting an appropriate download method. An interrupted download removes the incomplete file created by that request. The example does not retry, upload or delete objects. Protect object keys and signed links in its output as business data.
 
 ## Common errors
 
