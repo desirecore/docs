@@ -9,7 +9,7 @@ image: /img/use-cases/covers/cover-data-analysis.jpg
 
 ## Investigate a change in sales
 
-Share a sales table and the periods to compare. Ask for a breakdown by region and product, separating observed trends from possible causes.
+Provide a sales table the agent can actually read, and specify the periods to compare. Check coverage, metric definitions, and cleaning results before breaking down results by region or product; separate measured changes from hypotheses.
 
 | Step | Details |
 |-----------|----------------|
@@ -21,106 +21,98 @@ Share a sales table and the periods to compare. Ask for a breakdown by region an
 
 ## Recommended Agent
 
-**Data Analyst** — Suitable for data cleaning, statistical analysis, trend comparison, anomaly detection and visual report generation; supports CSV, Excel, JSON and other common data formats.
+**Data Analyst** — Suitable for data cleaning, statistical analysis, trend comparison, anomaly detection and visual report generation. Provide files in commonly used formats such as CSV, Excel or JSON, and first check that the current instance can read the files, use the required analytical tools, and produce results.
 
 ## Teaching First: Master Your Business Metrics
 
-> Every company calculates GMV, conversion rates and other metrics differently. Teach your definitions once, and every future analysis will use the correct standards—no more "the numbers don't match" moments.
+> Every company calculates GMV, conversion rates and other metrics differently. Explain your definitions first. The following rules are fictional company conventions, not DesireCore default definitions.
 
 ### Teaching Rules
 
 ```
-You: Let me teach you our company's core data analysis definitions:
-    1. GMV standard: We use "Net GMV" (amount after deducting refunds), not Gross GMV (mandatory)
-    2. Conversion rate: Order UV / Visit UV, not Payment UV / Visit UV (mandatory)
-    3. Anomaly alerts: Flag metrics with day-over-day fluctuation exceeding 20% in red (mandatory)
-    4. Data sources: Sales data exported from "Business Platform", user data exported from "Data Warehouse" (preference)
+You: These are our team's reporting rules. Save them within the authorized
+     scope for future use and tell me where they were saved.
+     1. Net GMV = sales amount minus refunds; exclude cancelled orders
+        and avoid deducting a refund twice.
+     2. Conversion rate = Order UV / Visit UV; do not calculate when
+        Visit UV is zero or missing.
+     3. Day-over-day change = (current day - previous day) / previous day;
+        do not calculate if the prior value is zero or missing.
+        Flag absolute changes above 20% in red.
+     4. Preferred sources: sales from Business Platform, users from Data Warehouse.
 
-Data Analyst: 📝 New learning recorded
-              Type: Rule (Business metric definitions)
-              Level: Mandatory × 3, Preference × 1
+Data Analyst: My understanding is to clean valid orders first, then calculate
+              net GMV, conversion rate and day-over-day changes. Mark results
+              as unavailable when a comparison period or valid denominator is missing.
+              I'll report the actual save location and result. Please check the rules.
 
-              My understanding:
-              GMV always uses net value (after refunds). Conversion rate
-              denominator is Visit UV, numerator is Order UV (not Payment UV).
-              Metrics with >20% day-over-day fluctuation are auto-flagged
-              in red. Two data sources map to different data types.
+You: Correct. Check the save result, then use my weekly report template.
+     [Provide E-commerce_Weekly_Report_Template.xlsx]
 
-              [✓ Correct]  [✎ Modify]  [✗ Undo]
-
-You: [✓ Correct] Let me also show you our weekly report template.
-    [Upload E-commerce_Weekly_Report_Template.xlsx]
-
-Data Analyst: 📝 New learning recorded
-              Type: Example (Weekly report template)
-              Contains: trend charts + TOP 10 products ranking + anomaly root cause analysis.
-
-              [✓ Correct]  [✎ Modify]  [✗ Undo]
-
-You: [✓ Correct]
+Data Analyst: If I can read the template, I'll summarize the intended report
+              structure and distinguish reusable formatting from example data.
+              Check the format and definitions against a new sample before reuse.
 ```
 
-After teaching, the Data Analyst has mastered your company's metric standards and report format. From now on, just send data and get reports directly.
+Check the agent's understanding, actual save location and saved content, then use a new sample to check whether later tasks actually load the rules and template correctly. Restate important metric definitions for each analysis when needed.
 
 ## Complete Conversation Example
 
+This is fictional calculation practice, not a real uploaded file or model execution. Assume the Q4 data has already been cleaned using the net GMV definition: 15,234 valid orders, CNY 25.8 million net GMV, with regional totals of 9.8, 7.2, 5.8 and 3.0 million. Assume net GMV on December 24 and 25 is CNY 120,000 and 80,000 respectively. No Q3 data, prior-year period, regional targets or customer details are supplied.
+
 ```
-You: Help me analyze this Q4 sales data. I want to understand regional performance and trends.
-    [Upload sales_q4.csv]
+You: Help me analyze Q4 sales and understand regional performance and trends.
+     Here are fictional cleaned aggregates, not an actual business file.
 
-Data Analyst: Analyzing the sales data you uploaded...
+Data Analyst: Calculated from the supplied Q4 aggregates:
+        - Net GMV: CNY 25.8 million
+        - Valid orders: 15,234
+        - Average order value: 25,800,000 / 15,234 ≈ CNY 1,693.58/order
+        - Q3 growth, year-on-year growth, and regional target attainment:
+          missing comparison data and targets; not calculated
 
-        Data Overview
-        - Total rows: 15,234
-        - Time range: 2024-10-01 to 2024-12-31
-        - Products involved: 128 SKUs
-        - Sales regions: East China, South China, North China, West China
+        Regional net GMV (share of Q4 total)
+        1. East China: 9.8M / 25.8M ≈ 37.98%
+        2. South China: 7.2M ≈ 27.91%
+        3. North China: 5.8M ≈ 22.48%
+        4. West China: 3.0M ≈ 11.63%
+        Regional amounts sum to CNY 25.8M; shares sum to 100.00% after rounding.
 
-        Key Metrics
-        ┌──────────────┬───────────┬──────────┬──────────┐
-        │ Metric       │ Q4 Actual │ Q3 Comp  │ YoY      │
-        ├──────────────┼───────────┼──────────┼──────────┤
-        │ Total Sales  │ 25.8M     │ +18.5%   │ +32.1%   │
-        │ Order Volume │ 15,234    │ +12.3%   │ +28.4%   │
-        │ Avg Order    │ 1,694 CNY │ +5.5%    │ +2.9%    │
-        └──────────────┴───────────┴──────────┴──────────┘
+        Possible anomaly
+        December 25 was CNY 40,000 lower than December 24.
+        Day-over-day = (80,000 - 120,000) / 120,000 ≈ -33.33%,
+        exceeding the example 20% threshold. Check date coverage, export
+        scope and refund/cancellation handling before concluding a business anomaly.
 
-        Regional Performance Ranking
-        1. East China: 9.8M (38%) -- Exceeded target
-        2. South China: 7.2M (28%) -- Met target
-        3. North China: 5.8M (22%) -- 5% below target
-        4. West China: 3.0M (12%) -- 15% below target
+You: West China has the smallest share. Does it mean it missed its target?
+     How should we investigate?
 
-        Anomaly Detected
-        Sales on December 25 were abnormally low (only 80k), suggest verifying data completeness.
+Data Analyst: We cannot tell. West China's 11.63% share is not a target shortfall.
+        Please supply:
+        - West China Q4 target and comparable Q3/prior-year data: calculate
+          target attainment and changes.
+        - Orders, net GMV, prices and promotions by product/channel: break down changes.
+        - Anonymous customer IDs, first/repeat purchase definitions and
+          data for the relevant periods: analyze acquisition and repeat purchases.
+        To test a competitor-promotion explanation, obtain verifiable market-event evidence.
 
-        Would you like me to further analyze a specific region or product line?
-
-You: Why is West China so far below target? Can you do a deep dive?
-
-Data Analyst: West China deep dive analysis results:
-        - Main product sales dropped 22%, possibly affected by competitor promotions
-        - New customer acquisition in November decreased 35% month-over-month
-        - But average order value increased 8% against the trend, indicating high loyalty among existing customers
-        Recommendation: Increase customer acquisition investment in West China while maintaining existing customers...
-
-        📋 Receipt Summary
-        Rules applied: Net GMV metric · Conversion rate definition (order UV) · 20% anomaly threshold
-        Template used: E-commerce Weekly Report Template
-        All from your teaching (2 weeks ago) ✓
+        The supplied data only supports Q4 regional shares and the two-day
+        change signal. Check calculation details, inputs actually read and rules
+        actually loaded; if there is an execution receipt, inspect its inputs,
+        tool results, status and outputs. This example is not a real receipt.
 ```
 
 ## Key Steps
 
-1. **Define Business Question** — First clarify what question needs answering, e.g., "which region dragged down sales targets" rather than just "analyze data"
-2. **Confirm Metric Definitions** — Specify time range, metric definitions, refund/cancellation handling and target value sources
-3. **Data Health Check** — First check column names, missing values, duplicates, outliers and category naming consistency
-4. **Explore and Compare** — Compare by time, region, channel, product, demographic and other dimensions to find major differences
+1. **Define Business Question** — Specify the question, e.g., "which region dragged down sales targets", and provide comparable regional targets
+2. **Confirm Metric Definitions** — Identify unique order IDs, amount/refund/cancellation status, date, region and product fields. Provide comparable baselines, targets and customer details before calculating related metrics
+3. **Data Health Check** — Check columns, missing values, duplicate orders, anomalies, category and date coverage; preserve the original data and provide a before/after cleaning comparison
+4. **Explore and Compare** — Break down using available fields, reconcile regional sums and order definitions against the total, and check rounding. Do not calculate changes without baselines
 5. **Form Verifiable Conclusions** — Write conclusions as "phenomenon + data evidence + possible causes + next verification steps", avoid just giving subjective judgments
 
 ## Final Deliverable
 
-An analysis report containing key metrics, data quality notes, comparison dimensions, trend charts, anomaly explanations and next-step verification suggestions.
+A reviewable analysis report with coverage, cleaning comparison, formulas and calculations, charts, evidence-backed conclusions and hypotheses requiring verification. Check the actual saved report and calculation sheet before reporting.
 
 :::tip Best Practices
 - Ensure clear column names before uploading (e.g., "Sales Amount" instead of "col_1") so the agent can better understand data meaning
