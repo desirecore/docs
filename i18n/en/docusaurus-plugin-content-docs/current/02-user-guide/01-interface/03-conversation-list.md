@@ -6,19 +6,19 @@ keywords: [conversation list, search, new chat, agent grouping, ConversationList
 
 # Conversation List
 
-The conversation list is located in the middle column of the interface (290px wide) and serves as the central hub for managing all your Agent conversations.
+The conversation list is where you select Agents and manage conversations. The full list can collapse to an avatar rail and expand again as the layout allows.
 
 ## List Structure
 
-The conversation list consists of two parts:
+The expanded list contains search and actions at the top and Agent entries below. The existing conceptual diagram illustrates the layout, and its Agent names and messages are examples. Use the actual client for current buttons, grouping, and layout.
 
 ![New chat and search controls appear above general and professional agent conversations.](/img/user-guide/interface/conversation-list-en.svg)
 
 ### Header Area
 
-- **Title**: "Chat"
-- **New Button** `[+]`: Creates a new Agent conversation, clicking opens the Agent picker
-- Height aligns with the chat area header (70px)
+- **Search box**: Search Agents and related content.
+- **Plus menu** `[+]`: Choose New Conversation and other actions. Selecting New Conversation opens the Agent picker.
+- **Collapse control**: Collapse the expanded list and reopen it when needed.
 
 ### Conversation Items
 
@@ -26,44 +26,40 @@ Each conversation item contains the following information:
 
 | Element | Description |
 |------|------|
-| Agent Avatar | General Agents are circular, Pro Agents are rounded square |
+| Agent Avatar | Avatar appearance generally follows the current display group |
 | Agent Name | Displayed in the upper left |
-| Timestamp | Time of the last message, displayed in the upper right |
-| Message Preview | Summary of the last message, single-line truncation |
-| Online Status | Status dot in the lower right corner of the avatar |
-| Unread Badge | Red numeric badge displayed when there are unread messages |
+| Timestamp | Time information shown in the list |
+| Message Preview | Available summary or latest message preview, which may be truncated |
+| Online Status | Shows the available online, offline, or busy indication, not proof of task completion |
+| Unread Badge | Unread badge when there is unread content; collapsed groups may show an aggregate |
 
 Agent entries select a Companion. With manual multi-session mode enabled, a separate session column lists its conversations, with Project grouping, pinning, archiving, and moving between projects. See [Managing Conversations](../02-conversations/06-managing-conversations.md).
 
 ## Agent Grouping
 
-The conversation list is divided into two groups by Agent type:
+The list typically shows **General Agents** and **Professional Agents** according to their current display grouping. These groups do not define an Agent’s permissions or fixed role. Users can adjust grouping, and team leaders may appear in the general area.
 
-1. **General Agent** (e.g., DesireCore): Located at the very top of the list, no group title
-2. **Pro Agent** (e.g., Property Agent, Legal Assistant, etc.): Below the "Pro Agent" separator title
-
-This grouping allows you to distinguish system-level Agents from domain experts at a glance.
+If team members are nested under a leader, expand that row to see them. Folded chats are listed separately; connected instances may also appear in separate sections. Confirm the instance, Agent, and conversation you are viewing before proceeding.
 
 ## Search Function
 
 Click the search box or use keyboard shortcuts for quick search:
 
-- **Search Scope**: Installed Agents (matched by name, description)
-- **Real-time Filtering**: Matching results display immediately as you type
-- **Keyboard Navigation**: Use up/down arrow keys to move through search results, Enter to select
-- **Global Search**: The search panel can also display related results for skills, files, etc.
+- **Search scope**: Results can include Agents, conversation messages, projects, manual conversations, skills, and Marketplace entries. Each result type opens the corresponding location.
+- **Result timing**: Local results update as you type. Remote results, such as history and Marketplace entries, may arrive later. When loading fails, do not treat an empty result as proof that no matching record exists.
+- **Keyboard navigation**: Use up/down arrow keys to move through search results and Enter to open the selected result.
 
 The search results panel replaces the conversation list area. Clear the search or press Esc to return to the conversation list.
 
 ## New Conversation
 
-Clicking the `[+]` button in the header opens the Agent Picker:
+Open the `[+]` menu in the header and choose New Conversation to open the Agent picker:
 
-1. Select an installed Agent
-2. The system automatically creates a new conversation and switches to the chat interface
-3. The Agent sends a welcome message
+1. Search for or select an available Agent.
+2. Confirm that the intended Agent and instance are selected, then enter the chat interface.
+3. For a separate conversation from an existing task, create a new session in manual multi-session mode when applicable. Selecting an Agent does not guarantee that a separate session was created or a welcome message was automatically sent.
 
-You can also click on an existing conversation item in the list to resume a previous conversation.
+You can also select an existing Agent entry or separate session to continue a previous conversation.
 
 ## Interaction States
 
@@ -72,11 +68,11 @@ Conversation items have three visual states:
 | State | Appearance |
 |------|------|
 | Default | Transparent background |
-| Hover | Light white semi-transparent background + thin border |
-| Selected | White semi-transparent background + border + subtle shadow |
+| Hover | Hover feedback in the current theme |
+| Selected | Selected highlight in the current theme |
 
-The currently selected conversation item is highlighted with a brighter background, letting you clearly know which Agent you are chatting with.
+The selected item is visually highlighted so you can identify the current Agent. Colors vary with the theme and state.
 
 :::tip Conversation Persistence
-DesireCore automatically saves all your conversations. When you reopen the application after closing it, both the conversation list and chat history are fully preserved.
+Successfully saved conversations can generally be reopened in the original instance. Confirm that you are connected to that instance and that your current identity can access the conversation. Do not assume that unsubmitted or unsaved content has been preserved in the complete history. Back up important material as needed.
 :::
