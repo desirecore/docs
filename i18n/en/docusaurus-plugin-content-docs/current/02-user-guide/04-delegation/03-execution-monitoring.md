@@ -162,6 +162,14 @@ Deterministic steps follow defined rules, but their inputs, rules, or environmen
 | Retry a failed step | Read the failure reason before requesting a retry | Check for saved files and submitted external requests to avoid duplicates |
 | Restore local changes | Open [Rewind and Checkpoint](../02-conversations/10-rewind-checkpoints.md) | Check which files are covered and what will be restored |
 
+:::info Effective version
+`v10.0.233+` (shutdown scope preview and background-task selection).
+:::
+
+In the Agent panel's **Current Activity**, the Stop button, when available, targets the displayed active session; it does not shut down the entire Agent. To disable the Agent's schedules and request a stop for your active sessions across chats with that Agent, use the panel's power control, **Shutdown**. Review the session count and independent background tasks before confirming. Shutdown attempts to stop only the checked, currently stoppable independent background tasks; unchecked tasks may still be running. Review preparing or temporarily unavailable items again later, and take care with unsaved work before stopping an interactive terminal.
+
+An **Offline** shutdown receipt does not mean all runs have stopped. Check sessions and selected tasks with unconfirmed stops, remaining background tasks, and whether cleanup was confirmed. If the scope has changed, shutdown is unconfirmed, or remaining tasks cannot be verified, use **Review again** or **Check remaining tasks** to read the latest scope before deciding whether to retry stopping.
+
 Stopping execution does not guarantee cancellation of requests already accepted by external services. Retry, skip, and continuation options depend on the task; some operations cannot resume from the point of interruption.
 
 ## Exception Handling During Execution
