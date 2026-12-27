@@ -17,6 +17,8 @@ When message sending fails, an error prompt will appear next to the message. Com
 
 :::tip
 Check the original conversation and the queued messages above the input box. A queued item that has not been dispatched is not a sent message. If the status is unknown or sending failed, first check the original run and its results, then follow the current queue controls instead of sending another copy. With an empty text input, press `Up` to preview existing user-message text in the current conversation. It cannot guarantee recovery of failed or unsent content and does not automatically restore old attachments. Check text and attachments before sending.
+
+In v10.0.233, if a queued message had an uncertain submission result and its original user message is later confirmed in the original conversation’s history but is still missing from the interface, the client tries to read it back by its original message ID. Temporary read failures may trigger another lookup. This only restores the display of an existing message, not a resend; it does not prove an unsent message reached the service or that the task completed. Recovery of this pending verification state after restarting the app is not guaranteed.
 :::
 
 :::warning Avoid duplicate runs
