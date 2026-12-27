@@ -29,6 +29,8 @@ When the text input is empty, press the `Up` arrow key to preview available hist
 
 When the input contains an ordinary text draft, arrow keys edit text and move the cursor rather than replacing your draft with history. Editing a history preview (including inserting a newline) turns it into an ordinary draft and exits history browsing. If an upgrade has left you with an original and edited draft and you see **Switch drafts**, use that button to switch between the two texts. Check the current text and attachments before sending.
 
+Starting with desktop v10.0.233, ordinary draft saving and recovery have been improved. After reopening the same connected instance and original conversation, check the text and attachments in the input box. If an image upload was still in progress when you closed the client, recovery keeps only its visible information and marks it as failed; remove the failed item and add the original image again if you need to send it. Recovering a draft does not mean the message was sent, and an unexpected exit may still result in loss of unsaved content.
+
 ## Image Upload
 
 You can send images to your Digital Companion in the following ways:
