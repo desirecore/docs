@@ -69,7 +69,8 @@ Select the connection and check **Connection settings** and **Models** separatel
 
 | Reason | What to do |
 | --- | --- |
-| Connection disabled or key not configured | A Custom API connection stays disabled with a blank key. Add the required credentials in Connection settings and enable it. |
+| Connection disabled | Check whether you turned it off intentionally and enable it only if needed. Follow the relevant prompts for retired connections or required client updates. |
+| Key not configured | A Custom API connection can be saved as disabled with a blank key. Add credentials according to the access method; use the separate key-free setup for local Ollama. Saving the connection does not make a model callable. |
 | Connection deleted, or selection points to an old connection | Add an authorized connection again, then select the correct provider and model |
 | Model name, protocol, or supported service does not match | Check the provider’s model catalog and capabilities. A chat-only endpoint is not automatically an image or speech service |
 | Missing permissions, exhausted quota, or retired model | Read the specific message and check authorization, usage, and available models in the provider console |
@@ -114,7 +115,8 @@ After saving, check Connection settings, then open **Models** to verify a specif
 
 | Status | What it confirms |
 | --- | --- |
-| **Disabled** / key **Not configured** | Add the required credentials in Connection settings and enable the connection. |
+| **Disabled** | The connection is currently off. If you turned it off intentionally, only enable it if you need it. Follow the relevant prompts for retired connections or if a client update is required. |
+| Key **Not configured** | Add credentials only if the provider requires a key. For a local Ollama service, use the key-free setup above. |
 | **Configured** | The connection settings are saved. Verify the model you plan to use separately. |
 | **Credential or catalog check passed** | The credential check or catalog lookup succeeded. Test inference or media generation separately. |
 | **This inference check passed** | The model responded successfully to this test request. |
