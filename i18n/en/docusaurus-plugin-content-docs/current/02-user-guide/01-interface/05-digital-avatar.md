@@ -60,6 +60,8 @@ The interface displays the current interaction phase using text labels rather th
 | **Thinking** | The current interaction request is being processed | Does not mean processing or delivery has finished |
 | **Replying** | The current voice reply phase | Does not guarantee the entire reply has played |
 
+In v10.0.233, when the microphone is active during immersive voice interaction, the status area can still show microphone input levels while the Agent is thinking or speaking (with reduced motion enabled, the microphone input indicator uses a static icon). You can try speaking to interrupt playback; the system checks whether the input is playback echo. Results depend on your device, surroundings, and voice input: not every utterance will interrupt playback, and not all echoes can be eliminated. A changing input level or quieter playback does not tell you that speech was recognized or uploaded, or that new microphone permissions were granted.
+
 ## Interaction Methods
 
 In the Digital Avatar interface, you can:
