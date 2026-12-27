@@ -26,11 +26,15 @@ The number identifies the version currently running. Seeing it does not mean an 
 
 The version number identifies the app currently running. A failed check does not confirm that it is up to date; a version number alone also does not explain why a particular update has not been offered.
 
+Starting with desktop v10.0.233, new version checks pause while an update is downloading or awaiting installation. Checking during that time reports local download progress or the downloaded version awaiting installation, not a fresh query for the latest release. Wait until the current operation ends before checking again. Before installing, verify the displayed channel and version; if the original install target has become invalid or changed, select and confirm it again.
+
+If a full installer download is interrupted, you do not need to delete the partial download immediately. The app can resume downloading an installer of the same version and matching SHA-512 digest from a mirror that supports resuming. A mirror that does not support resuming may require a full download again; the completed file is still verified. After restarting the app, it still checks versions normally. If the manually selected version is still available and eligible to resume, confirm the original target as prompted. Not every interrupted download can resume.
+
 ### Automatic Updates and Manual Version Switch
 
-**Auto-update this channel** controls background downloads for the selected channel. Its description says “Silently download new versions and prompt to restart.” Enabling it requires confirmation; cancel to keep the setting unchanged. Choosing a channel and enabling automatic updates are separate actions.
+**Auto-update this channel** controls background downloads for the selected channel. Its description says “Silently download new versions and prompt to restart.” Enabling it requires confirmation; cancel to keep the setting unchanged. Choosing a channel and enabling automatic updates are separate actions. When idle, v10.0.233 selects the latest version offered to this device on the current channel rather than always continuing an older interrupted automatic download.
 
-To inspect historical versions, click **Choose…** beside **Manual Version Switch**. Check the target version, compatibility, and your backup before deciding to download or install. Selecting a channel does not confirm that an update package has been installed.
+To inspect historical versions on Stable or Beta, click **Choose…** beside **Manual Version Switch**; on Alpha, use its separate version selection entry. v10.0.233 hides these entries during download, so wait for the download to finish. Check the target version, compatibility, and your backup before deciding to download or install. Selecting a channel does not confirm that an update package has been installed.
 
 ## Update Channels
 
