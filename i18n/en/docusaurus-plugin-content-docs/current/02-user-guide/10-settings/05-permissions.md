@@ -20,7 +20,7 @@ The entries depend on the operating system. Each description identifies the feat
 
 ## What Does N/A Mean on Linux?
 
-On Linux, Microphone, Camera, and Notifications show **N/A**. Check and grant permissions in your system settings, then test the device or notification.
+On Linux, DesireCore does not provide a unified system permission query or request flow for Microphone, Camera, or Notifications, so these entries show **N/A**. This does not mean access is granted or that devices or notifications are ready to use. Check the actual device and desktop settings as described below.
 
 Clicking **Request** may leave these entries at N/A without completing an operating-system authorization. Check the relevant sound, camera, or notification settings in your desktop environment, then try the feature in the app.
 
