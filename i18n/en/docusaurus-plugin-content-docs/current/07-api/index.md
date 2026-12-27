@@ -14,6 +14,7 @@ Your business system can call DesireCore, and DesireCore can connect to your bus
 
 | Goal | Requirements | Guide |
 |---|---|---|
+| Let users open your site or service in My Apps | A static site or an app with an HTTP server | [Build and publish an app](../02-user-guide/09-capabilities/11-app-development.md) · [Ports and startup troubleshooting](../02-user-guide/09-capabilities/12-app-runtime.md) |
 | Submit independent text, native conversations, or run a team exported from the UI on your backend | Node.js 22+ and an application grant; native conversations and teams require a dedicated standalone customer instance and corresponding grant | [Node.js SDK and team deployment](./15-node-sdk.md) |
 | Connect an instance | Administrator-provided HTTPS address and instance token | [Connection and authentication](./01-connection-and-auth.md) |
 | Submit conversations directly as the deployment owner and follow results (HTTP / Socket.IO) | Instance owner access, Agent ID, Node.js 22+ for the example | [Conversations and Runs](./04-conversations-and-runs.md) |
