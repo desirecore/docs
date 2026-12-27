@@ -13,6 +13,8 @@ Apps provide standalone software or workspaces. Plugins are an app subtype that 
 | Goal | Entry and action |
 |---|---|
 | Use an installed app | **Apps** on the primary rail → **Apps** tab; select and open an application |
+| Turn your project into an app | See [Build and publish an app](./11-app-development.md) for installation, previews, and marketplace review |
+| Debug a service you developed | Check the listen address, container mapping, and identity response in [App ports and startup troubleshooting](./12-app-runtime.md) |
 | Configure platform plugins | **Apps** → **Plugins** tab; inspect activation, enable or disable contributions, and configure them |
 | Acquire apps or plugins | Marketplace → Apps; filter **Product type: Plugin** for plugins |
 | Manage connections and runtime problems | Resources → Services; inspect connections, configuration, and diagnostics |

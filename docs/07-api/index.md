@@ -14,6 +14,7 @@ keywords: [API, 集成, Webhook, Agent Service, 接入, 认证]
 
 | 你想做什么 | 所需条件 | 阅读指南 |
 |---|---|---|
+| 让用户在“我的应用”里打开自己的网页或服务 | 静态网页或带 HTTP 服务的应用项目 | [开发与发布应用](../02-user-guide/09-capabilities/11-app-development.md) · [端口与启动排错](../02-user-guide/09-capabilities/12-app-runtime.md) |
 | 在业务后台提交独立文本、原生对话或运行 UI 导出的智能体团队 | Node.js 22+、应用授权；原生对话和团队需要客户专用 standalone 实例及对应授权 | [Node.js SDK 与团队部署](./15-node-sdk.md) |
 | 用自己的程序连接实例 | 管理员提供 HTTPS 地址和实例访问令牌 | [连接与认证](./01-connection-and-auth.md) |
 | 由部署所有者直接提交对话并观察结果（HTTP / Socket.IO） | 实例所有者访问权限、Agent ID；运行示例需要 Node.js 22+ | [对话与 Run](./04-conversations-and-runs.md) |
