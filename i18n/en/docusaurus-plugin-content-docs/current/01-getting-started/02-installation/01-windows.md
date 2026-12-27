@@ -54,14 +54,14 @@ The installer bundles a portable version of Git. After first startup, DesireCore
 DesireCore prepares supported runtimes in the background and leaves system-wide versions in place. Before using Python or Node.js, open **Explorer → Compute → Runtime Environment** to check whether the runtime is ready.
 
 :::info Effective version
-`v10.0.222+` (bundled Hatch for managed Python on Windows ARM64).
+`v10.0.222+` (native ARM64 Hatch and managed Python preparation components bundled for Windows ARM64). Bundled components do not mean managed Python has finished preparing; check Runtime Environment and the status of the Python version you need.
 :::
 
 Windows ARM64 releases `v10.0.220` and `v10.0.221` lack this feature. If you can’t upgrade yet, check whether Runtime Environment lists your local Python installation. See [Detailed System Requirements](../../05-more/08-system-requirements-detail.md).
 
 ### CUA Driver (GUI Automation)
 
-CUA Driver is enabled by default to operate application interfaces on the current Windows computer. Describe the task directly to your agent, for example: “Open Notepad and type the meeting summary.”
+On a local Windows instance, CUA Driver is enabled by default to operate application interfaces on the computer hosting that instance. The system first looks for the driver on PATH; if it cannot find one, it tries the driver bundled with the edition, if present. Enabled by default does not mean the driver is connected or a UI action has succeeded. Confirm that the selected instance can operate the intended computer and the driver is available, then describe a task to your agent, for example: “Open Notepad and type the meeting summary.” Check the actual result.
 
 :::note Disk Usage and Security Scans
 These archives and executables increase installer and post-import disk usage. Security software may scan them again when they are extracted or first executed. Allow the scan to finish; do not disable system protection merely to bypass a warning.
@@ -88,7 +88,7 @@ Consider these steps only after verifying the official source, publisher, valid 
 
 Automatic updates normally do not require administrator privileges when DesireCore uses its default location under `%LOCALAPPDATA%\Programs\DesireCore`.
 
-If you install DesireCore under a protected directory such as `C:\Program Files\`, the updater may require administrator approval. Windows will display a UAC prompt before the installer continues. Before updating, DesireCore attempts to stop the old process and related subprocesses. If an update fails, fully exit DesireCore and retry; restart Windows first if files remain locked.
+If you install DesireCore under a protected directory such as `C:\Program Files\`, the updater may require administrator approval. Windows will display a UAC prompt before the installer continues. Before updating, DesireCore attempts to stop the old process and related subprocesses. While an upgrade is still installing, wait for the installer to finish rather than repeatedly opening DesireCore or starting multiple installers. If recovery is required, do not manually delete files involved in the upgrade. If the installer has exited and clearly reported failure, fully exit DesireCore and retry the official installer; restart Windows first if files remain locked. If recovery is still required or the app cannot start normally, keep the error details and contact support.
 
 ## Uninstall
 
