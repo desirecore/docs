@@ -431,7 +431,7 @@ Controls Electron BrowserWindow for web page display, JS execution, screenshots,
 
 ### EnterWorktree / ExitWorktree - Isolated Workspace
 
-Creates or reuses an isolated Git linked worktree for file modifications and commands, without affecting the main workspace.
+Creates or reuses a separate Git linked worktree and switches the current session's default working directory to that checkout, where relative paths resolve. A worktree is not a new file-access boundary: the source checkout and other paths remain subject to existing agent grants and delegation limits. An explicit write to an authorized, writable file in the source checkout modifies the original file. For file access, exiting releases the worktree binding and revokes its derived temporary directory grants; independent grants that existed before entry and are still valid are retained.
 
 | Attribute | Value |
 |-----------|-------|
