@@ -50,7 +50,9 @@ Always use the official installer and keep system protection enabled. If securit
 
 ## White screen after startup?
 
-A white screen does not necessarily mean data is corrupted. The app interface may have failed to load. Start with these checks:
+A white screen does not necessarily mean data is corrupted. The app interface may have failed to load. In desktop v10.0.233, if you see “Desktop connection bridge did not load” (`desktop_bridge_unavailable`), the app could not establish its desktop connection and has stopped initializing the workspace instead of switching to Web mode. This message helps identify the problem; it does not mean the underlying cause of the missing bridge has been repaired. Quit completely and reopen the app. If the problem persists, review any available diagnostics before sharing them, then provide support with the error code, app version, and reviewed diagnostics. Do not disable system protections.
+
+For other white-screen cases, start with these checks:
 
 1. **Quit completely and reopen**: Confirm the app and this instance have exited. Do not stop other instances that are still working.
 2. **Preserve diagnostic evidence first**: If Startup help is displayed, follow the available action to retry opening or export diagnostic logs. If Settings is accessible, use **Settings → About → Troubleshooting → Export diagnostics bundle**. The ZIP is saved locally. Review its contents before sharing it with support, and retain any warning about unavailable or truncated sources.
@@ -68,7 +70,7 @@ The standard DesireCore edition defaults to `~/.desirecore/` when its data root 
 
 ## How to update to the latest version?
 
-The packaged desktop client checks for updates periodically while it runs, with a default check interval of five minutes. Discovering a new version does not mean it has started downloading or installing. Check for updates manually in **Settings → About**.
+The packaged desktop client checks for updates periodically, with a default check interval of five minutes. Discovering a new version does not mean it has started downloading or installing. While an update is downloading or awaiting installation, v10.0.233 pauses new version checks. Checking during that time reports local download progress or the pending installation target, not a fresh query for the latest release. View the current state in **Settings → About** and check for updates again once the current download or installation operation has ended.
 
 1. Choose to download when prompted. If **Auto-update this channel** is enabled, the app can download in the background and prompt you to restart or install as appropriate for the platform.
 2. On Windows, select **Quit & Auto-Upgrade** after the download. The main app closes and a separate upgrade-progress window opens; wait for it to finish, then launch the new version from that window.
