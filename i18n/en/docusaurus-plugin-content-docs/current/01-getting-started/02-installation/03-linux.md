@@ -8,6 +8,8 @@ keywords: [Linux, installation, AppImage, Ubuntu, Fedora, ARM64, UnionTech UOS, 
 
 Check the distribution and CPU architecture first, then choose a package from the [official releases](https://github.com/desirecore/agent-os/releases). Prefer DEB on Debian, Ubuntu, or a compatible APT distribution. For other distributions or portable use, check the FUSE and sandbox requirements before choosing AppImage.
 
+Published standard v10.0.232 lists x64 assets (`DesireCore_amd64_10.0.232.deb` and `DesireCore_x86_64_10.0.232.AppImage`) and ARM64 assets (`DesireCore_arm64_10.0.232.deb` and `DesireCore_arm64_10.0.232.AppImage`). This chapter retains the v10.0.223 filenames, commands and screenshots checked at the time. The v10.0.232 filenames come from the release asset list, not a new installation, startup or sandbox test in this guide.
+
 :::tip Experienced users — quick start
 This x64 DEB example uses the official `v10.0.223` filename. Run it in the download directory, substituting your actual filename:
 
@@ -40,7 +42,7 @@ Versions of UnionTech UOS, Kylin, Deepin, and openKylin can differ in package ma
    sudo apt install ./DesireCore_amd64_10.0.223.deb
    ```
 
-   APT requires administrator privileges, checks dependencies, and asks for confirmation. To preview the changes, run `apt-get -s install ./DesireCore_amd64_10.0.223.deb` first. Then run the installation command above.
+   APT requires administrator privileges, checks dependencies, and asks for confirmation. To preview the changes, run `apt-get -s install ./DesireCore_amd64_10.0.223.deb` first. This is a simulation, not an installation. Once you have reviewed it, run the installation command above.
 4. After installation succeeds, open **DesireCore** from the application menu. If startup fails, keep the full error and follow the checks below; do not disable the sandbox to force startup.
 
 ![Real Debian amd64 terminal checks of official v10.0.223 architecture, version, SHA-256, and AppImage filename](/img/getting-started/linux/linux-package-checks.png)
@@ -85,7 +87,7 @@ AppImage is a portable format that can live in a directory you choose. It still 
 `v10.0.178+` (AppImage launcher setup script).
 :::
 
-Use only a trusted launcher that keeps the sandbox enabled. If a launcher automatically falls back to `--no-sandbox` after failure, stop using that fallback and ask support for a protected startup method. The bundled desktop entry, an additional setup script, and a manual shortcut are different files; do not assume every release package includes an extra script.
+Use only a trusted launcher that keeps the sandbox enabled. The optional AppImage launcher setup script in the source corresponding to published v10.0.232 defaults to automatic mode, which may retry with the sandbox disabled after certain sandbox startup failures. The default launcher does not guarantee an enabled sandbox; do not use this fallback. Ask your administrator to troubleshoot the system sandbox or contact DesireCore support for a protected launch method. The bundled desktop entry, optional setup script, and manual shortcut are different files; not every release package necessarily includes the script.
 
 Existing default-edition launcher users can check these common locations. Custom XDG directories or another edition identity can change them:
 
@@ -110,7 +112,7 @@ With a confirmed launcher, the desktop entry commonly lives at `~/.local/share/a
 
 ![Actual Linux AppImage startup failure due to missing libfuse.so.2; the DEB entry was inspected without system installation](/img/getting-started/linux/linux-fuse-check.png)
 
-If your system blocks FUSE mounts, use `--appimage-extract` to unpack the AppImage. Keep system security policies in place and check the sandbox requirements before launching the app.
+If your system blocks FUSE mounts, the AppImage runtime provides `--appimage-extract` to unpack it. Successful extraction proves only that the contents can be read; it does not prove installation, sandbox readiness, app startup or completed first-run configuration. Keep system security policies in place and check the sandbox requirements before launching.
 
 ## Troubleshooting
 
@@ -158,4 +160,4 @@ If startup with the sandbox still fails, stop retrying and give these details to
 - **Personal data**: removing the application and deleting data are separate actions. The default directory is usually `~/.desirecore/`; custom or remote instances can differ. Back up first and confirm whether conversations, settings, and credentials are still needed. Deleting data is not a required uninstall step.
 - **System policy**: let the package manager handle DEB-managed files. Any manually added AppArmor rules should be checked and removed by an administrator using the original installation procedure.
 
-After installation, follow [First Run](../03-first-run.md) to set up your account and model connection.
+After installation, follow [First Run](../03-first-run.md) to set up your account and model connection. An open app window does not prove the account, model connection or first-run configuration has completed.
