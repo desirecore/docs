@@ -6,7 +6,7 @@ keywords: [team version, FAQ, troubleshooting, conflicts, member version, permis
 
 # Team Version Management FAQ
 
-This page describes released v10.0.228. For the full operation guide, see [Team Version Management](./10-team-version-management.md).
+This page covers the team version management basics from released v10.0.228, with name validation and menu updates from v10.0.235. For the full operation guide, see [Team Version Management](./10-team-version-management.md).
 
 ## Connection & Push
 
@@ -20,7 +20,7 @@ Usually the remote branch has commits missing locally, or the branches have dive
 
 ### Connecting a remote shows "authentication failed"
 
-- In **Connect Team Remote**, check the actual account connection, HTTPS URL and connection status. Private repositories generally cannot use anonymous access.
+- In **Connect Remote**, check the actual account connection, HTTPS URL and connection status. When no remote is configured, open this screen from **More → Team management** in the supervisor's chat header. Private repositories generally cannot use anonymous access.
 - Check whether authentication for the corresponding code repository account has expired, and reauthorize using a method supported by that account.
 - Confirm the account has the necessary read/write permissions for the target repository and branch. Permissions vary by platform; a single token scope name is not sufficient evidence. Do not paste tokens into team chats, shared files, or screenshots.
 
