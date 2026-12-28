@@ -131,6 +131,10 @@ You: "If a client requests early delivery:
     4. Before making an external commitment, check actual authorization and approval requirements; if delivery is not feasible, explain why and propose an alternative"
 ```
 
+If you want an agent to remember a check after changing certain types of files, use personal file reminders introduced in the official v10.0.232 release rather than adding that preference as a rule shared by all users. For an interface-development example in v10.0.235, open Resources → Prompt Center, expand the target agent, choose File reminders if supported by the current service, then select Add reminder. Enter the extensions `.ts, .tsx` and reminder text such as “After changing the interface, check whether text and buttons fit in narrow windows.” Use Try a file name with the fictional `Panel.tsx` to test whether the last extension matches; this test does not open the file, send a reminder, or save settings. Confirm and select Save and enable; it applies from your next message. Disable it if not needed for now, keeping its extensions and reminder text.
+
+These reminders apply in regular direct chats when the agent creates or modifies a matching workspace file with a built-in editing tool. Reading files or changes made via the command line or another app do not trigger them. Batches containing external tools or sensitive results are also skipped. Each enabled reminder can be sent at most once per turn, with the next model request in that turn; if there is no further request, it will not be sent. A reminder is not a guarantee of execution or of a mandatory check: verify the actual outcome. The text may be sent to the model, so leave out passwords, keys and other sensitive information.
+
 ## Viewing Taught Rules
 
 To verify whether rules were actually saved, inspect the relevant scope:
