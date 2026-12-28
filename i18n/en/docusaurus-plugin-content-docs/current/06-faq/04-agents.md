@@ -6,7 +6,7 @@ keywords: [Agent, Companion, installation failure, reset, marketplace, skills, m
 
 # Agent Issues
 
-This page describes the official v10.0.228 release. Confirm the connected device, agent, and actual issue before choosing a remedy. Deleting or reinstalling is not a general troubleshooting step.
+This page uses the troubleshooting basics from official v10.0.228, with the Agent Profile panel updates from v10.0.235. Confirm the connected device, agent, and actual issue before choosing a remedy. Deleting or reinstalling is not a general troubleshooting step.
 
 ## Failed to install Companion from marketplace?
 
@@ -84,6 +84,12 @@ In a manageable agent's chat header, open the Agent Profile panel (book icon, po
 - The available resource-management entry, which can open the agent's own files for configuration inspection.
 
 The profile is not a comprehensive list of every feature. Check particular skill versions, sources, and enabled states in resource skill details. A displayed skill does not establish actual use in the current run.
+
+In the Agent Profile panel in formal v10.0.235, select All features at the top to switch between Overview, Activity Log, Topics, Working Memory, Skill Management, Available Tools, Chat settings, and other pages. The inbox appears only when the current connection and target allow it to be viewed. The Resource Manager entry is available in the main window, not in a detached conversation window. Use Back to return to the corresponding page. Switching panel features does not start a new conversation, send a message, execute a tool, or change the current agent's authorization.
+
+To find a capability, open Skill Management or Available Tools first. Skill search matches the names, IDs, or descriptions in the current list. Tool search matches names, IDs, or executor types (including their display names). Both are case-insensitive. If loading fails, use the retry action on the page instead of interpreting the error as having no tools. No keyword match does not establish that the capability is absent from the entire system. Check the source, enabled state, and applicable permissions rather than assuming a matching skill or tool has been loaded or invoked in this turn.
+
+To check progress, distinguish the Recent agent activity section in Activity Log from the current conversation's records. If you only open the agent profile without being in the corresponding conversation, you may see just the agent's recent activity. Open the correct conversation to inspect receipts for its current run and recent third-party API calls. Receipts are loaded in pages; use Load Earlier when available. If loading fails, retry as prompted rather than treating the displayed portion as the complete history or as evidence that no other calls occurred. Receipts can contain recorded outcomes, duration, model, or tool-chain information; still check the actual deliverable and external results rather than treating a recent activity summary as task acceptance.
 
 ## How to check progress after delegating to a professional Companion?
 
