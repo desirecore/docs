@@ -32,7 +32,7 @@ You can still install or use system versions. Git compares system and bundled so
 
 ## Does Windows GUI automation require HostAgent?
 
-No. The Windows installer bundles and enables CUA Driver by default, so you can directly operate application interfaces on the current computer. If it is unavailable, check CUA Driver under **Explorer → Compute → Runtime Environment**. On macOS, connect HostAgent and grant the required system permissions.
+The standard DesireCore Windows installer bundles CUA Driver, so no separate HostAgent installation or connection is required. Local interface control still depends on driver availability and applicable authorization. Bundling in other editions depends on their packaging configuration. If the feature is unavailable, check CUA Driver under **Explorer → Compute → Runtime Environment**. Standard DesireCore on macOS also uses its bundled macOS CUA Driver and needs no separate HostAgent installation or connection. Editions that use the HostAgent companion app follow its connection prompts. Both local macOS control paths require the applicable system permissions.
 
 If an agent cannot find the GUI tools, open **Explorer** → **Compute** → **Runtime Environment**, refresh, and check CUA Driver:
 
@@ -44,7 +44,7 @@ See [GUI Desktop Automation](../02-user-guide/09-capabilities/05-computer-use.md
 
 ## Why does security software scan several command-line programs?
 
-DesireCore agents need local version control, scripting, and Windows GUI capabilities, so the package includes independent Git, Python/Node.js archives, and CUA Driver. Security software may scan each file during installation, extraction, or first execution. A scan by itself is not a malware finding.
+DesireCore agents may need local version control, scripting, and GUI capabilities, so the package may include independent Git, Python/Node.js archives, and a CUA Driver bundled for the corresponding platform and edition. Security software may scan each file during installation, extraction, or first execution. A scan by itself is not a malware finding.
 
 Always use the official installer and keep system protection enabled. If security software reports a specific threat, do not blindly add an exclusion. Record the path, DesireCore version, detection name, and file hash, then report it through an official support channel. See [Third-Party Software and Licenses](../05-more/10-third-party-software.md) for component sources and license boundaries.
 
@@ -75,6 +75,10 @@ The packaged desktop client checks for updates periodically, with a default chec
 1. Choose to download when prompted. If **Auto-update this channel** is enabled, the app can download in the background and prompt you to restart or install as appropriate for the platform.
 2. On Windows, select **Quit & Auto-Upgrade** after the download. The main app closes and a separate upgrade-progress window opens; wait for it to finish, then launch the new version from that window.
 3. On other platforms, follow the displayed restart or installation flow. Selecting **Later** temporarily suppresses repeated reminders.
+
+In the official v10.0.235 desktop updater, Preparing download… or Switching to backup source… may appear without a measured percentage. That does not establish that the download is stuck at 0%. The download request uses a 60-second inactivity timeout with periodic checks, not a 60-second limit on the entire download. When a failure is retryable and another source is available, the app can switch to a backup source automatically. Wait for new progress or a definite error rather than starting another update concurrently. If you need to dismiss the download window temporarily, use Update in Background and continue waiting.
+
+If this download is interrupted, look out for the app's normal update prompt: if the current channel's version list shows Unfinished download, select that version and click Resume Download. Manually checking for updates again does not guarantee that this resume entry appears. Selecting a version alone does not start a download. Resuming from the already downloaded portion is possible only when usable partial installer data remains locally, the release is still available for download, and the installer checksum matches. Switching mirrors does not guarantee continuing at the same percentage; if the server does not support a valid resume range, the full installer may need to be downloaded again. The completed resumed installer must still pass SHA-512 verification. Do not manually combine or rename partial installers. Download success is not installation success; follow the displayed instructions on a checksum error rather than forcing installation.
 
 While the Windows upgrade-progress window is running, do not start DesireCore again or terminate update-related processes. If it fails, preserve the displayed error and use the window action to open the installation directory for troubleshooting. If other instances are reported as running, starting, or closing, follow the prompt and update from the main instance. Do not try to update a shared installation from a separate instance.
 

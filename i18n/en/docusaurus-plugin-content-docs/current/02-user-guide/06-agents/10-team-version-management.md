@@ -6,7 +6,7 @@ keywords: [Team Version Management, Team Collaboration, Team Publishing, Team In
 
 # Team Version Management
 
-Preserving a well-developed team lets you retain its organization and shared rules and reuse them on another device. This guide describes released v10.0.228. The team's Git repository, each member's own repository, local approvals, and the shared work directory are separate. A team repository is not a backup of the entire device or all member data.
+Preserving a well-developed team lets you retain its organization and shared rules and reuse them on another device. This guide uses the released v10.0.228 version-management basics, with the team management menu updates from v10.0.235. The team's Git repository, each member's own repository, local approvals, and the shared work directory are separate. A team repository is not a backup of the entire device or all member data.
 
 ## Why Teams Need Version Management
 
@@ -59,11 +59,13 @@ When you enable or disable nesting yourself, the sidebar uses your choice before
 
 Installing a team, refreshing configuration, or synchronizing updates reloads the defaults but keeps your chosen nesting setting.
 
+In official v10.0.235, More in the chat header separates Agent management from Team management; the layout may differ in a narrower window. When only one team is available, its name and ID appear directly in Team management. When there are several teams, choose the intended team by name and ID; distinguish teams with the same name by their IDs. If the selected team is reported as unavailable, choose again. The selector determines which team the current menu concerns; it does not change membership or the sidebar nesting setting.
+
 ## Connecting a Team Remote Repository
 
 For cross-device Git sync, prepare an HTTPS repository you are authorized to access, and check the team files you intend to share.
 
-1. In the supervisor conversation header, choose **More → Connect Team Remote** and check the team name and ID.
+1. In the supervisor's chat header, open **More**, check the team name and ID in **Team management**, then choose **Connect Remote**.
 2. Select an appropriate local account connection (or anonymous if authentication is unnecessary), then enter the HTTPS repository URL and branch, defaulting to `main`.
 3. Check the private-repository flag and push destination, then save. Marking a repository private does not change its remote access permissions.
 
@@ -75,7 +77,7 @@ A local Git repository can record versions independently. Initialize it from Tea
 
 ## Viewing Team Modification History
 
-Open the version history entry in team settings, or choose **Team Version History** from the supervisor's More menu. This shows actual Git commits, not a complete audit log of all operations.
+Open the version history entry in team settings, or select the corresponding team under **More → Team management** in the supervisor's chat and choose **Version History**. This shows actual Git commits, not a complete audit log of all operations.
 
 1. Refresh and check the sync state. Synced, ahead, behind, and diverged describe the commit relationship that can currently be determined. If there is no remote or status is unavailable, do not infer that the two sides are identical.
 2. Read the first line of the commit message, short commit ID, author, and time. Inspect the commit in the corresponding repository to see individual file changes.
@@ -124,7 +126,7 @@ Team member installation and upgrade no longer use forceUpdate to forcibly updat
 
 ## Publishing a New Team Version
 
-1. Choose **Release Team Version** from the supervisor's More menu, and check team identity, member sources, committed content and privacy.
+1. Check the corresponding team under **More → Team management** in the supervisor's chat, then choose **Release Version** and check team identity, member sources, committed content and privacy.
 2. The system suggests the next version from formal version tags and drafts release notes that you can edit.
 3. For a local release only, uncheck **Push to remote after release**. To publish remotely, confirm that you are authorized to publish to the destination.
 4. Click **Release vX.Y.Z**, then check the actual tag, commit and push status shown.
