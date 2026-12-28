@@ -6,7 +6,7 @@ keywords: [Collaborative Writing, AI Writing, Document Editing, Multi-round Iter
 
 # Collaborative Writing
 
-Describe the writing task in the conversation, inspect the document the Agent generates or revises, then review its changes. Give specific instructions for any further revisions. The steps below describe released v10.0.228.
+Describe the writing task in the conversation, inspect the document the Agent generates or revises, then review its changes. Give specific instructions for any further revisions. The ordinary document collaboration steps below describe the basic workflow in released v10.0.228, with additional guidance for map files in v10.0.235.
 
 ## How to Start a Document Writing Task
 
@@ -27,6 +27,8 @@ If the document does not appear, open the target file from its reference in the 
 ### Method 2: Open an Existing Document
 
 Select an ordinary Markdown file accessible to the Agent (such as `.md` or `.markdown`) in the file workbench, or click its openable reference in the conversation. When the file can be read and is eligible for editing, it opens in Super Document. In the corresponding Agent conversation, identify the passage to revise. Other formats, oversized files, or inaccessible resources may use previews or other opening paths, or may fail to open rather than entering the Super Document editor.
+
+For an outline arranged as a map, official v10.0.235 supports opening files with the full `.mind.md` suffix in the file workbench. When eligible for editing, the file uses the map editor by default, rather than ordinary Super Document. For example, a fictional `weekly-report.mind.md` can use `# Weekly report` as its heading and `- This week's progress` as a list item; headings and lists are recognized as map structure. Select a node, then use the Sibling, Child, and Note toolbar actions in editable map mode to organize content. Switch between Map and Source to view the same text. Code blocks, tables, and HTML are read-only on the map; switch to Source to revise them. You can also view Source if no headings or lists are recognized. Switching views alone does not save the file. When finished, use the available save action and verify the actual file content.
 
 ## Collaboration Workflow with Agents
 
