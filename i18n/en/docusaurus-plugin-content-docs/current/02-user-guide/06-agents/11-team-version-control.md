@@ -6,7 +6,7 @@ keywords: [team version, FAQ, troubleshooting, conflicts, member version, permis
 
 # Team Version Management FAQ
 
-This page describes released v10.0.228. For the full operation guide, see [Team Version Management](./10-team-version-management.md).
+This page covers the team version management basics from released v10.0.228, with name validation and menu updates from v10.0.235. For the full operation guide, see [Team Version Management](./10-team-version-management.md).
 
 ## Connection & Push
 
@@ -20,7 +20,7 @@ Usually the remote branch has commits missing locally, or the branches have dive
 
 ### Connecting a remote shows "authentication failed"
 
-- In **Connect Team Remote**, check the actual account connection, HTTPS URL and connection status. Private repositories generally cannot use anonymous access.
+- In **Connect Remote**, check the actual account connection, HTTPS URL and connection status. When no remote is configured, open this screen from **More → Team management** in the supervisor's chat header. Private repositories generally cannot use anonymous access.
 - Check whether authentication for the corresponding code repository account has expired, and reauthorize using a method supported by that account.
 - Confirm the account has the necessary read/write permissions for the target repository and branch. Permissions vary by platform; a single token scope name is not sufficient evidence. Do not paste tokens into team chats, shared files, or screenshots.
 
@@ -31,6 +31,8 @@ Usually the remote branch has commits missing locally, or the branches have dive
 - If a team release reports local-only success or an unknown remote outcome, retain its tag and commit, check the remote branch and tag, and resolve the same version rather than immediately creating a new one.
 
 ## Members & Versions
+
+**Creating or renaming a team says its name cannot be blank?** Official v10.0.235 rejects an empty name or one consisting only of whitespace, such as spaces, tabs, and line breaks. A valid name is saved as entered, without automatically trimming surrounding whitespace. If one update includes an invalid name and a new description, the entire update fails and the description is not saved. Enter a clear team name and try again. This validation does not automatically clean up historical names. If you only want to edit the description through a conversation, specify that the name should not change; there is no need to submit a name as well. Check the displayed team name and description afterward.
 
 ### Installing a team shows "cannot install: missing remote address"
 

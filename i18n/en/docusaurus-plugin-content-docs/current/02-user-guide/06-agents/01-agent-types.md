@@ -64,6 +64,8 @@ Simple principles for choosing an Agent:
 2. **Cross-Agent coordination, management or task dispatch** → Use DesireCore Core Agent.
 3. **Domain-specific tasks or workflows** → Install or create an Agent and check its required skills, knowledge resources, model and permissions.
 
+In official v10.0.235, after selecting an Agent, open All features at the top of its Agent profile, then Skill Management or Available Tools to inspect the lists. Filter skills by name, ID, or description; filter tools by name, ID, or type (for example, Built-in), not by tool description. Search ignores letter case and surrounding whitespace. When a non-blank search term is present, the matching count / total list count is displayed; clearing search restores the list. When the list contains four or fewer items and no search term, the search box is hidden and you can browse directly. If nothing matches, try another term or clear the filter; if loading fails, follow the retry prompt. Filtering only helps you inspect the current list. It neither installs a skill nor calls a tool, and does not establish that the selected Agent has completed a task successfully.
+
 To rearrange the sidebar, where the current instance and management permissions allow it, use **Move to General Agents** or **Move to Specialist Agents** in the Agent menu. The Core Agent stays in General Agents. Moving an Agent changes its list grouping, not its capabilities.
 
 :::tip Not sure which one to use?
