@@ -16,10 +16,12 @@ sidebar_position: 0
 | 安装、更新智能体或补齐依赖 | [智能体市场](./06-agents/02-marketplace.md) |
 | 新建项目会话、归档或恢复会话 | [管理对话](./02-conversations/06-managing-conversations.md) |
 | 切换文件、终端和网页标签 | [主界面布局](./01-interface/01-layout-overview.md)、[快捷键](./10-settings/03-keyboard-shortcuts.md) |
+| 用启动台查找应用、智能体或已加载的未归档手动会话标题 | [应用、插件与服务](./09-capabilities/09-app-service-catalog.md) |
 | 查看任务进度或停止后台执行 | [长耗时任务](./04-delegation/07-long-running-tasks.md) |
 | 核对智能体做了什么、有无实际产出或错误 | [执行回执](./04-delegation/05-receipts.md)；有回执不等于任务成功 |
 | 确认模型请求只是组装、是否实际提交，以及说明或副本的脱敏证据 | [审计跟踪](./11-security/03-audit-trail.md)；提交不证明供应商收到或模型阅读 |
 | 发送消息、添加附件或使用命令 | [发送消息](./02-conversations/01-sending-messages.md) |
+| 在长对话中按卡片类型定位问答、审批或交付卡片 | [交互卡片详解](./02-conversations/03-cards.md) |
 | 请智能体写文档或修改已有文档 | [协作写文档](./05-super-document/02-collaborative-writing.md) |
 | 审阅智能体对文档的修改 | [审阅变更](./05-super-document/04-review-changes.md) |
 | 切换模型或设置供应商优先级 | [算力服务](./10-settings/04-compute-service.md) |
@@ -40,7 +42,7 @@ sidebar_position: 0
 | [对话交互](./02-conversations/01-sending-messages.md) | 掌握与智能体对话的核心操作：发送消息、使用斜杠命令、查看历史记录 |
 | [教会智能体](./03-teaching/01-delegation-interaction.md) | 通过"教"原语让智能体学习你的规则和偏好 |
 | [委派任务](./04-delegation/01-giving-tasks.md) | 将任务交给智能体，理解工作流执行和行动回执 |
-| [超级文书](./05-super-document/01-overview.md) | 使用 AI 辅助的文档编辑器，逐条审阅修改建议 |
+| [超级文书](./05-super-document/01-overview.md) | 使用 AI 辅助的文档编辑器，查看实际文件变更、逐条确认审阅记录 |
 | [智能体管理](./06-agents/01-agent-types.md) | 创建、配置和管理你的专业智能体团队 |
 | [记忆系统](./07-memory/01-how-memory-works.md) | 了解智能体如何记住你的偏好和历史交互 |
 | [自动化与调度](./08-automation/01-heartbeat.md) | 心跳根据已设置的检查清单和当前上下文做轻量判断，按设置尝试提醒；真实外部巡检或执行使用 [定时任务](./08-automation/03-scheduled-tasks.md) |
