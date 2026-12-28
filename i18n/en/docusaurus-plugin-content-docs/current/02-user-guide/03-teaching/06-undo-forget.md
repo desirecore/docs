@@ -14,11 +14,13 @@ If you taught the wrong rule or saved the wrong preference, first identify where
 
 When a Created memory or Updated memory card appears in the conversation, expand it to inspect the path, content and changes. Make sure it is the write you want to correct, then choose "Undo this memory" if the action is available on that card.
 
+In the official v10.0.235 release, clicking the available **Undo this memory** button on a card immediately requests an undo, without a second confirmation dialog from the card. If you only want to read the record, expand the card summary instead; check the write before deciding whether to undo it.
+
 - Undo a new memory: delete the memory file created by that write.
 - Undo a memory update: restore the file's contents from before that write. If the file has already been deleted, it is not recreated.
 - Undo applies only to that card's write. An expired record, insufficient permission or subsequent file changes may prevent undo. Inspect the current file instead of forcing an overwrite.
 
-Check that the card says "Undone"; if needed, open the memory file or refresh the memory panel to verify. Avoid letting the agent continue editing the same memory file at the same time.
+After the card shows **Undone**, check the actual outcome. If the undo result deleted the file, the card no longer offers **View in editor**. If the previous content was restored and viewing is still available, use that entry to inspect the file. You can also return to the relevant memory panel and refresh to verify. Avoid letting the agent continue editing the same memory file at the same time.
 
 :::warning Undoing a memory does not erase history
 The original words and write record remain in the conversation history. The system attempts to inform the agent of the undo in the next turn, but a turn already generating may still use the old context. If an incorrect memory affects important work, stop the relevant work first, correct it and check subsequent behavior. Do not treat "Undone" as proof that past actions were reversed or a guarantee that the content will never be referenced again.
