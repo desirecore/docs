@@ -6,7 +6,7 @@ keywords: [email labels, folders, categories, global labels]
 
 # Labels and Folders
 
-Before organizing mail, distinguish folders, which represent a location or classification in the app, from labels, which are additional markers. A label displayed in DesireCore is not necessarily an actual label on the email provider. This page describes the official v10.0.228 release.
+Before organizing mail, distinguish folders, which represent a location or classification in the app, from labels, which are additional markers. A label displayed in DesireCore is not necessarily an actual label on the email provider. The label and category interface below follows the established v10.0.228 workflow, with additional guidance for checking IMAP move outcomes in the official v10.0.235 release.
 
 ## Folders
 
@@ -92,6 +92,10 @@ Current category-list synchronization adds or updates returned categories but do
 ### IMAP Accounts
 
 The app displays mail based on accessible IMAP folders and supported flags, with read and unread actions. This version's ordinary interface has no entry for creating or applying custom or global labels to IMAP messages. Do not treat read state, stars, and custom flags as interchangeable.
+
+In the official v10.0.235 release, marking an IMAP message as spam or removing its spam status attempts to move that message to the server's spam folder or Inbox. When marking a message as spam, the app rejects the request if the corresponding spam folder cannot be found; it also rejects a move if the server cannot safely move only the selected message. If the move is not confirmed, do not assume the failure rolled everything back: a copy may already exist in the destination while the original remains in place. Sync and check both actual folders before deciding what to do next, rather than immediately repeating the action.
+
+Even after the server confirms a move, the destination message may not have been fetched yet. Its disappearance from the original list does not establish that you have verified the destination. Open and sync the relevant destination folder; if necessary, check the actual location in the provider's own mail interface.
 
 :::tip Using local labels
 Global labels are a scope for local label definitions. They do not automatically create labels with every provider or establish that a label was applied across accounts. When using consistent business categories across providers, check each mailbox's actual capabilities and results separately.
