@@ -66,20 +66,13 @@ If the result contains accessible images, expand the process group's image area 
 
 ## System Messages
 
-System messages are displayed centered and used to prompt changes in conversation status.
+In DesireCore v10.0.235, system messages are not just centered status labels. Events such as an unfinished or disabled scheduled backup, a retained worktree after archiving, failed or expired MCP authorization, compute preset updates, and team invitations can appear as system message cards in their corresponding source instance and conversation. These cards show an icon, title, summary, time, and actions applicable to the event. Session separators are distinct from these cards.
 
-**Visual Characteristics:**
+For example, View agent on an MCP authorization expired card opens the affected original Agent. View backups, View worktrees, View changes, and View invitation likewise open applicable details or actions rather than automatically repairing, updating, or accepting an invitation. When a detached conversation window or attached instance cannot open certain details directly, the interface tells you to view them in the main window or on the source instance. Related cards in an archived conversation can appear in its archived preview, which does not provide Ask or Remove controls.
 
-- Centered pill-shaped label
-- Semi-transparent glass material background
-- Smaller font size (11px), light gray text
-- Not interactive
+In an ordinary conversation, selecting Ask about this attempts to add a reference and template summary for the card to the corresponding conversation draft, not the full raw event details. It does not immediately send a message to the model. Add your question, review the draft, and then send it. If a referenced system message is no longer available, remove the reference or select the still-valid original card again as prompted. Similar text written by an Agent in chat is not itself a trusted system card.
 
-Common system messages include:
-
-- Session separators (displaying date and session ID)
-- Status change notifications
-- Operation confirmation prompts
+The system attempts to update a card's read receipt only under conditions such as actual foreground visibility and window focus. Pre-rendered, hidden background, or obscured cards are not evidence of being read. A read card other than a team invitation may offer Remove this system message; this is for removing the corresponding source's system message record, not resolving the underlying issue. A read team invitation has not thereby been accepted; the user still decides whether to act on it.
 
 ## Error Messages
 
