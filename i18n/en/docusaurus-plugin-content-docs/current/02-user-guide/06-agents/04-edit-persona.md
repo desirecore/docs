@@ -37,6 +37,10 @@ Open **Resources → Agents**, select the Agent and make sure it belongs to the 
 
 The display name of the Agent. Choose a concise and clear name for easy identification in the conversation list.
 
+In official v10.0.235, if you ask an agent with the relevant management permission to rename an agent through the `ManageAgent` `update` action, the new name must contain 1 to 50 characters and at least one visible character. Names in Chinese or other languages, punctuation, and emoji can be valid, such as “R&D 🌱”. Names consisting only of spaces, zero-width characters, or standalone combining marks are rejected; do not hide an agent's name with invisible characters. This check applies to the name explicitly submitted in the current update, and valid names are preserved as entered.
+
+If one request changes the name, description, and persona together but the name fails this rule, `ManageAgent` rejects that update before writing. Do not assume the description or persona was partially saved. If you only want to change the description, ask the agent to keep the original name and omit the `name` field. A legacy invisible name alone does not block an independent description update, and it can be replaced with a valid name later. Renaming does not apply to the system-governed identity configuration of the core agent; regardless of name validity, verify the intended agent, management permissions, and actual save result.
+
 ### Avatar
 
 The visual identifier of the Agent. You can:
