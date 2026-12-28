@@ -14,6 +14,7 @@ This page records important changes in each version of DesireCore.
 
 | Version | Date | Summary |
 |---------|------|---------|
+| [v10.0.236](./v10.0.236) | 2026-12-28 | Decision Workbench, Diagram Editing and Simulation, Conversation Follow-up and Resumption, Knowledge and Evidence Linking, Task Collaboration Overview, Agent Improvement Preview, Skill Update Preview; 6 fixes, 6 improvements |
 | [v10.0.235](./v10.0.235) | 2026-12-28 | Session working directory、Team agent communication、Image editing、App launcher... |
 | [v10.0.234](./v10.0.234) | 2026-12-27 | Conversation filters and inbox、Cross-device reminder links，修复 9 项问题，改进 4 项 |
 | [v10.0.233](./v10.0.233) | 2026-12-27 | Session and task control、To-do management、Decision follow-up、Send voice dicta... |
