@@ -68,7 +68,7 @@ A record or display of differences between files or content, useful for reviewin
 The process of converting text to numerical vectors for semantic search and similarity matching. DesireCore supports embedding models from multiple providers.
 
 ### Execute (Do)
-One of the Six Primitives. The Agent invokes tools and advances work within actual authorization. When Plan admission applies, follow the current valid Plan; simple read-only queries that do not require a Plan need not create a file. A Plan does not grant additional permissions.
+One of the Six Primitives. The Agent invokes tools and advances work within actual authorization, following steps and requirements explicitly agreed with the user. Starting with the official v10.0.231 release, plans can be saved as needed; a missing plan file no longer blocks other authorized task operations. A Plan does not grant additional permissions.
 
 ## F
 
@@ -116,7 +116,7 @@ Model Context Protocol, an open standard for connecting external tools and data 
 The agent's role and expression file (`persona.md`), including communication style, tone, and answer structure. Stable responsibilities and delivery standards belong in `instructions.md`; boundaries and priorities belong in `principles.md`.
 
 ### Plan
-One of the Six Primitives. A versioned plan file records goals, constraints, steps, risks, and verification. Released v10.0.228 has Plan admission requirements for complex work or bound tasks; simple read-only questions may not need a persistent plan. Plans can be revised through conversation and are not a mode, an actual claim, or execution authorization.
+One of the Six Primitives. Save a versioned plan file as needed to record goals, constraints, steps, risks, and verification. The official v10.0.235 release continues the workflow introduced in v10.0.231: a persistent plan is not mandatory before every task. Plans can be revised through conversation and are not a mode, an actual claim, or execution authorization.
 
 ### Principles
 The Agent’s behavioral rules file (`principles.md`), recording boundaries, priorities, and when to seek confirmation. Saving a rule does not ensure correct use every turn or expand actual tool or file permissions.
