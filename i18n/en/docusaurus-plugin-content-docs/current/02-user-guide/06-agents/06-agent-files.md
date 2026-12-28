@@ -48,6 +48,8 @@ DesireCore's design philosophy is "everything is files." Files are more transpar
 2. Expand its file tree on the left of the details page. On a narrow screen, select **Agent Configuration** to open the tree. Common files show friendly names alongside their original names; use the actual path.
 3. Select a file to view it on the right. The tree excludes hidden entries and limits expansion depth. **Preferences** (`preferences/`) and **Private Memory** (`user-memory/`) are virtual groups in the current user scope, not directories of the Agent package. A missing group does not prove that no such data exists.
 
+Official v10.0.235 also provides a direct route: in the main window, open the target Agent's Agent profile, select All features at the top, then Resources at the bottom of the menu to open that Agent's resource details without finding it again in the Agent list. If a confirmation appears while leaving the original page, deal with anything you need to keep first; canceling the confirmation leaves you in the original location. A standalone conversation window does not offer this entry, so use the steps above in the main window. Once in the resource details, still select the target file from the tree. Navigating to this page does not itself edit or save a file.
+
 ### File Preview
 
 Select a supported file to preview its content on the right:
