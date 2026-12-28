@@ -76,6 +76,10 @@ When a document has multiple changes, use the actual visible controls:
 | Show more lines | A longer block initially shows up to 50 lines; expand it as needed |
 | **Return to document** | Return to the actual document to verify its content |
 
+In official v10.0.235, a chat tool result can also display recognizable file differences, separately from the document review workbench described above. After expanding the corresponding tool result, if there is only one diff block, click the file-name and arrow row with its counts to expand or collapse it; no separate block heading needs to be opened. With several blocks, you can still expand them individually. Long content wraps in chat, and headings and line counts adapt to narrow widths. Added and removed lines retain green/red backgrounds and `+` / `-` markers, while the text uses the current theme's normal text color. Do not identify additions or deletions from text color alone.
+
+A chat diff with more than 500 lines is collapsed as a whole by default. Once expanded, a multi-block diff initially shows the contents of its first three blocks, and a long block initially shows its first 50 lines; use the show-more-lines action to continue reading. A tool result that still has only a summary or an unrecognized diff may be displayed as plain text, which does not establish that no file changed. Expanding or collapsing only changes the reading display; it does not confirm a document review or modify a file. To check the current document content, open the corresponding file or document review workbench.
+
 :::info Change Count
 The pending-review count at the top of the document editor comes from unconfirmed document change records. Addition and deletion counts in the diff refer to the specific differences. They are not the same measures of approved or executed progress.
 :::
