@@ -123,6 +123,8 @@ flowchart TD
 
 A plan is not approval or proof that work is complete. If a required plan file cannot be written within the permitted scope, the agent should explain the conflict and wait for clarification rather than bypass the restriction. Check actual progress using plans, task records, tool results, and deliverable files. Approved means the operation is allowed; you still need to verify actual execution and success.
 
+In official v10.0.235, if a task requires you to clarify details through a question card, and submission fails while the question is still waiting, the interface may show “Answer not delivered. Your draft is kept locally, please retry.” Review your answer and try submitting it again. If the question has been interrupted, selections, text, and notes you entered but did not deliver may appear in the notice “This question has ended. Your answer was not sent”. Choose Copy answer to copy the text to the clipboard, then paste it elsewhere if you need to keep it; if copying fails, select the text directly in the notice. The notice does not disappear automatically and remains visible after copying, but does not persist after closing the notice or window, exiting the app, refreshing the page, switching accounts, or signing out. It does not automatically resubmit or send the answer to the Agent. If the details are still needed, check the current task and conversation before sending the relevant content as a normal message. Answering a question does not itself approve another operation.
+
 ## Task Scope Control
 
 Use your task description to tell the agent which decisions it may make itself and which require asking you first. These are constraints on this task, not approval-mode switches.
