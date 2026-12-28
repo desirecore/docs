@@ -256,12 +256,14 @@ Lets an agent proactively compress earlier conversation history into a summary, 
 
 ### ManageWorkDirs - Manage Work Directories
 
-Lists, adds, removes, and sets primary work directories.
+Lists, adds, removes, and sets primary work directories, and manages Projects (named groups of directories).
+
+v10.0.233 verifies that the target agent exists before accessing its directories or projects. If individual members in a team roster are no longer valid, it reports those members separately and continues processing valid members; check each result rather than treating a batch receipt as complete success. A project's preferred directory must belong to its directory list. When clearing the list, do not specify a nonempty preferred path: conflicting input is rejected before project configuration is written.
 
 | Attribute | Value |
 |-----------|-------|
 | Risk Level | Medium |
-| Requires Confirmation | Yes |
+| Requires Confirmation | Viewing own or global directories and own projects does not require confirmation. Reads across agents or teams and modifications follow applicable permissions and approval rules. |
 | Typical Use Cases | Add project folders, switch primary workspace, remove paths |
 
 ### GenerateUUID - Generate Unique IDs
