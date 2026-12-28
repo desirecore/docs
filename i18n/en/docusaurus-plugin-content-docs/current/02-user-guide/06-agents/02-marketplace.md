@@ -16,7 +16,7 @@ Click **Marketplace** in the main navigation. Browse items by type, or use searc
 |---|---|
 | **Agents** | Agents you can install and use |
 | **Teams** | Collaboration setups with a supervisor and members |
-| **Skills** | Skills that can be installed globally or for a selected Agent |
+| **Skills** | Skills that can be installed globally or assigned to one or more selected Agents |
 | **Apps and services** | Installable integrations and services that an app may provide |
 
 ## Browsing and Searching
@@ -48,7 +48,7 @@ Click a card to view the full introduction, features, and changelog. Cards show 
 | Available to install | **Install** |
 | Eligible update available | **Update** |
 | Installed | **Manage**, or **Open** when available |
-| Installation in progress | Progress is shown; duplicate actions are disabled |
+| Installation in progress | The install button becomes a progress ring in place, showing progress or actions available at the current stage |
 | Catalog-only or temporarily unavailable | View details |
 
 For installed items, **More actions** provides the currently available management, details, and uninstallation actions. Manage Agents, teams, and Skills directly in the marketplace. App and service management opens the resource center.
@@ -77,10 +77,12 @@ Technical documentation calls the marketplace catalog a metadata registry and a 
 | Task | Where to look |
 |---|---|
 | Find an agent’s configuration | AgentFS stores configuration files in the currently connected instance. |
-| Manage skills | Choose a global or agent-specific installation, then open [Skills Management](./07-skills-management.md). |
+| Manage skills | Select global scope separately, or search for and select individuals and teams; then open [Skills Management](./07-skills-management.md). |
 | Install an app | Choose a device and follow the core agent’s progress. Check the result by source and device in the [App and Service Catalog](../09-capabilities/09-app-service-catalog.md). |
 | Configure apps or plugins | Open **Apps** and select the corresponding tab. |
 | Check a service connection | If the app offers a service, open **Resources** for connection details and diagnostics. |
+
+In the published v10.0.235, you can assign a Skill or collection that offers batch assignment to multiple Agents: select a whole team (including its supervisor), then exclude individuals who do not need it. An Agent selected through several teams is counted only once; a team with missing member identities cannot be selected as a whole. Global installation is a separate choice. For a collection, review which child Skills to add; existing child Skills that are not selected are not uninstalled by this action. For an official release, follow its on-screen license and authorization requirements; a catalog entry alone does not mean direct installation is available.
 
 ### High-Risk Skill Confirmation
 
@@ -109,13 +111,15 @@ A failed repair retains completed dependencies and displays the failure reason. 
 
 ### View Progress or Cancel Acquisition
 
-The acquisition panel shows download, checkout, verification, extraction, and installation stages, with byte or Git object progress when available. A cache hint means previously downloaded and verified content is being used.
+In v10.0.235, an install or update button on the marketplace card becomes a progress ring in place. Press the ring to stop queued or cancellable downloads; wait during writing and other non-cancellable stages. When it shows delegation to the core Agent, press the ring to view the conversation rather than treat delegation as installation completion.
 
-| Panel message or action | What to do |
+Open **Installations** at the top of the marketplace and expand **View targets** to review the result of each Skill or collection assignment. It shows installation status for the current source, not a permanent audit log. Closing the panel does not cancel work.
+
+| Status or action | What to do |
 |---|---|
-| **Cancel acquisition** | Cancel the current acquisition; cancellation may no longer be available during installation |
-| Progress connection interrupted | Wait for the interface to reconnect |
-| **Result unconfirmed** | Refresh the marketplace to check the actual installed state before retrying |
+| **Stop queued** | Stop only assignment targets that have not started; this does not undo work underway or completed |
+| **Retry failed (N)** | After the batch ends, retry only targets known to have failed, retaining other results |
+| **Review required** or result unconfirmed | Check actual installation targets and the reason first; do not retry an unconfirmed result as a definite failure |
 
 ## Importing Agents
 

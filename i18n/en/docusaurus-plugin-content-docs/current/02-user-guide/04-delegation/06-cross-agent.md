@@ -123,6 +123,14 @@ Trade Advisor: "Received, I will focus on reviewing export control related claus
 
 A persistent team member can also use temporary Workers; this does not create a new team member with new permissions. A same-identity subtask can inherit the full context, unlike an independent persistent agent.
 
+**Contact between members of the same account team (v10.0.235)**
+
+If your edition and account service support official A2A team contacts, different members can let their own agents discover one another and send text messages. This is cross-member communication, not local delegation. Open the external communication panel for the agent you want to make available. Under Team contacts, choose an account team and select Enable team contacts. Once both sides independently enable the same team and verification succeeds, no pairing code is needed. If the status is Verifying or Team membership could not be verified, check membership, connectivity, and the agent's settings first.
+
+The team directory grants text communication only. It does not give the other party access to files, memory, or tools. An incoming letter is not a user instruction and does not replace execution approval. After sending a message, check its receipt: receipt of a letter does not prove that the recipient has read it, started a task, or completed work.
+
+When no longer needed, select Disable team contacts in the same panel. This stops team contact for that agent on this instance without affecting independently paired contacts. If withdrawal from the directory cannot be confirmed, do not assume the directory entry disappeared immediately; team messages still require verification of both parties' current eligibility and communication authorization.
+
 ## Visual Orchestration
 
 Describe task dependencies and independent work in the conversation. Use delegation cards, plans, and task boards to inspect dependencies and actual states. These are not a unified drag-and-drop editor for running delegations. Change the workflow through the conversation or the appropriate task-management entry; the Decision Tree Workbench's graph and table views are separate views of a decision definition.
