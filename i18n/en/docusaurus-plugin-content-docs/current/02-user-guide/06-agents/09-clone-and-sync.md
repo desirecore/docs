@@ -70,7 +70,7 @@ Whether a clone can receive updates depends on its actual declared remote, code-
 1. Open the clone's top **Publish / API** panel to check its associated repository, branch, visibility, and permissions. Anonymous cloning and local copying remove the declared remote used by the application for updates; preserved provenance or Git origin alone does not establish update or push access.
 2. When you want to update, choose **Check for Updates** under **More → Agent management** in official v10.0.235. When direct update conditions are met, this entry can immediately apply an update; it is not only a read-only version comparison. If the More menu shows “Checking...” or “Updating...” when reopened, wait for the current result instead of clicking again.
 3. If the repository diverged, has uncommitted changes, or other risks, review the displayed reason and decide whether to save local changes before continuing. Address any failed check, pause, block, or broken remote association first.
-4. Check the local version, changes, and remote status afterward. If you only need to compare, do not treat Check for Agent Updates as a non-writing operation. See [Version Control](./08-version-control.md) for version and sync behavior.
+4. Check the local version, changes, and remote status afterward. If you only need to compare, do not treat Check for Updates as a non-writing operation. See [Version Control](./08-version-control.md) for version and sync behavior.
 
 :::info Update Strategy
 - Definition and dependency changes: review persona, principles, standing instructions, skills, and required dependencies.
