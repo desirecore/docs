@@ -21,6 +21,8 @@ In an agent's conversation, find the button in the message composer that display
 1. **Automatic selection** — Let the system select a model suited to the request from allowed compute sources. Open **Automatic selection settings** beside the option to select and reorder sources for the current agent and save. Changing only those settings does not change fixed mode to automatic selection.
 2. **Specific model** — Search by name or filter by **Compute source** and **Model vendor**. Confirm both the model name and connection source. If the explicitly specified source or model becomes unavailable, fixed selection does not silently switch to another source or model.
 
+In the v10.0.235 model picker, enter a model name, vendor, or compute source in the search box. If a search or filter hides your current fixed model, select **Locate current model** to clear the search and filters and return to it. With a nonempty search, pressing Enter selects a result directly only when there is exactly one selectable result. With several results (for example, models with the same name from different connections), the first Enter only focuses the first result. Check the source before confirming.
+
 Entries display names, compute sources, and some capability labels, with a dot marking the selected item. Hover over an entry to see model information, context window, and any pricing information available. Prices, credit ratios, and capability details depend on the source and the information shown; they do not establish that a request was performed or a charge confirmed.
 
 :::tip Scope
@@ -30,6 +32,8 @@ Model selection in ordinary agent conversations is saved to the **current agent'
 ## Thinking Depth
 
 With a fixed model that declares controllable thinking capability, the model picker offers **Thinking depth**. The available levels depend on the model and connection protocol:
+
+In v10.0.235, the thinking slider at the bottom of the picker shows only levels supported by the current model. Drag to preview a level and release to save it; cancelling the drag does not commit the selection.
 
 | Option | Behavior | Good for |
 |--------|----------|----------|
@@ -45,6 +49,10 @@ Deeper thinking usually takes longer and may cost more or use more of your subsc
 |---|---|
 | Only some levels supported | Only supported selections are shown or accepted; an incompatible earlier selection falls back to a supported level or Auto. |
 | Thinking mandatory | An explicit Off level is not offered. |
+
+If the selected fixed model and connection support speed control, **Speed** also appears beside the thinking slider. Choose from the available levels: **Model default**, **Standard**, **Fast**, or **Ultrafast**. Speed and thinking depth are separate settings: changing the speed does not change the selected thinking level. Color and animation indicate the effective speed, not an actual speed multiplier.
+
+A speed choice applies to the next turn; acceleration may use more allowance, and actual response time depends on the model and current load. The available choices also depend on connection capabilities, plan, and workspace. If speed controls are absent, that does not mean the model cannot reason, and changing thinking depth should not be taken as enabling acceleration.
 
 ## Capabilities and Availability
 
