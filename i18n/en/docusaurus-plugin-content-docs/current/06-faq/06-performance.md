@@ -6,7 +6,11 @@ keywords: [performance, memory usage, response speed, optimization, GPU, lag, di
 
 # Performance Issues
 
-This page describes the official v10.0.228 release. First distinguish a sluggish interface, slow agent execution, network waiting, and low disk space. Resource usage varies with the device, model, task, and instance; one fixed number is not a reliable measure of abnormal behavior.
+This page uses the troubleshooting basics from official v10.0.228, with startup and long-conversation improvements from v10.0.235. First distinguish a sluggish interface, slow agent execution, network waiting, and low disk space. Resource usage varies with the device, model, task, and instance; one fixed number is not a reliable measure of abnormal behavior.
+
+Starting with v10.0.235, eligible local desktop startups (such as an initial empty startup, or restoring the previous local conversation) may show an editable Current draft first. You can type while the service loads, but the send button is unavailable until the required profile, connection, terms confirmation, and conversation preparation are complete. Text here is held only in this window and is lost if you close it. An input box does not mean the service is ready or the model has received a message.
+
+If an existing draft is restored or the original conversation cannot be confirmed, text written during startup does not overwrite an existing conversation draft. If you see “Draft kept in this window. Copy to use in chat.”, expand it to retrieve the text, confirm the target agent and conversation, and paste it manually. Check the contents before sending. Even if you do not see that notice or the text has moved to the regular composer, check the actual draft instead of sending a duplicate request.
 
 ## Is the app using too much memory?
 
@@ -58,6 +62,8 @@ Use the system monitor to determine which device and process is consuming resour
 1. **Capture evidence first**: Record time, version, connected device, symptoms, and resource changes in the system monitor. Check active tasks, approvals, scheduled tasks, and heartbeat activity.
 2. **Separate history from the interface**: Chat lists use pagination and virtualized rendering. History size is not the number of messages rendered simultaneously. Do not delete conversation history as a first response to sluggishness; switch the viewing surface and compare whether the issue is limited to a particular conversation.
 3. **Choose a recovery method**: If a restart is necessary, save unfinished edits and check active runs and background-service state. After normal exit or restart, compare the same scenario. A weekly restart is not a fixed requirement, nor does restarting guarantee removal of the root cause.
+
+v10.0.235 improves reading position in long conversations: when you scroll up through history, the interface tries to preserve the message and position you are reading while older messages load, a new reply grows, or the chat column changes width. Return to the bottom to follow the latest reply again. Explicit navigation to a card, such as an approval, may also move to your chosen target. This is a display improvement; it does not mean the model receives all history or the background task has paused. If messages still jump or overlap, record whether you were scrolling up, loading history, resizing the window, or receiving a reply, and whether you were at the bottom of the list.
 
 ## What's the impact of many Agents online simultaneously?
 

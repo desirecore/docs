@@ -89,7 +89,7 @@ Distinguish the two default 30-second periods:
 - **Full AI Approval (`ai-auto`)**: this is the limit for waiting for an AI suggestion. A valid result takes effect when it arrives. AI unavailability or expiry does not automatically grant approval. Unattended runs follow the applicable mapping and do not allow the operation without a valid allow decision.
 - **AI Advice Only (`ai-assist`)**: in attended runs, the AI offers advice and waits for your decision.
 
-These defaults can be configured by tool source. Administrator elevation, enabling computer control, and computer-app authorization require the user's own decision. Full AI Approval or Full access does not let AI approve on the user's behalf. Even after ordinary approval, check the subsequent execution result.
+These defaults can be configured by tool source. Administrator elevation, keeping local computer control enabled persistently, and new authorization for a target application or the entire desktop still require the user's own decision. Full AI Approval or Full access does not let AI approve those on the user's behalf. Starting with v10.0.235, standard DesireCore's embedded macOS driver can obtain temporary access for the current turn under the current approval mode. Access does not mean persistent enablement, authorization of the target app, or completion of a desktop operation. Even after ordinary approval, check the subsequent execution result.
 
 Unattended delegation changes only the settings source. AI still evaluates the executor's task and actual effects. Execution identity, compute calls, timeout rules, and the existing settlement flow are not replaced by those of the parent.
 
