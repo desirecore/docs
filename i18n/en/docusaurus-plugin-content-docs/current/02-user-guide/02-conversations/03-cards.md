@@ -23,6 +23,8 @@ Interactive content may be a message card, overlay, or standalone preview. Style
 | [Learned Card](#learned-card) | Purple-Green Mix | Digital Companion confirms new knowledge learned | "I learned it" |
 | [Delegation Card](#delegation-card) | Blue | Task is handed over to another Digital Companion | "I handed it over to a professional colleague" |
 
+In v10.0.235, when the current conversation has navigable cards among its loaded messages, select **Chat cards** near the lower-right of the message area. The list shows the newest items first. Use **Filter by card type** to choose Questions, Approval, Tool activity, Delivery, or another available type, then select an item to jump to its card or tool group. **Show earlier cards** displays more entries from the loaded range; to locate a card in history that has not been loaded, scroll up to load earlier messages and open the list again. Navigation only moves the reading position. It does not submit an answer, approve an operation, rerun a tool or automatically expand a card. Check the actual card status and result after locating it.
+
 ---
 
 ## Question Card

@@ -6,7 +6,7 @@ keywords: [audit, logs, receipts, operation records, error logs, transparency, t
 
 # Audit Trail
 
-Audit records help you review supported operations and their results. The connected instance, record type, filters, and retention affect what is visible. An empty list alone does not prove that an operation never happened.
+Audit records help you review supported operations and their results. The connected instance, record type, filters, and retention affect what is visible. An empty list alone does not prove that an operation never happened. The retained interface screenshots are historical references, not screenshots verified on v10.0.235.
 
 ## Find the Right View
 
@@ -36,7 +36,7 @@ API Audit is not a complete network capture of every program or external service
 
 1. Open **Operations → Diagnostics → Proxy Audit** and select **Model requests**.
 2. Choose the **7 days** or **30 days** viewing window. Filter by model, Provider, audit source, transport, or call purpose.
-3. Click the refresh icon and wait for the list to update. When records exist, inspect status, duration, tokens, and available details.
+3. Click the refresh icon and wait for the list to update. When records exist, inspect status, duration, and tokens, then select a record to open its details. In v10.0.235, the detail page occupies the current Operations content area and temporarily hides the list. Select “Back to audit list” at the top to return. You can also move to the previous or next record within the list captured when opening the details.
 4. If the list is empty, restore filters to All, widen the viewing window, and refresh.
 
 ![Model requests in API Audit, with time and source filters and no model-request records](/img/user-guide/security/audit-trail/audit-requests-en.png)
@@ -53,10 +53,13 @@ The 7 days and 30 days buttons change the viewing window, not the log retention 
 The MCP server instruction evidence fields below are based on released `v10.0.228`.
 :::
 
-Find the relevant existing model request, then open **Audit Detail → Prompt**. This view separates two evidence sources and shows system instructions when they can be parsed from the retained request body:
+Find the relevant existing model request, then open **Audit Detail → Prompt**. In v10.0.235, the detail page presents the recorded assembly manifest, transport evidence for MCP instructions, and system instructions extracted from the retained request body separately:
 
 - **Prompt manifest**: inspect assembly information including the origin, character counts and trust labels of system sections, skill selection, tool definitions, memory retrieval, and dynamic injections. The manifest does not contain prompt or memory bodies. If only a summary survives, or details are malformed or truncated, use only the readable portion. Tool definitions in the manifest do not establish actual tool calls.
 - **MCP server instruction evidence**: collapsed by default; expand the title to inspect assembly, prepared payload, and actual transport observations for MCP server instructions in this record. Historical records or unobserved transport are explicitly unknown. Do not infer submission from a preview, tool list, or the latest Agent snapshot.
+- **System Instructions**: if system or developer instructions can be parsed from the retained request body, switch between Compare, Preview, and Source. Compare is the default and displays the Markdown preview and source side by side when space permits. The preview is read-only, does not execute instructions, and does not load the images or linked resources in them. When multiple sections are available, use Browse by source to select all sections, an individual section, or the full text.
+
+System Instructions labels text with its Assembly source only when the assembly manifest in that record can be matched to the text's section boundaries. If the manifest is missing, the detail is truncated, or matching fails, the view falls back to the extracted Request fields and explains that section sources cannot be matched or located. Review the manifest and text separately rather than guessing the source or filling in history from the agent's current configuration. Even a match only locates the displayed text within that record; it does not prove supplier receipt or model reading.
 
 | Evidence shown | What it establishes |
 | --- | --- |
@@ -76,10 +79,10 @@ For example (illustrative fields, not a real request), if assembly shows two ins
 For submitted attempts that include marked instructions, the evidence reports exact-match transformations, source-truncated blocks, and unknown transformation states for that submitted copy. A matched block with zero transformations means only that the detector found no change, not that there was no sensitive information or that everything was redacted.
 
 - **Model-copy transformations** cover only credentials and paths recognized by the existing detectors and do not guarantee absolute safety. Do not infer the state of every submitted copy from assembly detection counts.
-- **Sharing copies**: in the released version, the relevant copy buttons within System Instructions and Raw data omit marked MCP instruction bodies while retaining source markers. The copied text is not the model's actual outbound payload and does not guarantee that other fields contain no sensitive information.
+- **Sharing copies**: in the released version, the relevant copy buttons within System Instructions and Raw data omit marked MCP instruction bodies while retaining source markers. In v10.0.235, Copy full text uses all extracted system instructions, not just the currently selected section. The copied text is not the model's actual outbound payload and does not guarantee that other fields contain no sensitive information.
 - **Local body recording**: whether original bodies are retained depends on the recording policy when the request occurred. **Recording** lets you separately control request body, response body and stream chunks, and set retention. Environment-locked settings cannot be edited here. Enabling recording now applies only to subsequent requests; existing records cannot be backfilled.
 
-If the detail panel reports “Body not recorded for this request,” inspect the available metadata, prompt manifest summary, and MCP server instruction evidence. Do not infer that the request was not submitted from a missing body. If the manifest or instruction evidence is missing, malformed or incompletely observed, mark the relevant facts unknown rather than substituting a simulated preview from [Prompt Center](../06-agents/12-prompt-center.md) for historical evidence.
+If the detail panel reports “Body not recorded for this request,” inspect the available metadata, prompt manifest summary, and MCP server instruction evidence. Do not infer that the request was not submitted from a missing body. If a body exists but no system prompt was extracted, use the available Raw data view to check that record's request body. An audit body is not independent proof of submission. If the manifest or instruction evidence is missing, malformed or incompletely observed, mark the relevant facts unknown rather than substituting a simulated preview from [Prompt Center](../06-agents/12-prompt-center.md) for historical evidence.
 
 ## Investigate Error Logs
 
