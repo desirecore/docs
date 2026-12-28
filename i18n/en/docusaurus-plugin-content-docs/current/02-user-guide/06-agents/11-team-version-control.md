@@ -32,6 +32,8 @@ Usually the remote branch has commits missing locally, or the branches have dive
 
 ## Members & Versions
 
+**Creating or renaming a team says its name cannot be blank?** Official v10.0.235 rejects an empty name or one consisting only of whitespace, such as spaces, tabs, and line breaks. A valid name is saved as entered, without automatically trimming surrounding whitespace. If one update includes an invalid name and a new description, the entire update fails and the description is not saved. Enter a clear team name and try again. This validation does not automatically clean up historical names. If you only want to edit the description through a conversation, specify that the name should not change; there is no need to submit a name as well. Check the displayed team name and description afterward.
+
 ### Installing a team shows "cannot install: missing remote address"
 
 The member declaration may specify a local source, or the member's Git source may be missing a URL. First open the team's settings and check individual member installation results and specific errors:
