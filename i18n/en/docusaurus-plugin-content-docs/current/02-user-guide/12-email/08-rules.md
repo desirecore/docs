@@ -6,7 +6,7 @@ keywords: [mail rules, auto-classify, filters, automation]
 
 # Mail Rules
 
-Mail rules can help you sort incoming email without reviewing each message. The following describes the feature/API layer in the released v10.0.228, not a UI walkthrough. Not every action in the rule definition is implemented; a dedicated rule editor or manual-execution entry point has not been verified in this release's desktop mail UI. Use an available, authorized entry point in the current instance; do not edit local files or call internal service endpoints to work around missing UI.
+Mail rules can help you sort incoming email without reviewing each message. This guide uses the verified v10.0.228 feature/API layer as its baseline and identifies v10.0.233 changes where applicable; it is not a UI walkthrough. Not every action in the rule definition is implemented; this guide has not verified a dedicated rule editor or manual-execution entry point in the v10.0.233 desktop mail UI. Use an available, authorized entry point in the current instance; do not edit local files or call internal service endpoints to work around missing UI.
 
 ## How Rules Work
 
@@ -20,7 +20,7 @@ The rule queue submits work in sequence; this does not mean that background agen
 
 ### Setting Conditions
 
-A rule has a name, at least one condition, and at least one action. The rule service supports global rules and rules scoped to a provider and mailbox account. New rules default to enabled: first confirm the account, conditions and intended actions before enabling a real rule. A condition has three parts:
+A rule has a name, at least one condition, and at least one action. In v10.0.233, both creating and updating rules validate the supplied fields. A blank name, empty condition list, or empty action list is rejected before writing, so it does not overwrite the existing rule. Omitted fields remain unchanged when updating part of a rule. The rule service supports global rules and rules scoped to a provider and mailbox account. New rules default to enabled: first confirm the account, conditions and intended actions before enabling a real rule. A condition has three parts:
 
 | Component | Description | Example |
 |-----------|-------------|---------|
@@ -100,7 +100,7 @@ For overlapping conditions, put the more specific rule first and enable Stop on 
 
 The service has two distinct operations for an existing stored message:
 
-- **Test a rule** (`testRule`): inspect matching conditions and proposed actions without executing them. This is a simplified matcher: regex is not evaluated here and the recipient separator differs from the live matcher. A test result does not prove that live matching or actions will succeed.
+- **Test a rule** (`testRule`): inspect matching conditions and proposed actions without executing them. In v10.0.233, testing and execution share the same field reading and condition matching logic, including regex, and the test reports details for every condition. Testing only checks the conditions against that message; it does not establish that the rule is enabled, applies to the account, or that its actions will succeed.
 - **Execute rules** (`executeRules`): evaluate and attempt all applicable enabled rules for the specified message, not just the single rule you inspected. It may send real replies or trigger agent work again. It is not an automatic historical-mail sweep or a dry run.
 
 The result's matched-action count can include reserved actions that did nothing; check the actual output or changed state. Synchronous action and submission errors can produce a failure toast while the mail panel is open. Later background agent failures are not covered by that toast, so no alert is not proof of success. Before any historical execution, review all enabled rules and start with a non-destructive test on a controlled message.
