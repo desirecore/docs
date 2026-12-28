@@ -50,6 +50,8 @@ For an approval notification, Approve and Reject appear in its detail only while
 
 Approved means the relevant decision was recorded, not that the operation ran or succeeded. Check its execution result or related conversation. Rejected, timed out and interrupted are also distinct from execution success.
 
+In v10.0.233, separate approval requests in the same conversation are registered individually rather than combined into one. In addition to bell notifications, you can review pending items individually through the chat’s pending-items entry or the task overview. Handle an item directly if that action is available; if direct handling is unavailable and a source link is offered, return to its original conversation. If pending items could not be loaded or the list may be incomplete, retry or check the source conversation instead of assuming there are no outstanding approvals just because no notification appeared.
+
 ## Notification Management
 
 ### Viewing Notifications

@@ -63,6 +63,8 @@ With the default **Only when I select pause** setting, the agent can keep workin
 
 The error receipt explains the cause. Check the page and completed actions before retrying.
 
+In the v10.0.233 built-in browser, when a page fails to open, use the available error-page actions to retry the current page or edit its address. If an eligible page is already open, you may also switch to it. Not every error offers every action. If the failure occurred after filling in or submitting information, verify the actual outcome before deciding whether to retry.
+
 ## SitePattern
 
 SitePattern stores per-site experience that helps the agent remember how to use a particular website:
@@ -77,6 +79,8 @@ Validation is performed before saving a site pattern to prevent invalid or overl
 ## LocalBookmarks
 
 LocalBookmarks searches the local browser's bookmarks and history for URL hints. It does not log in automatically or bypass permissions—it simply helps the agent find entry points to systems you use frequently.
+
+In v10.0.233, unreadable or invalid bookmark files are distinguished from a successful search with zero matches. Available matches are retained with an incomplete-search notice; if no usable results remain, the search may return a failure instead. When you see a failure or incomplete-search notice, check the relevant browser data and current read scope rather than treating it as proof that no matching bookmarks exist.
 
 ## Safety
 
