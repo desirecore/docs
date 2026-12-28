@@ -32,7 +32,7 @@ DesireCore 的安装包托管在多个下载源上（CDN、构建服务器、Git
 
 ## Windows GUI 自动化还需要安装 HostAgent 吗？
 
-不需要。Windows 安装包已内置并默认启用 CUA Driver，可以直接操作当前电脑上的应用界面。若功能不可用，请在 **资源管理器 → 算力 → 运行环境** 中检查 CUA Driver 的状态。macOS 用户则需连接 HostAgent 并授予相应系统权限。
+标准 DesireCore 的 Windows 安装包随附 CUA Driver，无需额外安装或连接 HostAgent；能否操作本机界面仍取决于驱动是否可用及相应授权。其他发行版的随附情况取决于打包配置。若功能不可用，请在 **资源管理器 → 算力 → 运行环境** 中检查 CUA Driver 的状态。标准 DesireCore 的 macOS 也使用随包的 macOS CUA Driver，无需额外安装或连接 HostAgent；使用 HostAgent 伴生应用的发行版则按连接提示操作。两条 macOS 本机操控路径均需授予相应系统权限。
 
 如果智能体找不到 GUI 工具，请打开 **资源管理器** → **算力** → **运行环境**，刷新并检查 CUA Driver：
 
@@ -44,7 +44,7 @@ DesireCore 的安装包托管在多个下载源上（CDN、构建服务器、Git
 
 ## 为什么安全软件会扫描多个命令行程序？
 
-DesireCore 的智能体需要在本地执行版本管理、脚本和 Windows GUI 操作，因此安装包中包含独立的 Git、Python/Node.js 归档和 CUA Driver。首次安装、解包或执行时，安全软件可能分别扫描这些文件，这不等同于检测到恶意行为。
+DesireCore 的智能体可能需要在本地执行版本管理、脚本和 GUI 操作，因此安装包可能包含独立的 Git、Python/Node.js 归档，以及依平台和发行版随附的 CUA Driver。首次安装、解包或执行时，安全软件可能分别扫描这些文件，这不等同于检测到恶意行为。
 
 请始终使用官方安装包并保留系统防护。如果安全软件明确报告威胁，不要盲目加入白名单；先记录文件路径、DesireCore 版本、检测名称和文件哈希，通过官方渠道反馈。第三方组件来源与许可见 [第三方软件与许可](../05-more/10-third-party-software.md)。
 

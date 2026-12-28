@@ -32,7 +32,7 @@ You can still install or use system versions. Git compares system and bundled so
 
 ## Does Windows GUI automation require HostAgent?
 
-No. The Windows installer bundles and enables CUA Driver by default, so you can directly operate application interfaces on the current computer. If it is unavailable, check CUA Driver under **Explorer → Compute → Runtime Environment**. On macOS, connect HostAgent and grant the required system permissions.
+The standard DesireCore Windows installer bundles CUA Driver, so no separate HostAgent installation or connection is required. Local interface control still depends on driver availability and applicable authorization. Bundling in other editions depends on their packaging configuration. If the feature is unavailable, check CUA Driver under **Explorer → Compute → Runtime Environment**. Standard DesireCore on macOS also uses its bundled macOS CUA Driver and needs no separate HostAgent installation or connection. Editions that use the HostAgent companion app follow its connection prompts. Both local macOS control paths require the applicable system permissions.
 
 If an agent cannot find the GUI tools, open **Explorer** → **Compute** → **Runtime Environment**, refresh, and check CUA Driver:
 
@@ -44,7 +44,7 @@ See [GUI Desktop Automation](../02-user-guide/09-capabilities/05-computer-use.md
 
 ## Why does security software scan several command-line programs?
 
-DesireCore agents need local version control, scripting, and Windows GUI capabilities, so the package includes independent Git, Python/Node.js archives, and CUA Driver. Security software may scan each file during installation, extraction, or first execution. A scan by itself is not a malware finding.
+DesireCore agents may need local version control, scripting, and GUI capabilities, so the package may include independent Git, Python/Node.js archives, and a CUA Driver bundled for the corresponding platform and edition. Security software may scan each file during installation, extraction, or first execution. A scan by itself is not a malware finding.
 
 Always use the official installer and keep system protection enabled. If security software reports a specific threat, do not blindly add an exclusion. Record the path, DesireCore version, detection name, and file hash, then report it through an official support channel. See [Third-Party Software and Licenses](../05-more/10-third-party-software.md) for component sources and license boundaries.
 
