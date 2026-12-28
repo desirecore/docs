@@ -20,6 +20,8 @@ If you'd like a deeper understanding of DesireCore's interface and functional ar
 
 - [Interface Navigation](../02-user-guide/01-interface/01-layout-overview.md) — Detailed overview of every panel, button, and interaction
 
+In official v10.0.235, open the app launcher from Apps in the main navigation or New Tab in the app tab bar to find entries without a mouse. When the launcher search box is visible, no visible menu or modal is open, and focus is not in a text-entry control, press `/` to focus search. Use the up/down arrow keys from the search box to move to available launcher controls or results, and the arrow keys within the results to move focus; left/right arrows in the search box still edit text. When focus is within the launcher, `Esc` clears search text first. In the library layout, when there is no search text, it steps out of initial-letter and category filters; in New Tab selection mode, it can then cancel the selection. Note that `/` in the chat composer works differently. See [Apps, Plugins, and Services](../02-user-guide/09-capabilities/09-app-service-catalog.md) for what search covers and how apps open.
+
 ### Want to teach your agent
 
 Explain the rules and preferences you want your companion to follow through conversation. If you want a preference to be used again in the future, say so explicitly, then check [Learning Feedback](../02-user-guide/03-teaching/05-learning-feedback.md) or [Memory Management](../02-user-guide/07-memory/03-view-manage.md) for what was actually saved. Understanding your instruction in the current conversation does not guarantee it was written to long-term memory. Even after saving, check whether it is retrieved and used correctly in a later task.
