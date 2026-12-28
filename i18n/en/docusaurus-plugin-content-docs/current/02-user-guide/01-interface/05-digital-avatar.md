@@ -38,6 +38,8 @@ The core orb described in earlier documentation is not a fixed element of the fo
 - Editions without a 3D avatar can display an immersive interaction interface without one.
 - Avatar appearance, lip movements, and voice status are presentation signals; they do not prove model reasoning, tool execution, or task completion.
 
+In v10.0.235, avatar loading can display an indeterminate “Loading model...” indicator rather than a measured download size or completion percentage. Do not repeatedly retry merely because the progress is not advancing; if a loading error actually appears, use the error details to retry or return to chat. Loading the avatar and preparing the microphone are separate processes.
+
 ### Status Panels
 
 Select “Agent Info” at the top to view information about the current Agent. If a resource is loading or unavailable, check its actual status.
@@ -61,6 +63,12 @@ The interface displays the current interaction phase using text labels rather th
 | **Replying** | The current voice reply phase | Does not guarantee the entire reply has played |
 
 In v10.0.233, when the microphone is active during immersive voice interaction, the status area can still show microphone input levels while the Agent is thinking or speaking (with reduced motion enabled, the microphone input indicator uses a static icon). You can try speaking to interrupt playback; the system checks whether the input is playback echo. Results depend on your device, surroundings, and voice input: not every utterance will interrupt playback, and not all echoes can be eliminated. A changing input level or quieter playback does not tell you that speech was recognized or uploaded, or that new microphone permissions were granted.
+
+In immersive continuous listening in v10.0.235, the microphone shows “Starting mic” while checking speech configuration or waiting for the device or service to be ready. This does not mean capture has started. If you do not want to continue, select the microphone button to cancel this attempt. Speak once the microphone is in its actual capturing state. A partial recognition subtitle is not a sending receipt: only a final recognition result enters the send flow; check the current conversation to verify submission or delivery.
+
+If you see “Speech recognition is unavailable. Turn the mic back on and repeat what you said.”, check the service and network, then select “Restart mic” on the microphone control. Wait for it to be ready before repeating what you want to submit. Restarting the microphone checks speech configuration and prepares capture again; it does not automatically resend the previous utterance. If you are unsure whether the earlier content was submitted, check the current chat first to avoid sending it twice. System sleep interruption also requires explicitly resuming listening.
+
+Speech recognition failure and recovery notices appear beside the microphone control rather than replacing current conversation subtitles. While waiting for approval or another human gate, complete the pending confirmation if prompted. Clearing the gate alone does not guarantee that the microphone has restarted.
 
 ## Interaction Methods
 

@@ -74,6 +74,12 @@ When viewing historical messages in the merged view, different sessions are mark
 - Time and similar labels separate segments; the interface does not necessarily show session IDs directly
 - Help you understand the time context of messages
 
+In v10.0.235, when the history of an entire conversation is successfully cleared or deleted and the corresponding cleanup completes, the system also retires records for previously submitted messages still awaiting history recovery, and invalidates the agent-mention sources of the original messages in that scope. For example, you clear a conversation while another window is still recovering the history of an already submitted message. After successful cleanup, the old recovery should not put that history back into the conversation, and the old mention source is no longer available for reading or replay.
+
+This is different from ordinary queued messages that have not yet been sent for the first time. Cleaning up history recovery does not cancel the unsent queue or stop an external task already running. Before clearing, check the work you want to keep, queued inputs, and active tasks. If the current run is retained, some conversations fail to clear, or the scope has not been verified, do not consider the entire conversation cleaned up.
+
+If the result reports that old source files could not be removed, the corresponding mention sources may have been invalidated without every physical file being deleted. Review the specific failure or cleanup warning, check the selected scope and remaining records, and follow the available instructions. Do not infer from old messages temporarily disappearing that all history data, audit records, other conversations, or copies held by external recipients have been deleted.
+
 ## Multi-select and Export
 
 Return to the conversation and use **Select Messages** to choose messages to export, or select conversation turns and an export scope as needed.

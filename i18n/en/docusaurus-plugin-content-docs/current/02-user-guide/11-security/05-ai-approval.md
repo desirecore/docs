@@ -95,6 +95,12 @@ Unattended delegation changes only the settings source. AI still evaluates the e
 
 Cards can offer Allow, Deny, and Always Allow when safe to remember. Command rules match the complete command exactly. Unattended delegation reads the immediate parent's remembered rules; the executor's remembered allowance cannot replace the parent's rules. Remembered approval never expands execution permissions.
 
+Starting with v10.0.235, ordinary `Write`, `Edit`, and `NotebookEdit` calls try to check and record available target file version evidence when preparing approval materials, then recheck the recorded version before execution. For example, if the contract version was recorded for approval and a colleague saves a new version before execution, the tool rejects an edit based on the old approval even if the text to replace still exists. If approval recorded that the target did not exist but a file with the same name appears afterward, the original create approval is not reused to overwrite it.
+
+If the tool reports that the file changed during approval, keep the existing contents. Ask the Agent to read the latest file, check the differences, and start a new operation under the current approval mode. An approval card marked Allow does not mean the write succeeded. When approval materials cannot read or show the full original text (for example, a write-only grant or an oversized file), they do not prove that the full document was reviewed. The system can check limited file-version information without expanding read permission.
+
+Notebooks have a narrow exception. When replacing only the source of a cell whose original text was captured for approval, the tool can preserve the latest outputs, metadata, and other cells if the file is still the same and the target cell's position, identifier, type, and original text have not changed. The exception cannot be used if a version change was observed while preparing approval materials. Inserting or deleting a cell, or changing its type, cannot use this exception either. If a conflict occurs, review the latest Notebook rather than bypassing approval.
+
 ## Delegation, permissions, and audit
 
 Cards and receipts can be mirrored to the parent conversation. Mirroring keeps one request and does not add approval levels. Valid user and AI decisions share authoritative settlement; late or repeated decisions do not repeat execution.

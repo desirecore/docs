@@ -67,6 +67,12 @@ A batch may succeed only in part. A local rollback or error does not undo alread
 
 Selecting a message displays its available summary while requesting details; the summary may remain if the detail request fails. A preview is not proof that the complete body and attachments were retrieved. Opening an unread message in a normal account attempts to mark it read; read-only archives do not do this.
 
+In v10.0.235, when an IMAP account fetches message summaries from the server and stores them in the local cache, it reuses previously cached full bodies, attachment information, and local labels only when the account, actual server folder, message number (UID), and known numbering generation (UIDVALIDITY) match, and the Message-ID does not conflict if both copies have one. A verified copy of a message whose full body was already retrieved is not downgraded merely because a summary arrives again; server-side states such as read status, draft status, and folder still refresh from the new summary.
+
+For example, a rebuilt server folder may reuse an old UID for another email. A matching subject, number, or even Message-ID alone cannot establish that it remains the same message. If the generation differs or is missing, the newly retrieved summary is not combined with the old body, attachment information, or labels. You may see only a summary again or no longer see the previously cached labels.
+
+If this happens, check the account and folder. If disconnected, reconnect; then reopen the relevant item from the current folder list, wait for its details to load, and check the sender, time, body, and attachments. A missing old body or label in the preview does not prove the server deleted the email. Do not treat a summary that has not been reverified as the complete original for replying, forwarding, or other actions.
+
 #### Top Toolbar
 
 The preview toolbar provides Close, Reply, Reply All (where applicable), Forward, labels/categories depending on the account, and spam actions for eligible messages. The current single-account preview toolbar has no separate Archive or Delete button; use the actual available Delete action in the message list. Read-only archives have no modification, send or forward entry.
