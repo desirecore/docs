@@ -23,7 +23,7 @@ Clone creates a new copy based on an existing agent. It is useful for experiment
 
 ## Clone Steps
 
-1. Open the target agent's conversation, select the top **More** menu, then **Clone Agent**.
+1. Open the target agent's conversation. In official v10.0.235, open **More** at the top, check the current agent's name under **Agent management**, then choose **Clone Agent**. The menu may use one or two columns depending on available width; locate actions by their group and label.
 2. Enter a new name. Under **Also copy the following data**, verify **Private Memories, Preferences, Relationship**. The current manual clone dialog selects all three by default. Deselect private data if preparing a template for another person or team.
 3. Check whether this operation may access the network and create a remote repository. Manual cloning has no Keep Remote / Fork / Local Only switch. The actual method depends on the source declaration and existing code-repository connections:
 
@@ -68,7 +68,7 @@ In the released v10.0.228, copying preferences excludes command approval and wor
 Whether a clone can receive updates depends on its actual declared remote, code-hosting authorization, and repository association. A source URL alone does not establish sync access.
 
 1. Open the clone's top **Publish / API** panel to check its associated repository, branch, visibility, and permissions. Anonymous cloning and local copying remove the declared remote used by the application for updates; preserved provenance or Git origin alone does not establish update or push access.
-2. When you want to update, choose **Check for Agent Updates** from the top More menu. When direct update conditions are met, this entry can immediately apply an update; it is not only a read-only version comparison.
+2. When you want to update, choose **Check for Updates** under **More → Agent management** in official v10.0.235. When direct update conditions are met, this entry can immediately apply an update; it is not only a read-only version comparison. If the More menu shows “Checking...” or “Updating...” when reopened, wait for the current result instead of clicking again.
 3. If the repository diverged, has uncommitted changes, or other risks, review the displayed reason and decide whether to save local changes before continuing. Address any failed check, pause, block, or broken remote association first.
 4. Check the local version, changes, and remote status afterward. If you only need to compare, do not treat Check for Agent Updates as a non-writing operation. See [Version Control](./08-version-control.md) for version and sync behavior.
 
