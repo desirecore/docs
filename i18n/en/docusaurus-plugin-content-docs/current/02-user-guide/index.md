@@ -16,10 +16,12 @@ You do not need to learn every feature up front. Find what you want to do and fo
 | Install or update agents, or resolve missing dependencies | [Agent Marketplace](./06-agents/02-marketplace.md) |
 | Create a project conversation, archive it, or restore it | [Manage Conversations](./02-conversations/06-managing-conversations.md) |
 | Switch file, terminal, and web tabs | [Interface Layout](./01-interface/01-layout-overview.md), [Keyboard Shortcuts](./10-settings/03-keyboard-shortcuts.md) |
+| Find apps, agents, or loaded, unarchived manual conversation titles in the app launcher | [Apps, Plugins, and Services](./09-capabilities/09-app-service-catalog.md) |
 | Check task progress or stop background execution | [Long-running Tasks](./04-delegation/07-long-running-tasks.md) |
 | Check what the agent did, what it actually produced, or whether an error occurred | [Execution Receipts](./04-delegation/05-receipts.md); a receipt does not mean the task succeeded |
 | Check whether a model request was only assembled or actually submitted, and inspect redaction evidence for instructions or copies | [Audit Trail](./11-security/03-audit-trail.md); submission does not prove provider receipt or model reading |
 | Send a message, attach files, or use commands | [Sending Messages](./02-conversations/01-sending-messages.md) |
+| Find question, approval, or delivery cards by type in a long conversation | [Interaction Cards Explained](./02-conversations/03-cards.md) |
 | Ask an agent to write or revise a document | [Collaborative Writing](./05-super-document/02-collaborative-writing.md) |
 | Review the agent's document edits | [Review Changes](./05-super-document/04-review-changes.md) |
 | Switch models or set provider priorities | [Compute Service](./10-settings/04-compute-service.md) |
@@ -40,7 +42,7 @@ You do not need to learn every feature up front. Find what you want to do and fo
 | [Conversation Interaction](./02-conversations/01-sending-messages.md) | Master core operations for interacting with agents: sending messages, using slash commands, viewing history |
 | [Teaching Your Agent](./03-teaching/01-delegation-interaction.md) | Use the "Teach" primitive to help agents learn your rules and preferences |
 | [Task Delegation](./04-delegation/01-giving-tasks.md) | Delegate tasks to agents and understand workflow execution and action receipts |
-| [Super Document](./05-super-document/01-overview.md) | Use the AI-assisted document editor and review suggestions line by line |
+| [Super Document](./05-super-document/01-overview.md) | Use the AI-assisted document editor, inspect actual file changes, and confirm review records individually |
 | [Agent Management](./06-agents/01-agent-types.md) | Create, configure, and manage your team of professional agents |
 | [Memory System](./07-memory/01-how-memory-works.md) | Understand how agents remember your preferences and interaction history |
 | [Automation & Scheduling](./08-automation/01-heartbeat.md) | Heartbeat makes a lightweight judgment from the configured checklist and current context and may notify you according to settings; use [Scheduled Tasks](./08-automation/03-scheduled-tasks.md) for actual external checks or execution |

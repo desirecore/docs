@@ -8,7 +8,7 @@ keywords: [Super Document, Diff, Collaborative Writing, AI Writing]
 
 If you have used code review, the process will feel familiar: a developer submits changes and a colleague examines them. **Super Document** brings a similar review experience to ordinary Markdown documents. The Agent can operate on the actual file, and you can inspect recorded differences, confirm a review, revert file changes when supported, or continue editing manually.
 
-This guide describes released v10.0.228. Once the Agent has written the file, the document may already have changed. Not every change waits for your confirmation before taking effect.
+The collaboration and review of ordinary Markdown documents below follows the established v10.0.228 workflow, with additional v10.0.235 guidance on opening shared-directory files across agents. Once the Agent has written the file, the document may already have changed. Not every change waits for your confirmation before taking effect.
 
 ## Compared with copying an Agent's reply
 
@@ -42,6 +42,8 @@ Confirming a review only marks an entry as reviewed; it does not write the docum
 2. Select **View review** above the document and choose an entry from **Change history** in the independent document review workbench. If no line-level diff is available, return to the document to inspect the actual text.
 3. Select **Confirm this change** to record that it was reviewed. If you do not want to keep the actual modification and its source is complete, enter its source turn. Revert as needed only once the run is confirmed stopped and the target content can be safely reverted, then check the result. If the file conflicts, do not treat the revert request as a success.
 4. Return to the document. If you made further manual edits, use the editor's save action or `Cmd/Ctrl + S` and check the result.
+
+If two agents share a team directory and you need to open a file reference from the other agent in the current conversation's file workbench, first check the target agent and file path. In the official v10.0.235 release, the workbench waits for the target agent's directories to load before locating and activating the corresponding file tab, instead of selecting an existing tab just because a directory or file name matches. Opening the same target file reference again in the same workbench reuses its corresponding tab. If the target agent is removed while waiting, the app ends the open request and the late directory response does not open a file later. If the file cannot be opened, check the intended agent and file location before trying again.
 
 Unconfirmed historical review records alone do not block ordinary saving. Ongoing Agent output, a save or review write being committed, or an unverified current file version may block it. If a version conflict occurs, preserve the draft and compare and merge the content rather than overwriting the current file. To revise further, give the next instruction in the same conversation and check the newly recorded changes. See [Review Changes](./04-review-changes.md) for controls and unavailable states.
 
