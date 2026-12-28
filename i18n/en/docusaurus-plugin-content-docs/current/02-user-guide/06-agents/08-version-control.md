@@ -86,9 +86,9 @@ If personal information, confidential material, or credentials were committed to
 
 If you just want to backup or migrate, you can export the Agent as a zip file:
 
-1. Select **Export Agent** from the **More** menu in the Agent conversation.
+1. In the official v10.0.235 release, open **More** in the Agent conversation, find **Agent management**, and select **Export Agent**. Wait for the scan result; if scanning fails, first check the selected agent, then follow the notice.
 2. Review the scanned categories and select what needs migrating. An export can include user-scoped private memory, preferences, conversation records, and workspace files; external working directories require separate selection. Do not assume selecting package-related categories has automatically removed all private data.
-3. Verify the ZIP was actually saved and check any notices about unreadable or skipped files before sharing or migrating it.
+3. Distinguish **Archive saved** from **Download requested. Check your downloads to confirm the save result.** The latter does not establish that the ZIP has been written to the device; check your downloads and the actual file first. If files could not be read and were omitted, check the count and file examples in the notice. Even a saved ZIP is not a complete backup in that case. Check the actual archive contents before sharing or migrating it.
 
 A ZIP export normally excludes the `.git/` repository history; it is not a full Git-history backup. After importing on another device, check categories, versions, and authorization. Importing a public repository by URL is a different path from importing a ZIP.
 
