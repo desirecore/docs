@@ -6,7 +6,7 @@ keywords: [image generation, video generation, GenerateImage, GenerateVideo, Bea
 
 # Media Generation
 
-DesireCore can use configured compute connections to generate images and videos, or apply fixed image processing locally. Skills and agents can invoke media tools as part of a task. This guide describes released v10.0.228.
+DesireCore can use configured compute connections to generate images and videos, or apply fixed image processing locally. Skills and agents can invoke media tools as part of a task. The general guide uses released v10.0.228; the official cloud single-reference and masked-editing note below describes released v10.0.235.
 
 ## Prerequisites
 
@@ -41,6 +41,14 @@ Requested aspect ratios and dimensions may differ from actual output. The receip
 | newapi | Select a connection model | OpenAI Images-compatible relay; capabilities depend on the upstream provider |
 
 These are protocol and model examples, not a live model catalog or a quality guarantee. The tool accepts at most 10 reference images; the number forwarded upstream is also limited by the selected connection and model.
+
+**Official cloud single-reference editing (v10.0.235)**: after signing in, if the current account catalog offers MiniMax H3 Image, GPT Image 2.6 Sunburst, or Flare, you can use one of them to generate or edit an image from a single reference. Specify the intended official cloud connection and model in the conversation and attach a reference you authorize it to send (or reference an image from the conversation or an authorized local image). These three models accept only one reference image; do not supply it twice through both `image` and `images`. Without a reference the tool uses the text-to-image endpoint; with a valid reference it uses the editing endpoint.
+
+For localised edits, explicitly select official cloud GPT Image 2.6 Sunburst or Flare and provide the source image and a `mask`: provide both from conversation media, authorized local files, or data URIs (not remote image URLs), as same-size, single-frame, 8-bit PNGs. The mask must have an alpha channel and contain at least one fully transparent area to edit. Fully transparent areas permit editing, fully opaque areas have the decoded original pixels restored locally, and partially transparent edges are blended by opacity. Output is a lossless PNG at the original dimensions; a different output size or transparent background request is not supported. MiniMax H3 does not support this mask feature. Even when the protected area is restored, visually inspect the edited area and its edges; this does not establish that the original image file's bytes or metadata remain identical.
+
+For example, to recolor only the cup in a product photo blue, provide the source and a mask that is transparent only over the cup, and request that the rest be preserved. The full source image and mask are sent to the selected connection as editing inputs. A protected region is not a redaction or a way to prevent transmission of the image.
+
+This official cloud edit flow validates the reference image, mask, and parameters before submission: invalid input is not silently converted into a text-to-image submission. If the upstream output has a format or size that prevents the mask from protecting the original pixels, the tool does not automatically resubmit. Check the actual call and billing records before deciding whether to retry. A local validation failure before submission is distinct from a download, processing, or delivery failure after submission.
 
 ### Usage Examples
 

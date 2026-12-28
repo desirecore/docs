@@ -47,6 +47,12 @@ Skill details can show name, description, source, version, author, status, tool 
 
 ## Adding Skills
 
+**Extract a skill from the current conversation (v10.0.235)**: after completing a task worth reusing, select **Create Skill** in the conversation header's **More** menu, if available, to send the extraction request to the current agent. It sends a request to invoke `skill-creator` in this conversation rather than opening a separate editor. The request asks the agent to retain your corrections, explain the basis for key steps, and omit sensitive information. This entry may not appear in an empty conversation, for an attached agent, or for an agent you cannot manage.
+
+Review the draft in the conversation first: check the use cases, accuracy of key steps, and whether information that should not be retained has been included. The default request asks the agent to wait for your confirmation before saving and to leave the skill disabled. A draft, submitted extraction request, or queued request does not mean the skill has been created. After confirmation, check the actual save result and verify its target scope and enabled state in **Resources → Skills**. Enable it through the available controls when needed. File writes and other actions remain subject to the existing tool permissions and approval policy.
+
+This entry does not send or clear unsent composer drafts or unsubmitted file references as part of this extraction request. The agent still obtains available context through the ordinary conversation path and decides whether to consult history. Do not assume unsent draft content was included in the extraction.
+
 ### From the Marketplace
 
 1. Open the Marketplace and search or browse for the needed skill.
