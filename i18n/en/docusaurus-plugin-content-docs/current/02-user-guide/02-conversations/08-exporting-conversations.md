@@ -10,7 +10,9 @@ You can save conversations as Markdown or PDF for archiving, sharing, reports, o
 
 ## Entry Points
 
-Open the chat header menu and choose Export Chat. If multi-select mode is active, you can export the rounds that contain the selected messages.
+In official v10.0.235, open More (three dots) in the target chat header and choose Export Chat in the chat actions at the top of the menu. This opens the conversation export settings. Do not choose Export Agent under Agent management or Export Team under Team management; those are not chat-history export actions. Even without an active run, you can try exporting accessible history; the panel indicates when there are no records to export.
+
+The redesigned More menu adapts its layout to the window width. Click the intended action, or press and hold More, slide to a highlighted available action, then release (it triggers only if the same available action remains under the pointer at release; release over an empty area to cancel). With a keyboard, use the arrow keys to move focus between buttons, then Enter or Space to select. Merely opening More or the export settings does not generate or send a file. For multi-select export, choose Multi-select in a conversation containing messages. The menu does not show this action on an empty timeline or while multi-select is active.
 
 Before exporting, choose:
 
@@ -43,13 +45,13 @@ Some sensitive tool results are masked, but that does not mean the entire export
 
 1. Open the target Companion's chat.
 2. Click the "More" button (three dots) on the right side of the chat header.
-3. Choose "Export Chat" from the menu.
+3. Choose "Export Chat" at the top of the menu.
 4. Select a format (Markdown / PDF). If Export scope is shown, choose Current topic or All conversations, then check the date range, speakers, and content options.
-5. Confirm the export. The file is saved to your system's Downloads folder or the location you specify.
+5. Confirm the export to initiate a file download. Check the actual download location or downloads list for the saved file, then open it to inspect its contents. A success notice does not establish that file saving, content completeness, or sharing has been verified.
 
 ### Export Selected Messages
 
-1. Choose "Select Messages" from the chat header's "More" menu to enter multi-select mode.
+1. Choose "Multi-select" from the chat header's "More" menu to enter multi-select mode.
 2. Check the messages you want to export using the checkboxes on their left.
 3. Click "Export" in the bottom action bar.
 4. Choose a format and content options, then confirm.

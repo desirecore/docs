@@ -115,6 +115,12 @@ The heartbeat entry point declares only the internal result tool `HeartbeatRespo
 
 Media generation tools require a configured `image_gen`, `video_gen`, or image processing provider. See [Media Generation](../user-guide/capabilities/media-generation).
 
+**Mathematical optimization (solvers)**: When optimization is enabled on the connected instance and the agent has the necessary tool permissions, ask it to use `OptimizationEngineCatalog` to check engines, capabilities, and health first. For an existing linear MPS or MPS.gz model, check the returned `native_mps`, which may list local SCIP (`bundled-scip`), local HiGHS (`bundled-highs`), and configured HTTPS solvers. A catalog lookup does not submit your model. Starting with v10.0.235, the first local HiGHS capability probe has a separate 120-second timeout, not part of the actual solve budget. HiGHS is listed only if the probe succeeds; do not assume it is unavailable merely because the initial load is slow.
+
+For example, given a fictional scheduling model `example.mps`, you could ask the agent: “Use only local HiGHS to analyze this model, with a 60-second solve limit. Do not upload it to a remote solver; tell me if the engine is unavailable.” If the connected instance supports the chosen engine, `OptimizationSolve` accepts `mps_path` directly with `engine_id` and `time_limit_seconds`. Local native MPS solving accepts a solve budget of 1 to 300 seconds without first rewriting the model as JSON. An explicitly selected local engine does not silently fall back to another engine if unavailable. Here, “do not upload” means that the local solver tool does not send the model file to a solver gateway, not that the entire chat or model inference is offline. When a configured HTTPS solver is selected, the full authorized MPS file (including comments) is sent to that gateway; check the data destination and approval first.
+
+Afterwards, ask the agent to use `OptimizationValidate` with the original `mps_path` and the `result_ref` from this `OptimizationSolve` call to independently check the candidate. The result must correspond to the same original model; modified file bytes prevent validation of the old solve result against that file. When there is no candidate (for example, a timeout with no feasible solution found), validation does not return a passing verdict. Passing feasibility and objective-value checks is not an independent proof of optimality, nor does it mean the scheduling plan has been approved or implemented.
+
 ## MCP Resources
 
 | Tool | Function | Risk | Confirmation |

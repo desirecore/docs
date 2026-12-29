@@ -151,7 +151,11 @@ To stop safely, say:
 Stop the background task, but keep its output and progress records. Do not delete intermediate results.
 ```
 
-DesireCore keeps the output produced by a managed process. It cannot always undo work already accepted by an external service. For example, stopping a local wait may not cancel a cloud training job that has already been submitted. Ask the agent to explain the cancellation method before starting such work.
+DesireCore attempts to stop the corresponding managed process and preserves output collected so far. It cannot always undo work already accepted by an external service. For example, stopping a local wait may not cancel a cloud training job that has already been submitted. Ask the agent to explain the cancellation method before starting such work.
+
+In v10.0.235, before stopping a task from the chat's background activity list, check whether the activity comes from the current turn, the current conversation, or another conversation. The list can aggregate several activities for one agent. Only tasks with verifiable origins and execution identities that belong to the current primary-connection conversation and can be stopped here may be selected. Activities such as interactive terminals may not support individual stops from this list; use their corresponding stop controls instead. If the team, conversation, or execution identity changes after confirmation, the original confirmation cannot be reused for the new target. A batch stop handles only the originally selected items; it does not stop tasks that appear later.
+
+Stopping a local managed command or interactive terminal also checks the identities of the original process and its descendants rather than relying on process IDs alone. If the identities or process tree cannot be verified during the stop, the result may say termination is unconfirmed or the stop outcome is unknown. Even if the root process exits, do not assume all descendants have ended. Return to Task Manager to check the latest status and individual receipts, then check remaining activity before deciding whether to retry. Never stop a process manually based solely on an old ID that another program may now be using.
 
 ## Checking progress
 

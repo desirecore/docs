@@ -16,11 +16,15 @@ To see what the agent has saved, open Working Memory, select the right scope, an
 
 Shared memory is knowledge this agent shares across its users. It does not mean all agents in a team share one copy of that knowledge. Private memory is personal memory saved between you and this agent. Switching scope does not move files.
 
+In formal v10.0.235, the numbers beside Shared and Private at the top of Working Memory count the source files retrieved for each scope, not active memory records; one file can contain several records. The numbers beside status tabs count records in that status, not keyword-filtered search matches. An empty search with a nonzero count does not establish that memories were deleted. The organization history and settings controls at the top apply to the selected scope; switching scope returns to its memory list.
+
 ## Viewing Memory Content
 
-Expand a record to view its content, file path and, when present, effective start and end dates. Other views can show statuses such as Merged, Expired or Upcoming. When a corresponding file exists, choose **Open file** to inspect it in Resource Manager.
+Expand a record to view its content, file path and, when present, effective start and end dates. Other views can show statuses such as Merged, Expired or Upcoming. When a corresponding file exists, choose **Open file** in the main window to inspect it in Resource Manager.
 
 The Files list can include merged and inactive content. A file remaining does not mean its contents are active now, and active status does not prove that a particular request used it.
+
+In a detached conversation window there is no Resource Manager. Selecting a source file opens Source preview in the current window as read-only plain text; it is not an editor and does not render Markdown or HTML from the source. If the preview says “Could not read the source file”, choose Refresh there to retry or close it to return to the previous list. If the source file list loads but memory status does not, you can still inspect the loaded source files within the current scope. That does not establish memory validity or organization status; use Refresh to check again.
 
 :::tip Trace to Source
 When an organization suggestion has sources, inspect them and check the original files and actual conversation evidence. Do not assume each record has an importance score, creation date or a link to its source conversation.
@@ -35,6 +39,8 @@ Select Shared or Private, choose a status, then enter keywords.
 In **Search memories or files**, enter words actually present, such as `report format`, `Alpha` or `technical solution`. The Working Memory panel matches text and file paths in the current scope and selected list; Files matches file summaries and paths. Matching is case-insensitive, not semantic search across all memories or guaranteed confidence ranking.
 
 If nothing matches, try a shorter term and check the scope, status or Files. No match does not prove the information is absent everywhere.
+
+Shared and Private retain their own search terms, filters, and selected historical dates. Switching scope does not carry the private search term into the shared list. Returning from Resource Manager to the same agent's Working Memory attempts to restore the previous scope, filters, date, and reading position. This is reading state for the current panel, not evidence that memory files changed or a promise to save search history permanently. If the underlying files have changed, use Refresh to load the latest information.
 
 ### Filtering by Type
 
@@ -63,7 +69,7 @@ Select **View by date** and a date and time to see records active then. This che
 ## Editing Memory
 
 1. Find the record to correct, expand it and check its path.
-2. Choose **Open file** (shown when a corresponding file exists), or locate it in **Files**.
+2. In the main window, choose **Open file** (shown when a corresponding file exists), or locate it in **Files**. A detached conversation window offers only a source preview; use the main window to edit.
 3. In Resource Manager, check the actual file, agent and user scope. If you have permission to edit, make and save only the necessary change.
 4. Refresh Working Memory and verify the actual file and current status; inspect any related organization results if applicable.
 

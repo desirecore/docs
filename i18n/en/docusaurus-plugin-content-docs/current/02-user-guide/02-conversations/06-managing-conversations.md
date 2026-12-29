@@ -58,9 +58,15 @@ Conversations support renaming, pinning, moving to a project, and archiving. On 
 
 ### Set the Project Working Directory
 
-A Project can contain several working directories. Set one as the preferred directory for local conversations under that project. Changing the project primary directory in the working directory menu affects those local conversations.
+A Project can contain several working directories. Starting with `v10.0.235`, you can select a folder for the current conversation without changing the entire project's default folder.
 
-A Project can also have no directory. If the current conversation reports a missing or unavailable project directory, or a removed project, add a usable directory, move the conversation to another project, or remove its project binding before using directory capabilities or creating a terminal.
+1. Open the **Work Directory** menu beside the chat composer, then select a registered project folder for this conversation. A conversation-specific choice affects only this chat, as indicated by **This chat only**. Outside a project, choose from the Agent's available folders.
+2. To make the current conversation follow its project's default again, choose **Follow project default**. Outside a project, choose **Follow agent default**.
+3. To change the project's default folder, open **Manage folders**, select a folder and choose **Save default**. This affects existing and new conversations that follow the default; conversations with their own folder keep it. Distinguish **Add to project and use…** from **Add folder only…** in the management view. The first folder added becomes the project default.
+
+Wait until the current conversation finishes running and the folder has been saved before switching. If a team folder, a task project, or a bound worktree controls the working location, leave that scope before selecting a conversation-specific folder. A folder selection changes the working location; it does not create a Git worktree or grant extra file permissions. Existing registration, project membership and availability checks still apply; selecting a folder does not make it private to this conversation. Open terminals do not automatically change folders. If a mismatch warning appears, check the paths and create a new terminal if needed.
+
+A Project can also have no folder for ordinary discussion; in that case, it has no project working directory for file or terminal operations. If a conversation-specific folder becomes unavailable, choose another folder in **Work Directory** or follow the default again. The app does not silently run in a different folder. If the project default this conversation follows is unavailable, or the project has been removed, repair the folder, move the conversation to another project, or remove its project binding before using directory capabilities or creating a terminal. Moving to another project or removing the project binding clears the conversation-specific folder. Select a folder again in the new scope.
 
 ### Create a Git Worktree
 

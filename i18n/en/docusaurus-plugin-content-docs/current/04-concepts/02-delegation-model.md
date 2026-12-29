@@ -32,7 +32,7 @@ When important facts affecting scope or judgment are missing, the companion shou
 
 > Companion: "I plan to complete this contract review in three steps: 1) Structure check 2) Clause risk analysis 3) Generate review report. If the report later needs to be sent to the other party, I will ask for confirmation immediately before sending it."
 
-The released v10.0.228 requires preparing or reading a versioned Plan before execution tasks, multi-step deliverables or delegation; simple, clearly scoped read-only queries and explanations do not need a persistent Plan or Task. If required plan writes are outside current authorization, clarify and wait before beginning the work. You can review and adjust the plan through conversation or by editing the plan file; there is no Plan mode or blanket “approve plan” button. A plan records steps and constraints, not a task claim or execution authorization.
+The official v10.0.235 release continues the workflow introduced in v10.0.231: for complex tasks, agree on goals, steps and deliverables with the companion first; save a versioned Plan file as needed for reuse or handoff. A missing plan file no longer blocks other authorized task operations, and for a simple, clearly scoped question you can state what you need directly. Review and adjust the plan through conversation, or edit the plan file when needed and available; you do not need to switch to a Plan mode or use a blanket “approve plan” button. A plan records steps and constraints, not a task claim or execution authorization.
 
 ### 5. Execute
 
@@ -46,14 +46,14 @@ Check the actual receipts, report and quoted clauses; confirm what was completed
 
 ## Complete Delegation Flow
 
-This illustrates a contract review that involves execution. If scope or permission to write the plan is unclear, clarify and wait first. A simple read-only question does not need every step in the diagram.
+This illustrates a contract review that involves execution. If the scope is unclear, clarify and wait first; discuss an approach and save a plan file as needed. A simple read-only question does not need every step in the diagram.
 
 ```mermaid
 flowchart TD
     accTitle: Typical delegation, review and optional lesson saving
     A["Assign task"]:::info --> B["Check task scope"]
     B -->|Unclear| C["Clarify goal<br/>and scope"]:::caution
-    B -->|Ready| D["Prepare and<br/>review Plan"]
+    B -->|Ready| D["Discuss approach<br/>as needed"]
     C -->|Scope clear| D
     D --> E["Run authorized steps"]
     E -->|Approval needed| F["Confirm action"]:::caution
@@ -81,7 +81,7 @@ Example conversations:
 
 ### Delegation Intent
 
-When assigning tasks, combine the six ways of interacting as needed rather than mechanically requiring six steps every time. In the released version, execution tasks follow the applicable Plan protocol; when progress recording is allowed, generally register one Task rather than copying every Plan step into a task. Registering progress in ordinary chat is not a runtime-bound task claim.
+When assigning tasks, combine the six ways of interacting as needed rather than mechanically requiring six steps every time. In the official v10.0.235 release, save a Plan file as the task requires; when progress recording is allowed, generally register one Task rather than copying every Plan step into a task. Registering progress in ordinary chat is not a runtime-bound task claim.
 
 Example conversations:
 - "Help me review this contract"

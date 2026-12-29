@@ -16,6 +16,8 @@ Check the current instance and edition, then confirm that the capability is inst
 
 Installed apps and plugins share the Apps entry, with peer tabs for use and configuration. Discover new products in Marketplace and manage service connections and runtime diagnostics in Resources. See [Apps, Plugins, and Services](./app-service-catalog).
 
+If you mainly use the keyboard to browse resources, in the official v10.0.235 release press `Tab` to focus a category card in the resource overview and `Enter` to open it. Focus moves to the category heading as the page loads, and you can continue pressing `Tab` to navigate available controls. Use the category page's back control to return to the overview; focus returns to the corresponding card, scrolling it into view for keyboard navigation, or to the overview heading if that card is no longer shown. If you have already moved on to another control, later page loading will not force focus back to the heading.
+
 ## Capability Map
 
 | Integration | Description | Documentation |

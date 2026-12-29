@@ -20,6 +20,10 @@ Companion replies are rendered as rich Markdown. Headings, lists, tables, code b
 | `.md` paths | Resolvable Markdown paths can be opened from an assistant chat you can manage in the current app instance |
 | Images | Click a loaded image to preview it; use Save image or Download original to save the file |
 
+In official v10.0.235, chat Markdown can display available inline images, audio, and video directly. Images and videos reserve preview space before loading (usually with 4:3 and 16:9 display frames respectively), then fit the original content proportionally after loading. The frame's aspect ratio or dimensions do not establish the original file's resolution. In narrower chat areas, media previews adapt to the available width and audio controls can shrink to fit the space instead of forcing the entire page wider.
+
+Once a supported inline image loads, click it to open the preview and switch between previewable inline images in the same message. Use the in-message video or audio controls to play, pause, or seek, as supported by the media and client. To save a file, hover over media that has a save action and select the displayed save icon; on touchscreens without hover, this icon is normally visible directly. If media has not loaded, wait for the message and media to finish loading before checking the actual file. Seeing a preview frame, playback controls, or a save icon does not establish that the file has loaded or been saved successfully.
+
 ## Mermaid Diagrams
 
 For example, ask Companion: "Draw the expense approval process as a Mermaid flowchart." DesireCore renders complete Mermaid code blocks. While a reply is still coming in, a diagram may temporarily show "Rendering diagram…"; wait for the reply to finish.
