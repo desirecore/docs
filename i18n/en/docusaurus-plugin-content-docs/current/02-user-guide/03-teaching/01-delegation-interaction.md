@@ -6,7 +6,7 @@ keywords: [delegation interaction, delegation, apprenticeship, AI interaction, D
 
 # What is Delegation Interaction
 
-When you delegate a task, describe the result, materials the Agent may use, acceptance criteria and actions requiring your confirmation. This explanation follows the released v10.0.228 behavior, using a fictional preliminary contract-review example.
+When you delegate a task, describe the result, materials the Agent may use, acceptance criteria and actions requiring your confirmation. This explanation follows the released v10.0.235 behavior, using a fictional preliminary contract-review example.
 
 > First propose a preliminary review plan based on the authorized checklist, explaining how to verify clause numbers, excerpts and issues for legal counsel. Wait for my confirmation before beginning. Leave the original unchanged and do not send email.
 
@@ -24,7 +24,7 @@ Specify whether the rule applies only now or should be reused. Verbal agreement 
 
 ### 2. Delegable
 
-You can delegate work without teaching rules first each time. In the released v10.0.228, a small, clear read-only query or explanation that fits one response does not require a persistent plan. Complex deliverables, file changes, testing or computation, multi-turn work, actions affecting external state, and delegation require preparing or reading the applicable plan in an authorized working directory under the plan protocol. Work bound to a taskboard task also requires checking the actual task identity and plan admission. If required plan writing is restricted and no suitable plan can be reused, state the conflict, wait for clarification and do not bypass the restriction.
+You can delegate work without teaching rules first each time. The official v10.0.235 release continues the workflow introduced in v10.0.231: for complex tasks, agree on goals, steps and acceptance criteria first, and save a plan file as needed for reuse or handoff. A missing plan file no longer blocks other authorized task operations. For a simple, clearly scoped read-only query or explanation, state your request directly. If saving is needed but writing is not permitted in the current scope, clarify first rather than bypassing the restriction. For work tied to a taskboard task, still check the actual task identity; a plan does not replace a task claim or authorization to act.
 
 > "Within the permitted working directory, pre-review this procurement contract against the confirmed internal checklist. List the original clause locations, sources still to verify and a draft. Do not change the original."
 
