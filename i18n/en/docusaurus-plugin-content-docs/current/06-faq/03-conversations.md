@@ -27,6 +27,10 @@ If the original message is still missing after restart, return to the original i
 During a network interruption, the reply may still be running on the service. After connectivity returns, first check whether the original session reconnects and the run resumes or explicitly fails. Do not resend while status is still being confirmed. Failure, interruption, or no response does not prove the request was never sent, the service did not process it, or tools had no effect. Even after a confirmed failure, check potentially executed actions and their results before deciding whether to retry.
 :::
 
+In the official v10.0.235 release, if the chat shows an automatic-retry waiting card, click the time display to switch between the scheduled retry time and time remaining. This only changes how time is displayed; it does not immediately send another retry request. **Retry sent** does not establish that a reply has been received, so continue checking the actual state of the original conversation.
+
+Starting with the official v10.0.231 release, long chats distinguish ordinary **Retry** from **Full retry**. First check the original run as described above, then inspect the action bar on the original user message. When the corresponding button is available, ordinary retry keeps the conversation and latest turn while trimming older tool details; full retry keeps more tool details and may use more tokens. Trimming tool details for retry does not delete saved chat history, and full retry does not guarantee that the model receives all historical content. Before running again, still check the original task's actions and results; retry is not the same as restoring the display without side effects.
+
 ## What if the local service has stopped?
 
 If the local service crashes repeatedly in a short period, the app stops restarting it automatically and displays the reason. Use **Restart service** when offered. If it still cannot start, use **Restart application** and record the error for troubleshooting. Sending the same task repeatedly cannot restart the service.
